@@ -547,7 +547,7 @@
       config: {
         nodeWidth: 236,
         nodeHeight: 68,
-        colGap: 72,
+        colGap: 108,
         rowGap: 76,
         padX: 144,
         padY: 60,
@@ -574,10 +574,10 @@
           col: 3,
           row: 0.5,
           type: 'process',
-          title: '加入工具庫',
-          lines: ['POST /api/tools/add', 'GitHub REST API 抓取 metadata'],
-          module: 'web/server.js',
-          desc: '從前端點擊「＋」按鈕，掃描 GitHub repo，猜測分類後寫入 tools.json。'
+          title: '加入工具庫（初次入庫）',
+          lines: ['POST /api/tools/add', '掃描 + 規則分類 → 先寫入 tools.json'],
+          module: 'web/server.js / scripts/scan-tool.js',
+          desc: '從前端點擊「＋」按鈕，掃描 GitHub repo、附加 stars 後先以規則分類寫入 tools.json 並同步至 dist/。'
         },
         {
           id: 'dec_llm_category',
@@ -587,7 +587,7 @@
           title: 'LLM 分類\n可用？',
           lines: [],
           module: 'core/classifier.js',
-          desc: '若有 AGNES_API_KEY，先用 LLM 判斷分類；否則僅用規則引擎。'
+          desc: '若有 AGNES_API_KEY，呼叫 classifyTool() 進行語意分類；否則保留規則引擎初判分類。'
         },
         {
           id: 'llm_classify',
@@ -595,55 +595,55 @@
           row: 1.5,
           type: 'process',
           title: 'LLM 分類決策',
-          lines: ['confidence ≥ 0.8 → 直接採用',
-                  '0.5–0.8 → 標記建議，需人工覆核',
-                  '< 0.5 → 回退規則引擎'],
+          lines: ['web/server.js 門檻：',
+                  '≥ 0.7 → 覆寫分類並存檔',
+                  '< 0.7 → 保留規則分類'],
           module: 'core/classifier.js:classifyWithLLM',
-          desc: 'AGNES LLM 對新工具進行 18 分類判斷，按置信度三階段分流。'
+          desc: 'AGNES LLM 對新工具進行 18 分類判斷；web/server.js 於 confidence ≥ 0.7 時覆寫預設規則分類。'
         },
         {
           id: 'rule_classify',
           col: 3,
           row: 2.5,
           type: 'process',
-          title: '規則引擎分類（兜底）',
+          title: '保留規則引擎分類',
           lines: ['20 條分層 pattern 匹配',
                   '無匹配 → 開發工具（MECE 兜底）'],
           module: 'core/classifier.js:classifyByRules',
-          desc: '當 LLM 不可用或低置信度時，使用重構後的 18 分類規則引擎。'
+          desc: '當 LLM 不可用或 confidence < 0.7 時，保留 scan 階段的 18 分類規則引擎結果。'
         },
         {
           id: 'llm_applied',
           col: 4,
           row: 3.5,
           type: 'process',
-          title: 'LLM 分類採納',
-          lines: ['置信度 ≥ 0.5 更新分類',
-                  '預寫入 tools.json 暫存'],
-          module: 'core/classifier.js',
-          desc: '採納 LLM 高中置信度分類結果，標記建議並準備全庫重審。'
+          title: 'LLM 分類覆寫寫入',
+          lines: ['置信度 ≥ 0.7 覆寫分類',
+                  '二次寫入 tools.json'],
+          module: 'web/server.js',
+          desc: '採納 LLM 高置信度（≥ 0.7）分類結果，覆寫 tools.json 中的該筆工具分類。'
         },
         {
           id: 'hook_reclassify',
           col: 3,
           row: 3.5,
           type: 'process',
-          title: 'hook-reclassify dry-run',
-          lines: ['整庫重審分類建議',
-                  '輸出需人工確認的差異'],
-          module: 'scripts/hook-reclassify.js',
-          desc: '新增工具後觸發整庫重審，輸出差異報告供用戶決定是否 apply。'
+          title: 'hook-reclassify + 背景補齊',
+          lines: ['整庫重審 dry-run 差異建議',
+                  'setImmediate 背景補齊語意欄位'],
+          module: 'scripts/hook-reclassify.js / web/server.js',
+          desc: '新增工具後觸發 hook-reclassify dry-run 輸出差異建議，並透過 setImmediate 背景執行 enrichToolInBackground 補齊 useCase 與譯文。'
         },
         {
           id: 'tool_saved',
           col: 3,
           row: 4.5,
           type: 'end',
-          title: '工具收錄完成',
-          lines: ['寫入 tools.json 註冊表',
-                  '人工確認後 apply 生效'],
+          title: '工具收錄與背景補齊就緒',
+          lines: ['回傳 201 給前端',
+                  '背景完成後自動升級 active'],
           module: 'registry/tools.json',
-          desc: '新工具分類審查就緒，寫入註冊庫完成全自動收錄與分類治理。'
+          desc: '新工具已完成入庫與分類審查，並於背景補齊語意欄位與繁體譯文後供檢索使用。'
         },
 
         // ── Row 1: 需求決策菱形 ──
@@ -696,20 +696,20 @@
           col: 1,
           row: 3.4,
           type: 'process',
-          title: 'L2: 關鍵字與標籤快取',
-          lines: ['triggerNormCache 加速', '比對 triggers/name'],
+          title: 'L2: 關鍵字 + 5D 重排',
+          lines: ['triggerNormCache + 同義詞', 'search-engine.js:rerankCandidates'],
           module: 'core/search-engine.js',
-          desc: '常規關鍵字與觸發詞比對，具備規範化快取機制。'
+          desc: '於 L2 search() 內部完成關鍵字匹配後，立即執行 5D 競品重排（相容性/useCase/禁忌排除/優勢/星數）再送出匯流。'
         },
         {
           id: 'l3_semantic',
           col: 2,
           row: 3.4,
           type: 'process',
-          title: 'L3: Agent 四維檢索',
-          lines: ['身分/功能/情境/部署', '雙語同義詞庫'],
-          module: 'core/agent-retrieval.js',
-          desc: '四維度身分與能力匹配（V1 身分／V2 功能／V3 情境／V4 部署），取最佳維度為置信度，並敢於回報「不知道」。'
+          title: 'L3: Agent 五維 + SubTool 檢索',
+          lines: ['V1~V5 融合 + 子功能覆蓋率', '雙語同義詞庫 + 知識詞條'],
+          module: 'core/agent-retrieval.js / core/subtool-index.js',
+          desc: '五維度身分與能力匹配（V1 身分／V2 功能含 SubTool 覆蓋／V3 情境／V4 部署／V5 知識詞條），取最佳維度為置信度，並敢於回報「不知道」。'
         },
 
         // ── Row 4: 候選匯流 ──
@@ -730,54 +730,54 @@
           col: 1,
           row: 5.6,
           type: 'decision',
-          title: '是否為複合\n多步驟任務？',
+          title: '單一檢索或\n複合多步驟？',
           lines: [],
-          module: 'core/search-engine.js:planToolChain',
-          desc: '按需觸發（cli.js plan）：使用者明確執行 plan 命令時才評估是否為複合任務（cli.js:823）；一般 search 路徑不自動經過此節點。'
+          module: 'cli.js / mcp-server.js',
+          desc: '依呼叫端命令分流：search / search_tools 走單一輸出路徑；cli.js plan / MCP plan_tool_chain 走配方庫與 DAG 規劃。'
         },
 
-        // ── Row 6: 單一選型 vs DAG 規劃 ──
+        // ── Row 6: 單一輸出 / 可選 LLM 重排 vs DAG 規劃 ──
         {
           id: '5d_matrix',
           col: 0,
           row: 6.8,
           type: 'process',
-          title: '五維度競品重排矩陣',
-          lines: ['環境/場景/禁忌/優勢/星數', '評選首選與候選競品'],
-          module: 'core/search-engine.js:rerankCandidates',
-          desc: '5D 矩陣重排：相容性(+15%)、useCase(+20%)、禁忌排除(-30%)、優勢(+15%)、星數(+10%)。'
+          title: '可選 LLM 重排 / 直接輸出',
+          lines: ['可選 core/llm-rerank.js', 'MCP 協作預設直出供 Agent 裁決'],
+          module: 'core/retrieval-fusion.js / core/llm-rerank.js',
+          desc: 'search 路徑於匯流後可選 LLM 語意重排（MCP 模式預設關閉以交由協作 Agent 直接依 useCase/negativeConstraints 裁決），即直接回傳結果。'
         },
         {
           id: 'dag_planner',
           col: 2,
           row: 6.8,
           type: 'process',
-          title: '多工具鏈 DAG 規劃器',
-          lines: ['cli.js plan 命令觸發', '綁定跨工具 I/O 契約'],
-          module: 'core/search-engine.js:planToolChain',
-          desc: '由 cli.js plan 命令觸發（cli.js:823）。產生多步驟 DAG Pipeline，定義輸入輸出格式（JSON/MD/HTML）防止介面斷裂。'
+          title: '配方匹配 & DAG 規劃器',
+          lines: ['cli.js plan / MCP tool-chain', 'recipes.js 優先 → planToolSet'],
+          module: 'core/recipes.js / core/tool-chain.js:planToolSet',
+          desc: '由 cli.js plan 或 MCP tool-chain 觸發：優先匹配 recipes.js 實戰配方，未命中再以融合引擎版 planToolSet 規劃多步驟 DAG 與 I/O 契約。'
         },
 
-        // ── Row 7: 沙盒預檢菱形 ──
+        // ── Row 7: 沙盒預檢菱形（按需獨立命令） ──
         {
           id: 'dec_sandbox',
           col: 1,
           row: 7.9,
           type: 'decision',
-          title: '沙盒環境\n預檢就緒？',
+          title: '獨立執行：\n環境就緒？',
           lines: [],
           module: 'core/sandbox-validator.js',
-          desc: '掃描本機是否具備 Node, Python, Docker, Cargo 等執行相依環境。'
+          desc: 'search 路徑不經此段。僅於使用者主動執行 verify-environment 時檢查 Node, Python, Docker, Cargo 等環境依賴。'
         },
         {
           id: 'env_warn',
           col: 2,
           row: 8.4,
           type: 'process',
-          title: '依賴阻擋 / 降級處理',
-          lines: ['輸出環境缺失修復指引', '防止運行期致命崩潰'],
+          title: '環境缺失修復指引',
+          lines: ['輸出缺失依賴修復建議', 'verify-environment 阻擋提示'],
           module: 'core/sandbox-validator.js',
-          desc: '環境不全時終止調用並給出精準修復指令。'
+          desc: '環境檢查未就緒時給出精準修復指令。'
         },
 
         // ── Row 8: 沙盒隔離執行 ──
@@ -786,10 +786,10 @@
           col: 1,
           row: 9.1,
           type: 'subprocess',
-          title: '沙盒隔離執行與追蹤',
-          lines: ['動態 clone 至 .temp/', 'shellEscape 防注入 + 遙測'],
-          module: 'core/sandbox.js / core/telemetry.js',
-          desc: '在 Docker 或受限子行程中運行，參數嚴格跳脫消毒，寫入 Telemetry Trace。cli.js:735–750 依序 import invokeInSandbox（core/sandbox.js）與 recordTrace（core/telemetry.js）。'
+          title: '沙盒隔離執行 (invoke)',
+          lines: ['cli.js invoke 獨立命令觸發', 'installTool → invokeInSandbox → 遙測'],
+          module: 'core/installer.js / core/sandbox.js / core/telemetry.js',
+          desc: 'cli.js invoke 依序 clone 至 .temp/、以 shellEscape 在沙盒執行並寫入 Telemetry Trace（未自動內建 pre-check 與 cleanup）。'
         },
 
         // ── Row 9: 解耦清理 ──
@@ -798,10 +798,10 @@
           col: 1,
           row: 10.1,
           type: 'process',
-          title: '自動解耦與零負擔清理',
-          lines: ['自動銷毀 .temp/ 暫存區', '目標專案乾淨無贅餘'],
+          title: '獨立解耦與清理 (cleanup)',
+          lines: ['cli.js cleanup 手動觸發', '銷毀 .temp/ 暫存區'],
           module: 'core/cleanup.js',
-          desc: '即用即拋：調用與確效完成後清空臨時依賴，專案零負擔。'
+          desc: '調用與確效完成後，由使用者或 Agent 執行 cli.js cleanup 清空 .temp/ 臨時依賴，維持專案乾淨。'
         },
 
         // ── Row 10: 終點 ──
@@ -838,16 +838,16 @@
         { from: 'dec_llm_category', to: 'llm_classify', route: 'h', label: '是: API 就緒' },
         // LLM 不可用 -> 規則引擎 (同欄垂直向下，消除邏輯倒置)
         { from: 'dec_llm_category', to: 'rule_classify', route: 'v', label: '否: 無 API Key' },
-        // LLM 分類決策 -> 規則引擎 (低置信度回退，側邊接入消除同軌重疊)
-        { from: 'llm_classify', to: 'rule_classify', route: 'sdown', label: '< 0.5 (回退規則)' },
+        // LLM 分類決策 -> 規則引擎 (低置信度回退，側邊右側匯入消除重疊與穿過菱形)
+        { from: 'llm_classify', to: 'rule_classify', route: 'sider', label: '< 0.7 (保留規則)' },
         // LLM 分類決策 -> LLM 分類採納 (高置信度直接採用)
-        { from: 'llm_classify', to: 'llm_applied', route: 'v', label: '≥ 0.5 (直接採用)' },
+        { from: 'llm_classify', to: 'llm_applied', route: 'v', label: '≥ 0.7 (覆寫分類)' },
         // 規則引擎 -> hook-reclassify (規則兜底完成匯流)
-        { from: 'rule_classify', to: 'hook_reclassify', route: 'v', label: '規則兜底完成' },
+        { from: 'rule_classify', to: 'hook_reclassify', route: 'v', label: '規則分類完成' },
         // LLM 分類採納 -> hook-reclassify (LLM 採納完成匯流，側邊接入消除同軌重疊)
-        { from: 'llm_applied', to: 'hook_reclassify', route: 'hl', label: 'LLM 採納完成' },
+        { from: 'llm_applied', to: 'hook_reclassify', route: 'hl', label: '覆寫存檔完成' },
         // hook-reclassify -> 工具收錄完成 (終點收尾)
-        { from: 'hook_reclassify', to: 'tool_saved', route: 'v', label: '人工覆核後 apply' },
+        { from: 'hook_reclassify', to: 'tool_saved', route: 'v', label: '回傳 201 + 背景補齊' },
         // 決策 1 -> 白話提問 (是: 模糊需釐清)
         { from: 'dec_ambiguity', to: 'clarify_loop', route: 'hdown', label: '是: 需釐清' },
         // 白話提問 -> 回流到意圖剖析 (側邊接入消除同軌重疊)
@@ -1001,7 +1001,7 @@
           const y = f.right.y;
           const x2 = t.left.x - GAP;
           d = `M ${x1} ${y} L ${x2} ${y}`;
-          labelPt = { x: x1 + 16, y: y + 8 };
+          labelPt = { x: (x1 + x2) / 2, y: y - 10 };
           break;
         }
 
@@ -1011,7 +1011,7 @@
           const y = f.left.y;
           const x2 = t.right.x + GAP;
           d = `M ${x1} ${y} L ${x2} ${y}`;
-          labelPt = { x: (x1 + x2) / 2, y: y - 12 };
+          labelPt = { x: (x1 + x2) / 2, y: y - 10 };
           break;
         }
 
@@ -1129,6 +1129,9 @@
           text.setAttribute('class', 'svg-edge-label');
           text.setAttribute('x', labelPt.x);
           text.setAttribute('y', labelPt.y);
+          if (['h', 'hl', 'elbow', 'sider', 'h2'].includes(e.route)) {
+            text.setAttribute('text-anchor', 'middle');
+          }
           text.textContent = e.label;
           layerEdges.appendChild(text);
         }

@@ -1,6 +1,7 @@
 // Verify current pipeline-workflow.html edge geometry
 const fs = require('fs');
-const html = fs.readFileSync('d:/Self-developed_Apps/Tool-Calling/docs/pipeline-workflow.html', 'utf-8');
+const path = require('path');
+const html = fs.readFileSync(path.join(__dirname, 'pipeline-workflow.html'), 'utf-8');
 
 // Parse config
 const cfgMatch = html.match(/nodeWidth:\s*(\d+),\s*nodeHeight:\s*(\d+),\s*colGap:\s*(\d+),\s*rowGap:\s*(\d+),\s*padX:\s*(\d+),\s*padY:\s*(\d+)/);
