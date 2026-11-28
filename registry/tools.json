@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-23T10:21:23.124Z",
+  "lastUpdated": "2026-11-28T08:45:29.658Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -70802,7 +70802,7 @@
       ],
       "stars": 10004,
       "addedAt": "2026-11-14T13:20:47.404Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W45",
@@ -70814,6 +70814,12 @@
       "negativeConstraints_zh": [
         "處於高度實驗階段，不適用於追求穩定商業級遊玩體驗的生產環境",
         "不適用於缺乏合法遊戲備份與系統金鑰的一般終端使用者"
+      ],
+      "useCase_zh": "位在尚未廣泛支援 Nintendo Switch 2 模擬器的地區的遊戲玩家，想在 Windows 或 Linux 桌面電腦上，使用這個注重新硬體相容性的實驗性社群分叉版本來遊玩 Switch 與 Switch 2 遊戲。",
+      "advantages_zh": [
+        "積極針對 Nintendo Switch 2 進行模擬，這是在 yuzu 或 Sudachi 等成熟模擬器中尚未完全實現的功能。",
+        "包含專門用於提交結構化相容性報告的工具，不需使用者同意即不會自動上傳敏感資料或遊戲檔案。",
+        "提供引導式的遷移精靈，可將現有存檔與設定從 Eden 等其他模擬器匯入，且不會摧毀原始檔案。"
       ]
     },
     {
@@ -70854,7 +70860,7 @@
       ],
       "stars": 11182,
       "addedAt": "2026-11-14T13:20:47.404Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W45",
@@ -70866,6 +70872,13 @@
       "negativeConstraints_zh": [
         "屬於第三方非官方串流客戶端，不適用於企業級合規媒體託管或正式商業影音發行系統",
         "依賴外部 YellowFruit 來源服務可用性，無法作為離線本地影片轉檔或剪輯工具"
+      ],
+      "useCase_zh": "使用者希望在 Windows 或 Android 上透過導入自訂的 JavaScript 插件，聚合並播放來自多個來源的影片，同時在統一介面中管理個人片庫（收藏、歷史、續播進度），而無需應用程式內建任何內容來源。",
+      "advantages_zh": [
+        "支援基於插件的架構（HPP），允許使用者透過 JavaScript 連接各種內容來源、解析器、直播與資訊流。",
+        "提供統一介面以跨多個導入來源進行瀏覽、搜尋及個人片庫管理（收藏、歷史、進度）。",
+        "使用 Rust、Tauri 2、React 與 TypeScript 建置，針對 Windows 與 Android 提供沉浸式桌面與行動端介面。",
+        "具備強健的播放器功能，包括 HLS 支援、線路/清晰度切換，以及在插件更新失敗時自動恢復上一可用版本。"
       ]
     },
     {
@@ -70905,7 +70918,7 @@
       ],
       "stars": 10579,
       "addedAt": "2026-11-14T13:20:47.404Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W45",
@@ -70913,10 +70926,16 @@
         "weeklyDelta": 8437,
         "ingestedAt": "2026-11-14T13:20:47.404Z"
       },
-      "description_zh": "Jane Street 開源的 AI 代理技能集合，內含 socratic-tutor 結構化 SKILL.md 技能，可將程式開發代理轉換為具備診斷評量、技能樹追蹤與間隔複習機制的嚴謹蘇格拉底式導師。",
+      "description_zh": "Agent 技能",
       "negativeConstraints_zh": [
         "雖然由 Jane Street 發布，但本專案並非量化交易演算法或金融交易機器人",
         "不適用於只需快速取得現成程式碼或直接代寫任務的日常開發工作流"
+      ],
+      "useCase_zh": "開發者與教育者使用此專案為編碼代理或聊天機器人配備結構化的蘇格拉底式教學工作流，使它們能針對特定主題產生嚴格且具備診斷功能的課程，而非僅提供簡單答案。",
+      "advantages_zh": [
+        "提供特定的結構化教學法，包含診斷性安置、0-5 級技能圖表及間隔重複練習，防止 LLM 過度恭維。",
+        "提供標準化的 SKILL.md 格式，可直接相容於支援此慣例的編碼代理。",
+        "由 Jane Street 開發並在日常工作中使用，確保提示詞經過實戰優化，而非僅為理論概念。"
       ]
     },
     {
@@ -70958,7 +70977,7 @@
       ],
       "stars": 11881,
       "addedAt": "2026-11-14T13:20:47.404Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W45",
@@ -70970,6 +70989,13 @@
       "negativeConstraints_zh": [
         "必須本機具備 Python 3.10+ 與 FFmpeg 環境，不適用於純瀏覽器無後端或無法安裝系統二進位檔的環境",
         "不適用於僅需單純影片格式轉檔、基礎裁切或即時直播串流處理的任務"
+      ],
+      "useCase_zh": "內容創作者或 AI 工程師需要了解競對的病毒式 TikTok 廣告是如何製作的，並希望獲得逐步指南以使用 AI 工具進行重製。",
+      "advantages_zh": [
+        "將鏡頭分類為實拍、AI 生成或代碼製作，並提供 AI 鏡頭的逆向工程提示詞。",
+        "以 VIDEO.md 格式輸出，這是為了讓 AI 代理逐層讀取並節省 token 而設計的開放格式。",
+        "產生雙重輸出：供人類閱讀的 HTML/PDF 報告與供 AI 代理使用的 VIDEO.md 文件。",
+        "可直接作為插件整合至 Claude Code 或 Codex 工作流程中。"
       ]
     },
     {
@@ -71362,6 +71388,592 @@
         "僅限教育或研究用途；禁止未經授權的使用或身分詐欺行為。",
         "需 Node.js >= 22.15 版，並需手動安裝 Camoufox 以支援基於瀏覽器的流程。",
         "不得產生、修改或偽造驗證文件或相關材料。"
+      ]
+    },
+    {
+      "id": "gestaltx-huami131",
+      "name": "GestaltX",
+      "url": "https://github.com/huami1314/GestaltX",
+      "description": "An MobileGestalt editor for iOS 27.x, featuring region-code tweaks, device presets, backups.",
+      "category": "開發工具",
+      "language": "swift",
+      "triggers": [
+        "gestaltx-huami131"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/huami1314/GestaltX"
+      },
+      "capabilities": [
+        "mobilegestalt-editing",
+        "apple-intelligence-flags",
+        "region-code-tweaking",
+        "display-settings",
+        "hardware-identity-recovery",
+        "plist-backup-restore"
+      ],
+      "useCase": "A developer or jailbreak enthusiast uses GestaltX on an iOS 27.x device to modify MobileGestalt cache fields, enabling experimental Apple Intelligence features or adjusting display settings like Dynamic Island layout without spoofing hardware identifiers.",
+      "advantages": [
+        "Explicitly avoids hardware identity spoofing (product, board, CPU) for AI activation, reducing the risk of breaking Face ID and dictation compared to older methods.",
+        "Includes a specialized hardware identity recovery module that restores original product/board/CPU values from verified local backups to fix devices broken by previous spoofing.",
+        "Automates backup and verification workflows, creating an initial backup before edits and a backup before every write, ensuring original values are recorded for safe restoration.",
+        "Offers a field editor supporting multiple data types (String, Integer, Real, etc.) with local plist import/export for users who need finer control than preset toggles."
+      ],
+      "negativeConstraints": [
+        "Not supported on iOS/iPadOS 26.x; requires iOS 27.x specifically for on-device MobileGestalt access.",
+        "Requires a signed IPAs with a common App Group for both the main app and the embedded share extension; ad-hoc signing may fail if entitlements are missing.",
+        "The hardware identity recovery feature only recognizes iPhone 11 through iPhone 15/15 Plus (including SE gen 2/3) and rejects other models to avoid guessing chips."
+      ],
+      "stars": 8834,
+      "addedAt": "2026-11-28T08:38:26.006Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W47",
+        "starsAtIngest": 8834,
+        "weeklyDelta": 8834,
+        "ingestedAt": "2026-11-28T08:38:26.006Z"
+      },
+      "useCase_zh": "開發人員或越獄愛好者在 iOS 27.x 裝置上使用 GestaltX，修改 MobileGestalt 快取欄位，以啟用實驗性的 Apple Intelligence 功能或調整如動態島布局等顯示設定，且不需偽硬體識別碼。",
+      "advantages_zh": [
+        "啟用 AI 功能時明確避免偽硬體識別碼（產品、板卡、CPU），相較於舊方法降低 Face ID 與語音轉文字損壞的風險。",
+        "內建專用的硬體身分恢復模組，可從經過驗證的本機備份還原原始產品/板卡/CPU 值，修復因先前偽裝而損壞的裝置。",
+        "自動化備份與驗證流程，在編輯前建立初始備份，在每次寫入前建立備份，並記錄原始值以確保安全還原。",
+        "提供支援多種資料類型（字串、整數、實數等）的欄位編輯器，並具備本機 Plist 匯入/匯出功能，提供比預設值切換更細緻的控制。"
+      ],
+      "description_zh": "一款適用於 iOS 27.x 的 MobileGestalt 編輯器，具備地區碼微調、裝置預設值與備份功能。",
+      "negativeConstraints_zh": [
+        "不支援 iOS/iPadOS 26.x；需在 iOS 27.x 上才能存取裝置端的 MobileGestalt。",
+        "需要使用已簽章的 IPA，且主程式與嵌入的分享擴充功能都需共用同一個 App Group；若缺少對應權限，ad-hoc 簽章可能會失敗。",
+        "硬體身分恢復功能僅能識別 iPhone 11 至 iPhone 15/15 Plus（含 SE 第 2/3 代），其餘機型一律拒收，以避免誤判晶片型號。"
+      ]
+    },
+    {
+      "id": "rust-anything",
+      "name": "rust-anything",
+      "url": "https://github.com/erkamyaman/rust-anything",
+      "description": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin and PowerShell.",
+      "category": "AI 框架",
+      "language": "rust",
+      "triggers": [
+        "rust-anything",
+        "agent-skills",
+        "claude-code",
+        "cli",
+        "code-migration",
+        "codex"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/erkamyaman/rust-anything"
+      },
+      "capabilities": [
+        "agent-skills",
+        "claude-code",
+        "cli",
+        "code-migration",
+        "codex",
+        "ffi"
+      ],
+      "useCase": "A development team migrating a legacy JavaScript codebase to Rust uses this tool to incrementally bridge and verify each ported component against the original implementation's behavior.",
+      "advantages": [
+        "Verifies migration correctness by checking every step against the original implementation",
+        "Supports a wide range of source languages including TypeScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, and PowerShell",
+        "Integrates directly with popular AI coding agents like Claude Code, Codex, Cursor, and Gemini CLI"
+      ],
+      "negativeConstraints": [
+        "Requires the original application or its components to be runnable for recording and comparison",
+        "Limited to languages explicitly supported in the tool's bridging and recording layer",
+        "Relies on AI agents for the actual porting execution, which may vary in consistency across different models"
+      ],
+      "stars": 8361,
+      "addedAt": "2026-11-28T08:38:26.006Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W47",
+        "starsAtIngest": 8361,
+        "weeklyDelta": 8361,
+        "ingestedAt": "2026-11-28T08:38:26.006Z"
+      },
+      "useCase_zh": "開發團隊在將舊版 JavaScript 程式碼庫遷移到 Rust 時，使用此工具逐步橋接並針對原始實作的行為驗證每個已移植的元件。",
+      "advantages_zh": [
+        "透過與原始實作進行逐步檢查，確保遷移正確性",
+        "支援廣泛的來源語言，包括 TypeScript、Python、Go、Ruby、Java、C、PHP、C#、Kotlin 和 PowerShell",
+        "直接整合流行的 AI 程式碼代理，如 Claude Code、Codex、Cursor 和 Gemini CLI"
+      ],
+      "description_zh": "逐步將你的應用程式重寫為 Rust，並與原始版本逐階段比對檢查。支援 TypeScript、JavaScript、Python、Go、Ruby、Java、C、PHP、C#、Kotlin 與 PowerShell。",
+      "negativeConstraints_zh": [
+        "需要原始應用程式或其元件可執行，才能進行錄影與比對。",
+        "僅限於工具橋接與錄影層中明確支援的語言。",
+        "依賴 AI 代理執行實際移植作業，不同模型的輸出一致性可能有所差異。"
+      ]
+    },
+    {
+      "id": "soduwork",
+      "name": "SoduWork",
+      "url": "https://github.com/mdiri-ai/SoduWork",
+      "description": "The AI-native engine for teams and their agents. Multi-harness, multi-agent, self-hosted.",
+      "category": "AI 框架",
+      "language": "javascript",
+      "triggers": [
+        "soduwork",
+        "agent-harness",
+        "agent-orchestration",
+        "agent-workflows",
+        "ai-agents",
+        "ai-workflows"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/mdiri-ai/SoduWork"
+      },
+      "capabilities": [
+        "agent-harness",
+        "agent-orchestration",
+        "agent-workflows",
+        "ai-agents",
+        "ai-workflows",
+        "anti-slop"
+      ],
+      "useCase": "Team leads use SoduWork to delegate complex tasks to multiple AI agents, enforce automated peer review by a second model, and track final human sign-off to ensure delivery meets specific acceptance criteria.",
+      "advantages": [
+        "Enforces verified delivery through a multi-agent workflow where one harness executes the task and another harness independently reviews it against acceptance criteria.",
+        "Offers smart dispatch capabilities that allow users to assign specific AI models to different steps of a workflow, optimizing cost by using cheap models for routine tasks and strong models for critical parts.",
+        "Provides built-in governance features including role-based access control, usage monitoring, cost tracking, and an audit log, ensuring organizational control over which agents perform specific actions.",
+        "Supports multi-harness orchestration, allowing integration with diverse AI backends like Pi, OpenCode, DeepSeek, and Codex within a single self-hosted environment."
+      ],
+      "negativeConstraints": [
+        "Requires running from source and setting up specific Python 3.12.x and Node.js 22.x environments, which may increase initial deployment complexity compared to managed SaaS solutions.",
+        "Currently in public beta, so it is recommended to evaluate it carefully before using it in production environments.",
+        "The system enforces a strict 'human sign-off' requirement for request completion, making it unsuitable for fully autonomous, unattended automated pipelines that require immediate system updates without human intervention."
+      ],
+      "stars": 6936,
+      "addedAt": "2026-11-28T08:38:26.006Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W47",
+        "starsAtIngest": 6936,
+        "weeklyDelta": 6936,
+        "ingestedAt": "2026-11-28T08:38:26.006Z"
+      },
+      "useCase_zh": "團隊主管使用 SoduWork 將複雜任務委派給多個 AI 代理，透過第二個模型進行自動化的同儕審查，並追蹤最終的人類簽核，以確保交付成果符合特定的驗收標準。",
+      "advantages_zh": [
+        "透過多代理工作流執行已驗證的交付，其中一個框架負責執行任務，另一個框架獨立根據驗收標準進行審查。",
+        "提供智慧調度功能，允許使用者將特定的 AI 模型指派給工作流的各個步驟，透過使用低代價模型處理常規任務、使用強大模型處理關鍵部分來優化成本。",
+        "提供內建的治理功能，包括基於角色的存取控制、使用量監控、成本追蹤和稽核日誌，確保組織對哪些代理執行特定動作具有控制權。",
+        "支援多框架編排，允許在單一自託管環境中整合 Pi、OpenCode、DeepSeek 和 Codex 等多種 AI 後端。"
+      ],
+      "description_zh": "AI 原生團隊引擎，支援多 Harness、多代理，可自行架設。",
+      "negativeConstraints_zh": [
+        "需從原始碼執行，並設定特定的 Python 3.12.x 與 Node.js 22.x 環境，相較於托管式 SaaS 方案，初期部署複雜度較高。",
+        "目前處於公開測試階段，建議在正式上線環境使用前謹慎評估。",
+        "系統強制要求請求完成前需有人工審核簽核，不適合完全自主、無人值守的自動化管線，尤其不能接受無人工介入就直接更新系統的情境。"
+      ]
+    },
+    {
+      "id": "phonebox",
+      "name": "phonebox",
+      "url": "https://github.com/ersinkoc/phonebox",
+      "description": "Turn an old Android phone into a customizable desk panel and touch control deck for Windows, Linux and macOS. 124 widgets and 30 templates for system stats, AI coding, media and automation, in 13 lang",
+      "category": "AI 框架",
+      "language": "javascript",
+      "triggers": [
+        "phonebox",
+        "android",
+        "claude-code",
+        "codex",
+        "dashboard",
+        "desk-panel"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/ersinkoc/phonebox"
+      },
+      "capabilities": [
+        "android",
+        "claude-code",
+        "codex",
+        "dashboard",
+        "desk-panel",
+        "dotnet"
+      ],
+      "useCase": "A developer uses an old Android phone as a customizable desk panel to monitor system stats and control AI coding sessions from a distance.",
+      "advantages": [
+        "Requires no root access, phone account, or cloud service.",
+        "Includes 138 widgets and 30 templates with a browser-based visual editor and live preview.",
+        "Works on Windows, Linux, and macOS with built-in .NET runtime in release agents.",
+        "Supports multiple paired phones with independent layouts or switching a single phone between computers."
+      ],
+      "negativeConstraints": [
+        "Requires an Android 5+ phone; Android 6 or later is recommended.",
+        "Release agents on Windows are currently unsigned, which may trigger SmartScreen or antivirus warnings."
+      ],
+      "stars": 5230,
+      "addedAt": "2026-11-28T08:38:26.006Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W47",
+        "starsAtIngest": 5230,
+        "weeklyDelta": 5230,
+        "ingestedAt": "2026-11-28T08:38:26.006Z"
+      },
+      "useCase_zh": "開發者使用舊 Android 手機作為可自訂的桌面面板，從遠端監控系統狀態並控制 AI 編程會議。",
+      "advantages_zh": [
+        "無需 root 權限、手機帳戶或雲端服務。",
+        "包含 138 個小工具與 30 個模板，支援基於瀏覽器的視覺編輯器與即時預覽。",
+        "支援 Windows、Linux 和 macOS，發行的代理程式內建 .NET 執行環境。",
+        "支援多支配對手機，各自使用不同佈局，或讓單一手機在多台電腦間切換。"
+      ],
+      "description_zh": "將舊 Android 手機變成可在 Windows、Linux 與 macOS 上自訂的桌面面板與觸控控制 deck，內附 124 種小工具與 30 款範本，涵蓋系統監控、AI 編程、媒體與自動化，支援 13 種語言。",
+      "negativeConstraints_zh": [
+        "需要 Android 5+ 手機；建議使用 Android 6 或更新版本。",
+        "Windows 端的 Release 代理尚未簽章，可能會觸發 SmartScreen 或防毒軟體警告。"
+      ]
+    },
+    {
+      "id": "linger",
+      "name": "linger",
+      "url": "https://github.com/simplexai-labs/linger",
+      "description": "Linger is An Open-Source Personal Agent That Runs Fully on Your PC.  We aim to break Big Tech’s grip on AI by bringing powerful local AI to everyday computers through efficient model–harness co-design",
+      "category": "AI 框架",
+      "language": "typescript",
+      "triggers": [
+        "linger",
+        "agent-teams",
+        "local-llm",
+        "memory",
+        "personal-agent",
+        "proactive-agent"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/simplexai-labs/linger"
+      },
+      "capabilities": [
+        "agent-teams",
+        "local-llm",
+        "memory",
+        "personal-agent",
+        "proactive-agent",
+        "proactive-ai"
+      ],
+      "useCase": "An individual user on a consumer laptop with 64GB RAM wants to run a 125B local AI agent that proactively manages their emails and calendar without paying cloud API fees.",
+      "advantages": [
+        "Runs a 125B MoE model on a 12GB GPU combined with 64GB system RAM using the PolyStrata engine.",
+        "Achieves up to 45.5 tokens per second inference speed on consumer-grade hardware like an RTX 3060.",
+        "Features Model Autopilot that automatically detects system resources and selects the optimal model configuration.",
+        "Maintains total data privacy by keeping all inference and memory storage locally on the user's device."
+      ],
+      "negativeConstraints": [
+        "Limited to running specific MoE models compatible with the PolyStrata architecture."
+      ],
+      "stars": 4060,
+      "addedAt": "2026-11-28T08:38:26.006Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W47",
+        "starsAtIngest": 4060,
+        "weeklyDelta": 4060,
+        "ingestedAt": "2026-11-28T08:38:26.006Z"
+      },
+      "useCase_zh": "一位使用配備 64GB 記憶體的消費級筆記型電腦的使用者，希望在本機運行一個 125B 規模的 AI 代理，主動管理其電子郵件與行事曆，而無需支付雲端 API 費用。",
+      "advantages_zh": [
+        "透過 PolyStrata 引擎，可在 12GB 顯卡搭配 64GB 系統記憶體的情況下運行 125B 的 MoE 模型。",
+        "在 RTX 3060 等消費級硬體上可達到每秒 45.5 token 的推論速度。",
+        "具備模型自動駕駛功能，能自動偵測系統資源並選擇最佳的模型設定。",
+        "所有推論與記憶儲存在本地裝置上，確保資料隱私。"
+      ],
+      "description_zh": "Linger 是一款開源個人代理，可在 PC 上完全本地執行。我們透過高效的模型–Harness 協同設計，將強大的本地 AI 帶入一般電腦，打破大型科技公司在 AI 領域的壟斷。",
+      "negativeConstraints_zh": [
+        "僅限執行與 PolyStrata 架構相容的特定 MoE 模型。"
+      ]
+    },
+    {
+      "id": "google-qr-sms-helper",
+      "name": "google-qr-sms-helper",
+      "url": "https://github.com/havenicec/google-qr-sms-helper",
+      "description": "Chrome Extension (MV3) to switch Google's mandatory QR code verification back to standard 6-digit SMS verification via iPad Mini profile & [3,null,4] RPC fallback.",
+      "category": "瀏覽器自動化",
+      "language": "javascript",
+      "triggers": [
+        "google-qr-sms-helper",
+        "browser-automation",
+        "chrome-extension",
+        "google-auth",
+        "manifest-v3",
+        "sms-verification"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/havenicec/google-qr-sms-helper"
+      },
+      "capabilities": [
+        "browser-automation",
+        "chrome-extension",
+        "google-auth",
+        "manifest-v3",
+        "sms-verification"
+      ],
+      "useCase": "",
+      "advantages": [],
+      "negativeConstraints": [],
+      "stars": 3801,
+      "addedAt": "2026-11-28T08:38:26.006Z",
+      "status": "experimental",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W47",
+        "starsAtIngest": 3801,
+        "weeklyDelta": 3801,
+        "ingestedAt": "2026-11-28T08:38:26.006Z"
+      },
+      "description_zh": "Chrome 擴充功能 (MV3)，可透過 iPad Mini 設定檔及 [3,null,4] RPC 備用模式，將 Google 強制使用的 QR code 驗證改回標準的 6 位數簡訊驗證。"
+    },
+    {
+      "id": "victory",
+      "name": "VIctory",
+      "url": "https://github.com/Marvisak/VIctory",
+      "description": "Runs Grand Theft Auto VI (Xbox Series X|S) natively on Windows, from files the user supplies.",
+      "category": "開發工具",
+      "language": "rust",
+      "triggers": [
+        "victory",
+        "開發工具"
+      ],
+      "install": {
+        "method": "cargo",
+        "command": "cargo install --git https://github.com/Marvisak/VIctory",
+        "repoUrl": "https://github.com/Marvisak/VIctory"
+      },
+      "capabilities": [
+        "game-emulation",
+        "shader-translation",
+        "directx-12-rendering",
+        "memory-streaming",
+        "input-abstraction"
+      ],
+      "useCase": "A Windows PC user with a DirectX 12 GPU and sufficient RAM uses this tool to run the native x86-64 code of Grand Theft Auto VI (Xbox Series X|S) locally from supplied files, translating shaders and handling platform emulation.",
+      "advantages": [
+        "Executes the game's native x86-64 code directly without standard console emulation overhead.",
+        "Translates console GPU shaders to DXIL ahead of time or on first use to support Direct3D 12 rendering.",
+        "Supports Series S mode using the PC upscaler when the title's native upscaler is unavailable."
+      ],
+      "negativeConstraints": [
+        "Requires approximately 33 GB of Windows commit memory and 10 GB of video memory for in-world gameplay.",
+        "Current performance is limited to roughly 1 frame per second in the game world, making it unplayable.",
+        "Missing ray-traced shadows, indirect lighting, and some HDR/scaling features in the world stage."
+      ],
+      "addedAt": "2026-11-28T08:41:41.221Z",
+      "status": "active",
+      "stars": 13907,
+      "useCase_zh": "擁有 DirectX 12 GPU 與足夠記憶體的使用者，可利用此工具從本地檔案在 Windows 上原生執行《俠盜獵殺手6》(GTA VI) 的 x86-64 程式碼，並進行shader 轉譯與平台模擬。",
+      "advantages_zh": [
+        "直接執行遊戲的原生 x86-64 程式碼，避免傳統主機模擬的高昂開銷。",
+        "支援將主機 GPU shaders 提前或在使用時轉譯為 DXIL，以相容於 Direct3D 12 渲染。",
+        "支援 Series S 模式，當原始 upscaler 不可用時可使用 PC 端 upscaler 進行縮放。"
+      ],
+      "description_zh": "在 Windows 上原生執行 Grand Theft Auto VI (Xbox Series X|S)，檔案由使用者提供。",
+      "negativeConstraints_zh": [
+        "遊戲世界遊玩約需 33 GB Windows 提交記憶體與 10 GB 顯示卡記憶體。",
+        "目前效能僅限於遊戲世界中每秒約 1 幀，無法遊玩。",
+        "世界場景缺少光線追蹤陰影、間接照明，以及部分 HDR/縮放功能。"
+      ]
+    },
+    {
+      "id": "xcl",
+      "name": "Xcl",
+      "url": "https://github.com/xcl-dev/xcl",
+      "description": "Xbox Series compatibility layer for Windows - runs console game code natively, reimplements the console system libraries and recompiles RDNA2 shaders to DXIL",
+      "category": "開發工具",
+      "language": "rust",
+      "triggers": [
+        "xcl",
+        "d3d12",
+        "gdk",
+        "rdna2",
+        "xbox"
+      ],
+      "install": {
+        "method": "cargo",
+        "command": "cargo install --git https://github.com/xcl-dev/xcl",
+        "repoUrl": "https://github.com/xcl-dev/xcl"
+      },
+      "capabilities": [
+        "d3d12",
+        "gdk",
+        "rdna2",
+        "xbox"
+      ],
+      "useCase": "Xbox Series compatibility layer for Windows - runs console game code natively, reimplements the console system libraries and recompiles RDNA2 shaders to DXIL",
+      "advantages": [],
+      "negativeConstraints": [],
+      "addedAt": "2026-11-28T08:41:48.939Z",
+      "status": "experimental",
+      "stars": 8772,
+      "description_zh": "Windows 用的 Xbox Series 相容層 — 原生執行主機遊戲程式碼，重新實作主機系統函式庫，並將 RDNA2 著色器重新編譯為 DXIL。",
+      "useCase_zh": "Windows 用的 Xbox Series 相容層 — 原生執行主機遊戲程式碼，重新實作主機系統函式庫，並將 RDNA2 著色器重新編譯為 DXIL。"
+    },
+    {
+      "id": "portwatch-vi",
+      "name": "Portwatch Vi",
+      "url": "https://github.com/4lwayz/portwatch-vi",
+      "description": "Does GTA VI run on PC yet? A live tracker of community recompilation and emulation efforts, updated daily.",
+      "category": "AI 代理",
+      "language": "javascript",
+      "triggers": [
+        "portwatch-vi",
+        "portwatch"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/4lwayz/portwatch-vi.git",
+        "repoUrl": "https://github.com/4lwayz/portwatch-vi"
+      },
+      "capabilities": [
+        "live-progress-tracking",
+        "automated-repo-monitoring",
+        "github-actions-deployment",
+        "ai-assisted-review",
+        "spam-filtering"
+      ],
+      "useCase": "A fan or community member monitors the status of GTA VI PC porting efforts by deploying this static tracker on GitHub Pages to view live progress bars, milestones, and unverified claims without needing a always-on server.",
+      "advantages": [
+        "Automated data refresh every 3 hours via GitHub Actions without requiring a personal computer to stay on.",
+        "Integrates Claude for automated re-scoring of repository changes and candidate review to reduce manual maintenance overhead.",
+        "Filters out spam, clone networks, and fake download lures to maintain data integrity in the leaderboard."
+      ],
+      "negativeConstraints": [
+        "Requires GitHub Actions workflow permissions to enable scheduled scout runs and deployments.",
+        "Advanced features like automated news writing and AI re-scoring require paid API keys (ANTHROPIC_API_KEY) or manual daily intervention.",
+        "Reddit and X data collection require specific API credentials which may face access restrictions or approval delays."
+      ],
+      "addedAt": "2026-11-28T08:41:53.303Z",
+      "status": "active",
+      "stars": 6918,
+      "useCase_zh": "粉絲或社群成員透過在 GitHub Pages 上部署此靜態追蹤器來監控 GTA VI PC 移植進度，無需維持伺服器常開即可查看即時進度條、里程碑及未經證實的聲明。",
+      "advantages_zh": [
+        "透過 GitHub Actions 每 3 小時自動更新資料，無需個人電腦保持開啟。",
+        "整合 Claude 自動化重新評分倉庫變更與候選人審查，降低人工維護成本。",
+        "過濾垃圾訊息、複製社群及假下載誘餌，確保排行榜資料完整性。"
+      ],
+      "description_zh": "GTA VI 能在 PC 上運行了嗎？追蹤社群重新編譯與模擬努力的即時記錄，每日更新。",
+      "negativeConstraints_zh": [
+        "需要 GitHub Actions 工作流程權限以啟用排程偵察運行與部署。",
+        "進階功能如自動新聞撰寫與 AI 重新評分，需要付費 API 金鑰 (ANTHROPIC_API_KEY) 或每日手動干預。",
+        "Reddit 與 X 資料收集需要特定 API 憑證，可能會面臨存取限制或核准延遲。"
+      ]
+    },
+    {
+      "id": "victory-nvidia",
+      "name": "VIctory NVIDIA",
+      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "description": "VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-6x, an F1 settings menu and F3 stats panel, open water without dark blocks. Built on many repos combined into one. No game files or NVIDIA files included.",
+      "category": "開發工具",
+      "language": "rust",
+      "triggers": [
+        "victory-nvidia",
+        "victory",
+        "nvidia",
+        "compatibility-layer",
+        "directx-12",
+        "dlss",
+        "frame-generation",
+        "rust"
+      ],
+      "install": {
+        "method": "cargo",
+        "command": "cargo install --git https://github.com/trustno1-coder/VIctory-NVIDIA",
+        "repoUrl": "https://github.com/trustno1-coder/VIctory-NVIDIA"
+      },
+      "capabilities": [
+        "compatibility-layer",
+        "directx-12",
+        "dlss",
+        "frame-generation",
+        "nvidia"
+      ],
+      "useCase": "VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-6x, an F1 settings menu and F3 stats…",
+      "advantages": [
+        "Supports DLSS frame generation up to 6x on RTX 50 series cards, and 2x on RTX 40 series",
+        "Automatic fallback to AMD FSR 3 frame generation for cards without DLSS support",
+        "Includes an in-game F1 settings menu and F3 stats panel for easy configuration",
+        "Requires no manual building; functions as a single executable file placed next to game dumps"
+      ],
+      "negativeConstraints": [
+        "Does not include game files; users must possess their own dump of Xbox Series build v1.0.2.1",
+        "Windows 10 users require the D3D12 Agility SDK runtime (D3D12Core.dll) to avoid black screens due to shader model 6.6 requirements"
+      ],
+      "addedAt": "2026-11-28T08:42:00.372Z",
+      "status": "active",
+      "stars": 4551,
+      "useCase_zh": "一位擁有 NVIDIA RTX 5070 的玩家希望在 Windows 上以 2560x1440 解析度執行 Xbox Series 遊戲，並利用 DLSS 影像生成將效能從 26 fps 提升至可玩的狀態。",
+      "advantages_zh": [
+        "支援 RTX 50 系列卡的 DLSS 影像生成（最高 6x），以及 RTX 40 系列（2x）",
+        "對於不支援 DLSS 的顯卡，會自動降級使用 AMD FSR 3 影像生成",
+        "內建 F1 設定選單與 F3 效能統計面板，方便調整參數",
+        "無需手動編譯，作為單一可執行檔放置於遊戲轉儲目錄即可使用"
+      ],
+      "description_zh": "VIctory (Xbox Series 相容層) 針對 NVIDIA RTX 顯卡最佳化：Series X 在 2560x1440 解析度搭配 DLSS，RTX 5070 上約 26-30 fps，DLSS 幀產生 2x-6x，F1 設定選單與 F3 統計面板，開放水域無黑色方塊。基於多個儲存庫合併而成。不包含遊戲檔案或 NVIDIA 檔案。",
+      "negativeConstraints_zh": [
+        "不包含遊戲檔案；使用者必須自行擁有 Xbox Series build v1.0.2.1 的轉儲檔案。",
+        "Windows 10 使用者需要 D3D12 Agility SDK 執行階段 (D3D12Core.dll) 以避免因著色器模型 6.6 需求而導致黑畫面。"
+      ]
+    },
+    {
+      "id": "xnulinux",
+      "name": "Xnulinux",
+      "url": "https://github.com/AFK-surf/xnulinux",
+      "description": "XNU as a loadable kernel module inside Linux (macOS personality for arm64 Linux)",
+      "category": "開發工具",
+      "language": "c",
+      "triggers": [
+        "xnulinux",
+        "開發工具"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/AFK-surf/xnulinux.git",
+        "repoUrl": "https://github.com/AFK-surf/xnulinux"
+      },
+      "capabilities": [
+        "kernel-module-hosting",
+        "cross-os-interop",
+        "gpu-bridging",
+        "native-armor64",
+        "userspace-sharding",
+        "memory-sharing"
+      ],
+      "useCase": "System administrators running arm64 Linux on NVIDIA DGX Spark or Apple Silicon VMs who need to execute native macOS desktop applications and system services alongside Linux workloads on the same hardware without a hypervisor.",
+      "advantages": [
+        "Runs macOS userland natively on unmodified arm64 Linux kernels using a loadable kernel module (xnu.ko) instead of a traditional virtual machine hypervisor.",
+        "Shares the host's CPU, memory, network, and GPU resources directly with the hosted macOS kernel, enabling efficient resource utilization compared to isolated VMs.",
+        "Boots a full macOS 27 desktop environment (including Safari, Finder, and Chrome) in 31–48 seconds on Apple Silicon Macs, which is faster than standard Apple Virtualization boot times.",
+        "Supports GPU acceleration for Metal via a Vulkan bridge, allowing hosted macOS applications to utilize the host's GPU (e.g., Apple M5 Max or NVIDIA GB10) for rendering."
+      ],
+      "negativeConstraints": [
+        "Requires a physical arm64 Linux host with PAC (FEAT_PAuth) and 4K pages; not compatible with x86_64 or arm64 hosts using 16K pages.",
+        "Current implementation requires relaxing Security and Privacy (SIP) and patching AMFI, making it unsuitable for environments demanding strict, unmodified Apple security enforcement.",
+        "Limited to macOS userspace; it does not provide a complete macOS system for iOS development or Mac App Store compliance that requires untouched system integrity."
+      ],
+      "addedAt": "2026-11-28T08:42:07.148Z",
+      "status": "active",
+      "stars": 4391,
+      "useCase_zh": "在 NVIDIA DGX Spark 或 Apple Silicon VM 上執行 arm64 Linux 的系統管理者，若需在同一硬體上同時運行原生 macOS 桌面應用程式與 Linux 工作負載，且不想使用 Hypervisor，可使用此工具。",
+      "advantages_zh": [
+        "透過可載入核心模組 (xnu.ko) 在未修改的 arm64 Linux 核心上原生執行 macOS 使用者空間，取代傳統虛擬機 Hypervisor。",
+        "與主機直接共享 CPU、記憶體、網路與 GPU 資源，讓宿主 macOS 核心得以高效運作，相較於隔離的虛擬機具備更好的資源效率。",
+        "在 Apple Silicon 主機上，可於 31–48 秒內啟動完整的 macOS 27 桌面環境（包含 Safari、Finder、Chrome），速度優於標準 Apple 虛擬化啟動時間。",
+        "支援透過 Vulkan 橋接技術為 Metal 提供 GPU 加速，使宿主 macOS 應用程式能利用主機 GPU（例如 Apple M5 Max 或 NVIDIA GB10）進行渲染。"
+      ],
+      "description_zh": "在 Linux 內部以可載入核心模組方式執行 XNU（為 arm64 Linux 提供 macOS personality）",
+      "negativeConstraints_zh": [
+        "需要實體 arm64 Linux 主機，具備 PAC (FEAT_PAuth) 與 4K 分頁；不支援 x86_64 或採用 16K 分頁的 arm64 主機。",
+        "目前實作需放寬 Security and Privacy (SIP) 並修改 AMFI，不適宜用於要求嚴格、未修改 Apple 安全 Enforcement 的環境。",
+        "僅限 macOS userspace；無法提供完整的 macOS 系統，不足以滿足 iOS 開發或 Mac App Store 合規所需之 untouched system integrity 需求。"
       ]
     }
   ]

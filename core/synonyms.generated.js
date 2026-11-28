@@ -13082,23 +13082,12 @@ export const SYNONYM_MAP = {
   ],
   "bash 指令用法查詢": [
     "bash",
-    "macos",
     "windows",
     "unix",
     "shell-commands",
     "the-art-of-command-line"
   ],
   "bash": [
-    "bash 指令用法查詢",
-    "linux 命令列入門指南",
-    "學 shell 腳本寫法",
-    "查管道與重導向技巧",
-    "unix 命令最佳實踐",
-    "grep sed awk 用法查詢",
-    "找命令列進階技巧",
-    "學 bash 快捷操作"
-  ],
-  "macos": [
     "bash 指令用法查詢",
     "linux 命令列入門指南",
     "學 shell 腳本寫法",
@@ -13150,7 +13139,6 @@ export const SYNONYM_MAP = {
   ],
   "linux 命令列入門指南": [
     "bash",
-    "macos",
     "windows",
     "unix",
     "shell-commands",
@@ -13158,7 +13146,6 @@ export const SYNONYM_MAP = {
   ],
   "學 shell 腳本寫法": [
     "bash",
-    "macos",
     "windows",
     "unix",
     "shell-commands",
@@ -13166,7 +13153,6 @@ export const SYNONYM_MAP = {
   ],
   "查管道與重導向技巧": [
     "bash",
-    "macos",
     "windows",
     "unix",
     "shell-commands",
@@ -13174,7 +13160,6 @@ export const SYNONYM_MAP = {
   ],
   "unix 命令最佳實踐": [
     "bash",
-    "macos",
     "windows",
     "unix",
     "shell-commands",
@@ -13182,7 +13167,6 @@ export const SYNONYM_MAP = {
   ],
   "grep sed awk 用法查詢": [
     "bash",
-    "macos",
     "windows",
     "unix",
     "shell-commands",
@@ -13190,7 +13174,6 @@ export const SYNONYM_MAP = {
   ],
   "找命令列進階技巧": [
     "bash",
-    "macos",
     "windows",
     "unix",
     "shell-commands",
@@ -13198,7 +13181,6 @@ export const SYNONYM_MAP = {
   ],
   "學 bash 快捷操作": [
     "bash",
-    "macos",
     "windows",
     "unix",
     "shell-commands",
@@ -13206,7 +13188,6 @@ export const SYNONYM_MAP = {
   ],
   "查檔案處理命令大全": [
     "bash",
-    "macos",
     "windows",
     "unix",
     "shell-commands",
@@ -13214,7 +13195,6 @@ export const SYNONYM_MAP = {
   ],
   "找命令列自動化方法": [
     "bash",
-    "macos",
     "windows",
     "unix",
     "shell-commands",
@@ -29031,7 +29011,6 @@ export const SYNONYM_MAP = {
     "ffmpeg-gui",
     "gpui",
     "gpui-ce",
-    "macos",
     "media-converter"
   ],
   "frame": [
@@ -29090,7 +29069,6 @@ export const SYNONYM_MAP = {
     "ffmpeg-gui",
     "gpui",
     "gpui-ce",
-    "macos",
     "media-converter"
   ],
   "壓縮影片檔案": [
@@ -29099,7 +29077,6 @@ export const SYNONYM_MAP = {
     "ffmpeg-gui",
     "gpui",
     "gpui-ce",
-    "macos",
     "media-converter"
   ],
   "把影片轉成 gif": [
@@ -29108,7 +29085,6 @@ export const SYNONYM_MAP = {
     "ffmpeg-gui",
     "gpui",
     "gpui-ce",
-    "macos",
     "media-converter"
   ],
   "截取影片片段": [
@@ -29117,7 +29093,6 @@ export const SYNONYM_MAP = {
     "ffmpeg-gui",
     "gpui",
     "gpui-ce",
-    "macos",
     "media-converter"
   ],
   "音頻抽出": [
@@ -31491,7 +31466,6 @@ export const SYNONYM_MAP = {
   "material design 圖標下載": [
     "material-design-icons",
     "material",
-    "android",
     "ios",
     "material-design",
     "sprites"
@@ -31503,8 +31477,8 @@ export const SYNONYM_MAP = {
     "android 圖標下載",
     "io斯矢量圖標",
     "material",
-    "android",
-    "ios"
+    "ios",
+    "material-design"
   ],
   "material": [
     "material design 圖標下載",
@@ -31513,18 +31487,8 @@ export const SYNONYM_MAP = {
     "android 圖標下載",
     "io斯矢量圖標",
     "material-design-icons",
-    "android",
-    "ios"
-  ],
-  "android": [
-    "material design 圖標下載",
-    "google 圖標庫找圖",
-    "material symbols 搜尋",
-    "android 圖標下載",
-    "io斯矢量圖標",
-    "找系統圖標庫",
-    "下載微軟圖標資源",
-    "為 app 加圖標"
+    "ios",
+    "material-design"
   ],
   "ios": [
     "material design 圖標下載",
@@ -31554,12 +31518,11 @@ export const SYNONYM_MAP = {
     "io斯矢量圖標",
     "material-design-icons",
     "material",
-    "android"
+    "ios"
   ],
   "google 圖標庫找圖": [
     "material-design-icons",
     "material",
-    "android",
     "ios",
     "material-design",
     "sprites"
@@ -31567,7 +31530,6 @@ export const SYNONYM_MAP = {
   "material symbols 搜尋": [
     "material-design-icons",
     "material",
-    "android",
     "ios",
     "material-design",
     "sprites"
@@ -31575,7 +31537,6 @@ export const SYNONYM_MAP = {
   "android 圖標下載": [
     "material-design-icons",
     "material",
-    "android",
     "ios",
     "material-design",
     "sprites"
@@ -31583,7 +31544,6 @@ export const SYNONYM_MAP = {
   "io斯矢量圖標": [
     "material-design-icons",
     "material",
-    "android",
     "ios",
     "material-design",
     "sprites"
@@ -31592,7 +31552,6 @@ export const SYNONYM_MAP = {
     "fluentui-system-icons",
     "fluentui",
     "system",
-    "android",
     "fluent",
     "flutter"
   ],
@@ -31604,7 +31563,7 @@ export const SYNONYM_MAP = {
     "flutter 集成圖標",
     "fluentui",
     "system",
-    "android"
+    "fluent"
   ],
   "fluentui": [
     "找系統圖標庫",
@@ -31614,7 +31573,7 @@ export const SYNONYM_MAP = {
     "flutter 集成圖標",
     "fluentui-system-icons",
     "system",
-    "android"
+    "fluent"
   ],
   "fluent": [
     "找系統圖標庫",
@@ -31630,7 +31589,6 @@ export const SYNONYM_MAP = {
     "fluentui-system-icons",
     "fluentui",
     "system",
-    "android",
     "fluent",
     "flutter"
   ],
@@ -31638,7 +31596,6 @@ export const SYNONYM_MAP = {
     "fluentui-system-icons",
     "fluentui",
     "system",
-    "android",
     "fluent",
     "flutter"
   ],
@@ -31646,7 +31603,6 @@ export const SYNONYM_MAP = {
     "fluentui-system-icons",
     "fluentui",
     "system",
-    "android",
     "fluent",
     "flutter"
   ],
@@ -31654,7 +31610,6 @@ export const SYNONYM_MAP = {
     "fluentui-system-icons",
     "fluentui",
     "system",
-    "android",
     "fluent",
     "flutter"
   ],
@@ -42024,7 +41979,6 @@ export const SYNONYM_MAP = {
     "codexbar",
     "swift",
     "usage-tracking",
-    "macos",
     "統計 claude code 用量",
     "查看 ai 編程工具使用紀錄",
     "監控 openai codex 花費",
@@ -42037,8 +41991,7 @@ export const SYNONYM_MAP = {
     "監控 openai codex 花費",
     "追蹤 ai 程式碼工具用量",
     "swift",
-    "usage-tracking",
-    "macos"
+    "usage-tracking"
   ],
   "usage-tracking": [
     "追蹤 codex 使用量",
@@ -42047,14 +42000,12 @@ export const SYNONYM_MAP = {
     "監控 openai codex 花費",
     "追蹤 ai 程式碼工具用量",
     "codexbar",
-    "swift",
-    "macos"
+    "swift"
   ],
   "統計 claude code 用量": [
     "codexbar",
     "swift",
     "usage-tracking",
-    "macos",
     "追蹤 codex 使用量",
     "查看 ai 編程工具使用紀錄",
     "監控 openai codex 花費",
@@ -42064,7 +42015,6 @@ export const SYNONYM_MAP = {
     "codexbar",
     "swift",
     "usage-tracking",
-    "macos",
     "追蹤 codex 使用量",
     "統計 claude code 用量",
     "監控 openai codex 花費",
@@ -42074,7 +42024,6 @@ export const SYNONYM_MAP = {
     "codexbar",
     "swift",
     "usage-tracking",
-    "macos",
     "追蹤 codex 使用量",
     "統計 claude code 用量",
     "查看 ai 編程工具使用紀錄",
@@ -42084,7 +42033,6 @@ export const SYNONYM_MAP = {
     "codexbar",
     "swift",
     "usage-tracking",
-    "macos",
     "追蹤 codex 使用量",
     "統計 claude code 用量",
     "查看 ai 編程工具使用紀錄",
@@ -42264,7 +42212,6 @@ export const SYNONYM_MAP = {
   "github 倉庫監控": [
     "repobar",
     "github",
-    "macos",
     "statistics",
     "menu bar",
     "ci monitor",
@@ -42277,8 +42224,8 @@ export const SYNONYM_MAP = {
     "查看 github issue",
     "監控 release 版本",
     "github",
-    "macos",
-    "statistics"
+    "statistics",
+    "menu bar"
   ],
   "statistics": [
     "github 倉庫監控",
@@ -42288,7 +42235,7 @@ export const SYNONYM_MAP = {
     "監控 release 版本",
     "repobar",
     "github",
-    "macos"
+    "menu bar"
   ],
   "menu bar": [
     "github 倉庫監控",
@@ -42298,7 +42245,7 @@ export const SYNONYM_MAP = {
     "監控 release 版本",
     "repobar",
     "github",
-    "macos"
+    "statistics"
   ],
   "ci monitor": [
     "github 倉庫監控",
@@ -42308,7 +42255,7 @@ export const SYNONYM_MAP = {
     "監控 release 版本",
     "repobar",
     "github",
-    "macos"
+    "statistics"
   ],
   "pull request tracker": [
     "github 倉庫監控",
@@ -42318,12 +42265,11 @@ export const SYNONYM_MAP = {
     "監控 release 版本",
     "repobar",
     "github",
-    "macos"
+    "statistics"
   ],
   "選單列看 ci 狀態": [
     "repobar",
     "github",
-    "macos",
     "statistics",
     "menu bar",
     "ci monitor",
@@ -42332,7 +42278,6 @@ export const SYNONYM_MAP = {
   "追蹤 pull request": [
     "repobar",
     "github",
-    "macos",
     "statistics",
     "menu bar",
     "ci monitor",
@@ -42341,7 +42286,6 @@ export const SYNONYM_MAP = {
   "查看 github issue": [
     "repobar",
     "github",
-    "macos",
     "statistics",
     "menu bar",
     "ci monitor",
@@ -42350,7 +42294,6 @@ export const SYNONYM_MAP = {
   "監控 release 版本": [
     "repobar",
     "github",
-    "macos",
     "statistics",
     "menu bar",
     "ci monitor",
@@ -62559,7 +62502,6 @@ export const SYNONYM_MAP = {
     "chat",
     "jarvis",
     "accessibility-service",
-    "android",
     "chat-assistant"
   ],
   "jev-chat-jarvis": [
@@ -62608,7 +62550,6 @@ export const SYNONYM_MAP = {
     "chat",
     "jarvis",
     "accessibility-service",
-    "android",
     "chat-assistant"
   ],
   "對話建議": [
@@ -62617,7 +62558,6 @@ export const SYNONYM_MAP = {
     "chat",
     "jarvis",
     "accessibility-service",
-    "android",
     "chat-assistant"
   ],
   "聊天寫手": [
@@ -62626,7 +62566,6 @@ export const SYNONYM_MAP = {
     "chat",
     "jarvis",
     "accessibility-service",
-    "android",
     "chat-assistant"
   ],
   "訊息草稿": [
@@ -62635,7 +62574,6 @@ export const SYNONYM_MAP = {
     "chat",
     "jarvis",
     "accessibility-service",
-    "android",
     "chat-assistant"
   ],
   "模型量化壓縮": [
@@ -64075,6 +64013,78 @@ export const SYNONYM_MAP = {
     "physics-simulation",
     "threejs",
     "claude-code-skill"
+  ],
+  "模擬器": [
+    "lichii",
+    "switch-emulator",
+    "switch-2",
+    "game-emulator",
+    "cpp-emulator"
+  ],
+  "lichii": [
+    "模擬器",
+    "switch-emulator",
+    "switch-2",
+    "game-emulator",
+    "cpp-emulator"
+  ],
+  "switch-emulator": [
+    "模擬器",
+    "lichii",
+    "switch-2",
+    "game-emulator",
+    "cpp-emulator"
+  ],
+  "switch-2": [
+    "模擬器",
+    "lichii",
+    "switch-emulator",
+    "game-emulator",
+    "cpp-emulator"
+  ],
+  "game-emulator": [
+    "模擬器",
+    "lichii",
+    "switch-emulator",
+    "switch-2",
+    "cpp-emulator"
+  ],
+  "cpp-emulator": [
+    "模擬器",
+    "lichii",
+    "switch-emulator",
+    "switch-2",
+    "game-emulator"
+  ],
+  "蘇格拉底式教學": [
+    "socratic-tutor",
+    "janestreet",
+    "ai-tutor",
+    "skill-md"
+  ],
+  "socratic-tutor": [
+    "蘇格拉底式教學",
+    "janestreet",
+    "ai-tutor",
+    "skill-md"
+  ],
+  "janestreet": [
+    "蘇格拉底式教學",
+    "socratic-tutor",
+    "ai-tutor",
+    "skill-md"
+  ],
+  "ai-tutor": [
+    "蘇格拉底式教學",
+    "socratic-tutor",
+    "janestreet",
+    "skill-md"
+  ],
+  "skill-md": [
+    "蘇格拉底式教學",
+    "socratic-tutor",
+    "janestreet",
+    "ai-tutor"
   ],
   "翻譯": [
     "translate",

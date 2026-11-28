@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-23T10:20:58.307Z",
+  "lastUpdated": "2026-11-28T08:38:26.006Z",
   "snapshots": [
     {
       "week": "2026-W30",
@@ -10868,5 +10868,10 @@
         "JuliusBrussee/caveman": 122268
       }
     }
-  ]
+  ],
+  "Marvisak/VIctory": 13907,
+  "xcl-dev/xcl": 8772,
+  "4lwayz/portwatch-vi": 6918,
+  "trustno1-coder/VIctory-NVIDIA": 4551,
+  "AFK-surf/xnulinux": 4391
 }

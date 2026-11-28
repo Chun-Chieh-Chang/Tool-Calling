@@ -7129,6 +7129,92 @@
         "不得產生、修改或偽造驗證文件或相關材料。"
       ],
       "at": "2026-11-14T13:40:35.554Z"
+    },
+    "gestaltx-huami131": {
+      "description_zh": "一款適用於 iOS 27.x 的 MobileGestalt 編輯器，具備地區碼微調、裝置預設值與備份功能。",
+      "negativeConstraints_zh": [
+        "不支援 iOS/iPadOS 26.x；需在 iOS 27.x 上才能存取裝置端的 MobileGestalt。",
+        "需要使用已簽章的 IPA，且主程式與嵌入的分享擴充功能都需共用同一個 App Group；若缺少對應權限，ad-hoc 簽章可能會失敗。",
+        "硬體身分恢復功能僅能識別 iPhone 11 至 iPhone 15/15 Plus（含 SE 第 2/3 代），其餘機型一律拒收，以避免誤判晶片型號。"
+      ],
+      "at": "2026-11-28T08:46:09.224Z"
+    },
+    "rust-anything": {
+      "description_zh": "逐步將你的應用程式重寫為 Rust，並與原始版本逐階段比對檢查。支援 TypeScript、JavaScript、Python、Go、Ruby、Java、C、PHP、C#、Kotlin 與 PowerShell。",
+      "negativeConstraints_zh": [
+        "需要原始應用程式或其元件可執行，才能進行錄影與比對。",
+        "僅限於工具橋接與錄影層中明確支援的語言。",
+        "依賴 AI 代理執行實際移植作業，不同模型的輸出一致性可能有所差異。"
+      ],
+      "at": "2026-11-28T08:46:09.225Z"
+    },
+    "soduwork": {
+      "description_zh": "AI 原生團隊引擎，支援多 Harness、多代理，可自行架設。",
+      "negativeConstraints_zh": [
+        "需從原始碼執行，並設定特定的 Python 3.12.x 與 Node.js 22.x 環境，相較於托管式 SaaS 方案，初期部署複雜度較高。",
+        "目前處於公開測試階段，建議在正式上線環境使用前謹慎評估。",
+        "系統強制要求請求完成前需有人工審核簽核，不適合完全自主、無人值守的自動化管線，尤其不能接受無人工介入就直接更新系統的情境。"
+      ],
+      "at": "2026-11-28T08:46:09.225Z"
+    },
+    "phonebox": {
+      "description_zh": "將舊 Android 手機變成可在 Windows、Linux 與 macOS 上自訂的桌面面板與觸控控制 deck，內附 124 種小工具與 30 款範本，涵蓋系統監控、AI 編程、媒體與自動化，支援 13 種語言。",
+      "negativeConstraints_zh": [
+        "需要 Android 5+ 手機；建議使用 Android 6 或更新版本。",
+        "Windows 端的 Release 代理尚未簽章，可能會觸發 SmartScreen 或防毒軟體警告。"
+      ],
+      "at": "2026-11-28T08:46:09.225Z"
+    },
+    "linger": {
+      "description_zh": "Linger 是一款開源個人代理，可在 PC 上完全本地執行。我們透過高效的模型–Harness 協同設計，將強大的本地 AI 帶入一般電腦，打破大型科技公司在 AI 領域的壟斷。",
+      "negativeConstraints_zh": [
+        "僅限執行與 PolyStrata 架構相容的特定 MoE 模型。"
+      ],
+      "at": "2026-11-28T08:46:09.225Z"
+    },
+    "google-qr-sms-helper": {
+      "description_zh": "Chrome 擴充功能 (MV3)，可透過 iPad Mini 設定檔及 [3,null,4] RPC 備用模式，將 Google 強制使用的 QR code 驗證改回標準的 6 位數簡訊驗證。",
+      "at": "2026-11-28T08:46:40.853Z"
+    },
+    "victory": {
+      "description_zh": "在 Windows 上原生執行 Grand Theft Auto VI (Xbox Series X|S)，檔案由使用者提供。",
+      "negativeConstraints_zh": [
+        "遊戲世界遊玩約需 33 GB Windows 提交記憶體與 10 GB 顯示卡記憶體。",
+        "目前效能僅限於遊戲世界中每秒約 1 幀，無法遊玩。",
+        "世界場景缺少光線追蹤陰影、間接照明，以及部分 HDR/縮放功能。"
+      ],
+      "at": "2026-11-28T08:46:40.853Z"
+    },
+    "xcl": {
+      "description_zh": "Windows 用的 Xbox Series 相容層 — 原生執行主機遊戲程式碼，重新實作主機系統函式庫，並將 RDNA2 著色器重新編譯為 DXIL。",
+      "useCase_zh": "Windows 用的 Xbox Series 相容層 — 原生執行主機遊戲程式碼，重新實作主機系統函式庫，並將 RDNA2 著色器重新編譯為 DXIL。",
+      "at": "2026-11-28T08:46:40.853Z"
+    },
+    "portwatch-vi": {
+      "description_zh": "GTA VI 能在 PC 上運行了嗎？追蹤社群重新編譯與模擬努力的即時記錄，每日更新。",
+      "negativeConstraints_zh": [
+        "需要 GitHub Actions 工作流程權限以啟用排程偵察運行與部署。",
+        "進階功能如自動新聞撰寫與 AI 重新評分，需要付費 API 金鑰 (ANTHROPIC_API_KEY) 或每日手動干預。",
+        "Reddit 與 X 資料收集需要特定 API 憑證，可能會面臨存取限制或核准延遲。"
+      ],
+      "at": "2026-11-28T08:46:40.854Z"
+    },
+    "victory-nvidia": {
+      "description_zh": "VIctory (Xbox Series 相容層) 針對 NVIDIA RTX 顯卡最佳化：Series X 在 2560x1440 解析度搭配 DLSS，RTX 5070 上約 26-30 fps，DLSS 幀產生 2x-6x，F1 設定選單與 F3 統計面板，開放水域無黑色方塊。基於多個儲存庫合併而成。不包含遊戲檔案或 NVIDIA 檔案。",
+      "negativeConstraints_zh": [
+        "不包含遊戲檔案；使用者必須自行擁有 Xbox Series build v1.0.2.1 的轉儲檔案。",
+        "Windows 10 使用者需要 D3D12 Agility SDK 執行階段 (D3D12Core.dll) 以避免因著色器模型 6.6 需求而導致黑畫面。"
+      ],
+      "at": "2026-11-28T08:46:40.855Z"
+    },
+    "xnulinux": {
+      "description_zh": "在 Linux 內部以可載入核心模組方式執行 XNU（為 arm64 Linux 提供 macOS personality）",
+      "negativeConstraints_zh": [
+        "需要實體 arm64 Linux 主機，具備 PAC (FEAT_PAuth) 與 4K 分頁；不支援 x86_64 或採用 16K 分頁的 arm64 主機。",
+        "目前實作需放寬 Security and Privacy (SIP) 並修改 AMFI，不適宜用於要求嚴格、未修改 Apple 安全 Enforcement 的環境。",
+        "僅限 macOS userspace；無法提供完整的 macOS 系統，不足以滿足 iOS 開發或 Mac App Store 合規所需之 untouched system integrity 需求。"
+      ],
+      "at": "2026-11-28T08:46:44.271Z"
     }
   },
   "failed": {}
