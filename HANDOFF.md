@@ -1,7 +1,7 @@
 ﻿# HANDOFF — 交接文檔
 
 > 給接手的 AI 助手（Claude）。閱讀順序建議：**先讀「關鍵陷阱」，再讀「目前狀態」**。
-> 最後更新：2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill，工具數 781 → 784——詳見「三、目前狀態」頂部一節。此行以下為 10-24/10-20/10-14/10-09/10-07 的快照式描述，保留作為歷史，數字已過期）
+> 最後更新：2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖幾何與邏輯對齊 ＋ 工具數 799 → 810——詳見「三、目前狀態」頂部一節。此行以下為 11-14/11-03/10-24/10-20/10-14/10-09/10-07 的快照式描述，保留作為歷史，數字已過期）
 
 ---
 
@@ -366,7 +366,45 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ---
 
-## 三、目前狀態（頂部一節為 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
+## 三、目前狀態（頂部一節為 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
+
+### 2026-11-28 AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810
+
+**需求**：
+1. 修復本地開發伺服器 `--dev` 模式載入錯誤並啟動瀏覽器驗證；
+2. 優化 `mcp-server.js` 使其適合搭配外部 AI Agent 協作，減少分類與匹配問題；
+3. 審查與修正全鏈路流程圖（`docs/pipeline-workflow.html`）之 SVG 幾何佈局與真實程式碼邏輯一致性；
+4. 補齊最新漲星探勘工具（799 → 810）之詮釋資料、繁體翻譯與文件統計同步。
+
+#### 一、實作與檔案盤點
+
+- **`web/server.js`**：`DEV_MODE` 的 `ROOT_PREFIXES` 補入 `['/scripts/', 'scripts']` 與 `['/pipeline/', 'pipeline']`，解決 `--dev` 模式下瀏覽器載入 `scripts/fix-simplified.js` 回傳 404 導致畫面未渲染之問題。
+- **`mcp-server.js` & `tests/mcp-agent-collab.test.js`**：
+  - 新增 `filterToolsByContext()`（支援 `language` / `installMethod` 上下文剪枝）、`pickMatchedSubTools()`（集合工具僅回傳最相關前 3 筆子功能摘要）、`formatToolForAgent()` 與 `displayArray()`（回傳繁中優先之 `useCase`、`negativeConstraints`、`advantages`、`stars`）。
+  - `search_tools` 預設關閉內部 `rerank`（`rerank: false`），將高信噪比結構化清單直接交由外部協作 AI Agent 裁決；`get_tool_detail` 預設截斷預覽前 10 筆 `subTools` 防止 Context 膨脹（傳 `includeSubTools: true` 才全量輸出）；尾部加上 `isDirect` 啟動守門以便單元測試安全導入。
+- **`docs/pipeline-workflow.html` & `docs/edge-diagnostic.cjs`**：
+  - **SVG 幾何修正**：將 `llm_classify` → `rule_classify` 由 `sdown` 改為 `sider`（側邊右側匯入，避免橫貫菱形與主線重疊）；`colGap` 放寬為 `108`；水平邊線標籤統一設定 `text-anchor="middle"` 置中，解決 `LLM 採納完成`、`收斂回流` 遭節點遮擋截斷；`edge-diagnostic.cjs` 解除舊絕對路徑寫死，改用 `path.join(__dirname, 'pipeline-workflow.html')`。
+  - **邏輯鏈條對齊**：`l2_keyword` 標明內含 `rerankCandidates` 5D 重排；`5d_matrix` 改為匯流後「可選 LLM 重排 / 直接輸出」；`dag_planner` 更新為 `core/recipes.js / core/tool-chain.js:planToolSet`（取代已棄用之 `planToolChain`）；標明 `verify-environment` / `invoke` / `cleanup` 為獨立命令邊界；`add_tool` 管線對齊「先寫入 `tools.json` → `0.7` LLM 覆寫門檻 → `setImmediate` 背景補齊」。
+- **工具庫與文件同步（799 → 810）**：執行 `scripts/enrich-new-tools.js`（成功 9 / 無足夠資訊 7 / 失敗 0）、`npm run translate:zh`（11/11 成功，9 筆升級 `active`），並執行 `npm run agents:init`、`npm run categories:sync` 與 `README.md` 同步。
+
+#### 二、RCA 與 CAPA
+
+- **問題 1（`--dev` 模式前端載入 404）**：`core/query-normalize.js` 引入 `../scripts/fix-simplified.js`，但 `DEV_MODE` 僅映射 `/core/` 與 `/docs/`。
+  - **CAPA**：於 `ROOT_PREFIXES` 補齊 `/scripts/` 與 `/pipeline/`，並以瀏覽器實測確認 12 項資源皆 200 OK、0 Console Error。
+- **問題 2（`displayText` 無法讀取陣列欄位）**：`core/registry.js` 的 `displayText()` 僅處理字串型別，導致過去 `advantages` / `negativeConstraints` 被靜默回傳空字串。
+  - **CAPA**：於 `mcp-server.js` 實作 `displayArray()` 優先取 `*_zh` 陣列，並於 `tests/mcp-agent-collab.test.js` 加入斷言鎖定。
+- **問題 3（流程圖視覺重疊與邏輯過時）**：`sdown` 路徑穿越菱形、水平標籤無 `text-anchor="middle"`，且節點仍沿用舊版 `planToolChain` 與 `0.5` 門檻。
+  - **CAPA**：改走 `sider` 側邊匯入、置中標籤，並逐行核對 `cli.js`、`web/server.js`、`search-engine.js` 後同步所有節點與邊線文案。
+
+#### 三、驗證結果
+
+- `node docs/edge-diagnostic.cjs`：`24/24 edges valid, 0 errors`。
+- `node cli.js validate`：0 錯誤（平均品質 **99.7/100**）。
+- `npm test`：全套門禁通過，**576 tests（574 pass / 0 fail / 2 skip）**。
+- 瀏覽器實測 `http://localhost:3000/` 與 `/pipeline-workflow.html`：`200 OK`、0 Console Error、0 視覺重疊或文字溢出。
+- 已推送至 `origin/main`（最新 commit `a46a085`，前置包含 `79fac3b`、`6c254cc`）。
+
+---
 
 ### 2026-11-14 桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援
 
