@@ -8,7 +8,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { search, listAll, listByCategory, getById, planToolChain, extractQueryContext } from './core/search-engine.js';
+import { search, listAll, listByCategory, getById, extractQueryContext } from './core/search-engine.js';
 import { scanMonorepo } from './scripts/scan-monorepo.js';
 import { loadRegistry, saveRegistry, generateId, displayText } from './core/registry.js';
 import { assessRegistryContract, useCaseIssueSeverity } from './core/registry-contract.js';
