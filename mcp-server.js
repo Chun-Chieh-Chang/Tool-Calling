@@ -4,8 +4,9 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { loadRegistry, getToolById, displayText } from "./core/registry.js";
+import { subToolTokenize } from "./core/subtool-index.js";
 import { createJob, getJob, cancelJob, listJobs, getStats } from "./core/job-manager.js";
 import { 
   searchAllSkills, 
@@ -53,23 +54,110 @@ server.tool(
   }
 );
 
+/**
+ * 依專案上下文（程式語言、安裝方式）過濾候選工具，縮小 AI Agent 搜尋噪音。
+ */
+export function filterToolsByContext(tools, { language, installMethod } = {}) {
+  const lang = typeof language === "string" ? language.trim().toLowerCase() : "";
+  const method = typeof installMethod === "string" ? installMethod.trim().toLowerCase() : "";
+  if (!lang && !method) return tools;
+  return tools.filter((t) => {
+    if (lang && (t.language || "").toLowerCase() !== lang) return false;
+    if (method && (t.install?.method || "none").toLowerCase() !== method) return false;
+    return true;
+  });
+}
+
+/**
+ * 為集合工具選出最貼近查詢的前幾筆子功能摘要，避免回傳數百筆造成 Token 膨脹。
+ */
+export function pickMatchedSubTools(tool, query, limit = 3) {
+  const subs = tool?.subTools;
+  if (!Array.isArray(subs) || subs.length === 0) return [];
+  const qTokens = new Set(subToolTokenize(query));
+  if (qTokens.size === 0) {
+    return subs.slice(0, limit).map((st) => ({
+      name: st.name,
+      description: (st.description_zh || st.description || "").slice(0, 120),
+    }));
+  }
+  const scored = subs.map((st) => {
+    const text = [st.name, st.description, st.name_zh, st.description_zh].filter(Boolean).join(" ");
+    const tokens = subToolTokenize(text);
+    let hits = 0;
+    for (const tk of tokens) if (qTokens.has(tk)) hits++;
+    return { st, hits };
+  }).filter((x) => x.hits > 0);
+  scored.sort((a, b) => b.hits - a.hits);
+  const picked = scored.length > 0 ? scored.slice(0, limit).map((x) => x.st) : subs.slice(0, limit);
+  return picked.map((st) => ({
+    name: st.name,
+    description: (st.description_zh || st.description || "").slice(0, 120),
+  }));
+}
+
+function displayArray(tool, field) {
+  if (!tool) return [];
+  const zh = tool[`${field}_zh`];
+  if (Array.isArray(zh) && zh.length > 0) return zh;
+  return Array.isArray(tool[field]) ? tool[field] : [];
+}
+
+/**
+ * 組裝高信噪比的工具摘要，直接提供 AI Agent 決策所需的正向場景與禁用邊界。
+ */
+export function formatToolForAgent(tool, { query = "", ...extra } = {}) {
+  if (!tool) return extra;
+  const subCount = Array.isArray(tool.subTools) ? tool.subTools.length : 0;
+  const matchedSubTools = subCount > 0 ? pickMatchedSubTools(tool, query, 3) : undefined;
+  return {
+    id: tool.id,
+    name: tool.name,
+    category: tool.category,
+    language: tool.language,
+    installMethod: tool.install?.method || "none",
+    stars: tool.stars ?? 0,
+    description: (displayText(tool, "description") || "").slice(0, 300),
+    useCase: (displayText(tool, "useCase") || "").slice(0, 300),
+    negativeConstraints: displayArray(tool, "negativeConstraints"),
+    advantages: displayArray(tool, "advantages"),
+    ...(subCount > 0 ? { subToolCount: subCount, matchedSubTools } : {}),
+    ...extra,
+  };
+}
+
 server.tool(
   "search_tools",
-  "搜尋工具（支援自然語言查詢與分類過濾；預設使用融合引擎，含誠實訊號）",
+  "搜尋工具（支援自然語言查詢、分類與專案上下文過濾；回傳含推薦/禁用場景供 AI Agent 精準決策）",
   {
     query: z.string().min(1).describe("搜尋查詢（例如 '我要做簡報'）"),
     category: z.string().optional().describe("依分類過濾"),
+    language: z.string().optional().describe("依專案程式語言過濾（例如 'python', 'typescript'）"),
+    installMethod: z.string().optional().describe("依安裝方式過濾（例如 'pip', 'npm', 'cli', 'mcp'）"),
     topK: z.number().min(1).max(50).optional().describe("回傳前 K 筆（預設 5）"),
     mode: z.enum(["auto", "lexical", "agent"]).optional().describe(
       "檢索模式：auto（預設，融合 L2 + agent-retrieval，含誠實訊號）／lexical（只用 L2 關鍵字）／agent（只用 agent-retrieval 四維度）"
     ),
     rerank: z.boolean().optional().describe(
-      "是否用 LLM 對候選做語意重排（實測 Hit@1 從 11.9% 提升到 43–48%）。預設：有 API key 時自動啟用。傳 false 可關閉以縮短延遲。"
+      "是否由 MCP 內部呼叫 LLM 做語意重排（預設 false，由協作的 AI Agent 直接依回傳欄位決策，避免雙重延遲與消耗）。"
     ),
   },
   async (args) => {
     try {
-      const tools = loadRegistry().tools;
+      const rawTools = loadRegistry().tools;
+      const tools = filterToolsByContext(rawTools, {
+        language: args.language,
+        installMethod: args.installMethod,
+      });
+      if (tools.length === 0) {
+        return { content: [{ type: "text", text: JSON.stringify({
+          total: 0,
+          decision: "no-match",
+          fallbackHint: "指定的 language / installMethod 過濾條件下無可用工具，請放寬條件重試。",
+          results: [],
+        }, null, 2) }] };
+      }
+
       const telemetry = await getTelemetry();
       const telemetryStats = telemetry?.getTelemetryStats() || {};
 
@@ -81,10 +169,10 @@ server.tool(
           category: args.category,
           telemetryStats,
         });
-        const output = results.map((r) => ({
-          id: r.tool.id, name: r.tool.name, category: r.tool.category,
-          description: displayText(r.tool, 'description').slice(0, 300), score: r.score,
-          matchLevel: r.matchLevel, advantages: displayText(r.tool, 'advantages'),
+        const output = results.map((r) => formatToolForAgent(r.tool, {
+          query: args.query,
+          score: r.score,
+          matchLevel: r.matchLevel,
         }));
         return { content: [{ type: "text", text: JSON.stringify({
           total: output.length, mode: "lexical", results: output,
@@ -94,11 +182,14 @@ server.tool(
       if (args.mode === "agent") {
         // 純 agent-retrieval（供調試）
         const { agentRetrieve } = await import("./core/agent-retrieval.js");
+        const byId = new Map(tools.map((t) => [t.id, t]));
         const r = agentRetrieve(tools, args.query, { topK: args.topK || 5 });
-        const output = r.topK.map((x) => ({
-          id: x.id, name: x.name, category: x.category,
-          score: x.score, confidence: x.confidence,
-          triggerHit: x.triggerHit || null, reasons: x.reasons,
+        const output = r.topK.map((x) => formatToolForAgent(byId.get(x.id) || x, {
+          query: args.query,
+          score: x.score,
+          confidence: x.confidence,
+          triggerHit: x.triggerHit || null,
+          reasons: x.reasons,
           perDimension: x.perDimension,
         }));
         return { content: [{ type: "text", text: JSON.stringify({
@@ -109,19 +200,20 @@ server.tool(
         }, null, 2) }] };
       }
 
-      // 預設 auto：融合 L2 + agent-retrieval（+ 可選 LLM rerank）
+      // 預設 auto：融合 L2 + agent-retrieval（預設關閉內部 LLM rerank，交由外部 AI Agent 決策）
       const { retrieveWithRerank } = await import("./core/retrieval-fusion.js");
       const r = await retrieveWithRerank(tools, args.query, {
         topK: args.topK || 5,
         category: args.category,
         telemetryStats,
-        rerank: args.rerank,
+        rerank: args.rerank ?? false,
       });
       const byId = new Map(tools.map((t) => [t.id, t]));
-      const output = r.results.map((x) => ({
-        id: x.id, name: x.name, category: x.category,
-        description: displayText(byId.get(x.id), 'description') || x.description,
-        score: x.score, matchLevel: x.matchLevel, source: x.source,
+      const output = r.results.map((x) => formatToolForAgent(byId.get(x.id) || x, {
+        query: args.query,
+        score: x.score,
+        matchLevel: x.matchLevel,
+        source: x.source,
         confidence: x.confidence ?? null,
         reasons: x.reasons,
       }));
@@ -147,12 +239,24 @@ server.tool(
 
 server.tool(
   "get_tool_detail",
-  "取得指定工具的完整註冊資訊",
-  { tool_id: z.string().min(1).describe("工具 ID") },
+  "取得指定工具的完整註冊資訊（大型集合預設僅回傳前 10 筆 subTools 預覽以避免 Context 膨脹）",
+  {
+    tool_id: z.string().min(1).describe("工具 ID"),
+    includeSubTools: z.boolean().optional().describe("是否回傳完整 subTools 清單（預設 false）"),
+  },
   async (args) => {
     const tool = getToolById(args.tool_id);
     if (!tool) {
       return { content: [{ type: "text", text: JSON.stringify({ error: `找不到工具: ${args.tool_id}` }) }], isError: true };
+    }
+    if (!args.includeSubTools && Array.isArray(tool.subTools) && tool.subTools.length > 10) {
+      const compact = {
+        ...tool,
+        subToolCount: tool.subTools.length,
+        subTools: tool.subTools.slice(0, 10),
+        _subToolsTruncated: true,
+      };
+      return { content: [{ type: "text", text: JSON.stringify(compact, null, 2) }] };
     }
     return { content: [{ type: "text", text: JSON.stringify(tool, null, 2) }] };
   }
@@ -523,4 +627,7 @@ async function main() {
   }
 }
 
-main();
+const isDirect = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirect) {
+  main();
+}

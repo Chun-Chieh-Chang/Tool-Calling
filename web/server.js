@@ -812,6 +812,8 @@ const server = http.createServer(async (req, res) => {
       // （2026-09-20 的空白畫面事故）。dev 模式改從專案根的 core/ 讀原始模組。
       ROOT_PREFIXES.push(['/core/', 'core']);
       ROOT_PREFIXES.push(['/docs/', 'docs']);
+      ROOT_PREFIXES.push(['/scripts/', 'scripts']);
+      ROOT_PREFIXES.push(['/pipeline/', 'pipeline']);
     }
     // 檔案層級對應：build-web.js 會把 docs/*.html 複製到 **dist/ 根目錄**
     // （不是 dist/docs/），所以正式網址是 `/pipeline-workflow.html`。
