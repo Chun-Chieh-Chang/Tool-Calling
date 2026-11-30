@@ -29356,67 +29356,67 @@
     "fullName": "huami1314/GestaltX",
     "owner": "huami1314",
     "repo": "GestaltX",
-    "initialStars": 8834,
-    "discoveredAt": "2026-11-23T10:20:58.307Z",
-    "sourceSnapshotWeek": "2026-W48",
-    "category": null,
+    "category": "開發工具",
     "addedAt": "2026-11-28T08:38:26.006Z",
-    "status": "in_registry"
+    "status": "tracking",
+    "initialStars": 8834,
+    "sourceSnapshotWeek": "2026-W48",
+    "discoveredAt": "2026-11-23T10:20:58.307Z"
   },
   "erkamyaman/rust-anything": {
     "fullName": "erkamyaman/rust-anything",
     "owner": "erkamyaman",
     "repo": "rust-anything",
-    "initialStars": 8361,
-    "discoveredAt": "2026-11-23T10:20:58.307Z",
-    "sourceSnapshotWeek": "2026-W48",
-    "category": null,
+    "category": "AI 框架",
     "addedAt": "2026-11-28T08:38:26.006Z",
-    "status": "in_registry"
+    "status": "tracking",
+    "initialStars": 8361,
+    "sourceSnapshotWeek": "2026-W48",
+    "discoveredAt": "2026-11-23T10:20:58.307Z"
   },
   "mdiri-ai/SoduWork": {
     "fullName": "mdiri-ai/SoduWork",
     "owner": "mdiri-ai",
     "repo": "SoduWork",
-    "initialStars": 6936,
-    "discoveredAt": "2026-11-23T10:20:58.307Z",
-    "sourceSnapshotWeek": "2026-W48",
-    "category": null,
+    "category": "AI 框架",
     "addedAt": "2026-11-28T08:38:26.006Z",
-    "status": "in_registry"
+    "status": "tracking",
+    "initialStars": 6936,
+    "sourceSnapshotWeek": "2026-W48",
+    "discoveredAt": "2026-11-23T10:20:58.307Z"
   },
   "ersinkoc/phonebox": {
     "fullName": "ersinkoc/phonebox",
     "owner": "ersinkoc",
     "repo": "phonebox",
-    "initialStars": 5230,
-    "discoveredAt": "2026-11-23T10:20:58.307Z",
-    "sourceSnapshotWeek": "2026-W48",
-    "category": null,
+    "category": "AI 框架",
     "addedAt": "2026-11-28T08:38:26.006Z",
-    "status": "in_registry"
+    "status": "tracking",
+    "initialStars": 5230,
+    "sourceSnapshotWeek": "2026-W48",
+    "discoveredAt": "2026-11-23T10:20:58.307Z"
   },
   "simplexai-labs/linger": {
     "fullName": "simplexai-labs/linger",
     "owner": "simplexai-labs",
     "repo": "linger",
-    "initialStars": 4060,
-    "discoveredAt": "2026-11-23T10:20:58.307Z",
-    "sourceSnapshotWeek": "2026-W48",
-    "category": null,
+    "category": "AI 框架",
     "addedAt": "2026-11-28T08:38:26.006Z",
-    "status": "in_registry"
+    "status": "tracking",
+    "initialStars": 4060,
+    "sourceSnapshotWeek": "2026-W48",
+    "discoveredAt": "2026-11-23T10:20:58.307Z"
   },
   "havenicec/google-qr-sms-helper": {
     "fullName": "havenicec/google-qr-sms-helper",
     "owner": "havenicec",
     "repo": "google-qr-sms-helper",
-    "initialStars": 3801,
-    "discoveredAt": "2026-11-23T10:20:58.307Z",
-    "sourceSnapshotWeek": "2026-W48",
-    "category": null,
+    "category": "瀏覽器自動化",
     "addedAt": "2026-11-28T08:38:26.006Z",
-    "status": "in_registry"
+    "status": "tracking",
+    "initialStars": 3801,
+    "sourceSnapshotWeek": "2026-W48",
+    "discoveredAt": "2026-11-23T10:20:58.307Z"
   },
   "toyxyz/toyxyz_RGBMocap": {
     "fullName": "toyxyz/toyxyz_RGBMocap",
@@ -29737,11 +29737,51 @@
     "addedAt": null,
     "status": "tracked_not_in_registry"
   },
-  "_meta": {
-    "total": 2905,
-    "inRegistry": 762,
-    "trackedOnly": 2143,
-    "lastGenerated": "2026-11-28T08:38:26.043Z"
+  "Marvisak/VIctory": {
+    "fullName": "Marvisak/VIctory",
+    "owner": "Marvisak",
+    "repo": "VIctory",
+    "category": "開發工具",
+    "addedAt": "2026-11-28T08:41:41.221Z",
+    "status": "tracking"
   },
-  "lastGenerated": "2026-11-28T08:38:26.006Z"
+  "xcl-dev/xcl": {
+    "fullName": "xcl-dev/xcl",
+    "owner": "xcl-dev",
+    "repo": "xcl",
+    "category": "開發工具",
+    "addedAt": "2026-11-28T08:41:48.939Z",
+    "status": "tracking"
+  },
+  "4lwayz/portwatch-vi": {
+    "fullName": "4lwayz/portwatch-vi",
+    "owner": "4lwayz",
+    "repo": "portwatch-vi",
+    "category": "AI 代理",
+    "addedAt": "2026-11-28T08:41:53.303Z",
+    "status": "tracking"
+  },
+  "trustno1-coder/VIctory-NVIDIA": {
+    "fullName": "trustno1-coder/VIctory-NVIDIA",
+    "owner": "trustno1-coder",
+    "repo": "VIctory-NVIDIA",
+    "category": "開發工具",
+    "addedAt": "2026-11-28T08:42:00.372Z",
+    "status": "tracking"
+  },
+  "AFK-surf/xnulinux": {
+    "fullName": "AFK-surf/xnulinux",
+    "owner": "AFK-surf",
+    "repo": "xnulinux",
+    "category": "開發工具",
+    "addedAt": "2026-11-28T08:42:07.148Z",
+    "status": "tracking"
+  },
+  "_meta": {
+    "total": 2910,
+    "inRegistry": 773,
+    "trackedOnly": 2137,
+    "lastGenerated": "2026-11-30T11:08:04.562Z"
+  },
+  "lastGenerated": "2026-11-30T11:08:04.500Z"
 }
