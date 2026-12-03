@@ -7174,7 +7174,12 @@
     },
     "google-qr-sms-helper": {
       "description_zh": "Chrome 擴充功能 (MV3)，可透過 iPad Mini 設定檔及 [3,null,4] RPC 備用模式，將 Google 強制使用的 QR code 驗證改回標準的 6 位數簡訊驗證。",
-      "at": "2026-11-28T08:46:40.853Z"
+      "at": "2026-12-03T13:23:13.503Z",
+      "negativeConstraints_zh": [
+        "如果初始連結是從第三方客戶端授權頁面（例如直接從 Antigravity）存取，則無法繞過 QR 驗證，因為巢狀重新導向會導致 Google 攔截流程。",
+        "需要支援原生 BarcodeDetector API 的瀏覽器版本（Chrome/Edge 88+）；較早版本無法自動解碼 QR 碼。",
+        "依賴 Google 的特定 RPC 端點（MypxBd、YDtwf）和內部流程參數；Google 驗證邏輯的變更可能會破壞擴充功能的備用機制。"
+      ]
     },
     "victory": {
       "description_zh": "在 Windows 上原生執行 Grand Theft Auto VI (Xbox Series X|S)，檔案由使用者提供。",
@@ -7188,7 +7193,12 @@
     "xcl": {
       "description_zh": "Windows 用的 Xbox Series 相容層 — 原生執行主機遊戲程式碼，重新實作主機系統函式庫，並將 RDNA2 著色器重新編譯為 DXIL。",
       "useCase_zh": "Windows 用的 Xbox Series 相容層 — 原生執行主機遊戲程式碼，重新實作主機系統函式庫，並將 RDNA2 著色器重新編譯為 DXIL。",
-      "at": "2026-11-28T08:46:40.853Z"
+      "at": "2026-12-03T13:23:13.504Z",
+      "negativeConstraints_zh": [
+        "不會下載、解密或解封裝專有遊戲套件（XVC/MSIXVC）；需要使用者擁有的已解封裝檔案",
+        "不包含主機版 SDK 程式碼、標頭檔、二進位檔或 DRM 繞過工具",
+        "需要主機系統上安裝 Windows 10/11 x64 和特定的公開 Windows SDK 元件（XGameRuntime、XAudio2、D3D12、DXC）"
+      ]
     },
     "portwatch-vi": {
       "description_zh": "GTA VI 能在 PC 上運行了嗎？追蹤社群重新編譯與模擬努力的即時記錄，每日更新。",
@@ -7215,6 +7225,77 @@
         "僅限 macOS userspace；無法提供完整的 macOS 系統，不足以滿足 iOS 開發或 Mac App Store 合規所需之 untouched system integrity 需求。"
       ],
       "at": "2026-11-28T08:46:44.271Z"
+    },
+    "dsh-superagent-feishu": {
+      "description_zh": "使用機器人身份讀取飛書訊息、討論串、巢狀轉送、附件和文件。",
+      "negativeConstraints_zh": [
+        "非生產就緒軟體；包含潛在錯誤和不一致的工程實踐。",
+        "僅為研究原型；非官方 DeepSeek 產品，且與內部實現不同。",
+        "需要特定的 GitHub 儲存庫上下文和可選的飛書整合；不是通用型編程代理。"
+      ],
+      "at": "2026-12-03T13:23:13.504Z"
+    },
+    "dsh-superagent-github": {
+      "description_zh": "使用 gh 讀取 GitHub 問題、合併請求、評論和 CI。",
+      "negativeConstraints_zh": [
+        "這是研究原型，非生產就緒，包含潛在錯誤和不一致的工程實踐。",
+        "這不是官方 DeepSeek 產品，也不與相應研究論文中描述的實現相同。",
+        "設計用於單一 GitHub 儲存庫，而非多儲存庫或企業級管理。"
+      ],
+      "at": "2026-12-03T13:23:13.504Z"
+    },
+    "asd-ste100-skill": {
+      "description_zh": "ASD-STE100 簡化技術英語規則，重新用作 Claude Code 技能，用於改寫模糊的面向代理的英語。",
+      "negativeConstraints_zh": [
+        "確定性偵錯器不驗證改寫後的文字是否保留原始含義、需求強度或範圍限定詞；它只檢查結構模式",
+        "偵錯器無法檢查名詞叢集長度（需要詞性標記），只會標示固定列表的軟片語動詞，留下許多其他未檢測到",
+        "適用於面向代理的英語和技術文件；不適合用於行銷文案或創作寫作，其中需要模糊性和風格變化"
+      ],
+      "at": "2026-12-03T13:23:13.504Z"
+    },
+    "simpleenglish": {
+      "description_zh": "Agent 技能：讓 LLM 以 ASD-STE100 簡化技術英語撰寫文件",
+      "negativeConstraints_zh": [
+        "工作階段鉤子（session hooks）和輸出樣式功能具體需要 Node.js，且僅限於 Claude Code 插件；僅使用基礎技能無法啟用這些特定的設定模式。",
+        "基準測試評判依賴 Claude 模型來評估 Claude 文字，可能引入家族偏見，無法反映所有模型系列的效能表現。"
+      ],
+      "at": "2026-12-03T13:23:22.788Z"
+    },
+    "eigent": {
+      "description_zh": "Eigent：開源共用桌面——Claude Cowork 與 Codex 的免費本地替代方案",
+      "negativeConstraints_zh": [
+        "不適合缺乏能執行大型語言模型或管理複雜多智能體工作流程之本地硬體的使用者。",
+        "企業級功能（如 SSO 和自訂開發）在開源本地部署中不可用。"
+      ],
+      "at": "2026-12-03T13:23:22.788Z"
+    },
+    "fast-anything": {
+      "description_zh": "不要把所有東西都重寫為 Rust。重寫那 5% 的慢速部分：分析應用程式效能，用編程智能體移植熱點函數，並證明其行為一致。支援 Python、JS/TS、Ruby、Java、Kotlin、Go、PHP、C/C++、C#、R。",
+      "negativeConstraints_zh": [
+        "需要應用程式具有明確的熱點函數；它不是用於整個程式碼庫的通用編譯器最佳化工具。",
+        "除了原始應用程式的執行環境外，還需在系統上安裝 Rust 工具鏈（rustup）。",
+        "不適合即時系統，或不適合 FFI 邊界交錯開銷高於所節省計算時間的程式碼庫。"
+      ],
+      "at": "2026-12-03T13:23:22.793Z"
+    },
+    "vlx-seek": {
+      "description_zh": "VLX-Seek 是一款高效的 VLM，能在野生環境中以高精準度定位細粒度視覺目標。",
+      "negativeConstraints_zh": [
+        "不適合需要精確數值座標生成而非區域參考的任務。",
+        "需部署於邊緣裝置硬體，受限於無邊緣運算資源的情境。",
+        "專注於細粒度感知與定位；非用於純文字推理的通用大型語言模型。"
+      ],
+      "at": "2026-12-03T13:23:22.793Z"
+    },
+    "openbot": {
+      "description_zh": "開源、可自行架設的閉源 AI 機器人替代方案。已達生產就緒，可完全客製化，並融入任何堆疊：任何智能體、任何模型、任何工具。",
+      "useCase_zh": "開源、可自行架設的閉源 AI 機器人替代方案。已達生產就緒，可完全客製化，並融入任何堆疊：任何智能體、任何模型、任何工具。",
+      "at": "2026-12-03T13:23:22.793Z"
+    },
+    "context-meter-pane": {
+      "description_zh": "面向 Google Antigravity 的極簡雙語（繁中/英文）即時上下文浮水印監控器，以零 token 成本監督 20 萬計價關卡與 25 萬使用上限。",
+      "useCase_zh": "面向 Google Antigravity 的極簡雙語（繁中/英文）即時上下文浮水印監控器，以零 token 成本監督 20 萬計價關卡與 25 萬使用上限。",
+      "at": "2026-12-03T13:23:31.621Z"
     }
   },
   "failed": {}

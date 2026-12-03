@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-30T11:08:27.529Z",
+  "lastUpdated": "2026-12-03T13:22:23.777Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -71718,12 +71718,20 @@
         "manifest-v3",
         "sms-verification"
       ],
-      "useCase": "",
-      "advantages": [],
-      "negativeConstraints": [],
+      "useCase": "A developer using Antigravity or Gemini Code Assist who is blocked by a mandatory QR code verification in the browser can use this extension to switch to a 6-digit SMS verification flow from Google Cloud Console.",
+      "advantages": [
+        "Automates the decoding of the QR code and RPC payload injection using native Browser APIs and DeclarativeNetRequest, eliminating manual DevTools configuration.",
+        "Ensures consistent request headers by spoofing the 'iPad Mini' user-agent across all verification paths to prevent Google's backend from rejecting the fallback.",
+        "Supports mainstream Chromium-based browsers including Chrome, Edge, and Brave without requiring external server dependencies."
+      ],
+      "negativeConstraints": [
+        "Cannot bypass QR verification if the initial link is accessed from third-party client authorization pages (e.g., Antigravity directly), as nested redirects cause Google to intercept the flow.",
+        "Requires a browser version supporting the native BarcodeDetector API (Chrome/Edge 88+); earlier versions cannot decode the QR code automatically.",
+        "Depends on Google's specific RPC endpoints (MypxBd, YDtwf) and internal flow parameters; changes to Google's verification logic may break the extension's fallback mechanism."
+      ],
       "stars": 7617,
       "addedAt": "2026-11-28T08:38:26.006Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W47",
@@ -71731,7 +71739,18 @@
         "weeklyDelta": 3801,
         "ingestedAt": "2026-11-28T08:38:26.006Z"
       },
-      "description_zh": "Chrome 擴充功能 (MV3)，可透過 iPad Mini 設定檔及 [3,null,4] RPC 備用模式，將 Google 強制使用的 QR code 驗證改回標準的 6 位數簡訊驗證。"
+      "description_zh": "Chrome 擴充功能 (MV3)，可透過 iPad Mini 設定檔及 [3,null,4] RPC 備用模式，將 Google 強制使用的 QR code 驗證改回標準的 6 位數簡訊驗證。",
+      "useCase_zh": "使用 Antigravity 或 Gemini Code Assist 的開發者，若在瀏覽器中被強制要求掃描 QR Code 進行驗證，可使用此擴充功能從 Google Cloud Console 切換為 6 位數簡訊驗證流程。",
+      "advantages_zh": [
+        "利用原生瀏覽器 API 與 DeclarativeNetRequest 自動化 QR Code 解碼與 RPC 封包注入，無須手動設定 DevTools。",
+        "透過全域偽裝「iPad Mini」User-Agent，確保驗證路徑的請求標頭一致性，防止 Google 後端拒絕回退機制。",
+        "支援 Chrome、Edge 與 Brave 等主流 Chromium 瀏覽器，且無需依賴外部伺服器。"
+      ],
+      "negativeConstraints_zh": [
+        "如果初始連結是從第三方客戶端授權頁面（例如直接從 Antigravity）存取，則無法繞過 QR 驗證，因為巢狀重新導向會導致 Google 攔截流程。",
+        "需要支援原生 BarcodeDetector API 的瀏覽器版本（Chrome/Edge 88+）；較早版本無法自動解碼 QR 碼。",
+        "依賴 Google 的特定 RPC 端點（MypxBd、YDtwf）和內部流程參數；Google 驗證邏輯的變更可能會破壞擴充功能的備用機制。"
+      ]
     },
     {
       "id": "victory",
@@ -71808,14 +71827,32 @@
         "rdna2",
         "xbox"
       ],
-      "useCase": "Xbox Series compatibility layer for Windows - runs console game code natively, reimplements the console system libraries and recompiles RDNA2 shaders to DXIL",
-      "advantages": [],
-      "negativeConstraints": [],
+      "useCase": "Owners of Xbox Series X|S titles who have unpacked game files use XCL to run the x64 console code natively on Windows 10/11 PCs by providing reimplemented system libraries and recompiling RDNA2 shaders to DXIL.",
+      "advantages": [
+        "Runs game x64 code natively without CPU emulation, following the Wine/Proton model",
+        "Achieves 100% shader translation success for retail game packs (e.g., 26,698 RDNA2 programs converted to HLSL/DXIL with 0 errors)",
+        "Includes 370+ automated tests, including GPU tests that compare translated shaders against expected results instruction-by-instruction"
+      ],
+      "negativeConstraints": [
+        "Does not download, decrypt, or unpack proprietary game packages (XVC/MSIXVC); requires user-owned unpacked files",
+        "Contains no console SDK code, headers, binaries, or DRM circumvention tools",
+        "Requires Windows 10/11 x64 and specific public Windows SDK components (XGameRuntime, XAudio2, D3D12, DXC) installed on the host system"
+      ],
       "addedAt": "2026-11-28T08:41:48.939Z",
-      "status": "experimental",
+      "status": "active",
       "stars": 8814,
       "description_zh": "Windows 用的 Xbox Series 相容層 — 原生執行主機遊戲程式碼，重新實作主機系統函式庫，並將 RDNA2 著色器重新編譯為 DXIL。",
-      "useCase_zh": "Windows 用的 Xbox Series 相容層 — 原生執行主機遊戲程式碼，重新實作主機系統函式庫，並將 RDNA2 著色器重新編譯為 DXIL。"
+      "useCase_zh": "Windows 用的 Xbox Series 相容層 — 原生執行主機遊戲程式碼，重新實作主機系統函式庫，並將 RDNA2 著色器重新編譯為 DXIL。",
+      "advantages_zh": [
+        "原生執行遊戲 x64 程式碼，無需 CPU 模擬，採用類似 Wine/Proton 的架構",
+        "對零售版遊戲包達到 100% 著色器轉譯成功率（例如 26,698 個 RDNA2 程式轉譯為 HLSL/DXIL 且無錯誤）",
+        "包含 370 多個自動化測試，包括 GPU 測試，可逐條指令比較轉譯後著色器與預期結果"
+      ],
+      "negativeConstraints_zh": [
+        "不會下載、解密或解封裝專有遊戲套件（XVC/MSIXVC）；需要使用者擁有的已解封裝檔案",
+        "不包含主機版 SDK 程式碼、標頭檔、二進位檔或 DRM 繞過工具",
+        "需要主機系統上安裝 Windows 10/11 x64 和特定的公開 Windows SDK 元件（XGameRuntime、XAudio2、D3D12、DXC）"
+      ]
     },
     {
       "id": "portwatch-vi",
@@ -71975,6 +72012,461 @@
         "目前實作需放寬 Security and Privacy (SIP) 並修改 AMFI，不適宜用於要求嚴格、未修改 Apple 安全 Enforcement 的環境。",
         "僅限 macOS userspace；無法提供完整的 macOS 系統，不足以滿足 iOS 開發或 Mac App Store 合規所需之 untouched system integrity 需求。"
       ]
+    },
+    {
+      "id": "dsh-superagent-feishu",
+      "name": "Dsh Superagent Feishu",
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/tree/main/skills/dsh-superagent-feishu",
+      "description": "Read Feishu messages, threads, nested forwards, attachments and documents using the bot identity.",
+      "category": "開發工具",
+      "language": "typescript",
+      "triggers": [
+        "dsh-superagent-feishu",
+        "dsh",
+        "superagent",
+        "feishu"
+      ],
+      "install": {
+        "method": "git-clone-sparse",
+        "command": "git clone https://github.com/deepseek-ai/dsh-superagent-prototype.git",
+        "repoUrl": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+        "branch": "main",
+        "subpath": "skills/dsh-superagent-feishu"
+      },
+      "capabilities": [
+        "github-integration",
+        "feishu-bot",
+        "autonomous-coding",
+        "work-item-automation",
+        "pull-request-generation",
+        "research-prototype"
+      ],
+      "useCase": "A development team uses this tool to allow an AI agent to autonomously monitor their GitHub repository, receive work requests via Feishu, and execute coding tasks such as creating pull requests without constant human supervision.",
+      "advantages": [
+        "Proactive execution that minimizes human attention by acting only when explicitly asked or permitted by rules.",
+        "Integrated workflow that bridges communication platforms like Feishu with GitHub development cycles.",
+        "Guided setup process where a coding agent assists in installing and configuring the system step-by-step."
+      ],
+      "negativeConstraints": [
+        "Not production-ready software; contains potential bugs and inconsistent engineering practices.",
+        "Research prototype only; not an official DeepSeek product and differs from internal implementations.",
+        "Requires specific GitHub repository context and optional Feishu integration; not a general-purpose coding agent."
+      ],
+      "addedAt": "2026-12-03T13:19:17.878Z",
+      "status": "active",
+      "stars": 25084,
+      "useCase_zh": "開發團隊使用此工具讓 AI 代理自主監控 GitHub 儲存庫，透過 Feishu 接收工作請求，並在無須持續人工監督的情況下執行編碼任務（如建立拉取請求）。",
+      "advantages_zh": [
+        "主動執行機制，僅在明確請求或規則允許時動作，將人類注意力消耗降至最低。",
+        "整合式工作流，串接 Feishu 等通訊平台與 GitHub 開發週期。",
+        "引導式設定流程，由編碼代理協助逐步完成安裝與設定。"
+      ],
+      "description_zh": "使用機器人身份讀取飛書訊息、討論串、巢狀轉送、附件和文件。",
+      "negativeConstraints_zh": [
+        "非生產就緒軟體；包含潛在錯誤和不一致的工程實踐。",
+        "僅為研究原型；非官方 DeepSeek 產品，且與內部實現不同。",
+        "需要特定的 GitHub 儲存庫上下文和可選的飛書整合；不是通用型編程代理。"
+      ]
+    },
+    {
+      "id": "dsh-superagent-github",
+      "name": "Dsh Superagent Github",
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/tree/main/skills/dsh-superagent-github",
+      "description": "Read GitHub issues, pull requests, reviews and CI using gh.",
+      "category": "開發工具",
+      "language": "typescript",
+      "triggers": [
+        "dsh-superagent-github",
+        "dsh",
+        "superagent",
+        "github"
+      ],
+      "install": {
+        "method": "git-clone-sparse",
+        "command": "git clone https://github.com/deepseek-ai/dsh-superagent-prototype.git",
+        "repoUrl": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+        "branch": "main",
+        "subpath": "skills/dsh-superagent-github"
+      },
+      "capabilities": [
+        "github-integration",
+        "feishu-integration",
+        "proactive-coding",
+        "web-dashboard",
+        "automated-pull-requests",
+        "issue-tracking"
+      ],
+      "useCase": "A team lead configures the agent to automatically read and address open issues or CI failures in a specific GitHub repository, delegating routine maintenance tasks to the agent while monitoring a web panel for required human approvals.",
+      "advantages": [
+        "Requires minimal human attention, as it acts proactively only when authorized or when a predefined rule allows it.",
+        "Works specifically with the DeepSeek Harness ecosystem for agent execution.",
+        "Integrates both GitHub and Feishu communication channels."
+      ],
+      "negativeConstraints": [
+        "It is a research prototype and not production-ready, containing potential bugs and inconsistent engineering practices.",
+        "It is not an official DeepSeek product and is not identical to the implementation described in the corresponding research paper.",
+        "It is designed for a single GitHub repository, not for multi-repository or enterprise-wide management."
+      ],
+      "addedAt": "2026-12-03T13:19:18.144Z",
+      "status": "active",
+      "stars": 25084,
+      "useCase_zh": "團隊負責人設定代理程式，以自動讀取並處理特定 GitHub 儲存庫中的未解決問題或 CI 失敗，將例行維護任務委派給代理程式，同時監控網頁面板以進行必要的人工核准。",
+      "advantages_zh": [
+        "需要極少的人工注意，因為它僅在被授權或預定義規則允許時才主動採取行動。",
+        "專門與 DeepSeek Harness 生態系統整合以執行代理程式。",
+        "整合 GitHub 與 Feishu 通訊管道。"
+      ],
+      "description_zh": "使用 gh 讀取 GitHub 問題、合併請求、評論和 CI。",
+      "negativeConstraints_zh": [
+        "這是研究原型，非生產就緒，包含潛在錯誤和不一致的工程實踐。",
+        "這不是官方 DeepSeek 產品，也不與相應研究論文中描述的實現相同。",
+        "設計用於單一 GitHub 儲存庫，而非多儲存庫或企業級管理。"
+      ]
+    },
+    {
+      "id": "asd-ste100-skill",
+      "name": "Asd Ste100 Skill",
+      "url": "https://github.com/danyuchn/asd-ste100-skill",
+      "description": "ASD-STE100 Simplified Technical English rules, repurposed as a Claude Code skill for rewriting ambiguous agent-facing English.",
+      "category": "開發工具",
+      "language": "python",
+      "triggers": [
+        "asd-ste100-skill",
+        "asd",
+        "ste100",
+        "skill"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/danyuchn/asd-ste100-skill.git",
+        "repoUrl": "https://github.com/danyuchn/asd-ste100-skill"
+      },
+      "capabilities": [
+        "text-rewriting",
+        "rule-linting",
+        "controlled-language",
+        "agent-optimization",
+        "syntax-checking",
+        "vocabulary-standardization"
+      ],
+      "useCase": "An AI agent uses this skill to rewrite ambiguous, dense English instructions into strict ASD-STE100 Simplified Technical English before processing them to prevent misinterpretation of tool descriptions or inter-agent messages.",
+      "advantages": [
+        "Repurposes the aerospace-grade ASD-STE100 standard specifically for AI agents, ensuring one meaning per word and no dropped conditions",
+        "Provides a deterministic Python linter that mechanically checks structural patterns like passive voice, semicolons, and specific phrasal verbs without relying on LLM guesswork for syntax",
+        "Distinguishes between Strict mode for procedures/error messages and STE-flavored mode for documentation, allowing flexible application of sentence discipline vs. vocabulary lockdown"
+      ],
+      "negativeConstraints": [
+        "The deterministic linter does not verify that the rewritten text preserves the original meaning, requirement strength, or scope qualifiers; it only checks structural patterns",
+        "The linter cannot check noun-cluster length (requires POS tagging) and only flags a fixed list of soft phrasal verbs, leaving many others undetected",
+        "Intended for agent-facing English and technical documentation; not suitable for marketing copy or creative writing where ambiguity and stylistic variation are desired"
+      ],
+      "addedAt": "2026-12-03T13:19:19.271Z",
+      "status": "active",
+      "stars": 7106,
+      "useCase_zh": "AI 代理使用此技能將模糊、密集的英文指令重寫為嚴格的 ASD-STE100 簡化技術英語，在處理工具說明或代理間訊息前防止誤讀。",
+      "advantages_zh": [
+        "專為 AI 代理重新用途航空業等級的 ASD-STE100 標準，確保一字一義且不遺漏條件",
+        "提供決定性的 Python 檢查器，機械式檢查被動語態、分號及特定片語動詞等結構模式，不依賴 LLM 猜測語法",
+        "區分用於程序/錯誤訊息的「嚴格模式」與用於文件的「STE 風格模式」，允許彈性應用句子紀律與詞彙限制"
+      ],
+      "description_zh": "ASD-STE100 簡化技術英語規則，重新用作 Claude Code 技能，用於改寫模糊的面向代理的英語。",
+      "negativeConstraints_zh": [
+        "確定性偵錯器不驗證改寫後的文字是否保留原始含義、需求強度或範圍限定詞；它只檢查結構模式",
+        "偵錯器無法檢查名詞叢集長度（需要詞性標記），只會標示固定列表的軟片語動詞，留下許多其他未檢測到",
+        "適用於面向代理的英語和技術文件；不適合用於行銷文案或創作寫作，其中需要模糊性和風格變化"
+      ]
+    },
+    {
+      "id": "simpleenglish",
+      "name": "SimpleEnglish",
+      "url": "https://github.com/AminBlg/SimpleEnglish",
+      "description": "Agent skill: make LLMs write docs in ASD-STE100 Simplified Technical",
+      "category": "AI 代理",
+      "language": "python",
+      "triggers": [
+        "simpleenglish",
+        "ai 代理"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/AminBlg/SimpleEnglish.git",
+        "repoUrl": "https://github.com/AminBlg/SimpleEnglish"
+      },
+      "capabilities": [
+        "sd-technical-writing",
+        "controlled-language-generation",
+        "llm-output-formatting",
+        "documentation-simplification",
+        "agent-skill-integration"
+      ],
+      "useCase": "A technical writer or engineer asks an LLM agent to rewrite complex system documentation into ASD-STE100 Simplified Technical English to ensure high reliability and minimal misinterpretation.",
+      "advantages": [
+        "Achieves a 78% reduction in STE linter violations compared to standard LLM output without the skill.",
+        "Reduces visible reply defects (such as em-dashes, bold text, and headers) by 95% in measured benchmarks.",
+        "Compatible with the Agent Skills standard, allowing deployment across over 25 agents including Claude Code, Cursor, and OpenAI Codex without heavy dependencies.",
+        "Provides a lightweight 60-token system prompt version for environments that do not support full skill installation."
+      ],
+      "negativeConstraints": [
+        "The session hooks and output style features specifically require Node.js and are limited to the Claude Code plugin; using only the base skill will not enable these specific configuration modes.",
+        "Benchmark judges rely on Claude models evaluating Claude text, introducing potential family bias that may not reflect performance across all model families."
+      ],
+      "addedAt": "2026-12-03T13:19:24.245Z",
+      "status": "active",
+      "stars": 4772,
+      "useCase_zh": "技術寫作者或工程師要求 LLM 代理將複雜的系統文件重寫為 ASD-STE100 簡化技術英語，以確保高可靠度並減少誤讀。",
+      "advantages_zh": [
+        "與標準 LLM 輸出相比，STE linter 違規減少 78%。",
+        "在測量基準中，可見的回覆瑕疵（如長破折號、粗體、標題）減少 95%。",
+        "相容於 Agent Skills 標準，可跨 25 種以上的代理（包括 Claude Code、Cursor 和 OpenAI Codex）部署，且無沉重依賴。",
+        "提供 60-token 的系統提示版本，適用於不支援完整技能安裝的環境。"
+      ],
+      "description_zh": "Agent 技能：讓 LLM 以 ASD-STE100 簡化技術英語撰寫文件",
+      "negativeConstraints_zh": [
+        "工作階段鉤子（session hooks）和輸出樣式功能具體需要 Node.js，且僅限於 Claude Code 插件；僅使用基礎技能無法啟用這些特定的設定模式。",
+        "基準測試評判依賴 Claude 模型來評估 Claude 文字，可能引入家族偏見，無法反映所有模型系列的效能表現。"
+      ]
+    },
+    {
+      "id": "eigent",
+      "name": "Eigent",
+      "url": "https://github.com/eigent-ai/eigent",
+      "description": "Eigent: The Open Source Cowork Desktop - Local and Free Alternative to Claude Cowork and Codex",
+      "category": "AI 代理",
+      "language": "typescript",
+      "triggers": [
+        "eigent",
+        "agent-framework",
+        "agent-skills",
+        "agentic-ai",
+        "agentic-workflow",
+        "claude-cowork",
+        "claude-cowork-alternative",
+        "claude-cowork-free"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/eigent-ai/eigent.git",
+        "repoUrl": "https://github.com/eigent-ai/eigent"
+      },
+      "capabilities": [
+        "agent-framework",
+        "agent-skills",
+        "agentic-ai",
+        "agentic-workflow",
+        "claude-cowork"
+      ],
+      "useCase": "Teams or individuals needing to automate complex workflows run a multi-agent AI workforce locally on their desktop without cloud dependencies or external API costs.",
+      "advantages": [
+        "Local deployment ensures complete data privacy and zero external cloud dependencies.",
+        "Supports any LLM provider (vLLM, Ollama, LM Studio) via model-agnostic architecture.",
+        "Includes built-in browser and terminal toolkits for direct system interaction."
+      ],
+      "negativeConstraints": [
+        "Not suitable for users without local hardware capable of running large language models or managing complex multi-agent workflows.",
+        "Enterprise features like SSO and custom development are not available in the open-source local deployment."
+      ],
+      "addedAt": "2026-12-03T13:19:26.377Z",
+      "status": "active",
+      "stars": 15960,
+      "useCase_zh": "需要自動化複雜工作流程的團隊或個人，在本地桌面上運行多智能體 AI 工作力，無需雲端依賴或外部 API 費用。",
+      "advantages_zh": [
+        "本地部署確保完全的數據隱私，零外部雲端依賴。",
+        "支援任何 LLM 供應商（vLLM、Ollama、LM Studio），透過模型無關架構實現。",
+        "內建瀏覽器與終端機工具包，可直接與系統互動。"
+      ],
+      "description_zh": "Eigent：開源共用桌面——Claude Cowork 與 Codex 的免費本地替代方案",
+      "negativeConstraints_zh": [
+        "不適合缺乏能執行大型語言模型或管理複雜多智能體工作流程之本地硬體的使用者。",
+        "企業級功能（如 SSO 和自訂開發）在開源本地部署中不可用。"
+      ]
+    },
+    {
+      "id": "fast-anything",
+      "name": "Fast Anything",
+      "url": "https://github.com/EL4CTEO/fast-anything",
+      "description": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.",
+      "category": "API 整合",
+      "language": "rust",
+      "triggers": [
+        "fast-anything",
+        "fast",
+        "anything",
+        "agent-skills",
+        "ai-agents",
+        "claude-code",
+        "claude-code-plugin",
+        "codex"
+      ],
+      "install": {
+        "method": "cargo",
+        "command": "cargo install --git https://github.com/EL4CTEO/fast-anything",
+        "repoUrl": "https://github.com/EL4CTEO/fast-anything"
+      },
+      "capabilities": [
+        "agent-skills",
+        "ai-agents",
+        "claude-code",
+        "claude-code-plugin",
+        "codex"
+      ],
+      "useCase": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++…",
+      "advantages": [
+        "Reduces whole-app runtime significantly (e.g., 116x speedup in Python fuzzy dedupe) by porting only the outermost hot loops to Rust.",
+        "Automates correctness verification by replaying up to 500 real recorded calls and edge cases against the original implementation before enabling the port.",
+        "Integrates directly with coding agents (like Claude Code) via MCP to handle the porting task, requiring no manual FFI boilerplate.",
+        "Supports a wide range of languages including Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R, and PowerShell."
+      ],
+      "negativeConstraints": [
+        "Requires the application to have a few distinct hot functions; it is not a general-purpose compiler optimizer for entire codebases.",
+        "Porting and verification require a Rust toolchain (rustup) installed on the system, in addition to the original app's runtime.",
+        "Not suitable for real-time systems or codebases where the overhead of FFI boundary crossings is higher than the computation time saved."
+      ],
+      "addedAt": "2026-12-03T13:19:46.001Z",
+      "status": "active",
+      "stars": 5658,
+      "useCase_zh": "開發者需要透過將最慢的函數移植到 Rust，來優化 Python、Java 或 Go 應用程式，而無需重寫整個程式碼庫。",
+      "advantages_zh": [
+        "透過僅將最外層熱循環移植到 Rust，大幅降低整體應用程式執行時間（例如 Python 模糊去重快了 116 倍）。",
+        "在啟用移植版本前，透過重播最多 500 個真實記錄的呼叫及邊界案例，自動化驗證正確性。",
+        "透過 MCP 直接整合編碼代理（如 Claude Code）處理移植任務，無需手動撰寫 FFI 樣板程式碼。",
+        "支援廣泛的語言，包括 Python、JS/TS、Ruby、Java、Kotlin、Go、PHP、C/C++、C#、R 和 PowerShell。"
+      ],
+      "description_zh": "不要把所有東西都重寫為 Rust。重寫那 5% 的慢速部分：分析應用程式效能，用編程智能體移植熱點函數，並證明其行為一致。支援 Python、JS/TS、Ruby、Java、Kotlin、Go、PHP、C/C++、C#、R。",
+      "negativeConstraints_zh": [
+        "需要應用程式具有明確的熱點函數；它不是用於整個程式碼庫的通用編譯器最佳化工具。",
+        "除了原始應用程式的執行環境外，還需在系統上安裝 Rust 工具鏈（rustup）。",
+        "不適合即時系統，或不適合 FFI 邊界交錯開銷高於所節省計算時間的程式碼庫。"
+      ]
+    },
+    {
+      "id": "vlx-seek",
+      "name": "VLX Seek",
+      "url": "https://github.com/om-ai-lab/VLX-Seek",
+      "description": "VLX-Seek is an efficient VLM that grounds fine-grained visual targets with high precision in wild environments.",
+      "category": "AI 代理",
+      "language": "python",
+      "triggers": [
+        "vlx-seek",
+        "vlx",
+        "seek",
+        "object-detection",
+        "open-vocabulary-detection",
+        "vision-and-language",
+        "visual-grounding"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/om-ai-lab/VLX-Seek.git",
+        "repoUrl": "https://github.com/om-ai-lab/VLX-Seek"
+      },
+      "capabilities": [
+        "object-detection",
+        "open-vocabulary-detection",
+        "vision-and-language",
+        "visual-grounding"
+      ],
+      "useCase": "Edge device developers integrate VLX-Seek to accurately localize specific object instances and determine target existence in real-time wild environments without hallucinating non-existent objects.",
+      "advantages": [
+        "Reformulates localization as region retrieval, allowing the model to select and compare candidate regions instead of directly generating coordinates",
+        "Specifically designed to identify when a target does not exist, reducing false positives in wild environments",
+        "Optimized for edge-side embodied vision and multimodal fine-grained perception"
+      ],
+      "negativeConstraints": [
+        "Not suitable for tasks requiring precise numerical coordinate generation rather than region reference",
+        "Requires deployment on edge-side hardware, limiting its use in scenarios without edge computing resources",
+        "Focused on fine-grained perception and grounding; not a general-purpose large language model for pure text reasoning"
+      ],
+      "addedAt": "2026-12-03T13:19:50.846Z",
+      "status": "active",
+      "stars": 2473,
+      "useCase_zh": "邊緣裝置開發者整合 VLX-Seek，以在真實環境中精準定位特定物件實例並確認目標是否存在，避免幻覺產生不存在的目標。",
+      "advantages_zh": [
+        "將定位重新定義為區域檢索，讓模型透過選擇與比較候選區域，而非直接生成座標",
+        "專門設計用於辨識目標不存在的情況，減少真實環境中的誤報",
+        "針對邊緣端具身視覺與多模態細粒度感知進行最佳化"
+      ],
+      "description_zh": "VLX-Seek 是一款高效的 VLM，能在野生環境中以高精準度定位細粒度視覺目標。",
+      "negativeConstraints_zh": [
+        "不適合需要精確數值座標生成而非區域參考的任務。",
+        "需部署於邊緣裝置硬體，受限於無邊緣運算資源的情境。",
+        "專注於細粒度感知與定位；非用於純文字推理的通用大型語言模型。"
+      ]
+    },
+    {
+      "id": "openbot",
+      "name": "Openbot",
+      "url": "https://github.com/CopilotKit/openbot",
+      "description": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.",
+      "category": "瀏覽器自動化",
+      "language": "typescript",
+      "triggers": [
+        "openbot",
+        "ag-ui",
+        "agent-governance",
+        "ai-agents",
+        "browser-automation",
+        "copilotkit",
+        "generative-ui",
+        "mcp"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/CopilotKit/openbot.git",
+        "repoUrl": "https://github.com/CopilotKit/openbot"
+      },
+      "capabilities": [
+        "ag-ui",
+        "agent-governance",
+        "ai-agents",
+        "browser-automation",
+        "copilotkit"
+      ],
+      "useCase": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.",
+      "advantages": [],
+      "negativeConstraints": [],
+      "addedAt": "2026-12-03T13:19:54.903Z",
+      "status": "experimental",
+      "stars": 14588,
+      "description_zh": "開源、可自行架設的閉源 AI 機器人替代方案。已達生產就緒，可完全客製化，並融入任何堆疊：任何智能體、任何模型、任何工具。",
+      "useCase_zh": "開源、可自行架設的閉源 AI 機器人替代方案。已達生產就緒，可完全客製化，並融入任何堆疊：任何智能體、任何模型、任何工具。"
+    },
+    {
+      "id": "context-meter-pane",
+      "name": "Context Meter Pane",
+      "url": "https://github.com/hooosberg/context-meter-pane",
+      "description": "Minimalist bilingual (ZH/EN) live context watermark monitor for Google Antigravity — watch the 200K pricing cliff & 250K active cap with zero token cost.",
+      "category": "AI 代理",
+      "language": "javascript",
+      "triggers": [
+        "context-meter-pane",
+        "context",
+        "meter",
+        "pane",
+        "antigravity",
+        "context-window",
+        "gemini",
+        "google-antigravity"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/hooosberg/context-meter-pane.git",
+        "repoUrl": "https://github.com/hooosberg/context-meter-pane"
+      },
+      "capabilities": [
+        "antigravity",
+        "context-window",
+        "gemini",
+        "google-antigravity",
+        "plugin"
+      ],
+      "useCase": "Minimalist bilingual (ZH/EN) live context watermark monitor for Google Antigravity — watch the 200K pricing cliff & 250K active cap with zero token cost.",
+      "advantages": [],
+      "negativeConstraints": [],
+      "addedAt": "2026-12-03T13:19:55.819Z",
+      "status": "experimental",
+      "stars": 1,
+      "description_zh": "面向 Google Antigravity 的極簡雙語（繁中/英文）即時上下文浮水印監控器，以零 token 成本監督 20 萬計價關卡與 25 萬使用上限。",
+      "useCase_zh": "面向 Google Antigravity 的極簡雙語（繁中/英文）即時上下文浮水印監控器，以零 token 成本監督 20 萬計價關卡與 25 萬使用上限。"
     }
   ]
 }
