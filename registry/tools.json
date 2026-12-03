@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-03T13:22:23.777Z",
+  "lastUpdated": "2026-12-03T13:55:10.179Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -72421,14 +72421,32 @@
         "browser-automation",
         "copilotkit"
       ],
-      "useCase": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.",
-      "advantages": [],
-      "negativeConstraints": [],
+      "useCase": "An IT team deploys OpenBot on their Kubernetes cluster to centralize the management of disparate AI agents, enforcing company sign-in and audit trails before allowing them to execute MCP tools on internal data.",
+      "advantages": [
+        "Self-hostable modular workspace that allows enterprises to own their infrastructure while plugging in any agent, model, or tool",
+        "Production-ready enterprise features including company sign-in, tool permissions, approvals, and audit capabilities",
+        "Cross-platform desktop availability with notarized installers for macOS (Apple silicon/Intel) and signed installers for Windows"
+      ],
+      "negativeConstraints": [
+        "Requires users to bring their own AI models and agents as it does not provide a bundled single-model service",
+        "Advanced deployment for teams (Kubernetes) or Business features may require engineering support or early-access qualification",
+        "Desktop applications are limited to macOS and Windows operating systems"
+      ],
       "addedAt": "2026-12-03T13:19:54.903Z",
-      "status": "experimental",
+      "status": "active",
       "stars": 14588,
       "description_zh": "開源、可自行架設的閉源 AI 機器人替代方案。已達生產就緒，可完全客製化，並融入任何堆疊：任何智能體、任何模型、任何工具。",
-      "useCase_zh": "開源、可自行架設的閉源 AI 機器人替代方案。已達生產就緒，可完全客製化，並融入任何堆疊：任何智能體、任何模型、任何工具。"
+      "useCase_zh": "開源、可自行架設的閉源 AI 機器人替代方案。已達生產就緒，可完全客製化，並融入任何堆疊：任何智能體、任何模型、任何工具。",
+      "advantages_zh": [
+        "自託管且模組化的工作空間，讓企業能擁有自己的基礎設施，同時可整合任何代理、模型或工具",
+        "具備生產級企業功能，包括公司登入、工具權限、審批流程與稽核能力",
+        "提供跨平台桌面應用程式，包含針對 macOS（Apple 晶片與 Intel）的簽署安裝檔及 Windows 的簽章安裝程式"
+      ],
+      "negativeConstraints_zh": [
+        "需使用者自行準備 AI 模型與 agent，不內建單一模型服務",
+        "團隊的進階部署（Kubernetes）或商業功能可能需要工程支援或提前存取資格",
+        "桌面應用程式僅限 macOS 和 Windows 作業系統"
+      ]
     },
     {
       "id": "context-meter-pane",
@@ -72460,13 +72478,353 @@
         "plugin"
       ],
       "useCase": "Minimalist bilingual (ZH/EN) live context watermark monitor for Google Antigravity — watch the 200K pricing cliff & 250K active cap with zero token cost.",
-      "advantages": [],
-      "negativeConstraints": [],
+      "advantages": [
+        "Zero model token consumption by directly reading local transcript.jsonl files instead of making API calls.",
+        "Automated 'New Chat w/ Brief' action that extracts handoff summaries locally and spins up a clean zero-token session without consuming quota.",
+        "Adaptive windowing (128KB to 8MB) with file modification time caching ensures stable monitoring even after large tool outputs."
+      ],
+      "negativeConstraints": [
+        "Exclusive dependency on Google Antigravity client environment and its local ~/.gemini/config/plugins directory structure.",
+        "Monitoring accuracy relies on the specific pricing cliff thresholds of Google Pro-tier Gemini models; may be irrelevant or misleading for other LLM providers."
+      ],
       "addedAt": "2026-12-03T13:19:55.819Z",
       "status": "experimental",
       "stars": 1,
       "description_zh": "面向 Google Antigravity 的極簡雙語（繁中/英文）即時上下文浮水印監控器，以零 token 成本監督 20 萬計價關卡與 25 萬使用上限。",
-      "useCase_zh": "面向 Google Antigravity 的極簡雙語（繁中/英文）即時上下文浮水印監控器，以零 token 成本監督 20 萬計價關卡與 25 萬使用上限。"
+      "useCase_zh": "面向 Google Antigravity 的極簡雙語（繁中/英文）即時上下文浮水印監控器，以零 token 成本監督 20 萬計價關卡與 25 萬使用上限。",
+      "advantages_zh": [
+        "零模型 Token 消耗：直接讀取本地 transcript.jsonl 檔案，而非發送 API 請求，完全不佔用額度。",
+        "自動化「摘要開新對話」功能：在本地提取交接摘要並開啟全新的 0 Token 對話，徹底清零上下文且不消耗額度。",
+        "採適應性視窗掃描（128KB 至 8MB）與檔案修改時間快取，即使在大型工具輸出後也能保持監測穩定，不會閃回 0%。"
+      ],
+      "negativeConstraints_zh": [
+        "專屬依賴 Google Antigravity 客戶端環境及其本地 ~/.gemini/config/plugins 目錄結構。",
+        "監控精確度取決於 Google Pro-tier Gemini 模型的特定計費臨界門檻；對其他 LLM 供應商可能無關或不準確。"
+      ]
+    },
+    {
+      "id": "mika",
+      "name": "Mika",
+      "url": "https://github.com/wangzan101/Mika",
+      "description": "An on-device AI agent for Android that operates apps and the web to get things done for you.",
+      "category": "AI 代理",
+      "language": "kotlin",
+      "triggers": [
+        "mika",
+        "accessibility",
+        "ai-agent",
+        "android",
+        "automation",
+        "jetpack-compose",
+        "kotlin",
+        "llm"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/wangzan101/Mika.git",
+        "repoUrl": "https://github.com/wangzan101/Mika"
+      },
+      "capabilities": [
+        "accessibility",
+        "ai-agent",
+        "android",
+        "automation",
+        "jetpack-compose"
+      ],
+      "useCase": "Android users need to automate complex multi-step tasks across multiple apps or the web, like saving items to favorites or comparing prices, without interrupting their current screen usage.",
+      "advantages": [
+        "Operates on a hidden background screen, allowing users to continue using their phone without interruption.",
+        "Requires no root access, no external servers, and no computer setup; works on-device.",
+        "Uses accessibility services to read screens and find buttons generically, eliminating the need for per-app API integrations."
+      ],
+      "negativeConstraints": [
+        "Requires Android 10 or newer for installation.",
+        "Relies on screen reading and accessibility, which may fail or be blocked by apps that restrict background interaction or use secure content.",
+        "On-device execution and memory constraints may limit the complexity of tasks compared to cloud-based agents."
+      ],
+      "addedAt": "2026-12-03T13:49:43.988Z",
+      "status": "active",
+      "stars": 10688,
+      "useCase_zh": "當使用者需要在進行其他活動時，透過語音指令讓 AI 在背景自動操作多個應用程式（如儲存收藏、比較價格）或瀏覽網頁完成任務，且不影響目前螢幕使用體驗時。",
+      "advantages_zh": [
+        "在隱藏的背景畫面上運行，使用者可同時繼續使用手機而不受干擾。",
+        "無需 root、無需外部伺服器、無需電腦輔助，純裝置端運作。",
+        "透過輔助功能（Accessibility）讀取螢幕並定位按鈕，無需針對每個應用程式進行 API 整合。"
+      ],
+      "description_zh": "一款在裝置端執行的 Android AI agent，可操作應用程式與網頁以幫你完成任務。",
+      "negativeConstraints_zh": [
+        "安裝需要 Android 10 或更新版本。",
+        "依賴螢幕閱讀與輔助功能，若應用程式限制背景互動或使用安全內容，可能會失敗或被阻擋。",
+        "裝置端執行與記憶體限制可能使它能處理的任務複雜度低於雲端 agent。"
+      ]
+    },
+    {
+      "id": "pixelfx",
+      "name": "Pixelfx",
+      "url": "https://github.com/patch-gg/pixelfx",
+      "description": "244 pixel art effects, every one a small piece of code. Plus a Claude Code skill to make your own.",
+      "category": "影片",
+      "language": "javascript",
+      "triggers": [
+        "pixelfx",
+        "agent-skills",
+        "animation",
+        "canvas",
+        "claude-code-plugin",
+        "gamedev",
+        "pixel-art",
+        "sprite-sheet"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/patch-gg/pixelfx.git",
+        "repoUrl": "https://github.com/patch-gg/pixelfx"
+      },
+      "capabilities": [
+        "agent-skills",
+        "animation",
+        "canvas",
+        "claude-code-plugin",
+        "gamedev"
+      ],
+      "useCase": "Game developers integrate custom pixel art effects into HTML5 canvas or export sprite sheets for other engines, leveraging a Claude Code skill to generate new procedural animations.",
+      "advantages": [
+        "Zero-dependency implementation in JavaScript suitable for browser games like Phaser or PixiJS.",
+        "Includes a specialized Claude Code skill that procedurally generates new effects using a draft-render-refine loop.",
+        "Supports palette swapping via hex color ramps to recolor effects without modifying underlying logic.",
+        "Generates Aseprite-compatible JSON sprite sheets for seamless integration into Godot, Unity, or GameMaker."
+      ],
+      "negativeConstraints": [
+        "Requires a JavaScript runtime or Node.js environment to execute code or generate sprite sheets.",
+        "Effect quality and style are tightly coupled to the specific pixel art methodology and reference materials of Hugo Duprez."
+      ],
+      "addedAt": "2026-12-03T13:49:47.729Z",
+      "status": "active",
+      "stars": 10819,
+      "useCase_zh": "遊戲開發人員將自訂像素特效整合進 HTML5 canvas 或匯出影片序列給其他引擎，並利用 Claude Code 技能來生成新的程序化動畫。",
+      "advantages_zh": [
+        "在 JavaScript 中實現零依賴，適用於 Phaser 或 PixiJS 等瀏覽器遊戲。",
+        "包含專用的 Claude Code 技能，可透過「草圖、渲染、微調」迴圈程序化生成新特效。",
+        "支援透過十六進位顏色梯度進行調色盤替換，無需修改邏輯即可重新著色。",
+        "生成符合 Aseprite 規格的 JSON 影片序列，無縫整合至 Godot、Unity 或 GameMaker。"
+      ],
+      "description_zh": "244 種像素藝術效果，每種都是一小段程式碼。並附帶 Claude Code skill 讓你製作自己的效果。",
+      "negativeConstraints_zh": [
+        "執行程式碼或產生 Sprite Sheet 需要 JavaScript runtime 或 Node.js 環境。",
+        "效果品質與風格緊密連動於 Hugo Duprez 特定的像素藝術方法論與參考素材。"
+      ]
+    },
+    {
+      "id": "ub-mode",
+      "name": "Ub Mode",
+      "url": "https://github.com/unclebob/ub-mode",
+      "description": "ub-mode is an agent skill that enforces disciplined software engineering principles when writing or changing code. It is loosely based on portions of @poteto's rules (poteto-mode / pstack), reduced…",
+      "category": "開發工具",
+      "language": "other",
+      "triggers": [
+        "ub-mode",
+        "mode"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/unclebob/ub-mode.git",
+        "repoUrl": "https://github.com/unclebob/ub-mode"
+      },
+      "capabilities": [
+        "agent-skill-enforcement",
+        "tdd-workflow",
+        "cyclomatic-complexity-gating",
+        "code-duplication-detection",
+        "mutation-testing-integration",
+        "first-principles-architecture"
+      ],
+      "useCase": "A developer uses it to ensure an AI coding agent (like Claude or Grok) applies disciplined software engineering principles, such as TDD and complexity gates, when modifying their codebase.",
+      "advantages": [
+        "Integrates deterministic quality gates (Crapper, Dryer, Mutator) to objectively enforce complexity and duplication limits.",
+        "Provides a structured three-phase workflow (Work, Right, Practice) to guide AI agents from initial implementation to rigorous refactoring."
+      ],
+      "negativeConstraints": [
+        "Requires external tool installations (Crapper, Dryer, Mutator) to function effectively as a quality gate.",
+        "Specifically designed for AI agent environments (Copilot, Claude, etc.) and does not stand alone as a traditional linter or IDE plugin."
+      ],
+      "addedAt": "2026-12-03T13:49:49.023Z",
+      "status": "active",
+      "stars": 9203,
+      "useCase_zh": "開發者使用它來確保 AI 程式碼代理（例如 Claude 或 Grok）在修改專案時，能遵守嚴謹的工程原則，例如 TDD 與複雜度門檻。",
+      "advantages_zh": [
+        "整合確定性品質閘門（Crapper、Dryer、Mutator），客觀地強制執行複雜度與重複度限制。",
+        "提供結構化的三階段工作流（運作、正確、實踐），引導 AI 代理從初始實作走向嚴格的程式碼重構。"
+      ],
+      "description_zh": "ub-mode 是一款 agent skill，在撰寫或修改程式時強制實踐嚴謹的軟體工程原則。其 loosely 基於 @poteto 的規則（poteto-mode / pstack），已精簡…",
+      "negativeConstraints_zh": [
+        "需要額外安裝工具（Crapper、Dryer、Mutator）才能有效發揮品質守門的作用。",
+        "專為 AI agent 環境（Copilot、Claude 等）設計，無法獨立作為傳統 linter 或 IDE plugin 使用。"
+      ]
+    },
+    {
+      "id": "totk-pc-recomp",
+      "name": "totk-pc-recomp",
+      "url": "https://github.com/valentderah/totk-pc-recomp",
+      "description": "Static recompilation of The Legend of Zelda: Tears of the Kingdom to native Windows and Linux x86-64, with a Vulkan renderer. Game files not included.",
+      "category": "開發工具",
+      "language": "c",
+      "triggers": [
+        "totk-pc-recomp",
+        "totk-pc-recomp"
+      ],
+      "install": {
+        "method": "git",
+        "repoUrl": "https://github.com/valentderah/totk-pc-recomp"
+      },
+      "capabilities": [
+        "static-recompilation",
+        "native-windows-linux",
+        "vulkan-rendering",
+        "ai-upscaling",
+        "mod-support",
+        "ultrawide-display"
+      ],
+      "useCase": "A developer or enthusiast runs the setup tool on Windows or Linux with a legal copy of Tears of the Kingdom (NSP/XCI) to build and play the game natively without emulation.",
+      "advantages": [
+        "Static recompilation results in native x86-64 code instead of emulation.",
+        "Supports a wide range of display aspect ratios (4:3 to 32:9) and refresh rates up to 144fps.",
+        "Native support for emulator mods, Atmosphere cheats, and high-resolution texture packs.",
+        "Offers multiple AI upscaling options including NVIDIA DLSS, AMD FSR, and supersampling."
+      ],
+      "negativeConstraints": [
+        "Requires the user to legally dump and provide their own game files (NSP, XCI, NSZ, or XCZ).",
+        "Requires a specific hardware baseline: x86-64 CPU with SSE4.2, ~36GiB free space, and a GPU with Vulkan 1.3 support.",
+        "Early development status implies expected visual bugs, crashes, and incomplete features."
+      ],
+      "stars": 8725,
+      "addedAt": "2026-12-03T13:51:26.908Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly-w48",
+        "addedAt": "2026-12-03T13:51:26.909Z"
+      },
+      "useCase_zh": "開發者或玩家使用合法取得的《薩爾達傳說：曠野之息 2》（NSP/XCI）遊戲檔案，在 Windows 或 Linux 系統上透過設定工具進行原生編譯並執行，無需模擬器。",
+      "advantages_zh": [
+        "採用靜態重編譯技術，產生原生 x86-64 程式碼而非使用模擬器。",
+        "支援從 4:3 到 32:9 的各種長寬比螢幕，並可達到最高 144fps 的更新率。",
+        "原生支援模擬器 Mod、Atmosphere 作弊碼以及高解析度材質包。",
+        "提供多種 AI 強化選項，包括 NVIDIA DLSS、AMD FSR 及超取樣。"
+      ],
+      "description_zh": "將《薩爾達傳說 王國之淚》靜態重新編譯為原生 Windows 與 Linux x86-64 版本，使用 Vulkan 渲染器。不含遊戲檔案。",
+      "negativeConstraints_zh": [
+        "需要使用者依法自行轉儲並提供遊戲檔案（NSP、XCI、NSZ 或 XCZ）。",
+        "需要特定硬體基準：x86-64 CPU 具備 SSE4.2 支援，約 36GiB 可用空間，以及具備 Vulkan 1.3 支援的 GPU。",
+        "早期開發狀態意味著預期會有視覺錯誤、當機與未完成的功能。"
+      ]
+    },
+    {
+      "id": "claude-cage",
+      "name": "Claude-Cage",
+      "url": "https://github.com/Lee-xeo/Claude-Cage",
+      "description": "Cage：為 Claude 特化的輕量化虛擬機，徹底杜絕網絡洩露。多平台適配，支持多賬號管理、遠程部署、移動端操控。",
+      "category": "AI 框架",
+      "language": "go",
+      "triggers": [
+        "claude-cage",
+        "claude-cage"
+      ],
+      "install": {
+        "method": "git",
+        "repoUrl": "https://github.com/Lee-xeo/Claude-Cage"
+      },
+      "capabilities": [
+        "sandboxed-virtual-machine",
+        "network-isolation",
+        "mcp-plugin-market",
+        "multi-account-management",
+        "remote-mobile-access",
+        "fingerprint-customization"
+      ],
+      "useCase": "Developers use Claude Cage to securely manage multiple Claude Code subscriptions and prevent account bans by isolating network traffic in a local lightweight Debian 13 VM with controlled browser fingerprints.",
+      "advantages": [
+        "Runs a consistent, lightweight Debian 13 isolated environment across macOS, Windows, and Linux, eliminating the need to maintain complex multi-OS guests.",
+        "Provides a local sandbox that isolates network traffic and browser fingerprints from the host system to prevent account detection and bans.",
+        "Allows secure remote control of local host capabilities via MCP plugins with explicit permission boundaries and user confirmation, rather than exposing SSH.",
+        "Supports remote mobile control and cloud VPS deployment over SSH without requiring KVM or high cloud costs."
+      ],
+      "negativeConstraints": [
+        "Currently does not support Windows ARM64 and Linux ARM64 architectures.",
+        "Network isolation strictly depends on the proxy; if critical network checks fail, the environment remains offline rather than attempting a direct connection."
+      ],
+      "stars": 10220,
+      "addedAt": "2026-12-03T13:51:27.659Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly-w48",
+        "addedAt": "2026-12-03T13:51:27.659Z"
+      },
+      "useCase_zh": "開發者使用 Claude Cage 在本地輕量化的 Debian 13 虛擬機中安全地管理多個 Claude Code 訂閱，透過隔離網路流量與自訂瀏覽器指紋，避免帳號被封鎖並防止資料洩漏。",
+      "advantages_zh": [
+        "在 macOS、Windows 和 Linux 上運行一致的輕量 Debian 13 隔離環境，無需維護複雜的多系統客機。",
+        "透過本地沙盒隔離主機系統與虛擬機之間的網路流量及瀏覽器指紋，有效預防帳號偵測與封鎖。",
+        "透過 MCP 插件安全調用主機功能，具備明確的權限邊界與使用者確認機制，比直接暴露 SSH 更安全。",
+        "支援從手機遠端操控任務，並可透過 SSH 部署到雲端 VPS，無需 KVM 或高昂雲端成本。"
+      ],
+      "description_zh": "Cage：專為 Claude 設計的輕量級虛擬機器，徹底防止網路洩漏。支援多平台，支援多帳號管理、遠端部署、行動裝置操控。",
+      "negativeConstraints_zh": [
+        "目前不支援 Windows ARM64 與 Linux ARM64 架構。",
+        "網路隔離嚴格依賴代理；若關鍵網路檢查失敗，環境將保持離線狀態，而非嘗試直接連線。"
+      ]
+    },
+    {
+      "id": "ai-pose-gallery-zh",
+      "name": "ai-pose-gallery-zh",
+      "url": "https://github.com/anhao/ai-pose-gallery-zh",
+      "description": "中文版 AI 姿勢參考圖庫 · 1439 組 / 2878 張圖片 / 完整漢化 · 零依賴靜態畫廊",
+      "category": "多媒體生成",
+      "language": "typescript",
+      "triggers": [
+        "ai-pose-gallery-zh",
+        "ai-pose-gallery-zh"
+      ],
+      "install": {
+        "method": "git",
+        "repoUrl": "https://github.com/anhao/ai-pose-gallery-zh"
+      },
+      "capabilities": [
+        "ai-reference-gallery",
+        "comfyui-custom-node",
+        "prompt-generation",
+        "depth-map-support",
+        "multi-ai-provider-integration",
+        "character-composition-studio"
+      ],
+      "useCase": "An AI artist or 3D character designer wants to generate a consistent character sheet with specific facial features, historical Chinese costume, and a dynamic pose, so they use this tool to select elements from the galleries, auto-generate a composite reference prompt, and send it directly to local C",
+      "advantages": [
+        "Integrates 6,162 Chinese-localized reference records (poses, costumes, portraits) into a single offline-capable static gallery with zero dependencies.",
+        "Provides a native ComfyUI custom node plugin that allows direct node-level access to reference images and depth maps for ControlNet workflows.",
+        "Features a built-in '3+N' composition studio that auto-assembles structured prompts for 5 major AI image protocols (Gemini, GPT, Qwen, Doubao, ComfyUI).",
+        "Includes a 1:1 corresponding Depth map library for every pose, enabling immediate use with depth-based control methods without external processing."
+      ],
+      "negativeConstraints": [
+        "Strictly limited to personal learning and legal artistic creation; commercial resale of the image database or use for generating illegal/pornographic content is prohibited.",
+        "The tool provides reference data and prompts only; it does not host or execute the large language models or diffusion models required for actual image generation.",
+        "Offline browsing requires local hosting of the static files; it does not function as a standalone AI image generator without connecting to external AI APIs or ComfyUI."
+      ],
+      "stars": 10084,
+      "addedAt": "2026-12-03T13:51:28.397Z",
+      "status": "experimental",
+      "_provenance": {
+        "source": "trending-weekly-w48",
+        "addedAt": "2026-12-03T13:51:28.397Z"
+      },
+      "useCase_zh": "一位 AI 藝術創作者或 3D 角色設計師希望生成具有特定 facial features、中國歷史服裝與動態姿勢的角色設定圖，因此使用此工具從圖庫中挑選元素，自動生成組合參考提示詞，並直接傳送至本地 ComfyUI 或雲端 AI 服務。",
+      "advantages_zh": [
+        "將 6,162 條中文化參考資料（姿勢、服裝、人像）整合為單一可離線瀏覽的靜態圖庫，零外部依賴。",
+        "提供原生 ComfyUI 自訂節點插組，允許在節點層級直接存取參考圖與深度圖，以支援 ControlNet 工作流。",
+        "內建「3+N」組合工作台，可自動為五大 AI 影像協議（Gemini、GPT、Qwen、Doubao、ComfyUI）組裝結構化提示詞。",
+        "包含與每個姿勢一一對應的深度圖庫，無需額外處理即可直接使用於基於深度的控制方法。"
+      ],
+      "negativeConstraints_zh": [
+        "嚴格限於個人學習與合法藝術創作；禁止商業轉售影像資料庫或用於生成非法／色情內容。",
+        "該工具僅提供參考資料與提示；不託管或執行實際生成影像所需的大型語言模型或擴散模型。",
+        "離線瀏覽需要本機託管靜態檔案；若未連接外部 AI API 或 ComfyUI，則無法作為獨立 AI 影像生成器運作。"
+      ]
     }
   ]
 }

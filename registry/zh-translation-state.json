@@ -7290,12 +7290,71 @@
     "openbot": {
       "description_zh": "開源、可自行架設的閉源 AI 機器人替代方案。已達生產就緒，可完全客製化，並融入任何堆疊：任何智能體、任何模型、任何工具。",
       "useCase_zh": "開源、可自行架設的閉源 AI 機器人替代方案。已達生產就緒，可完全客製化，並融入任何堆疊：任何智能體、任何模型、任何工具。",
-      "at": "2026-12-03T13:23:22.793Z"
+      "at": "2026-12-03T13:54:15.637Z",
+      "negativeConstraints_zh": [
+        "需使用者自行準備 AI 模型與 agent，不內建單一模型服務",
+        "團隊的進階部署（Kubernetes）或商業功能可能需要工程支援或提前存取資格",
+        "桌面應用程式僅限 macOS 和 Windows 作業系統"
+      ]
     },
     "context-meter-pane": {
       "description_zh": "面向 Google Antigravity 的極簡雙語（繁中/英文）即時上下文浮水印監控器，以零 token 成本監督 20 萬計價關卡與 25 萬使用上限。",
       "useCase_zh": "面向 Google Antigravity 的極簡雙語（繁中/英文）即時上下文浮水印監控器，以零 token 成本監督 20 萬計價關卡與 25 萬使用上限。",
-      "at": "2026-12-03T13:23:31.621Z"
+      "at": "2026-12-03T13:54:15.638Z",
+      "negativeConstraints_zh": [
+        "專屬依賴 Google Antigravity 客戶端環境及其本地 ~/.gemini/config/plugins 目錄結構。",
+        "監控精確度取決於 Google Pro-tier Gemini 模型的特定計費臨界門檻；對其他 LLM 供應商可能無關或不準確。"
+      ]
+    },
+    "totk-pc-recomp": {
+      "description_zh": "將《薩爾達傳說 王國之淚》靜態重新編譯為原生 Windows 與 Linux x86-64 版本，使用 Vulkan 渲染器。不含遊戲檔案。",
+      "negativeConstraints_zh": [
+        "需要使用者依法自行轉儲並提供遊戲檔案（NSP、XCI、NSZ 或 XCZ）。",
+        "需要特定硬體基準：x86-64 CPU 具備 SSE4.2 支援，約 36GiB 可用空間，以及具備 Vulkan 1.3 支援的 GPU。",
+        "早期開發狀態意味著預期會有視覺錯誤、當機與未完成的功能。"
+      ],
+      "at": "2026-12-03T13:53:44.228Z"
+    },
+    "claude-cage": {
+      "description_zh": "Cage：專為 Claude 設計的輕量級虛擬機器，徹底防止網路洩漏。支援多平台，支援多帳號管理、遠端部署、行動裝置操控。",
+      "negativeConstraints_zh": [
+        "目前不支援 Windows ARM64 與 Linux ARM64 架構。",
+        "網路隔離嚴格依賴代理；若關鍵網路檢查失敗，環境將保持離線狀態，而非嘗試直接連線。"
+      ],
+      "at": "2026-12-03T13:53:44.229Z"
+    },
+    "ai-pose-gallery-zh": {
+      "negativeConstraints_zh": [
+        "嚴格限於個人學習與合法藝術創作；禁止商業轉售影像資料庫或用於生成非法／色情內容。",
+        "該工具僅提供參考資料與提示；不託管或執行實際生成影像所需的大型語言模型或擴散模型。",
+        "離線瀏覽需要本機託管靜態檔案；若未連接外部 AI API 或 ComfyUI，則無法作為獨立 AI 影像生成器運作。"
+      ],
+      "at": "2026-12-03T13:53:44.229Z"
+    },
+    "mika": {
+      "description_zh": "一款在裝置端執行的 Android AI agent，可操作應用程式與網頁以幫你完成任務。",
+      "negativeConstraints_zh": [
+        "安裝需要 Android 10 或更新版本。",
+        "依賴螢幕閱讀與輔助功能，若應用程式限制背景互動或使用安全內容，可能會失敗或被阻擋。",
+        "裝置端執行與記憶體限制可能使它能處理的任務複雜度低於雲端 agent。"
+      ],
+      "at": "2026-12-03T13:54:15.638Z"
+    },
+    "pixelfx": {
+      "description_zh": "244 種像素藝術效果，每種都是一小段程式碼。並附帶 Claude Code skill 讓你製作自己的效果。",
+      "negativeConstraints_zh": [
+        "執行程式碼或產生 Sprite Sheet 需要 JavaScript runtime 或 Node.js 環境。",
+        "效果品質與風格緊密連動於 Hugo Duprez 特定的像素藝術方法論與參考素材。"
+      ],
+      "at": "2026-12-03T13:54:15.638Z"
+    },
+    "ub-mode": {
+      "description_zh": "ub-mode 是一款 agent skill，在撰寫或修改程式時強制實踐嚴謹的軟體工程原則。其 loosely 基於 @poteto 的規則（poteto-mode / pstack），已精簡…",
+      "negativeConstraints_zh": [
+        "需要額外安裝工具（Crapper、Dryer、Mutator）才能有效發揮品質守門的作用。",
+        "專為 AI agent 環境（Copilot、Claude 等）設計，無法獨立作為傳統 linter 或 IDE plugin 使用。"
+      ],
+      "at": "2026-12-03T13:54:15.638Z"
     }
   },
   "failed": {}
