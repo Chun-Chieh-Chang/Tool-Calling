@@ -21132,12 +21132,12 @@
     "fullName": "AminBlg/SimpleEnglish",
     "owner": "AminBlg",
     "repo": "SimpleEnglish",
+    "category": "AI 代理",
+    "addedAt": "2026-12-03T13:19:24.245Z",
+    "status": "tracking",
     "initialStars": 1982,
-    "discoveredAt": "2026-08-02T23:59:59.999Z",
     "sourceSnapshotWeek": "2026-W31",
-    "category": null,
-    "addedAt": null,
-    "status": "tracked_not_in_registry"
+    "discoveredAt": "2026-08-02T23:59:59.999Z"
   },
   "HUANGCHIHHUNGLeo/claude-real-video": {
     "fullName": "HUANGCHIHHUNGLeo/claude-real-video",
@@ -22964,12 +22964,12 @@
     "fullName": "danyuchn/asd-ste100-skill",
     "owner": "danyuchn",
     "repo": "asd-ste100-skill",
+    "category": "開發工具",
+    "addedAt": "2026-12-03T13:19:19.271Z",
+    "status": "tracking",
     "initialStars": 1135,
-    "discoveredAt": "2026-08-17T02:59:06.863Z",
     "sourceSnapshotWeek": "2026-W34",
-    "category": null,
-    "addedAt": null,
-    "status": "tracked_not_in_registry"
+    "discoveredAt": "2026-08-17T02:59:06.863Z"
   },
   "milind-soni/OpenMausBot": {
     "fullName": "milind-soni/OpenMausBot",
@@ -28165,7 +28165,7 @@
     "fullName": "deepseek-ai/dsh-superagent-prototype",
     "owner": "deepseek-ai",
     "repo": "dsh-superagent-prototype",
-    "category": "AI 代理",
+    "category": "開發工具",
     "addedAt": "2026-11-14T13:20:47.404Z",
     "status": "tracking",
     "initialStars": 10411,
@@ -28176,12 +28176,12 @@
     "fullName": "unclebob/ub-mode",
     "owner": "unclebob",
     "repo": "ub-mode",
+    "category": "開發工具",
+    "addedAt": "2026-12-03T13:49:49.023Z",
+    "status": "tracking",
     "initialStars": 6394,
-    "discoveredAt": "2026-11-02T08:55:16.796Z",
     "sourceSnapshotWeek": "2026-W45",
-    "category": null,
-    "addedAt": null,
-    "status": "tracked_not_in_registry"
+    "discoveredAt": "2026-11-02T08:55:16.796Z"
   },
   "rddmwmddr/android-ad-cleaner": {
     "fullName": "rddmwmddr/android-ad-cleaner",
@@ -28198,12 +28198,12 @@
     "fullName": "anhao/ai-pose-gallery-zh",
     "owner": "anhao",
     "repo": "ai-pose-gallery-zh",
+    "category": "多媒體生成",
+    "addedAt": "2026-12-03T13:51:28.397Z",
+    "status": "tracking",
     "initialStars": 5334,
-    "discoveredAt": "2026-11-02T08:55:16.796Z",
     "sourceSnapshotWeek": "2026-W45",
-    "category": null,
-    "addedAt": null,
-    "status": "tracked_not_in_registry"
+    "discoveredAt": "2026-11-02T08:55:16.796Z"
   },
   "heydamir/unslop": {
     "fullName": "heydamir/unslop",
@@ -28231,12 +28231,12 @@
     "fullName": "wangzan101/Mika",
     "owner": "wangzan101",
     "repo": "Mika",
+    "category": "AI 代理",
+    "addedAt": "2026-12-03T13:49:43.988Z",
+    "status": "tracking",
     "initialStars": 4614,
-    "discoveredAt": "2026-11-02T08:55:16.796Z",
     "sourceSnapshotWeek": "2026-W45",
-    "category": null,
-    "addedAt": null,
-    "status": "tracked_not_in_registry"
+    "discoveredAt": "2026-11-02T08:55:16.796Z"
   },
   "Jakeschincariol/day-trader-skill": {
     "fullName": "Jakeschincariol/day-trader-skill",
@@ -28308,23 +28308,23 @@
     "fullName": "valentderah/totk-pc-recomp",
     "owner": "valentderah",
     "repo": "totk-pc-recomp",
+    "category": "開發工具",
+    "addedAt": "2026-12-03T13:51:26.908Z",
+    "status": "tracking",
     "initialStars": 3444,
-    "discoveredAt": "2026-11-02T08:55:16.796Z",
     "sourceSnapshotWeek": "2026-W45",
-    "category": null,
-    "addedAt": null,
-    "status": "tracked_not_in_registry"
+    "discoveredAt": "2026-11-02T08:55:16.796Z"
   },
   "patch-gg/pixelfx": {
     "fullName": "patch-gg/pixelfx",
     "owner": "patch-gg",
     "repo": "pixelfx",
+    "category": "影片",
+    "addedAt": "2026-12-03T13:49:47.729Z",
+    "status": "tracking",
     "initialStars": 3062,
-    "discoveredAt": "2026-11-02T08:55:16.796Z",
     "sourceSnapshotWeek": "2026-W45",
-    "category": null,
-    "addedAt": null,
-    "status": "tracked_not_in_registry"
+    "discoveredAt": "2026-11-02T08:55:16.796Z"
   },
   "SoMarkAI/OXR": {
     "fullName": "SoMarkAI/OXR",
@@ -28993,12 +28993,12 @@
     "fullName": "Lee-xeo/Claude-Cage",
     "owner": "Lee-xeo",
     "repo": "Claude-Cage",
+    "category": "AI 框架",
+    "addedAt": "2026-12-03T13:51:27.659Z",
+    "status": "tracking",
     "initialStars": 5925,
-    "discoveredAt": "2026-11-16T09:03:03.065Z",
     "sourceSnapshotWeek": "2026-W47",
-    "category": null,
-    "addedAt": null,
-    "status": "tracked_not_in_registry"
+    "discoveredAt": "2026-11-16T09:03:03.065Z"
   },
   "vercel-labs/ui": {
     "fullName": "vercel-labs/ui",
@@ -29510,12 +29510,12 @@
     "fullName": "EL4CTEO/fast-anything",
     "owner": "EL4CTEO",
     "repo": "fast-anything",
+    "category": "API 整合",
+    "addedAt": "2026-12-03T13:19:46.001Z",
+    "status": "tracking",
     "initialStars": 2531,
-    "discoveredAt": "2026-11-23T10:20:58.307Z",
     "sourceSnapshotWeek": "2026-W48",
-    "category": null,
-    "addedAt": null,
-    "status": "tracked_not_in_registry"
+    "discoveredAt": "2026-11-23T10:20:58.307Z"
   },
   "Hut-hzf/ung220z-tool": {
     "fullName": "Hut-hzf/ung220z-tool",
@@ -29777,11 +29777,516 @@
     "addedAt": "2026-11-28T08:42:07.148Z",
     "status": "tracking"
   },
-  "_meta": {
-    "total": 2910,
-    "inRegistry": 773,
-    "trackedOnly": 2137,
-    "lastGenerated": "2026-11-30T11:08:04.562Z"
+  "eigent-ai/eigent": {
+    "fullName": "eigent-ai/eigent",
+    "owner": "eigent-ai",
+    "repo": "eigent",
+    "category": "AI 代理",
+    "addedAt": "2026-12-03T13:19:26.377Z",
+    "status": "tracking"
   },
-  "lastGenerated": "2026-11-30T11:08:04.500Z"
+  "om-ai-lab/VLX-Seek": {
+    "fullName": "om-ai-lab/VLX-Seek",
+    "owner": "om-ai-lab",
+    "repo": "VLX-Seek",
+    "category": "AI 代理",
+    "addedAt": "2026-12-03T13:19:50.846Z",
+    "status": "tracking"
+  },
+  "CopilotKit/openbot": {
+    "fullName": "CopilotKit/openbot",
+    "owner": "CopilotKit",
+    "repo": "openbot",
+    "category": "瀏覽器自動化",
+    "addedAt": "2026-12-03T13:19:54.903Z",
+    "status": "tracking"
+  },
+  "hooosberg/context-meter-pane": {
+    "fullName": "hooosberg/context-meter-pane",
+    "owner": "hooosberg",
+    "repo": "context-meter-pane",
+    "category": "AI 代理",
+    "addedAt": "2026-12-03T13:19:55.819Z",
+    "status": "tracking"
+  },
+  "pithings/unkernel": {
+    "fullName": "pithings/unkernel",
+    "owner": "pithings",
+    "repo": "unkernel",
+    "initialStars": 4452,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "nexu-io/opengame": {
+    "fullName": "nexu-io/opengame",
+    "owner": "nexu-io",
+    "repo": "opengame",
+    "initialStars": 3939,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "alesha-pro/llm.asm": {
+    "fullName": "alesha-pro/llm.asm",
+    "owner": "alesha-pro",
+    "repo": "llm.asm",
+    "initialStars": 3923,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "Reukix/Reloc": {
+    "fullName": "Reukix/Reloc",
+    "owner": "Reukix",
+    "repo": "Reloc",
+    "initialStars": 3794,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "ProjectLeonida/mandy": {
+    "fullName": "ProjectLeonida/mandy",
+    "owner": "ProjectLeonida",
+    "repo": "mandy",
+    "initialStars": 3641,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "RMvdesi/obsidian-prism": {
+    "fullName": "RMvdesi/obsidian-prism",
+    "owner": "RMvdesi",
+    "repo": "obsidian-prism",
+    "initialStars": 3474,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "fxceless/victory-fork": {
+    "fullName": "fxceless/victory-fork",
+    "owner": "fxceless",
+    "repo": "victory-fork",
+    "initialStars": 3398,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "WhiteBr1ck/agy-powertools": {
+    "fullName": "WhiteBr1ck/agy-powertools",
+    "owner": "WhiteBr1ck",
+    "repo": "agy-powertools",
+    "initialStars": 3155,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "pierridotite/mobile-agent-testers": {
+    "fullName": "pierridotite/mobile-agent-testers",
+    "owner": "pierridotite",
+    "repo": "mobile-agent-testers",
+    "initialStars": 2894,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "INK-Q/agy-fast": {
+    "fullName": "INK-Q/agy-fast",
+    "owner": "INK-Q",
+    "repo": "agy-fast",
+    "initialStars": 2839,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "gary23w/f-ck_data_brokers": {
+    "fullName": "gary23w/f-ck_data_brokers",
+    "owner": "gary23w",
+    "repo": "f-ck_data_brokers",
+    "initialStars": 2754,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "opensetlabs/openset-llm": {
+    "fullName": "opensetlabs/openset-llm",
+    "owner": "opensetlabs",
+    "repo": "openset-llm",
+    "initialStars": 2740,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "DeadInternetStudios/100x-engineer-skill": {
+    "fullName": "DeadInternetStudios/100x-engineer-skill",
+    "owner": "DeadInternetStudios",
+    "repo": "100x-engineer-skill",
+    "initialStars": 2606,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "qianyiai/KuroCat": {
+    "fullName": "qianyiai/KuroCat",
+    "owner": "qianyiai",
+    "repo": "KuroCat",
+    "initialStars": 2241,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "R0Y00/Xbox2Windows": {
+    "fullName": "R0Y00/Xbox2Windows",
+    "owner": "R0Y00",
+    "repo": "Xbox2Windows",
+    "initialStars": 2079,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "os6/nospeaker": {
+    "fullName": "os6/nospeaker",
+    "owner": "os6",
+    "repo": "nospeaker",
+    "initialStars": 2065,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "Koimsurai/Arke": {
+    "fullName": "Koimsurai/Arke",
+    "owner": "Koimsurai",
+    "repo": "Arke",
+    "initialStars": 2057,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "xikhar/papercraft": {
+    "fullName": "xikhar/papercraft",
+    "owner": "xikhar",
+    "repo": "papercraft",
+    "initialStars": 1964,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "Avaneesh-Inamdar/Stream-Tube-Desktop": {
+    "fullName": "Avaneesh-Inamdar/Stream-Tube-Desktop",
+    "owner": "Avaneesh-Inamdar",
+    "repo": "Stream-Tube-Desktop",
+    "initialStars": 1915,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "Leaf82770/windows-mica-backdrop-customizer": {
+    "fullName": "Leaf82770/windows-mica-backdrop-customizer",
+    "owner": "Leaf82770",
+    "repo": "windows-mica-backdrop-customizer",
+    "initialStars": 1908,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "ybblab/Jiumi": {
+    "fullName": "ybblab/Jiumi",
+    "owner": "ybblab",
+    "repo": "Jiumi",
+    "initialStars": 1903,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "quartzdev666/windows-pdf-editor": {
+    "fullName": "quartzdev666/windows-pdf-editor",
+    "owner": "quartzdev666",
+    "repo": "windows-pdf-editor",
+    "initialStars": 1866,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "omonkeyz/xbox-emulator": {
+    "fullName": "omonkeyz/xbox-emulator",
+    "owner": "omonkeyz",
+    "repo": "xbox-emulator",
+    "initialStars": 1848,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "Lemxy/WinRust": {
+    "fullName": "Lemxy/WinRust",
+    "owner": "Lemxy",
+    "repo": "WinRust",
+    "initialStars": 1808,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "gelenmedya/rustyfiles": {
+    "fullName": "gelenmedya/rustyfiles",
+    "owner": "gelenmedya",
+    "repo": "rustyfiles",
+    "initialStars": 1808,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "woniuniuniu/dsh-media-desk": {
+    "fullName": "woniuniuniu/dsh-media-desk",
+    "owner": "woniuniuniu",
+    "repo": "dsh-media-desk",
+    "initialStars": 1786,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "ZigZagBoi1/ScarlettPort": {
+    "fullName": "ZigZagBoi1/ScarlettPort",
+    "owner": "ZigZagBoi1",
+    "repo": "ScarlettPort",
+    "initialStars": 1777,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "hollow-445/windows-keyboard-manager": {
+    "fullName": "hollow-445/windows-keyboard-manager",
+    "owner": "hollow-445",
+    "repo": "windows-keyboard-manager",
+    "initialStars": 1761,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "Quill400/windows-image-viewer": {
+    "fullName": "Quill400/windows-image-viewer",
+    "owner": "Quill400",
+    "repo": "windows-image-viewer",
+    "initialStars": 1740,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "joshpuckett/allo": {
+    "fullName": "joshpuckett/allo",
+    "owner": "joshpuckett",
+    "repo": "allo",
+    "initialStars": 1713,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "anomalyco/opencode-rune": {
+    "fullName": "anomalyco/opencode-rune",
+    "owner": "anomalyco",
+    "repo": "opencode-rune",
+    "initialStars": 1689,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "riveran0226/windows-explorer-blur-mica": {
+    "fullName": "riveran0226/windows-explorer-blur-mica",
+    "owner": "riveran0226",
+    "repo": "windows-explorer-blur-mica",
+    "initialStars": 1675,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "mist-8659/windows-mouse-keyboard-sharing-kvm": {
+    "fullName": "mist-8659/windows-mouse-keyboard-sharing-kvm",
+    "owner": "mist-8659",
+    "repo": "windows-mouse-keyboard-sharing-kvm",
+    "initialStars": 1667,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "livliv-dev/player": {
+    "fullName": "livliv-dev/player",
+    "owner": "livliv-dev",
+    "repo": "player",
+    "initialStars": 1658,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "zephyr4123/snug": {
+    "fullName": "zephyr4123/snug",
+    "owner": "zephyr4123",
+    "repo": "snug",
+    "initialStars": 1657,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "leanprover-community/riemann-hypothesis": {
+    "fullName": "leanprover-community/riemann-hypothesis",
+    "owner": "leanprover-community",
+    "repo": "riemann-hypothesis",
+    "initialStars": 1623,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "egoist/mygo-music": {
+    "fullName": "egoist/mygo-music",
+    "owner": "egoist",
+    "repo": "mygo-music",
+    "initialStars": 1609,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "DEEIX-AI/Winc": {
+    "fullName": "DEEIX-AI/Winc",
+    "owner": "DEEIX-AI",
+    "repo": "Winc",
+    "initialStars": 1602,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "VaneAi888/vane-gpt-image-skills": {
+    "fullName": "VaneAi888/vane-gpt-image-skills",
+    "owner": "VaneAi888",
+    "repo": "vane-gpt-image-skills",
+    "initialStars": 1579,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "igawa6/peanuts-native": {
+    "fullName": "igawa6/peanuts-native",
+    "owner": "igawa6",
+    "repo": "peanuts-native",
+    "initialStars": 1579,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "clipy-recorder/clipy": {
+    "fullName": "clipy-recorder/clipy",
+    "owner": "clipy-recorder",
+    "repo": "clipy",
+    "initialStars": 1570,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "flint63-code/gitdesk-windows": {
+    "fullName": "flint63-code/gitdesk-windows",
+    "owner": "flint63-code",
+    "repo": "gitdesk-windows",
+    "initialStars": 1550,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "peak85-sketch/stardew-valley-mod-manager": {
+    "fullName": "peak85-sketch/stardew-valley-mod-manager",
+    "owner": "peak85-sketch",
+    "repo": "stardew-valley-mod-manager",
+    "initialStars": 1550,
+    "discoveredAt": "2026-11-30T11:08:04.500Z",
+    "sourceSnapshotWeek": "2026-W49",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "_meta": {
+    "total": 2957,
+    "inRegistry": 786,
+    "trackedOnly": 2171,
+    "lastGenerated": "2026-12-07T11:01:19.993Z"
+  },
+  "lastGenerated": "2026-12-07T11:01:19.943Z"
 }

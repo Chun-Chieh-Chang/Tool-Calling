@@ -33,16 +33,16 @@
 
 ```yaml
 工具庫規模: 836 個工具
-追蹤 repos: 2910 個
-總 star 數: 35,674,025 ⭐
-平均 star 數: 42,672 ⭐
+追蹤 repos: 2957 個
+總 star 數: 36,055,931 ⭐
+平均 star 數: 43,129 ⭐
 最後更新: 2026/12/13
 ```
 
 ### Top 5 分類
-- `AI 代理`: 166 個工具
-- `開發工具`: 144 個工具
-- `AI 框架`: 94 個工具
+- `AI 代理`: 164 個工具
+- `開發工具`: 143 個工具
+- `AI 框架`: 96 個工具
 - `學習資源`: 66 個工具
 - `文件生產力`: 63 個工具
 
@@ -88,7 +88,7 @@
 ```bash
 # 核心命令 (必記)
 npm run trending          # 每週 GitHub 漲星探勘 (v4: Search API only)
-npm run tracked-repos     # 重建追蹤池 (2910 repos)
+npm run tracked-repos     # 重建追蹤池 (2957 repos)
 npm test                  # 執行所有測試 (513 tests, 511 pass + 2 筆整合測試跳過)
 npm run enrich            # AI 批次補齊詮釋資料
 npm run agents:init       # 生成/驗證 AGENTS.md
@@ -245,7 +245,7 @@ Tool-Calling/
 ├── mcp-server.js       # MCP 通訊伺服器
 ├── registry/           # 工具庫與快照
 │   ├── tools.json      # 836+ 工具 (單一真理來源)
-│   ├── tracked-repos.json  # 2910 追蹤 repos
+│   ├── tracked-repos.json  # 2957 追蹤 repos
 │   ├── star-snapshots.json  # 歷史星數快照
 │   └── weekly-reports/    # 每週報告
 ├── core/               # 核心模組
@@ -479,4 +479,4 @@ GAP 設定: GAP = Math.ceil(tip_offset) + margin → GAP = 5（緊貼）或 6（
 
 > **協議版本**：2026-09-03 v1.3 (AgnesCode × Antigravity IDE 統一協議)
 > **維護者**：chun-chieh-chang
-> **最後更新**：2026-12-13T10:14:22.507Z
+> **最後更新**：2026-12-13T10:27:54.360Z
