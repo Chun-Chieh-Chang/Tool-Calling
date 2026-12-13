@@ -1,7 +1,7 @@
 ﻿# HANDOFF — 交接文檔
 
 > 給接手的 AI 助手（Claude）。閱讀順序建議：**先讀「關鍵陷阱」，再讀「目前狀態」**。
-> 最後更新：2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖幾何與邏輯對齊 ＋ 工具數 799 → 810——詳見「三、目前狀態」頂部一節。此行以下為 11-14/11-03/10-24/10-20/10-14/10-09/10-07 的快照式描述，保留作為歷史，數字已過期）
+> 最後更新：2026-12-13（12 月多批次入庫與 UI/W49 補齊、專案過時檔案全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851——詳見「三、目前狀態」頂部一節。此行以下為 11-28/11-14/11-03/10-24/10-20/10-14/10-09/10-07 的快照式描述，保留作為歷史，數字已過期）
 
 ---
 
@@ -366,7 +366,42 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ---
 
-## 三、目前狀態（頂部一節為 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
+## 三、目前狀態（頂部一節為 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
+
+### 2026-12-13 12 月多批次入庫與 UI/W49 補齊 ＋ 全面清理 ＋ PR #7 合併（工具數 810 → 851）
+
+**需求**：
+1. 2026-12-03：批量新增 12 個網址（含 monorepo 拆解檢查）＋ 補齊上週（`2026-W48`）榜單未入庫項目 ＋ 全面盤點移除過時與無效檔案；
+2. 2026-12-13：批量新增 14 個網址（含 `Strata` monorepo 拆解）＋ 處理 UI 人工加入與 `2026-W49` 自動探勘新工具 ＋ 合併 `dependabot` PR #7 至 `main` 並刪除舊分支。
+
+#### 一、實作與數據變更（810 → 851）
+
+- **批量入庫與拆解（12-03 & 12-13）**：
+  - `12-03` 批量加入 9 筆（`deepseek-ai/dsh-superagent-prototype` 拆解為 `dsh-superagent-feishu`、`dsh-superagent-github`，其餘 7 筆單一工具；`storytold/craft-anything` 驗證已存在），以及補入 `2026-W48` 榜單 6 筆有效項目（`ItsNotRexed/Leonida` 經 GitHub API 驗證為 404 Not Found 排除），工具數 `810 → 825`。
+  - `12-13` 批量加入 11 筆（`Niko1221/Strata` 拆解為 `layout`、`packaging` 2 個子工具，其餘 9 筆單一工具），並接續處理 UI 人工加入 6 筆（`sculta`、`idroid`、`arke`、`vodka`、`all-uncensored-ai`、`game-anything`）與伺服器啟動觸發之 `2026-W49` 自動探勘 9 筆，工具數 `825 → 851`。
+  - 全數新工具皆補齊 GitHub Stars、執行 `scripts/enrich-new-tools.js` 與 `npm run translate:zh`，並同步更新 `README.md`、`AGENTS.md`、`docs/CATEGORY-SYSTEM.md`。
+- **全面清理（12-03，commit `5be793c`）**：
+  - 移除版控內過時乾跑提案檔 `scripts/infer-facets-proposals.json`（47 行）。
+  - 清理 `registry/backups/` 27 份舊備份（釋放約 60 MB，僅保留最新 3 份），清空 `.temp/` 與 `scratch/`，移除根目錄遺留之 `.wbapp_*.genie`、`strix_runs/` 與 `.playwright-cli/`。
+- **分支治理（12-13，commit `3325bda`）**：
+  - 透過 `gh pr merge 7 --merge --delete-branch` 將 `dependabot/npm_and_yarn/npm_and_yarn-59d093f4b5` 合併至 `main`（更新 `package-lock.json` 3 項依賴）並刪除遠端舊分支，目前遠端僅保留 `main`。
+
+#### 二、RCA 與 CAPA
+
+- **問題 1（匿名 GitHub API 403 限流）**：`scripts/scan-tool.js` 未讀取 `GITHUB_TOKEN`，批量處理時易撞未認證 60 req/hr 限額（且 `batch-add` 不會寫入 `stars`）。
+  - **CAPA**：對撞限流項目改用已認證 `gh api` 取得完整 repo metadata 與 `stargazers_count` 後寫入並跑 `enrich-new-tools.js`。
+- **問題 2（`rescan-classification --apply` 未同步 `categories[0]`）**：將 `apple-design-skill`、`awesome-design-md`、`all-uncensored-ai` 的 `category` 修正為 Tier 1 目標分類後，觸發 `tests/multi-category.test.js` 不變式失敗。
+  - **CAPA**：更新 `category` 時一併將其置入 `categories[0]`（去重保留次要分類）。
+- **問題 3（非列舉語言與原生簡體描述）**：`vodka` 從 GitHub API 取得 `hlsl` 違反 `tool.schema.json` 之 `language` enum；`ai-pose-gallery-zh`、`claude-cage`、`tiny-charts`、`reims-go` 原生描述含簡體字遭 `Traditional Guard` 攔截。
+  - **CAPA**：將 `vodka.language` 規範化為 `other`，並透過 `scripts/fix-simplified.js` 的 `toTraditional()` 全數轉為繁體中文。
+
+#### 三、驗證結果
+
+- `node cli.js validate`：0 錯誤（平均品質 **99.5/100**）。
+- `npm test`：全套門禁（語法、UTF-8、Unique ID、Template、Doc Stats、MECE、分類同步、Traditional Guard）全數通過；單元測試 **576 tests（574 pass / 0 fail / 2 skip）**。
+- `git ls-remote origin main`：`3325bda7169b992f3a305272941a26a25c43ff52`（與本地完全對齊，工作區乾淨）。
+
+---
 
 ### 2026-11-28 AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810
 
