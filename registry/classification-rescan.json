@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-13T10:14:58.771Z",
+  "generatedAt": "2026-12-13T10:41:35.206Z",
   "decisionTree": "docs/CLASSIFICATION.md",
-  "totalTools": 836,
+  "totalTools": 851,
   "summary": {
-    "tier1_violations": 3,
+    "tier1_violations": 2,
     "tier2_needsReview": 22,
-    "tier3_domainHeuristic": 21,
-    "compliant": 216,
-    "noRuleMatched": 574
+    "tier3_domainHeuristic": 22,
+    "compliant": 219,
+    "noRuleMatched": 586
   },
   "moves": {
-    "開發工具 → UI/UX設計": 1,
-    "AI 代理 → AI 框架": 2
+    "UI/UX設計 → 學習資源": 1,
+    "AI 代理 → AI 框架": 1
   },
   "compliant": [
     {
@@ -1093,6 +1093,21 @@
       "id": "dsh-superagent-prototype",
       "category": "AI 代理",
       "rule": "R6"
+    },
+    {
+      "id": "apple-design-skill",
+      "category": "UI/UX設計",
+      "rule": "R10"
+    },
+    {
+      "id": "layout",
+      "category": "AI 框架",
+      "rule": "R4"
+    },
+    {
+      "id": "packaging",
+      "category": "AI 框架",
+      "rule": "R4"
     }
   ],
   "noRuleMatched": [
@@ -1669,44 +1684,44 @@
     "factory-skill",
     "seecode",
     "anima",
-    "claude-code-skill-factory"
+    "claude-code-skill-factory",
+    "nvdriver",
+    "larp",
+    "wireless-device-battery-monitor",
+    "wsm",
+    "freehand",
+    "unlimited-svg",
+    "unslop-anything",
+    "reims-go",
+    "idroid",
+    "arke",
+    "vodka",
+    "game-anything"
   ],
   "tier1": [
     {
-      "id": "apple-design-skill",
-      "name": "Apple Design Skill",
-      "url": "https://github.com/dickwu/apple-design-skill",
-      "current": "開發工具",
-      "proposed": "UI/UX設計",
-      "rule": "R10",
-      "ruleDesc": "領域專屬 skill・plugin 包 → 該領域",
-      "step": "決策樹 §2-4 ／ §3 邊界「skill・plugin 集合」",
-      "why": "name-domain:UI/UX設計",
-      "stars": 8031
+      "id": "awesome-design-md",
+      "name": "awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "current": "UI/UX設計",
+      "proposed": "學習資源",
+      "rule": "R3",
+      "ruleDesc": "Awesome／curated 清單，條目非 API 端點、非可執行 agent/skill 包 → 學習資源",
+      "step": "決策樹 §2-2 ／ §3 邊界「Awesome 清單」",
+      "why": "identity:awesome[- ]?lists?",
+      "stars": 136343
     },
     {
-      "id": "layout",
-      "name": "Layout",
-      "url": "https://github.com/Niko1221/Strata/tree/main/tools/layout",
+      "id": "all-uncensored-ai",
+      "name": "All Uncensored Ai",
+      "url": "https://github.com/51bodila/all-uncensored-ai",
       "current": "AI 代理",
       "proposed": "AI 框架",
       "rule": "R4",
       "ruleDesc": "本地／推理引擎、模型運行時 → AI 框架",
       "step": "決策樹 §2-5 ／ §3 邊界「本地推理引擎」",
-      "why": "body×2",
-      "stars": 61986
-    },
-    {
-      "id": "packaging",
-      "name": "Packaging",
-      "url": "https://github.com/Niko1221/Strata/tree/main/tools/packaging",
-      "current": "AI 代理",
-      "proposed": "AI 框架",
-      "rule": "R4",
-      "ruleDesc": "本地／推理引擎、模型運行時 → AI 框架",
-      "step": "決策樹 §2-5 ／ §3 邊界「本地推理引擎」",
-      "why": "body×2",
-      "stars": 61986
+      "why": "identity:\\bgguf\\b|\\bvram\\b",
+      "stars": 6002
     }
   ],
   "tier2": [
@@ -1896,7 +1911,7 @@
       "rule": "D8-T3",
       "ruleDesc": "爬蟲、Scraper、Headless 瀏覽器 → 瀏覽器自動化（敘述提及）",
       "why": "identity:\\bscrap(e|er|ing)\\b|web crawler|craw",
-      "stars": 101272
+      "stars": 101909
     },
     {
       "id": "heilcheng-awesome-agent-skills",
@@ -1906,7 +1921,7 @@
       "rule": "D3-T3",
       "ruleDesc": "教程、課程、書籍、Awesome Lists（以閱讀學習為主要價值） → 學習資源（敘述提及）",
       "why": "identity:tutorial",
-      "stars": 6442
+      "stars": 6468
     },
     {
       "id": "markitdown",
@@ -1916,7 +1931,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 198886
+      "stars": 199957
     },
     {
       "id": "browser-use",
@@ -1926,7 +1941,7 @@
       "rule": "D8-T3",
       "ruleDesc": "爬蟲、Scraper、Headless 瀏覽器 → 瀏覽器自動化（敘述提及）",
       "why": "identity:\\bscrap(e|er|ing)\\b|web crawler|craw",
-      "stars": 122302
+      "stars": 122844
     },
     {
       "id": "langflow",
@@ -1936,7 +1951,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 157013
+      "stars": 157118
     },
     {
       "id": "langchain",
@@ -1946,7 +1961,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 150118
+      "stars": 150439
     },
     {
       "id": "dify",
@@ -1956,7 +1971,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 162069
+      "stars": 162487
     },
     {
       "id": "harness",
@@ -1966,7 +1981,7 @@
       "rule": "D14-T3",
       "ruleDesc": "測試框架、CI/CD、自動化腳本 → 測試與自動化（敘述提及）",
       "why": "identity:test (runner|framework|automation|ha",
-      "stars": 38987
+      "stars": 39036
     },
     {
       "id": "duckdb",
@@ -1976,7 +1991,7 @@
       "rule": "D9-T3",
       "ruleDesc": "Pandas/Polars、資料框架、產品分析 → 數據分析（敘述提及）",
       "why": "identity:\\bpandas\\b|\\bpolars\\b|dataframe|expl",
-      "stars": 43470
+      "stars": 43780
     },
     {
       "id": "crawl4ai",
@@ -1986,7 +2001,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 88110
+      "stars": 88549
     },
     {
       "id": "llmsherpa",
@@ -1996,7 +2011,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 1748
+      "stars": 1749
     },
     {
       "id": "oh-my-hermes-salomondiei08",
@@ -2006,7 +2021,7 @@
       "rule": "D14-T3",
       "ruleDesc": "測試框架、CI/CD、自動化腳本 → 測試與自動化（敘述提及）",
       "why": "identity:test (runner|framework|automation|ha",
-      "stars": 887
+      "stars": 900
     },
     {
       "id": "hermes-plugins",
@@ -2026,7 +2041,7 @@
       "rule": "D9-T3",
       "ruleDesc": "Pandas/Polars、資料框架、產品分析 → 數據分析（敘述提及）",
       "why": "identity:\\bpandas\\b|\\bpolars\\b|dataframe|expl",
-      "stars": 26042
+      "stars": 26097
     },
     {
       "id": "hello-agents",
@@ -2036,7 +2051,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 88156
+      "stars": 88786
     },
     {
       "id": "oil-motion",
@@ -2046,7 +2061,7 @@
       "rule": "D11-T3",
       "ruleDesc": "影片編輯、影片串流、影片客戶端 → 影片（敘述提及）",
       "why": "identity:video (edit|editor|generation|pipeli",
-      "stars": 3004
+      "stars": 3234
     },
     {
       "id": "llama-index",
@@ -2056,7 +2071,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 53054
+      "stars": 53155
     },
     {
       "id": "sqlmesh-sqlmesh",
@@ -2066,7 +2081,7 @@
       "rule": "D14-T3",
       "ruleDesc": "測試框架、CI/CD、自動化腳本 → 測試與自動化（敘述提及）",
       "why": "identity:test (runner|framework|automation|ha",
-      "stars": 3370
+      "stars": 3371
     },
     {
       "id": "figma-code-connect",
@@ -2076,7 +2091,7 @@
       "rule": "D1-T3",
       "ruleDesc": "前端框架、設計系統、網頁動畫、原型、圖標庫 → UI/UX設計（敘述提及）",
       "why": "identity:figma (plugin|api|library|sdk|widget",
-      "stars": 1614
+      "stars": 1620
     },
     {
       "id": "models-of-human-anatomy",
@@ -2086,7 +2101,7 @@
       "rule": "D7-T3",
       "ruleDesc": "CAD、3D 建模、3D 資產／零件庫 → 3D工程繪圖（敘述提及）",
       "why": "identity:\\bcad\\b|parametric (3d|model)|opensc",
-      "stars": 330
+      "stars": 354
     },
     {
       "id": "open-higgsfield",
@@ -2096,7 +2111,17 @@
       "rule": "D10-T3",
       "ruleDesc": "AI 圖像／影片生成 → 多媒體生成（敘述提及）",
       "why": "identity:image generation|text[- ]to[- ](imag",
-      "stars": 7174
+      "stars": 7748
+    },
+    {
+      "id": "sculta",
+      "name": "Sculta",
+      "current": "AI 代理",
+      "proposed": "3D工程繪圖",
+      "rule": "D7-T3",
+      "ruleDesc": "CAD、3D 建模、3D 資產／零件庫 → 3D工程繪圖（敘述提及）",
+      "why": "identity:\\bcad\\b|parametric (3d|model)|opensc",
+      "stars": 21619
     }
   ]
 }

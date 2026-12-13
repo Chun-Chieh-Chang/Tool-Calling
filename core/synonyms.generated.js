@@ -7559,8 +7559,7 @@ export const SYNONYM_MAP = {
   ],
   "做google slides": [
     "prompts",
-    "google",
-    "gemini"
+    "google"
   ],
   "google": [
     "做google slides",
@@ -7572,25 +7571,13 @@ export const SYNONYM_MAP = {
     "ai生成演示文稿",
     "把文件變投影片"
   ],
-  "gemini": [
-    "做google slides",
-    "生成簡報",
-    "把筆記轉成投影片",
-    "用ai做ppt",
-    "快速製作簡報",
-    "資料轉成幻燈片",
-    "ai生成演示文稿",
-    "把文件變投影片"
-  ],
   "把筆記轉成投影片": [
     "prompts",
-    "google",
-    "gemini"
+    "google"
   ],
   "用ai做ppt": [
     "prompts",
     "google",
-    "gemini",
     "ppt-generator",
     "image-slides",
     "codex-skill",
@@ -7598,33 +7585,27 @@ export const SYNONYM_MAP = {
   ],
   "快速製作簡報": [
     "prompts",
-    "google",
-    "gemini"
+    "google"
   ],
   "資料轉成幻燈片": [
     "prompts",
-    "google",
-    "gemini"
+    "google"
   ],
   "ai生成演示文稿": [
     "prompts",
-    "google",
-    "gemini"
+    "google"
   ],
   "把文件變投影片": [
     "prompts",
-    "google",
-    "gemini"
+    "google"
   ],
   "做出簡報投影片": [
     "prompts",
-    "google",
-    "gemini"
+    "google"
   ],
   "自動生成演示": [
     "prompts",
-    "google",
-    "gemini"
+    "google"
   ],
   "pdf轉ppt": [
     "pdf-to-ppt",
@@ -11153,7 +11134,6 @@ export const SYNONYM_MAP = {
     "aider",
     "command-line",
     "openai",
-    "gemini",
     "llama",
     "git",
     "pair-programming"
@@ -11212,7 +11192,6 @@ export const SYNONYM_MAP = {
     "aider",
     "command-line",
     "openai",
-    "gemini",
     "llama",
     "git",
     "pair-programming"
@@ -11221,7 +11200,6 @@ export const SYNONYM_MAP = {
     "aider",
     "command-line",
     "openai",
-    "gemini",
     "llama",
     "git",
     "pair-programming"
@@ -11230,7 +11208,6 @@ export const SYNONYM_MAP = {
     "aider",
     "command-line",
     "openai",
-    "gemini",
     "llama",
     "git",
     "pair-programming"
@@ -11239,7 +11216,6 @@ export const SYNONYM_MAP = {
     "aider",
     "command-line",
     "openai",
-    "gemini",
     "llama",
     "git",
     "pair-programming"
@@ -11248,7 +11224,6 @@ export const SYNONYM_MAP = {
     "aider",
     "command-line",
     "openai",
-    "gemini",
     "llama",
     "git",
     "pair-programming"
@@ -11257,7 +11232,6 @@ export const SYNONYM_MAP = {
     "aider",
     "command-line",
     "openai",
-    "gemini",
     "llama",
     "git",
     "pair-programming"
@@ -11266,7 +11240,6 @@ export const SYNONYM_MAP = {
     "aider",
     "command-line",
     "openai",
-    "gemini",
     "llama",
     "git",
     "pair-programming"
@@ -11275,7 +11248,6 @@ export const SYNONYM_MAP = {
     "aider",
     "command-line",
     "openai",
-    "gemini",
     "llama",
     "git",
     "pair-programming"
@@ -11284,7 +11256,6 @@ export const SYNONYM_MAP = {
     "aider",
     "command-line",
     "openai",
-    "gemini",
     "llama",
     "git",
     "pair-programming"
@@ -14639,8 +14610,8 @@ export const SYNONYM_MAP = {
     "structured-reasoning",
     "multi-agent-systems",
     "council",
-    "claude-code-plugin",
-    "gemini-cli"
+    "gemini-cli",
+    "agent-debate"
   ],
   "council-of-high-intelligence": [
     "多觀點檢視技術方案",
@@ -14702,16 +14673,6 @@ export const SYNONYM_MAP = {
     "綜合多方意見決策",
     "平衡不同立場建議"
   ],
-  "claude-code-plugin": [
-    "多觀點檢視技術方案",
-    "交叉審查設計決策",
-    "匯集專家意見評估",
-    "對比不同架構優劣",
-    "檢測方案潛在風險",
-    "強制正反方辯論",
-    "綜合多方意見決策",
-    "平衡不同立場建議"
-  ],
   "gemini-cli": [
     "多觀點檢視技術方案",
     "交叉審查設計決策",
@@ -14749,8 +14710,8 @@ export const SYNONYM_MAP = {
     "structured-reasoning",
     "multi-agent-systems",
     "council",
-    "claude-code-plugin",
-    "gemini-cli"
+    "gemini-cli",
+    "agent-debate"
   ],
   "匯集專家意見評估": [
     "council-of-high-intelligence",
@@ -14759,8 +14720,8 @@ export const SYNONYM_MAP = {
     "structured-reasoning",
     "multi-agent-systems",
     "council",
-    "claude-code-plugin",
-    "gemini-cli"
+    "gemini-cli",
+    "agent-debate"
   ],
   "對比不同架構優劣": [
     "council-of-high-intelligence",
@@ -14769,8 +14730,8 @@ export const SYNONYM_MAP = {
     "structured-reasoning",
     "multi-agent-systems",
     "council",
-    "claude-code-plugin",
-    "gemini-cli"
+    "gemini-cli",
+    "agent-debate"
   ],
   "檢測方案潛在風險": [
     "council-of-high-intelligence",
@@ -14779,8 +14740,8 @@ export const SYNONYM_MAP = {
     "structured-reasoning",
     "multi-agent-systems",
     "council",
-    "claude-code-plugin",
-    "gemini-cli"
+    "gemini-cli",
+    "agent-debate"
   ],
   "強制正反方辯論": [
     "council-of-high-intelligence",
@@ -14789,8 +14750,8 @@ export const SYNONYM_MAP = {
     "structured-reasoning",
     "multi-agent-systems",
     "council",
-    "claude-code-plugin",
-    "gemini-cli"
+    "gemini-cli",
+    "agent-debate"
   ],
   "綜合多方意見決策": [
     "council-of-high-intelligence",
@@ -14799,8 +14760,8 @@ export const SYNONYM_MAP = {
     "structured-reasoning",
     "multi-agent-systems",
     "council",
-    "claude-code-plugin",
-    "gemini-cli"
+    "gemini-cli",
+    "agent-debate"
   ],
   "平衡不同立場建議": [
     "council-of-high-intelligence",
@@ -14809,8 +14770,8 @@ export const SYNONYM_MAP = {
     "structured-reasoning",
     "multi-agent-systems",
     "council",
-    "claude-code-plugin",
-    "gemini-cli"
+    "gemini-cli",
+    "agent-debate"
   ],
   "權衡技術選型利弊": [
     "council-of-high-intelligence",
@@ -14819,8 +14780,8 @@ export const SYNONYM_MAP = {
     "structured-reasoning",
     "multi-agent-systems",
     "council",
-    "claude-code-plugin",
-    "gemini-cli"
+    "gemini-cli",
+    "agent-debate"
   ],
   "分析複雜決定盲點": [
     "council-of-high-intelligence",
@@ -14829,8 +14790,8 @@ export const SYNONYM_MAP = {
     "structured-reasoning",
     "multi-agent-systems",
     "council",
-    "claude-code-plugin",
-    "gemini-cli"
+    "gemini-cli",
+    "agent-debate"
   ],
   "用 grok 寫程式碼": [
     "grok-build",
@@ -17170,7 +17131,6 @@ export const SYNONYM_MAP = {
     "copilot",
     "cline",
     "openai",
-    "gemini",
     "ai-gateway",
     "token-compression"
   ],
@@ -17229,7 +17189,6 @@ export const SYNONYM_MAP = {
     "copilot",
     "cline",
     "openai",
-    "gemini",
     "ai-gateway",
     "token-compression"
   ],
@@ -17238,7 +17197,6 @@ export const SYNONYM_MAP = {
     "copilot",
     "cline",
     "openai",
-    "gemini",
     "ai-gateway",
     "token-compression"
   ],
@@ -17247,7 +17205,6 @@ export const SYNONYM_MAP = {
     "copilot",
     "cline",
     "openai",
-    "gemini",
     "ai-gateway",
     "token-compression"
   ],
@@ -17256,7 +17213,6 @@ export const SYNONYM_MAP = {
     "copilot",
     "cline",
     "openai",
-    "gemini",
     "ai-gateway",
     "token-compression"
   ],
@@ -17265,7 +17221,6 @@ export const SYNONYM_MAP = {
     "copilot",
     "cline",
     "openai",
-    "gemini",
     "ai-gateway",
     "token-compression"
   ],
@@ -17274,7 +17229,6 @@ export const SYNONYM_MAP = {
     "copilot",
     "cline",
     "openai",
-    "gemini",
     "ai-gateway",
     "token-compression"
   ],
@@ -17283,7 +17237,6 @@ export const SYNONYM_MAP = {
     "copilot",
     "cline",
     "openai",
-    "gemini",
     "ai-gateway",
     "token-compression"
   ],
@@ -17292,7 +17245,6 @@ export const SYNONYM_MAP = {
     "copilot",
     "cline",
     "openai",
-    "gemini",
     "ai-gateway",
     "token-compression"
   ],
@@ -17301,7 +17253,6 @@ export const SYNONYM_MAP = {
     "copilot",
     "cline",
     "openai",
-    "gemini",
     "ai-gateway",
     "token-compression"
   ],
@@ -20856,7 +20807,6 @@ export const SYNONYM_MAP = {
     "free-llm-api-resources",
     "api",
     "resources",
-    "gemini",
     "llama",
     "free",
     "inference"
@@ -20905,7 +20855,6 @@ export const SYNONYM_MAP = {
     "free-llm-api-resources",
     "api",
     "resources",
-    "gemini",
     "llama",
     "free",
     "inference"
@@ -20914,7 +20863,6 @@ export const SYNONYM_MAP = {
     "free-llm-api-resources",
     "api",
     "resources",
-    "gemini",
     "llama",
     "free",
     "inference"
@@ -20923,7 +20871,6 @@ export const SYNONYM_MAP = {
     "free-llm-api-resources",
     "api",
     "resources",
-    "gemini",
     "llama",
     "free",
     "inference"
@@ -20932,7 +20879,6 @@ export const SYNONYM_MAP = {
     "free-llm-api-resources",
     "api",
     "resources",
-    "gemini",
     "llama",
     "free",
     "inference"
@@ -20941,7 +20887,6 @@ export const SYNONYM_MAP = {
     "free-llm-api-resources",
     "api",
     "resources",
-    "gemini",
     "llama",
     "free",
     "inference"
@@ -20950,7 +20895,6 @@ export const SYNONYM_MAP = {
     "free-llm-api-resources",
     "api",
     "resources",
-    "gemini",
     "llama",
     "free",
     "inference"
@@ -20959,7 +20903,6 @@ export const SYNONYM_MAP = {
     "free-llm-api-resources",
     "api",
     "resources",
-    "gemini",
     "llama",
     "free",
     "inference"
@@ -20968,7 +20911,6 @@ export const SYNONYM_MAP = {
     "free-llm-api-resources",
     "api",
     "resources",
-    "gemini",
     "llama",
     "free",
     "inference"
@@ -20977,7 +20919,6 @@ export const SYNONYM_MAP = {
     "free-llm-api-resources",
     "api",
     "resources",
-    "gemini",
     "llama",
     "free",
     "inference"
@@ -21266,18 +21207,7 @@ export const SYNONYM_MAP = {
     "架設自建持續整合平台"
   ],
   "用 ai 跑 bash 命令": [
-    "agent-harness",
     "bash-agent"
-  ],
-  "agent-harness": [
-    "用 ai 跑 bash 命令",
-    "本地部署 coding 助手",
-    "ai 自動寫腳本",
-    "輕量版 claude code",
-    "ai 輔助寫程式",
-    "本機跑 agent",
-    "ai 執行終端指令",
-    "離線 ai 開發助手"
   ],
   "bash-agent": [
     "用 ai 跑 bash 命令",
@@ -21290,39 +21220,30 @@ export const SYNONYM_MAP = {
     "離線 ai 開發助手"
   ],
   "本地部署 coding 助手": [
-    "agent-harness",
     "bash-agent"
   ],
   "ai 自動寫腳本": [
-    "agent-harness",
     "bash-agent"
   ],
   "輕量版 claude code": [
-    "agent-harness",
     "bash-agent"
   ],
   "ai 輔助寫程式": [
-    "agent-harness",
     "bash-agent"
   ],
   "本機跑 agent": [
-    "agent-harness",
     "bash-agent"
   ],
   "ai 執行終端指令": [
-    "agent-harness",
     "bash-agent"
   ],
   "離線 ai 開發助手": [
-    "agent-harness",
     "bash-agent"
   ],
   "ai 管理專案文件": [
-    "agent-harness",
     "bash-agent"
   ],
   "本地運行指令的 ai": [
-    "agent-harness",
     "bash-agent"
   ],
   "用瀏覽器操作 ai 代理": [
@@ -22070,7 +21991,6 @@ export const SYNONYM_MAP = {
   ],
   "精簡代碼量": [
     "ponytail",
-    "claude-code-plugin",
     "minimalism",
     "refactoring"
   ],
@@ -22106,55 +22026,46 @@ export const SYNONYM_MAP = {
   ],
   "重構出冗餘": [
     "ponytail",
-    "claude-code-plugin",
     "minimalism",
     "refactoring"
   ],
   "代碼瘦身": [
     "ponytail",
-    "claude-code-plugin",
     "minimalism",
     "refactoring"
   ],
   "刪掉重複邏輯": [
     "ponytail",
-    "claude-code-plugin",
     "minimalism",
     "refactoring"
   ],
   "別寫過頭代碼": [
     "ponytail",
-    "claude-code-plugin",
     "minimalism",
     "refactoring"
   ],
   "用更少代碼實現功能": [
     "ponytail",
-    "claude-code-plugin",
     "minimalism",
     "refactoring"
   ],
   "清理注釋代碼": [
     "ponytail",
-    "claude-code-plugin",
     "minimalism",
     "refactoring"
   ],
   "壓縮函數行數": [
     "ponytail",
-    "claude-code-plugin",
     "minimalism",
     "refactoring"
   ],
   "簡化複雜邏輯": [
     "ponytail",
-    "claude-code-plugin",
     "minimalism",
     "refactoring"
   ],
   "減少重複代碼": [
     "ponytail",
-    "claude-code-plugin",
     "minimalism",
     "refactoring"
   ],
@@ -23851,7 +23762,6 @@ export const SYNONYM_MAP = {
   "從文件找答案並附出處": [
     "notebooklm-skill-pleaseprompto",
     "notebooklm-skill",
-    "gemini",
     "citation",
     "從pdf文件提取內容並標註來源",
     "基於我的文件回答問題",
@@ -23865,7 +23775,6 @@ export const SYNONYM_MAP = {
     "從多份文件查證答案",
     "引用文件內容回答",
     "notebooklm-skill",
-    "gemini",
     "citation"
   ],
   "notebooklm-skill": [
@@ -23875,7 +23784,6 @@ export const SYNONYM_MAP = {
     "從多份文件查證答案",
     "引用文件內容回答",
     "notebooklm-skill-pleaseprompto",
-    "gemini",
     "citation"
   ],
   "citation": [
@@ -23885,13 +23793,11 @@ export const SYNONYM_MAP = {
     "從多份文件查證答案",
     "引用文件內容回答",
     "notebooklm-skill-pleaseprompto",
-    "notebooklm-skill",
-    "gemini"
+    "notebooklm-skill"
   ],
   "從pdf文件提取內容並標註來源": [
     "notebooklm-skill-pleaseprompto",
     "notebooklm-skill",
-    "gemini",
     "citation",
     "從文件找答案並附出處",
     "基於我的文件回答問題",
@@ -23901,7 +23807,6 @@ export const SYNONYM_MAP = {
   "基於我的文件回答問題": [
     "notebooklm-skill-pleaseprompto",
     "notebooklm-skill",
-    "gemini",
     "citation",
     "從文件找答案並附出處",
     "從pdf文件提取內容並標註來源",
@@ -23911,7 +23816,6 @@ export const SYNONYM_MAP = {
   "從多份文件查證答案": [
     "notebooklm-skill-pleaseprompto",
     "notebooklm-skill",
-    "gemini",
     "citation",
     "從文件找答案並附出處",
     "從pdf文件提取內容並標註來源",
@@ -23921,7 +23825,6 @@ export const SYNONYM_MAP = {
   "引用文件內容回答": [
     "notebooklm-skill-pleaseprompto",
     "notebooklm-skill",
-    "gemini",
     "citation",
     "從文件找答案並附出處",
     "從pdf文件提取內容並標註來源",
@@ -29815,7 +29718,6 @@ export const SYNONYM_MAP = {
     "have",
     "adhd",
     "claude-",
-    "claude-code-plugin",
     "productivity"
   ],
   "i-have-adhd": [
@@ -29863,7 +29765,6 @@ export const SYNONYM_MAP = {
     "have",
     "adhd",
     "claude-",
-    "claude-code-plugin",
     "productivity"
   ],
   "別解釋太多": [
@@ -29871,7 +29772,6 @@ export const SYNONYM_MAP = {
     "have",
     "adhd",
     "claude-",
-    "claude-code-plugin",
     "productivity"
   ],
   "一步到位解決": [
@@ -29879,7 +29779,6 @@ export const SYNONYM_MAP = {
     "have",
     "adhd",
     "claude-",
-    "claude-code-plugin",
     "productivity"
   ],
   "只要結論不要廢話": [
@@ -29887,7 +29786,6 @@ export const SYNONYM_MAP = {
     "have",
     "adhd",
     "claude-",
-    "claude-code-plugin",
     "productivity"
   ],
   "保持程式碼會話不中斷": [
@@ -38232,7 +38130,6 @@ export const SYNONYM_MAP = {
   ],
   "個人 ai 助手部署": [
     "qwenpaw",
-    "agent-harness",
     "agentscope",
     "架設 ai agent",
     "建立 chatbot",
@@ -38245,7 +38142,6 @@ export const SYNONYM_MAP = {
     "建立 chatbot",
     "自部署 ai 助手",
     "串接多平台聊天 ai",
-    "agent-harness",
     "agentscope"
   ],
   "agentscope": [
@@ -38254,12 +38150,10 @@ export const SYNONYM_MAP = {
     "建立 chatbot",
     "自部署 ai 助手",
     "串接多平台聊天 ai",
-    "qwenpaw",
-    "agent-harness"
+    "qwenpaw"
   ],
   "架設 ai agent": [
     "qwenpaw",
-    "agent-harness",
     "agentscope",
     "個人 ai 助手部署",
     "建立 chatbot",
@@ -38268,7 +38162,6 @@ export const SYNONYM_MAP = {
   ],
   "建立 chatbot": [
     "qwenpaw",
-    "agent-harness",
     "agentscope",
     "個人 ai 助手部署",
     "架設 ai agent",
@@ -38277,7 +38170,6 @@ export const SYNONYM_MAP = {
   ],
   "自部署 ai 助手": [
     "qwenpaw",
-    "agent-harness",
     "agentscope",
     "個人 ai 助手部署",
     "架設 ai agent",
@@ -38286,7 +38178,6 @@ export const SYNONYM_MAP = {
   ],
   "串接多平台聊天 ai": [
     "qwenpaw",
-    "agent-harness",
     "agentscope",
     "個人 ai 助手部署",
     "架設 ai agent",
@@ -40697,7 +40588,6 @@ export const SYNONYM_MAP = {
   "遠端控制 claude code": [
     "t3code",
     "t3-code",
-    "agent-harness",
     "agent-control",
     "grok-build",
     "remote-agent",
@@ -40710,8 +40600,8 @@ export const SYNONYM_MAP = {
     "跨裝置控制 cursor",
     "遠端操作 grok build",
     "t3-code",
-    "agent-harness",
-    "agent-control"
+    "agent-control",
+    "grok-build"
   ],
   "t3-code": [
     "遠端控制 claude code",
@@ -40720,8 +40610,8 @@ export const SYNONYM_MAP = {
     "跨裝置控制 cursor",
     "遠端操作 grok build",
     "t3code",
-    "agent-harness",
-    "agent-control"
+    "agent-control",
+    "grok-build"
   ],
   "agent-control": [
     "遠端控制 claude code",
@@ -40731,7 +40621,7 @@ export const SYNONYM_MAP = {
     "遠端操作 grok build",
     "t3code",
     "t3-code",
-    "agent-harness"
+    "grok-build"
   ],
   "remote-agent": [
     "遠端控制 claude code",
@@ -40741,7 +40631,7 @@ export const SYNONYM_MAP = {
     "遠端操作 grok build",
     "t3code",
     "t3-code",
-    "agent-harness"
+    "agent-control"
   ],
   "mobile-agent-control": [
     "遠端控制 claude code",
@@ -40751,12 +40641,11 @@ export const SYNONYM_MAP = {
     "遠端操作 grok build",
     "t3code",
     "t3-code",
-    "agent-harness"
+    "agent-control"
   ],
   "手機操控 ai 編程代理": [
     "t3code",
     "t3-code",
-    "agent-harness",
     "agent-control",
     "grok-build",
     "remote-agent",
@@ -40765,7 +40654,6 @@ export const SYNONYM_MAP = {
   "web 介面管理 codex": [
     "t3code",
     "t3-code",
-    "agent-harness",
     "agent-control",
     "grok-build",
     "remote-agent",
@@ -40774,7 +40662,6 @@ export const SYNONYM_MAP = {
   "跨裝置控制 cursor": [
     "t3code",
     "t3-code",
-    "agent-harness",
     "agent-control",
     "grok-build",
     "remote-agent",
@@ -40783,7 +40670,6 @@ export const SYNONYM_MAP = {
   "遠端操作 grok build": [
     "t3code",
     "t3-code",
-    "agent-harness",
     "agent-control",
     "grok-build",
     "remote-agent",
@@ -56983,75 +56869,47 @@ export const SYNONYM_MAP = {
     "gui",
     "librespot"
   ],
-  "ai 代理": [
+  "製作 app store 截圖": [
     "goldie",
-    "zcode",
-    "aircard",
-    "製作 app store 截圖",
     "生成 app 預覽圖",
     "設計 app 商店宣傳圖",
     "產生 app 展示畫面",
     "製作 app 截圖"
   ],
   "goldie": [
-    "ai 代理",
     "製作 app store 截圖",
     "生成 app 預覽圖",
     "設計 app 商店宣傳圖",
     "產生 app 展示畫面",
-    "製作 app 截圖",
-    "zcode",
-    "aircard"
-  ],
-  "製作 app store 截圖": [
-    "goldie",
-    "ai 代理",
-    "生成 app 預覽圖",
-    "設計 app 商店宣傳圖",
-    "產生 app 展示畫面",
-    "製作 app 截圖",
-    "zcode",
-    "aircard"
+    "製作 app 截圖"
   ],
   "生成 app 預覽圖": [
     "goldie",
-    "ai 代理",
     "製作 app store 截圖",
     "設計 app 商店宣傳圖",
     "產生 app 展示畫面",
-    "製作 app 截圖",
-    "zcode",
-    "aircard"
+    "製作 app 截圖"
   ],
   "設計 app 商店宣傳圖": [
     "goldie",
-    "ai 代理",
     "製作 app store 截圖",
     "生成 app 預覽圖",
     "產生 app 展示畫面",
-    "製作 app 截圖",
-    "zcode",
-    "aircard"
+    "製作 app 截圖"
   ],
   "產生 app 展示畫面": [
     "goldie",
-    "ai 代理",
     "製作 app store 截圖",
     "生成 app 預覽圖",
     "設計 app 商店宣傳圖",
-    "製作 app 截圖",
-    "zcode",
-    "aircard"
+    "製作 app 截圖"
   ],
   "製作 app 截圖": [
     "goldie",
-    "ai 代理",
     "製作 app store 截圖",
     "生成 app 預覽圖",
     "設計 app 商店宣傳圖",
-    "產生 app 展示畫面",
-    "zcode",
-    "aircard"
+    "產生 app 展示畫面"
   ],
   "處理配送訂單": [
     "delivery-harness",
@@ -58321,7 +58179,6 @@ export const SYNONYM_MAP = {
   "撰寫單元測試": [
     "everything-claude-code",
     "everything",
-    "claude-code-plugin",
     "subagents",
     "hooks",
     "slash-commands",
@@ -58334,8 +58191,8 @@ export const SYNONYM_MAP = {
     "建立子代理",
     "生成程式碼補丁",
     "everything",
-    "claude-code-plugin",
-    "subagents"
+    "subagents",
+    "hooks"
   ],
   "everything": [
     "撰寫單元測試",
@@ -58344,8 +58201,8 @@ export const SYNONYM_MAP = {
     "建立子代理",
     "生成程式碼補丁",
     "everything-claude-code",
-    "claude-code-plugin",
-    "subagents"
+    "subagents",
+    "hooks"
   ],
   "slash-commands": [
     "撰寫單元測試",
@@ -58355,7 +58212,7 @@ export const SYNONYM_MAP = {
     "生成程式碼補丁",
     "everything-claude-code",
     "everything",
-    "claude-code-plugin"
+    "subagents"
   ],
   "tdd-workflow": [
     "撰寫單元測試",
@@ -58365,12 +58222,11 @@ export const SYNONYM_MAP = {
     "生成程式碼補丁",
     "everything-claude-code",
     "everything",
-    "claude-code-plugin"
+    "subagents"
   ],
   "除錯問題": [
     "everything-claude-code",
     "everything",
-    "claude-code-plugin",
     "subagents",
     "hooks",
     "slash-commands",
@@ -58379,7 +58235,6 @@ export const SYNONYM_MAP = {
   "設定自動化規則": [
     "everything-claude-code",
     "everything",
-    "claude-code-plugin",
     "subagents",
     "hooks",
     "slash-commands",
@@ -58388,7 +58243,6 @@ export const SYNONYM_MAP = {
   "建立子代理": [
     "everything-claude-code",
     "everything",
-    "claude-code-plugin",
     "subagents",
     "hooks",
     "slash-commands",
@@ -58397,7 +58251,6 @@ export const SYNONYM_MAP = {
   "生成程式碼補丁": [
     "everything-claude-code",
     "everything",
-    "claude-code-plugin",
     "subagents",
     "hooks",
     "slash-commands",
@@ -61500,30 +61353,47 @@ export const SYNONYM_MAP = {
     "用 mcp 協議整合各種 ai 服務",
     "用 ai 自動執行程式碼任務"
   ],
+  "除錯 bug": [
+    "zcode",
+    "轉換程式語言",
+    "優化演算法",
+    "產生測試用例",
+    "自動化工單"
+  ],
   "zcode": [
-    "ai 代理",
     "除錯 bug",
     "轉換程式語言",
     "優化演算法",
     "產生測試用例",
-    "自動化工單",
-    "goldie",
-    "aircard"
-  ],
-  "除錯 bug": [
-    "zcode"
+    "自動化工單"
   ],
   "轉換程式語言": [
-    "zcode"
+    "zcode",
+    "除錯 bug",
+    "優化演算法",
+    "產生測試用例",
+    "自動化工單"
   ],
   "優化演算法": [
-    "zcode"
+    "zcode",
+    "除錯 bug",
+    "轉換程式語言",
+    "產生測試用例",
+    "自動化工單"
   ],
   "產生測試用例": [
-    "zcode"
+    "zcode",
+    "除錯 bug",
+    "轉換程式語言",
+    "優化演算法",
+    "自動化工單"
   ],
   "自動化工單": [
-    "zcode"
+    "zcode",
+    "除錯 bug",
+    "轉換程式語言",
+    "優化演算法",
+    "產生測試用例"
   ],
   "測試與自動化": [
     "niubigeo",
@@ -61581,30 +61451,47 @@ export const SYNONYM_MAP = {
     "分析競品在ai平台表現",
     "優化ai搜索引擎品牌排名"
   ],
+  "自定義錢包卡片樣式": [
+    "aircard",
+    "修改apple pay外觀",
+    "鎖屏卡片主題定制",
+    "換掉錢包卡面",
+    "自定義ios錢包界面"
+  ],
   "aircard": [
-    "ai 代理",
     "自定義錢包卡片樣式",
     "修改apple pay外觀",
     "鎖屏卡片主題定制",
     "換掉錢包卡面",
-    "自定義ios錢包界面",
-    "goldie",
-    "zcode"
-  ],
-  "自定義錢包卡片樣式": [
-    "aircard"
+    "自定義ios錢包界面"
   ],
   "修改apple pay外觀": [
-    "aircard"
+    "aircard",
+    "自定義錢包卡片樣式",
+    "鎖屏卡片主題定制",
+    "換掉錢包卡面",
+    "自定義ios錢包界面"
   ],
   "鎖屏卡片主題定制": [
-    "aircard"
+    "aircard",
+    "自定義錢包卡片樣式",
+    "修改apple pay外觀",
+    "換掉錢包卡面",
+    "自定義ios錢包界面"
   ],
   "換掉錢包卡面": [
-    "aircard"
+    "aircard",
+    "自定義錢包卡片樣式",
+    "修改apple pay外觀",
+    "鎖屏卡片主題定制",
+    "自定義ios錢包界面"
   ],
   "自定義ios錢包界面": [
-    "aircard"
+    "aircard",
+    "自定義錢包卡片樣式",
+    "修改apple pay外觀",
+    "鎖屏卡片主題定制",
+    "換掉錢包卡面"
   ],
   "在mac上運行模型": [
     "laya-mlx",
@@ -63543,7 +63430,6 @@ export const SYNONYM_MAP = {
   ],
   "代理框架": [
     "harness2",
-    "agent-harness",
     "recursive-harnessing",
     "propose-probe-compose",
     "jobbench",
@@ -63552,7 +63438,6 @@ export const SYNONYM_MAP = {
   "harness2": [
     "代理框架",
     "harness最佳化",
-    "agent-harness",
     "recursive-harnessing",
     "propose-probe-compose",
     "jobbench"
@@ -63561,7 +63446,6 @@ export const SYNONYM_MAP = {
     "代理框架",
     "harness最佳化",
     "harness2",
-    "agent-harness",
     "propose-probe-compose",
     "jobbench"
   ],
@@ -63569,7 +63453,6 @@ export const SYNONYM_MAP = {
     "代理框架",
     "harness最佳化",
     "harness2",
-    "agent-harness",
     "recursive-harnessing",
     "jobbench"
   ],
@@ -63577,13 +63460,11 @@ export const SYNONYM_MAP = {
     "代理框架",
     "harness最佳化",
     "harness2",
-    "agent-harness",
     "recursive-harnessing",
     "propose-probe-compose"
   ],
   "harness最佳化": [
     "harness2",
-    "agent-harness",
     "recursive-harnessing",
     "propose-probe-compose",
     "jobbench",

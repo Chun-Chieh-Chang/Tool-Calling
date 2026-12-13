@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-07T11:01:19.943Z",
+  "lastUpdated": "2026-12-13T10:32:48.938Z",
   "snapshots": [
     {
       "week": "2026-W30",
@@ -11284,5 +11284,11 @@
         "nodejs/node": 123664
       }
     }
-  ]
+  ],
+  "wrong-nebula/sculta": 21619,
+  "tiann/iDroid": 10776,
+  "Koimsurai/Arke": 11829,
+  "skuza-oss/vodka": 6746,
+  "51bodila/all-uncensored-ai": 6002,
+  "HKUDS/Game-Anything": 6740
 }

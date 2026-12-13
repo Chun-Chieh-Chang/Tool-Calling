@@ -20582,8 +20582,8 @@
     "discoveredAt": "2026-08-02T23:59:59.999Z",
     "sourceSnapshotWeek": "2026-W31",
     "category": null,
-    "addedAt": null,
-    "status": "tracked_not_in_registry"
+    "addedAt": "2026-12-13T10:32:48.938Z",
+    "status": "in_registry"
   },
   "microsoft/terminal": {
     "fullName": "microsoft/terminal",
@@ -27668,12 +27668,12 @@
     "fullName": "NVIDIA-Omniverse/usd-brep",
     "owner": "NVIDIA-Omniverse",
     "repo": "usd-brep",
+    "category": "開發工具",
+    "addedAt": "2026-12-13T10:10:57.866Z",
+    "status": "tracking",
     "initialStars": 1681,
-    "discoveredAt": "2026-10-19T07:21:38.547Z",
     "sourceSnapshotWeek": "2026-W43",
-    "category": null,
-    "addedAt": null,
-    "status": "tracked_not_in_registry"
+    "discoveredAt": "2026-10-19T07:21:38.547Z"
   },
   "darrenprx/lolPing": {
     "fullName": "darrenprx/lolPing",
@@ -28729,12 +28729,12 @@
     "fullName": "elvarofficial/teardown",
     "owner": "elvarofficial",
     "repo": "teardown",
+    "category": "開發工具",
+    "addedAt": "2026-12-13T10:11:00.803Z",
+    "status": "tracking",
     "initialStars": 2709,
-    "discoveredAt": "2026-11-09T09:12:40.212Z",
     "sourceSnapshotWeek": "2026-W46",
-    "category": null,
-    "addedAt": null,
-    "status": "tracked_not_in_registry"
+    "discoveredAt": "2026-11-09T09:12:40.212Z"
   },
   "mromidev/claude-animated-shorts": {
     "fullName": "mromidev/claude-animated-shorts",
@@ -30282,11 +30282,628 @@
     "addedAt": null,
     "status": "tracked_not_in_registry"
   },
-  "_meta": {
-    "total": 2957,
-    "inRegistry": 786,
-    "trackedOnly": 2171,
-    "lastGenerated": "2026-12-07T11:01:19.993Z"
+  "dickwu/apple-design-skill": {
+    "fullName": "dickwu/apple-design-skill",
+    "owner": "dickwu",
+    "repo": "apple-design-skill",
+    "category": "UI/UX設計",
+    "addedAt": "2026-12-13T10:10:33.233Z",
+    "status": "tracking"
   },
-  "lastGenerated": "2026-12-07T11:01:19.943Z"
+  "google/forma": {
+    "fullName": "google/forma",
+    "owner": "google",
+    "repo": "forma",
+    "category": "開發工具",
+    "addedAt": "2026-12-13T10:10:36.672Z",
+    "status": "tracking"
+  },
+  "opentiny/tiny-charts": {
+    "fullName": "opentiny/tiny-charts",
+    "owner": "opentiny",
+    "repo": "tiny-charts",
+    "category": "開發工具",
+    "addedAt": "2026-12-13T10:10:59.614Z",
+    "status": "tracking"
+  },
+  "AirsupHQ/factory-skill": {
+    "fullName": "AirsupHQ/factory-skill",
+    "owner": "AirsupHQ",
+    "repo": "factory-skill",
+    "category": "開發工具",
+    "addedAt": "2026-12-13T10:11:01.685Z",
+    "status": "tracking"
+  },
+  "Aryanutkarsh/SeeCode": {
+    "fullName": "Aryanutkarsh/SeeCode",
+    "owner": "Aryanutkarsh",
+    "repo": "SeeCode",
+    "category": "AI 代理",
+    "addedAt": "2026-12-13T10:11:08.152Z",
+    "status": "tracking"
+  },
+  "Garinmckayl/anima": {
+    "fullName": "Garinmckayl/anima",
+    "owner": "Garinmckayl",
+    "repo": "anima",
+    "category": "開發工具",
+    "addedAt": "2026-12-13T10:11:10.001Z",
+    "status": "tracking"
+  },
+  "alirezarezvani/claude-code-skill-factory": {
+    "fullName": "alirezarezvani/claude-code-skill-factory",
+    "owner": "alirezarezvani",
+    "repo": "claude-code-skill-factory",
+    "category": "AI 代理",
+    "addedAt": "2026-12-13T10:11:15.201Z",
+    "status": "tracking"
+  },
+  "wrong-nebula/forma": {
+    "fullName": "wrong-nebula/forma",
+    "owner": "wrong-nebula",
+    "repo": "forma",
+    "initialStars": 12012,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "nvdriver/nvdriver": {
+    "fullName": "nvdriver/nvdriver",
+    "owner": "nvdriver",
+    "repo": "nvdriver",
+    "initialStars": 7438,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": "2026-12-13T10:32:48.938Z",
+    "status": "in_registry"
+  },
+  "larpcity/larp": {
+    "fullName": "larpcity/larp",
+    "owner": "larpcity",
+    "repo": "larp",
+    "initialStars": 7419,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": "2026-12-13T10:32:48.938Z",
+    "status": "in_registry"
+  },
+  "krisgfx9/Wireless-Device-Battery-Monitor": {
+    "fullName": "krisgfx9/Wireless-Device-Battery-Monitor",
+    "owner": "krisgfx9",
+    "repo": "Wireless-Device-Battery-Monitor",
+    "initialStars": 6498,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": "2026-12-13T10:32:48.938Z",
+    "status": "in_registry"
+  },
+  "mxhm11cr/WSM": {
+    "fullName": "mxhm11cr/WSM",
+    "owner": "mxhm11cr",
+    "repo": "WSM",
+    "initialStars": 4741,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": "2026-12-13T10:32:48.938Z",
+    "status": "in_registry"
+  },
+  "microsoft/FreeHand": {
+    "fullName": "microsoft/FreeHand",
+    "owner": "microsoft",
+    "repo": "FreeHand",
+    "initialStars": 4320,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": "2026-12-13T10:32:48.938Z",
+    "status": "in_registry"
+  },
+  "baidu/Unlimited-SVG": {
+    "fullName": "baidu/Unlimited-SVG",
+    "owner": "baidu",
+    "repo": "Unlimited-SVG",
+    "initialStars": 3659,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": "2026-12-13T10:32:48.938Z",
+    "status": "in_registry"
+  },
+  "erkamyaman/unslop-anything": {
+    "fullName": "erkamyaman/unslop-anything",
+    "owner": "erkamyaman",
+    "repo": "unslop-anything",
+    "initialStars": 3239,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": "2026-12-13T10:32:48.938Z",
+    "status": "in_registry"
+  },
+  "Nwflower/Reims-Go": {
+    "fullName": "Nwflower/Reims-Go",
+    "owner": "Nwflower",
+    "repo": "Reims-Go",
+    "initialStars": 2881,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": "2026-12-13T10:32:48.938Z",
+    "status": "in_registry"
+  },
+  "openai/mcpfs": {
+    "fullName": "openai/mcpfs",
+    "owner": "openai",
+    "repo": "mcpfs",
+    "initialStars": 2783,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "margbug01/MyDouyin": {
+    "fullName": "margbug01/MyDouyin",
+    "owner": "margbug01",
+    "repo": "MyDouyin",
+    "initialStars": 2514,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "beautifulrem/tdl-next": {
+    "fullName": "beautifulrem/tdl-next",
+    "owner": "beautifulrem",
+    "repo": "tdl-next",
+    "initialStars": 2505,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "zheznanohana/nekodrop": {
+    "fullName": "zheznanohana/nekodrop",
+    "owner": "zheznanohana",
+    "repo": "nekodrop",
+    "initialStars": 2375,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "isaac-btw/AmericasLauncher": {
+    "fullName": "isaac-btw/AmericasLauncher",
+    "owner": "isaac-btw",
+    "repo": "AmericasLauncher",
+    "initialStars": 2347,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "lobomfz/VIctory-xmem": {
+    "fullName": "lobomfz/VIctory-xmem",
+    "owner": "lobomfz",
+    "repo": "VIctory-xmem",
+    "initialStars": 2244,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "nihui/h3-ncnn-vulkan": {
+    "fullName": "nihui/h3-ncnn-vulkan",
+    "owner": "nihui",
+    "repo": "h3-ncnn-vulkan",
+    "initialStars": 2227,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "ibelick/skills": {
+    "fullName": "ibelick/skills",
+    "owner": "ibelick",
+    "repo": "skills",
+    "initialStars": 2164,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "robbietilton/Editroom": {
+    "fullName": "robbietilton/Editroom",
+    "owner": "robbietilton",
+    "repo": "Editroom",
+    "initialStars": 2148,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "sol1560/Captae": {
+    "fullName": "sol1560/Captae",
+    "owner": "sol1560",
+    "repo": "Captae",
+    "initialStars": 2116,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "fengyiqicoder/awesome-fable-5.2": {
+    "fullName": "fengyiqicoder/awesome-fable-5.2",
+    "owner": "fengyiqicoder",
+    "repo": "awesome-fable-5.2",
+    "initialStars": 2115,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "tyr0nsur/Darner": {
+    "fullName": "tyr0nsur/Darner",
+    "owner": "tyr0nsur",
+    "repo": "Darner",
+    "initialStars": 2001,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "laravel/go": {
+    "fullName": "laravel/go",
+    "owner": "laravel",
+    "repo": "go",
+    "initialStars": 1768,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "luka0x12/Lyra": {
+    "fullName": "luka0x12/Lyra",
+    "owner": "luka0x12",
+    "repo": "Lyra",
+    "initialStars": 1765,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "deterministic-machines/deslop-please": {
+    "fullName": "deterministic-machines/deslop-please",
+    "owner": "deterministic-machines",
+    "repo": "deslop-please",
+    "initialStars": 1745,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "danielwh2/sprite-stacking": {
+    "fullName": "danielwh2/sprite-stacking",
+    "owner": "danielwh2",
+    "repo": "sprite-stacking",
+    "initialStars": 1697,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "zortos293/XSEmu": {
+    "fullName": "zortos293/XSEmu",
+    "owner": "zortos293",
+    "repo": "XSEmu",
+    "initialStars": 1655,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "ferloom/Wireless-Device-Battery-Monitor": {
+    "fullName": "ferloom/Wireless-Device-Battery-Monitor",
+    "owner": "ferloom",
+    "repo": "Wireless-Device-Battery-Monitor",
+    "initialStars": 1619,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "AgenticOrgLab/ExecOrchestra": {
+    "fullName": "AgenticOrgLab/ExecOrchestra",
+    "owner": "AgenticOrgLab",
+    "repo": "ExecOrchestra",
+    "initialStars": 1603,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "kolbicz/WQFiles": {
+    "fullName": "kolbicz/WQFiles",
+    "owner": "kolbicz",
+    "repo": "WQFiles",
+    "initialStars": 1595,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "siliconjungle/shapeshift-labs-ink-studio": {
+    "fullName": "siliconjungle/shapeshift-labs-ink-studio",
+    "owner": "siliconjungle",
+    "repo": "shapeshift-labs-ink-studio",
+    "initialStars": 1589,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "okimesem1983/blender-ai-mcp-addon": {
+    "fullName": "okimesem1983/blender-ai-mcp-addon",
+    "owner": "okimesem1983",
+    "repo": "blender-ai-mcp-addon",
+    "initialStars": 1581,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "wesmar/wsa-next": {
+    "fullName": "wesmar/wsa-next",
+    "owner": "wesmar",
+    "repo": "wsa-next",
+    "initialStars": 1563,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "JDhruv14/line-art-animation": {
+    "fullName": "JDhruv14/line-art-animation",
+    "owner": "JDhruv14",
+    "repo": "line-art-animation",
+    "initialStars": 1554,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "HKUDS/Game-Anything": {
+    "fullName": "HKUDS/Game-Anything",
+    "owner": "HKUDS",
+    "repo": "Game-Anything",
+    "initialStars": 1545,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "DEEIX-AI/cpui": {
+    "fullName": "DEEIX-AI/cpui",
+    "owner": "DEEIX-AI",
+    "repo": "cpui",
+    "initialStars": 1520,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "linjiejim/ohmwork": {
+    "fullName": "linjiejim/ohmwork",
+    "owner": "linjiejim",
+    "repo": "ohmwork",
+    "initialStars": 1518,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "finktheartist/sakuga-vfx": {
+    "fullName": "finktheartist/sakuga-vfx",
+    "owner": "finktheartist",
+    "repo": "sakuga-vfx",
+    "initialStars": 1498,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "xmz28/CarWithin": {
+    "fullName": "xmz28/CarWithin",
+    "owner": "xmz28",
+    "repo": "CarWithin",
+    "initialStars": 1496,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "Moh4696/cinematic-skill": {
+    "fullName": "Moh4696/cinematic-skill",
+    "owner": "Moh4696",
+    "repo": "cinematic-skill",
+    "initialStars": 1488,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "Wow-CaiCai/Coda": {
+    "fullName": "Wow-CaiCai/Coda",
+    "owner": "Wow-CaiCai",
+    "repo": "Coda",
+    "initialStars": 1487,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "imnotsharingmyname/pcportastrobot": {
+    "fullName": "imnotsharingmyname/pcportastrobot",
+    "owner": "imnotsharingmyname",
+    "repo": "pcportastrobot",
+    "initialStars": 1445,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "rokartur/vsrustium": {
+    "fullName": "rokartur/vsrustium",
+    "owner": "rokartur",
+    "repo": "vsrustium",
+    "initialStars": 1393,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "ThreatDefence/agentic-attack-detections": {
+    "fullName": "ThreatDefence/agentic-attack-detections",
+    "owner": "ThreatDefence",
+    "repo": "agentic-attack-detections",
+    "initialStars": 1371,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "serveroshq/panel": {
+    "fullName": "serveroshq/panel",
+    "owner": "serveroshq",
+    "repo": "panel",
+    "initialStars": 1360,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "Forward-Future/scarlet": {
+    "fullName": "Forward-Future/scarlet",
+    "owner": "Forward-Future",
+    "repo": "scarlet",
+    "initialStars": 1350,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "Dodaios/ste80-humanizer": {
+    "fullName": "Dodaios/ste80-humanizer",
+    "owner": "Dodaios",
+    "repo": "ste80-humanizer",
+    "initialStars": 1350,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "Futureppo/fuck_baidunetdisk": {
+    "fullName": "Futureppo/fuck_baidunetdisk",
+    "owner": "Futureppo",
+    "repo": "fuck_baidunetdisk",
+    "initialStars": 1338,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "gokayfem/glsl-studies": {
+    "fullName": "gokayfem/glsl-studies",
+    "owner": "gokayfem",
+    "repo": "glsl-studies",
+    "initialStars": 1334,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "paipiange/uncensored-nsfw-ai-zh": {
+    "fullName": "paipiange/uncensored-nsfw-ai-zh",
+    "owner": "paipiange",
+    "repo": "uncensored-nsfw-ai-zh",
+    "initialStars": 1331,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "sybil-solutions/skill-distill": {
+    "fullName": "sybil-solutions/skill-distill",
+    "owner": "sybil-solutions",
+    "repo": "skill-distill",
+    "initialStars": 1325,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "huggingface/pybot": {
+    "fullName": "huggingface/pybot",
+    "owner": "huggingface",
+    "repo": "pybot",
+    "initialStars": 1313,
+    "discoveredAt": "2026-12-07T11:01:19.943Z",
+    "sourceSnapshotWeek": "2026-W50",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry"
+  },
+  "_meta": {
+    "total": 3015,
+    "inRegistry": 795,
+    "trackedOnly": 2220,
+    "lastGenerated": "2026-12-13T10:32:48.980Z"
+  },
+  "lastGenerated": "2026-12-13T10:32:48.938Z"
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13",
+  "lastUpdated": "2026-12-13T10:42:23.244Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -73237,14 +73237,32 @@
         "claude-skills",
         "digital-twin"
       ],
-      "useCase": "Describe a factory in one line. Claude builds it as a live 3D simulation you can run. Open source agent skill: real discrete event simulation, tilt-shift miniature.",
-      "advantages": [],
-      "negativeConstraints": [],
+      "useCase": "When a manufacturing engineer needs to quickly visualize and analyze the bottleneck and throughput of a specific production line described in natural language, they use this skill to generate an interactive 3D simulation.",
+      "advantages": [
+        "Requires zero external dependencies and no API keys, running entirely on Node built-ins",
+        "Outputs a single self-contained HTML file with a real discrete event simulation engine",
+        "Allows interactive manipulation of station parameters (cycle time, buffers) to see immediate impact on bottleneck and lead time",
+        "Compatible with the standard Agent Skills format for various AI agents"
+      ],
+      "negativeConstraints": [
+        "Requires a host environment with Node.js 20 or later to execute the check and build scripts",
+        "Designed for production line simulation; not suitable for non-manufacturing or service industry modeling"
+      ],
       "addedAt": "2026-12-13T10:11:01.685Z",
-      "status": "experimental",
+      "status": "active",
       "stars": 276,
       "description_zh": "用一行描述一個工廠，Claude 會將其建為可執行的即時 3D 模擬。開源 agent skill：真實離散事件模擬、移軸微縮視覺風格",
-      "useCase_zh": "用一行描述一個工廠，Claude 會將其建為可執行的即時 3D 模擬。開源 agent skill：真實離散事件模擬、移軸微縮視覺風格"
+      "useCase_zh": "用一行描述一個工廠，Claude 會將其建為可執行的即時 3D 模擬。開源 agent skill：真實離散事件模擬、移軸微縮視覺風格",
+      "advantages_zh": [
+        "零外部依賴且無需 API 金鑰，完全運行的 Node 內建功能",
+        "輸出單一自含 HTML 檔案，內含真正的離散事件模擬引擎",
+        "可互動調整工站參數（循環時間、緩衝區），即時觀察對瓶頸與前置時間的影響",
+        "相容於標準 Agent Skills 格式，可用於多種 AI 代理"
+      ],
+      "negativeConstraints_zh": [
+        "需要具備 Node.js 20 或更高版本的宿主環境，以執行檢查與建置腳本",
+        "專為產線模擬設計；不適用於非製造業或服務業的建模"
+      ]
     },
     {
       "id": "seecode",
@@ -73275,14 +73293,32 @@
         "claude-code",
         "claude-skills"
       ],
-      "useCase": "Animated, explorable diagrams for Claude and other coding agents, from a short JSON spec.",
-      "advantages": [],
-      "negativeConstraints": [],
+      "useCase": "A developer integrating with an AI coding agent like Claude Code uses it to visualize complex system architectures or data flows as interactive, animated diagrams from simple natural language descriptions or JSON specs.",
+      "advantages": [
+        "Zero runtime dependencies for lightweight integration and deployment",
+        "Supports 45 distinct diagram types with custom animation logic for each",
+        "Generates a single, self-contained HTML file that allows immediate local exploration without external servers",
+        "Provides direct export capabilities to industry-standard formats (SVG, PNG, GIF, MP4) for presentations and documentation"
+      ],
+      "negativeConstraints": [
+        "Requires hosting or integration with an AI agent framework (such as Claude Code) to generate the necessary JSON specifications",
+        "Limited to the specific 45 predefined diagram types, making it unsuitable for completely custom or highly abstract visual concepts"
+      ],
       "addedAt": "2026-12-13T10:11:08.152Z",
-      "status": "experimental",
+      "status": "active",
       "stars": 1202,
       "description_zh": "從簡短 JSON 規格產出可互動、可探索的動態圖表，適用於 Claude 及其他 coding agents",
-      "useCase_zh": "從簡短 JSON 規格產出可互動、可探索的動態圖表，適用於 Claude 及其他 coding agents"
+      "useCase_zh": "從簡短 JSON 規格產出可互動、可探索的動態圖表，適用於 Claude 及其他 coding agents",
+      "advantages_zh": [
+        "執行時零依賴，輕量級整合與部署",
+        "支援 45 種圖表類型，每種均有自訂動畫邏輯",
+        "產生單一、自包含的 HTML 檔案，可立即進行當地探索而無需外部伺服器",
+        "提供直接匯出至產業標準格式（SVG、PNG、GIF、MP4）的能力，適用於簡報與文件"
+      ],
+      "negativeConstraints_zh": [
+        "需要宿主或整合 AI agent 框架（如 Claude Code）以產生必要的 JSON 規格",
+        "僅限於 45 種預定義圖表類型，不適用於完全自訂或高度抽象的視覺概念"
+      ]
     },
     {
       "id": "anima",
@@ -73314,13 +73350,33 @@
         "neuroscience"
       ],
       "useCase": "Anima: a Claude Code skill that turns a biology idea into an interactive, sourced, isometric figure. Dopamine receptors, stimulants, addiction circuits, semaglutide…",
-      "advantages": [],
-      "negativeConstraints": [],
+      "advantages": [
+        "Zero runtime dependencies using only Node built-ins",
+        "Every numerical value and claim is explicitly cited with sources and conditions",
+        "Generates standalone HTML pages with interactive toggles that change mechanisms rather than just decorations",
+        "Distinguishes between established facts, leading models, rodent data, and human data in the output"
+      ],
+      "negativeConstraints": [
+        "Requires Claude Code and Node.js 20.10 or later to run",
+        "Chrome or Chromium is required for capture and verification scripts",
+        "Not intended for medical advice; drug figures explain mechanism only without doses, routes, or schedules"
+      ],
       "addedAt": "2026-12-13T10:11:10.001Z",
-      "status": "experimental",
+      "status": "active",
       "stars": 450,
       "description_zh": "Anima：一個 Claude Code skill，將生物學概念轉為可互動、附來源參考的等距圖。多巴胺受體、興奮劑、成癮迴路、semaglutide。https://pledgeswarm.com/p/anima-00f5",
-      "useCase_zh": "Anima：一個 Claude Code skill，將生物學概念轉為可互動、附來源參考的等距圖。多巴胺受體、興奮劑、成癮迴路、semaglutide…"
+      "useCase_zh": "Anima：一個 Claude Code skill，將生物學概念轉為可互動、附來源參考的等距圖。多巴胺受體、興奮劑、成癮迴路、semaglutide…",
+      "advantages_zh": [
+        "零執行時間依賴，僅使用 Node 內建模組",
+        "每個數值與論述皆明確標註來源與適用條件",
+        "產生獨立 HTML 頁面，互動切換功能改變的是機制而非僅外觀裝飾",
+        "在輸出中區分確立事實、主流模型、動物數據與人體數據"
+      ],
+      "negativeConstraints_zh": [
+        "需要 Claude Code 與 Node.js 20.10 或更高版本才能執行",
+        "截圖與驗證腳本需要 Chrome 或 Chromium",
+        "非用於醫療建議；藥品圖示僅說明作用機制，不包含劑量、給藥途徑或劑量時程"
+      ]
     },
     {
       "id": "claude-code-skill-factory",
@@ -73352,13 +73408,772 @@
         "claude-skills"
       ],
       "useCase": "Claude Code Skill Factory — A powerful open-source toolkit for building and deploying production-ready Claude Skills, Code Agents, custom Slash Commands, and LLM Prompts at scale. Easily generate…",
-      "advantages": [],
-      "negativeConstraints": [],
+      "advantages": [
+        "Provides 69 professional prompt presets across 15 domains out of the box",
+        "Includes interactive guide agents that automate the creation of Skills, Agents, and Hooks with 4-7 guided questions",
+        "Features a Codex CLI bridge for interoperability between Claude Code and Codex environments",
+        "Supports automatic security validation and safety checks for generated Hooks before installation"
+      ],
+      "negativeConstraints": [
+        "Requires specific Claude Code environment setup to execute slash commands and install skills",
+        "Tightly coupled to Anthropic's Claude ecosystem and proprietary formats (YAML frontmatter, MCP)",
+        "Complexity may be overkill for users only needing simple, static prompts without dynamic agent orchestration"
+      ],
       "addedAt": "2026-12-13T10:11:15.201Z",
-      "status": "experimental",
+      "status": "active",
       "stars": 925,
       "description_zh": "Claude Code Skill Factory — 強大的開源工具包，用於大規模建置與部署生產等級的 Claude Skills、Code Agents、自訂 Slash Commands 及 LLM Prompts。輕鬆產生結構化的 skill 範本、自動化工作流程整合，並加速 AI agent 開發，提供簡潔且開發者友善的設定。",
-      "useCase_zh": "Claude Code Skill Factory — 強大的開源工具包，用於大規模建置與部署生產等級的 Claude Skills、Code Agents、自訂 Slash Commands 及 LLM Prompts。輕鬆產生…"
+      "useCase_zh": "Claude Code Skill Factory — 強大的開源工具包，用於大規模建置與部署生產等級的 Claude Skills、Code Agents、自訂 Slash Commands 及 LLM Prompts。輕鬆產生…",
+      "advantages_zh": [
+        "內建 15 個領域的 69 個專業提示預設範本",
+        "包含互動式指南代理，透過 4-7 個引導問題自動化建立 Skills、Agents 與 Hooks",
+        "具備 Codex CLI 橋接，支援 Claude Code 與 Codex 環境互操作",
+        "支援生成的 Hooks 在安裝前自動進行安全驗證與安全檢查"
+      ],
+      "negativeConstraints_zh": [
+        "需要特定 Claude Code 環境設定以執行 slash commands 並安裝 skills",
+        "與 Anthropic 的 Claude 生態系及專有格式（YAML frontmatter、MCP）緊密耦合",
+        "對只需簡單靜態 prompts 且無動態 agent 編排需求的用戶來說，複雜度可能過高"
+      ]
+    },
+    {
+      "id": "nvdriver",
+      "name": "nvdriver",
+      "url": "https://github.com/nvdriver/nvdriver",
+      "description": "No description provided.",
+      "category": "開發工具",
+      "language": "rust",
+      "triggers": [
+        "nvdriver"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/nvdriver/nvdriver"
+      },
+      "capabilities": [
+        "linux-kernel-driver",
+        "rust-no-std",
+        "nvidia-gpu-support",
+        "cuda-compute",
+        "vulkan-opengl",
+        "wayland-x11-desktop"
+      ],
+      "useCase": "Linux 系統管理員在部署 NVIDIA GPU 集群或工作站時，替換proprietary kernel driver以支援CUDA compute、3D graphics與Linux桌面輸出，並移除軟體限制的部署場景",
+      "advantages": [
+        "支援未修改的NVIDIA userspace library與工具（libcuda.so, nvidia-smi, PyTorch等），同時移除NVIDIA closed driver的software restrictions（如PCIe P2P、NVENC sessions、mining card compute等artificial locks）",
+        "單一Rust codebase涵蓋Pre-GSP（Maxwell/Pascal/Volta）與GSP-RM（Turing至Blackwell/Rubin）架構，並支援x86_64與ARM64 PCIe platforms（RK3588, Ampere Altra, Apple Silicon Linux）",
+        "提供opt-in HBM2/GDDR5X memory tuning與live telemetry（hwmon/NVML），包括V100 HBM2 overclocking至1107 MHz（+26.2% bandwidth）與dynamic P0 boost，並具備per-partition lock checks與automatic rollback"
+      ],
+      "negativeConstraints": [
+        "目前僅支援Linux平台（README明確標示為Linux driver repository，Windows需使用nvdriver/nvdriver-windows倉庫）",
+        "ARM64支援依賴明確的non-coherent DMA cache sync處理，未經驗證的ARM64 PCIe boards可能無法保證效能或穩定性",
+        "HBM2/GDDR5X memory tuning與overclocking為opt-in功能，需手動參數啟用（如v100_hbm_ndiv=82），預設值為safety-focused（stock 877.5 MHz）"
+      ],
+      "stars": 7438,
+      "addedAt": "2026-12-13T10:32:49.227Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W49",
+        "starsAtIngest": 7438,
+        "weeklyDelta": 7438,
+        "ingestedAt": "2026-12-13T10:32:49.227Z"
+      },
+      "useCase_zh": "Linux 系統管理員在部署 NVIDIA GPU 集群或工作站時，替換proprietary kernel driver以支援CUDA compute、3D graphics與Linux桌面輸出，並移除軟體限制的部署場景",
+      "advantages_zh": [
+        "支援未修改的NVIDIA userspace library與工具（libcuda.so, nvidia-smi, PyTorch等），同時移除NVIDIA closed driver的software restrictions（如PCIe P2P、NVENC sessions、mining card compute等artificial locks）",
+        "單一Rust codebase涵蓋Pre-GSP（Maxwell/Pascal/Volta）與GSP-RM（Turing至Blackwell/Rubin）架構，並支援x86_64與ARM64 PCIe platforms（RK3588, Ampere Altra, Apple Silicon Linux）",
+        "提供opt-in HBM2/GDDR5X memory tuning與live telemetry（hwmon/NVML），包括V100 HBM2 overclocking至1107 MHz（+26.2% bandwidth）與dynamic P0 boost，並具備per-partition lock checks與automatic rollback"
+      ],
+      "description_zh": "未提供說明。",
+      "negativeConstraints_zh": [
+        "目前僅支援 Linux 平台（README 明確標示為 Linux driver repository，Windows 需使用 nvdriver/nvdriver-windows 倉庫）",
+        "ARM64 支援依賴明確的 non-coherent DMA cache sync 處理，未經驗證的 ARM64 PCIe boards 可能無法保證效能或穩定性",
+        "HBM2/GDDR5X memory tuning 與 overclocking 為 opt-in 功能，需手動參數啟用（如 v100_hbm_ndiv=82），預設值為 safety-focused（stock 877.5 MHz）"
+      ]
+    },
+    {
+      "id": "larp",
+      "name": "larp",
+      "url": "https://github.com/larpcity/larp",
+      "description": "LarpCity main repository.",
+      "category": "開發工具",
+      "language": "other",
+      "triggers": [
+        "larp"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/larpcity/larp"
+      },
+      "capabilities": [
+        "xbox-game-porting",
+        "windows-native-execution",
+        "dlss-frame-generation",
+        "amd-radeon-support",
+        "dualsense-controller-support",
+        "laptop-igu-fix"
+      ],
+      "useCase": "A PC gamer with an NVIDIA or AMD GPU and a legal copy of the game uses LarpCity to run an Xbox Series title natively on Windows without emulation.",
+      "advantages": [
+        "Includes enhanced features like DLSS/FSR frame generation and dual-resolution presets (series-s/series-x) for better performance.",
+        "Provides native DualSense controller support and detailed troubleshooting documentation for specific crash offsets.",
+        "Available in a self-contained FULL release zip that requires no base package or files from other forks."
+      ],
+      "negativeConstraints": [
+        "Requires the user to supply their own legal copy of the game files; the repository contains no game code or assets.",
+        "Only supports Windows natively and Linux via Proton; other OS support is not documented.",
+        "Not affiliated with or endorsed by the game's developer or publisher."
+      ],
+      "stars": 7419,
+      "addedAt": "2026-12-13T10:32:49.227Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W49",
+        "starsAtIngest": 7419,
+        "weeklyDelta": 7419,
+        "ingestedAt": "2026-12-13T10:32:49.227Z"
+      },
+      "useCase_zh": "擁有 NVIDIA 或 AMD 顯卡且有遊戲正版授權的玩家，使用 LarpCity 在 Windows 上原生執行 Xbox Series 標題，不需模擬器。",
+      "advantages_zh": [
+        "包含增強功能，如 DLSS/FSR 補幀及雙解析度預設（series-s/series-x）以提升效能。",
+        "提供原生 DualSense 手把支援，以及針對特定 crash offsets 的詳細除錯文件。",
+        "提供自足的 FULL 版本壓縮檔，不需其他分叉或基礎套件檔案。"
+      ],
+      "description_zh": "LarpCity 主倉庫。",
+      "negativeConstraints_zh": [
+        "使用者需自行提供合法的遊戲檔案副本；倉庫內不含任何遊戲程式或素材。",
+        "原生僅支援 Windows，Linux 需透過 Proton 執行；其他作業系統未提供支援說明。",
+        "未與遊戲開發商或發行商建立關聯，亦未獲其背書。"
+      ]
+    },
+    {
+      "id": "wireless-device-battery-monitor",
+      "name": "Wireless-Device-Battery-Monitor",
+      "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor",
+      "description": "Show the battery level of wireless mice, headsets, keyboards and controllers on the Windows 10/11 taskbar. Lightweight tray app, no vendor software needed. Supports Logitech, Razer, SteelSeries, Corsa",
+      "category": "開發工具",
+      "language": "c++",
+      "triggers": [
+        "wireless-device-battery-monitor",
+        "krispy-tools"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor"
+      },
+      "capabilities": [
+        "krispy-tools"
+      ],
+      "useCase": "A Windows user monitors the battery levels of their wireless Logitech mouse and Razer headset directly on the taskbar without installing heavy vendor software.",
+      "advantages": [
+        "Extremely lightweight with ~350 KB size and ~2 MB RAM usage",
+        "Supports per-user installation without administrator rights",
+        "No vendor software required for most devices",
+        "Supports a wide range of brands including Logitech, Razer, SteelSeries, and Xbox controllers"
+      ],
+      "negativeConstraints": [
+        "Only supports Windows 10/11 taskbar environments",
+        "Some specific headset brands require the bundled HeadsetControl helper to function",
+        "Reading unknown devices is experimental and off by default"
+      ],
+      "stars": 6498,
+      "addedAt": "2026-12-13T10:32:49.227Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W49",
+        "starsAtIngest": 6498,
+        "weeklyDelta": 6498,
+        "ingestedAt": "2026-12-13T10:32:49.227Z"
+      },
+      "useCase_zh": "Windows 使用者希望在沒有安裝沉重原廠軟體的情況下，直接在任務欄監控無線羅技滑鼠與 Razer 耳機的電池狀態。",
+      "advantages_zh": [
+        "體積極小，僅約 350 KB 且佔用約 2 MB 記憶體",
+        "支援單使用者安裝，無需管理員權限",
+        "大多數裝置無需安裝原廠軟體即可讀取",
+        "支援多種品牌，包括羅技、雷蛇、賽麗斯及 Xbox 控制器"
+      ],
+      "description_zh": "在 Windows 10/11 任務列上顯示無線滑鼠、耳機、鍵盤與手把的電量。輕量系統列程式，無需廠商軟體。支援 Logitech、Razer、SteelSeries、Corsa",
+      "negativeConstraints_zh": [
+        "僅支援 Windows 10/11 任務列環境",
+        "部分特定耳機品牌需搭配附帶的 HeadsetControl 輔助工具才能運作",
+        "讀取未知裝置為實驗性功能，預設為停用"
+      ]
+    },
+    {
+      "id": "awesome-design-md",
+      "name": "awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+      "category": "學習資源",
+      "language": "other",
+      "triggers": [
+        "awesome-design-md",
+        "awesome-list",
+        "design-md",
+        "design-system",
+        "design-tokens",
+        "figma"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/VoltAgent/awesome-design-md"
+      },
+      "capabilities": [
+        "awesome-list",
+        "design-md",
+        "design-system",
+        "design-tokens",
+        "figma",
+        "landing-page"
+      ],
+      "useCase": "A developer building a landing page with an AI coding agent drops a specific brand's DESIGN.md file into their project root to ensure the generated UI matches that brand's visual identity without manual CSS adjustments.",
+      "advantages": [
+        "Uses plain Markdown format, which LLMs read natively without requiring parsers, JSON schemas, or special tooling.",
+        "Contains deep design analysis including patterns, tokens, and rules rather than surface-level descriptions, enabling consistent high-quality UI generation.",
+        "Requires no Figma exports or external design system tooling, making it immediately usable with any AI coding agent or web builder."
+      ],
+      "negativeConstraints": [
+        "Only effective when working with AI coding agents or LLM-based web builders; no value for traditional manual frontend development.",
+        "Limited to the specific brand styles included in the collection (approx. 134 entries); cannot generate designs for brands not yet analyzed.",
+        "Relies on the specific 'DESIGN.md' plain-text format, which may not be compatible with design agents that require rigid JSON or proprietary schema inputs."
+      ],
+      "stars": 136343,
+      "addedAt": "2026-12-13T10:32:49.227Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W49",
+        "starsAtIngest": 136343,
+        "weeklyDelta": 6462,
+        "ingestedAt": "2026-12-13T10:32:49.227Z"
+      },
+      "useCase_zh": "開發人員在使用 AI 編碼代理建置著陸頁時，將特定品牌的 DESIGN.md 檔案放入專案根目錄，讓生成的 UI 自動符合該品牌的視覺風格，無需手動調整 CSS。",
+      "advantages_zh": [
+        "採用純 Markdown 格式，LLM 可直接讀取，無需解析器、JSON 結構或特殊工具。",
+        "包含深度的設計分析（如模式、令牌、規則），而非表面層次的描述，確保生成的高品質 UI 具有一致性。",
+        "無需 Figma 匯出或外部設計系統工具，可立即與任何 AI 編碼代理或網頁建構工具配合使用。"
+      ],
+      "description_zh": "收錄多份依知名品牌設計系統分析的 DESIGN.md 檔案。放入專案中，即可讓 coding agents 產生對應的 UI。",
+      "negativeConstraints_zh": [
+        "僅在使用 AI coding agents 或 LLM 驅動的網頁建置工具時有效；對傳統手動前端開發無助益。",
+        "僅限於收錄中的特定品牌風格（約 134 項）；無法為尚未分析的品牌產生設計。",
+        "依賴特定的「DESIGN.md」純文字格式，可能與需要嚴格 JSON 或專有 schema 輸入的設計 agent 不相容。"
+      ],
+      "categories": [
+        "學習資源"
+      ]
+    },
+    {
+      "id": "wsm",
+      "name": "WSM",
+      "url": "https://github.com/mxhm11cr/WSM",
+      "description": "Run macOS apps on Windows in their own windows. WSM manages the runtime, with Xcode, iOS Simulator, USB device forwarding and desktop integration. macOS 27 support is experimental.",
+      "category": "API 整合",
+      "language": "c++",
+      "triggers": [
+        "wsm"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/mxhm11cr/WSM"
+      },
+      "capabilities": [],
+      "useCase": "",
+      "advantages": [],
+      "negativeConstraints": [],
+      "stars": 4741,
+      "addedAt": "2026-12-13T10:32:49.227Z",
+      "status": "experimental",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W49",
+        "starsAtIngest": 4741,
+        "weeklyDelta": 4741,
+        "ingestedAt": "2026-12-13T10:32:49.227Z"
+      },
+      "description_zh": "在 Windows 上於各自獨立的視窗中執行 macOS 應用程式。WSM 管理執行環境，包含 Xcode、iOS Simulator、USB 裝置轉送與桌面整合。macOS 27 支援為實驗性功能。"
+    },
+    {
+      "id": "freehand",
+      "name": "FreeHand",
+      "url": "https://github.com/microsoft/FreeHand",
+      "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itsel",
+      "category": "AI 框架",
+      "language": "python",
+      "triggers": [
+        "freehand",
+        "agent-harness",
+        "agentopt",
+        "ai-agents",
+        "cli",
+        "coding-agent"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/microsoft/FreeHand"
+      },
+      "capabilities": [
+        "agent-harness",
+        "agentopt",
+        "ai-agents",
+        "cli",
+        "coding-agent",
+        "llm-agents"
+      ],
+      "useCase": "",
+      "advantages": [],
+      "negativeConstraints": [],
+      "stars": 4320,
+      "addedAt": "2026-12-13T10:32:49.227Z",
+      "status": "experimental",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W49",
+        "starsAtIngest": 4320,
+        "weeklyDelta": 4320,
+        "ingestedAt": "2026-12-13T10:32:49.227Z"
+      },
+      "description_zh": "將 bitter lesson 應用於 agent harness：預設工作流對較弱的模型有幫助，卻會束縛前沿模型。Freehand 僅保留一個 bash 工具、約 200 字的 prompt，以及由模型自行管理的 context"
+    },
+    {
+      "id": "unlimited-svg",
+      "name": "Unlimited-SVG",
+      "url": "https://github.com/baidu/Unlimited-SVG",
+      "description": "Unlimited SVG Works: Trace On — Projection of Visual Worlds into SVG-Anything",
+      "category": "開發工具",
+      "language": "python",
+      "triggers": [
+        "unlimited-svg"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/baidu/Unlimited-SVG"
+      },
+      "capabilities": [],
+      "useCase": "",
+      "advantages": [],
+      "negativeConstraints": [],
+      "stars": 3659,
+      "addedAt": "2026-12-13T10:32:49.227Z",
+      "status": "experimental",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W49",
+        "starsAtIngest": 3659,
+        "weeklyDelta": 3659,
+        "ingestedAt": "2026-12-13T10:32:49.227Z"
+      },
+      "description_zh": "Unlimited SVG Works: Trace On — 將視覺世界投射為 SVG-Anything"
+    },
+    {
+      "id": "unslop-anything",
+      "name": "unslop-anything",
+      "url": "https://github.com/erkamyaman/unslop-anything",
+      "description": "Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites.",
+      "category": "AI 框架",
+      "language": "javascript",
+      "triggers": [
+        "unslop-anything",
+        "accessibility",
+        "agent-skills",
+        "agent-skills-tools",
+        "agents",
+        "agentskills"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/erkamyaman/unslop-anything"
+      },
+      "capabilities": [
+        "accessibility",
+        "agent-skills",
+        "agent-skills-tools",
+        "agents",
+        "agentskills",
+        "ai-slop"
+      ],
+      "useCase": "",
+      "advantages": [],
+      "negativeConstraints": [],
+      "stars": 3239,
+      "addedAt": "2026-12-13T10:32:49.227Z",
+      "status": "experimental",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W49",
+        "starsAtIngest": 3239,
+        "weeklyDelta": 3239,
+        "ingestedAt": "2026-12-13T10:32:49.227Z"
+      },
+      "description_zh": "你的 App 看起來像 AI 產出的，Vincent Van Gogh 注意到了。一項 agent 技能，可在行動 App、網頁 App 與網站中找出並修正具有 AI 感的 UI 與 UX。"
+    },
+    {
+      "id": "reims-go",
+      "name": "Reims-Go",
+      "url": "https://github.com/Nwflower/Reims-Go",
+      "description": "Portable GPU-accelerated macOS VM launcher for Windows. 在X86 Windows 平台上運行帶圖形加速的 macOS 虛擬機",
+      "category": "開發工具",
+      "language": "go",
+      "triggers": [
+        "reims-go",
+        "golang",
+        "gpu-acceleration",
+        "macos",
+        "qemu",
+        "reims-vgpu"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/Nwflower/Reims-Go"
+      },
+      "capabilities": [
+        "golang",
+        "gpu-acceleration",
+        "macos",
+        "qemu",
+        "reims-vgpu",
+        "virtual-machine"
+      ],
+      "useCase": "",
+      "advantages": [],
+      "negativeConstraints": [],
+      "stars": 2881,
+      "addedAt": "2026-12-13T10:32:49.227Z",
+      "status": "experimental",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W49",
+        "starsAtIngest": 2881,
+        "weeklyDelta": 2881,
+        "ingestedAt": "2026-12-13T10:32:49.227Z"
+      },
+      "description_zh": "可攜式 GPU 加速 macOS 虛擬機啟動器，適用於 Windows。在 x86 Windows 平台上執行具有圖形加速的 macOS 虛擬機。"
+    },
+    {
+      "id": "sculta",
+      "name": "Sculta",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "category": "AI 代理",
+      "language": "rust",
+      "triggers": [
+        "sculta",
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf",
+        "mcp",
+        "rust"
+      ],
+      "install": {
+        "method": "npx",
+        "command": "npx sculta-3d",
+        "repoUrl": "https://github.com/wrong-nebula/sculta"
+      },
+      "capabilities": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf"
+      ],
+      "useCase": "An AI agent uses the Sculta MCP server to generate watertight 3D CAD meshes from declarative pipelines without relying on heavy headless Blender infrastructure.",
+      "advantages": [
+        "Reduces cold-start evaluation and export times by approximately 77-89x compared to headless Blender.",
+        "Consumes 3.49x fewer completion tokens, lowering LLM inference costs for 3D modeling tasks.",
+        "Has a binary footprint of ~1.7 MB native or 0.8 MB WASM, which is 530x smaller than the 953 MB Blender stack.",
+        "Achieves a 95.5% pass rate in multi-lab testing, outperforming the 79.1% success rate of bpy scripting."
+      ],
+      "negativeConstraints": [
+        "Does not replace the full feature set of desktop Blender for complex manual animation or non-CAD visual effects workflows.",
+        "The .blend export functionality requires an optional local Blender bridge and is not supported in the zero-dependency WASM environment."
+      ],
+      "addedAt": "2026-12-13T10:36:58.712Z",
+      "status": "active",
+      "stars": 21619,
+      "useCase_zh": "AI 代理透過 Sculta MCP 伺服器從聲明式管線生成水密 3D CAD 網格，無需依賴沉重的無頭 Blender 基礎設施。",
+      "advantages_zh": [
+        "與無頭 Blender 相比，冷啟動評估與匯出速度提升約 77-89 倍。",
+        "減少 3.49 倍的完成令牌數量，降低 3D 建模任務的 LLM 推論成本。",
+        "原生約 1.7 MB 或 WASM 約 0.8 MB 的二進位檔案大小，比 953 MB 的 Blender 堆疊小約 530 倍。",
+        "在多實驗室測試中達到 95.5% 的通過率，優於 bpy 腳本的 79.1% 成功機率。"
+      ],
+      "description_zh": "適用於 AI agents 的 1.2 MB 純 Rust 3D 建模引擎，是 headless Blender 的獨立替代方案：B-rep 建模、CLI 與 MCP 伺服器",
+      "negativeConstraints_zh": [
+        "無法取代桌面版 Blender 在複雜手動動畫或非 CAD 視覺特效工作流程中的完整功能。",
+        ".blend 匯出功能需選用本機 Blender 橋接元件，在零依賴的 WASM 環境中不支援。"
+      ]
+    },
+    {
+      "id": "idroid",
+      "name": "IDroid",
+      "url": "https://github.com/tiann/iDroid",
+      "description": "Run unmodified iOS natively on Android, inside an ordinary app. No flashing. No root. No CPU emulation.",
+      "category": "開發工具",
+      "language": "c++",
+      "triggers": [
+        "idroid",
+        "android",
+        "ios",
+        "virtual-machine"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/tiann/iDroid.git",
+        "repoUrl": "https://github.com/tiann/iDroid"
+      },
+      "capabilities": [
+        "android",
+        "ios",
+        "virtual-machine"
+      ],
+      "useCase": "A developer wants to test or run unmodified iOS apps on an Android device without root access or CPU emulation, simply by installing an APK that runs the iOS kernel natively on arm64.",
+      "advantages": [
+        "Runs iOS natively on arm64 Android CPUs without instruction translation or hypervisor overhead",
+        "Requires no root access or system flashing, operating entirely within a standard Android app sandbox",
+        "Provides hardware-accelerated graphics via Vulkan (up to 120 FPS) and full input/output support including touch, audio, and sensors"
+      ],
+      "negativeConstraints": [
+        "Requires 6-8 GB RAM and 50 GB free storage, making it unsuitable for low-end devices",
+        "Limited to specific iOS firmware versions (currently iOS 27.2.1 for iPhone 14) and arm64 Linux kernels 4.19+",
+        "Cannot run encrypted App Store apps; only unencrypted .ipa files can be installed"
+      ],
+      "addedAt": "2026-12-13T10:37:18.927Z",
+      "status": "active",
+      "stars": 10776,
+      "useCase_zh": "開發者希望在 Android 裝置上測試或執行未經修改的 iOS 應用程式，不需 root 權限或 CPU 模擬，僅需安裝一個 APK 即可在 arm64 上原生運行 iOS 核心。",
+      "advantages_zh": [
+        "在 arm64 Android CPU 上原生執行 iOS，無指令轉譯或 hypervisor 效能損失",
+        "無需 root 權限或刷機，完全在標準 Android 應用程式沙箱內運作",
+        "支援透過 Vulkan 進行硬體加速圖形渲染（最高 120 FPS），並支援觸控、音訊與感測器等完整輸入輸出功能"
+      ],
+      "description_zh": "在 Android 上原生執行未經修改的 iOS，透過一般 App 即可使用。無需刷機、無需 Root、無需 CPU 模擬。",
+      "negativeConstraints_zh": [
+        "需 6–8 GB 記憶體及 50 GB 可用儲存空間，不適用於低階裝置",
+        "僅限特定 iOS 韌體版本（目前為 iPhone 14 的 iOS 27.2.1）與 arm64 Linux 核心 4.19 以上",
+        "無法執行加密的 App Store 應用程式；僅能安裝未加密的 .ipa 檔案"
+      ]
+    },
+    {
+      "id": "arke",
+      "name": "Arke",
+      "url": "https://github.com/Koimsurai/Arke",
+      "description": "A fast, beautiful file explorer for Windows that never makes you wait. Built with Rust and GPUI.",
+      "category": "AI 代理",
+      "language": "rust",
+      "triggers": [
+        "arke",
+        "file-explorer",
+        "file-manager",
+        "gpui",
+        "rust",
+        "windows",
+        "windows-11"
+      ],
+      "install": {
+        "method": "cargo",
+        "command": "cargo install --git https://github.com/Koimsurai/Arke",
+        "repoUrl": "https://github.com/Koimsurai/Arke"
+      },
+      "capabilities": [
+        "file-explorer",
+        "file-manager",
+        "gpui",
+        "rust",
+        "windows"
+      ],
+      "useCase": "A Windows user managing folders containing over 100,000 files or offline network shares that needs to browse, sort, and perform bulk operations without experiencing UI freezes or lag.",
+      "advantages": [
+        "Processes bulk file operations (like moving 20,000 files to Recycle Bin) in 0.2 seconds, significantly faster than the native Windows File Explorer (47 seconds).",
+        "Indexes a disk with 4 million files in 10 seconds, outperforming the 'Everything' search tool (21 seconds).",
+        "Keeps listing, sorting, and file operations off the UI thread, ensuring the interface remains responsive even when dealing with large directories or slow network shares."
+      ],
+      "negativeConstraints": [
+        "Windows-only: The application is designed and built exclusively for Windows 10 and 11, making it unusable on macOS or Linux systems.",
+        "AGPL-3.0 License: Users modifying or distributing the software must adhere to the copyleft terms of the AGPL-3.0 license."
+      ],
+      "addedAt": "2026-12-13T10:37:25.141Z",
+      "status": "active",
+      "stars": 11829,
+      "useCase_zh": "一位 Windows 使用者在管理包含超過 10 萬個檔案的資料夾或離線網路分享路徑時，需要瀏覽、排序並執行大量檔案操作，且不希望遇到 UI 凍結或延遲。",
+      "advantages_zh": [
+        "處理大量檔案操作（如將 20,000 個檔案移至回收站）僅需 0.2 秒，遠快於原生 Windows 檔案總管所需的 47 秒。",
+        "索引包含 400 萬個檔案的磁碟僅需 10 秒，優於 Everything 搜尋工具的 21 秒。",
+        "將列表、排序及檔案操作移至 UI 執行緒以外執行，即使在處理大型目錄或慢速網路分享時，介面仍保持順暢回應。"
+      ],
+      "description_zh": "快速、美觀的 Windows 檔案瀏覽器，讓你零等待。以 Rust 和 GPUI 建構。",
+      "negativeConstraints_zh": [
+        "僅限 Windows：此應用程式專為 Windows 10 和 11 設計與建構，無法在 macOS 或 Linux 系統上使用。",
+        "AGPL-3.0 授權：修改或散布此軟體的使用者須遵守 AGPL-3.0 授權的 copyleft 條款。"
+      ]
+    },
+    {
+      "id": "vodka",
+      "name": "Vodka",
+      "url": "https://github.com/skuza-oss/vodka",
+      "description": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
+      "category": "開發工具",
+      "language": "other",
+      "triggers": [
+        "vodka",
+        "開發工具"
+      ],
+      "install": {
+        "method": "cargo",
+        "command": "cargo install --git https://github.com/skuza-oss/vodka",
+        "repoUrl": "https://github.com/skuza-oss/vodka"
+      },
+      "capabilities": [
+        "d3d12-compatibility-layer",
+        "xbox-series-ports",
+        "gui-launcher",
+        "shader-replacement",
+        "performance-optimization",
+        "version-rollback"
+      ],
+      "useCase": "PC gamers on Windows x64 use this standalone compatibility layer to run a specific Xbox Series title on NVIDIA RTX hardware, adjusting graphics settings like DLSS or FSR to optimize frame rates and VRAM stability.",
+      "advantages": [
+        "Provides a high-performance standalone Windows x64 fork focused on pushing rendered frame rates and VRAM stability.",
+        "Includes a GUI launcher with automatic dependency management for runtimes like DLSS, FidelityFX, and SDL3.",
+        "Supports experimental AMD Radeon RDNA 2+ GPUs with specific workarounds for shader crashes.",
+        "Offers a built-in mechanism to roll back to older stable releases without affecting user game saves or caches."
+      ],
+      "negativeConstraints": [
+        "Does not bundle game files, assets, or proprietary SDK binaries; users must supply their own copy of the Xbox Series title.",
+        "Requires a Direct3D 12 GPU with enhanced barriers, Shader Model 6.6, Resource Binding Tier 3, and 32-lane wave support; unsupported hardware will fail.",
+        "AMD and Intel graphics support is experimental or unverified, with potential missing objects on GPUs lacking mesh shaders."
+      ],
+      "addedAt": "2026-12-13T10:37:30.586Z",
+      "status": "active",
+      "stars": 6746,
+      "useCase_zh": "在 Windows x64 系統上的 PC 玩家，使用這個獨立的相容層在 NVIDIA RTX 硬體上執行特定的 Xbox Series 遊戲，並透過調整 DLSS 或 FSR 等圖形設定來優化畫面效能與 VRAM 穩定度。",
+      "advantages_zh": [
+        "提供高階的獨立 Windows x64 分支，專注於提升渲染幀率與 VRAM 穩定性。",
+        "包含圖形介面啟動器，可自動管理 DLSS、FidelityFX 和 SDL3 等執行時依賴。",
+        "支援實驗性的 AMD Radeon RDNA 2 及以上 GPU，並針對 shader 崩潰提供特定修復方案。",
+        "內建版本回溯機制，可切換至較舊的穩定版本，且不會影響使用者的遊戲存檔或快取。"
+      ],
+      "description_zh": "VODKA — 由 skuza 開發的高效能 Windows D3D12 Xbox Series 相容性層與桌面啟動器。社群：https://fluxer.gg/KWtkSeP9",
+      "negativeConstraints_zh": [
+        "未包含遊戲檔案、素材或專有 SDK 二進位檔；使用者須自行提供 Xbox Series 遊戲的副本。",
+        "需要支援增強屏障、Shader Model 6.6、Resource Binding Tier 3 及 32-lane wave 的 Direct3D 12 GPU；不支援的硬體將無法運作。",
+        "AMD 與 Intel 顯示器的支援為實驗性或未經驗證，缺少 mesh shaders 的 GPU 可能出現物件遺失。"
+      ]
+    },
+    {
+      "id": "all-uncensored-ai",
+      "name": "All Uncensored Ai",
+      "url": "https://github.com/51bodila/all-uncensored-ai",
+      "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "category": "AI 框架",
+      "language": "python",
+      "triggers": [
+        "all-uncensored-ai",
+        "all",
+        "uncensored",
+        "abliterated",
+        "cli",
+        "gguf",
+        "llm",
+        "local-ai"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/51bodila/all-uncensored-ai.git",
+        "repoUrl": "https://github.com/51bodila/all-uncensored-ai"
+      },
+      "capabilities": [
+        "abliterated",
+        "cli",
+        "gguf",
+        "llm",
+        "local-ai"
+      ],
+      "useCase": "A user wants a local, private, and uncensored AI that fits their specific hardware, so they run a single command to automatically select, install, and tune the best-ranked model via Ollama.",
+      "advantages": [
+        "Automatically detects GPU, RAM, and disk to pick the strongest uncensored model that fits the device.",
+        "Dynamically builds a custom model instance with context window sized to available free memory (8K to 64K) to avoid memory limits.",
+        "Integrates a built-in refusal test (uai test) to verify the model's uncensored capabilities using 20 harmless but often-restricted questions."
+      ],
+      "negativeConstraints": [
+        "Requires a specific local hardware configuration (GPU, RAM, or sufficient phone storage) to run large uncensored models effectively.",
+        "Performance and context tuning metrics are currently validated only on Windows/RTX setups; Mac, Linux, and phone performance are not yet measured."
+      ],
+      "addedAt": "2026-12-13T10:37:33.691Z",
+      "status": "active",
+      "stars": 6002,
+      "useCase_zh": "使用者希望在裝置上運行動個化、隱私且無審查限制的 AI，並讓工具自動根據其硬體配置選擇、安裝與調整最佳模型。",
+      "advantages_zh": [
+        "自動偵測 GPU、記憶體與硬碟空間，選取符合裝置的最佳無審查限制模型。",
+        "根據可用記憶體動態建立自訂模型，自動調整 8K 到 64K 的 context window 以突破預設限制。",
+        "內建拒答測試功能，透過 20 道常見但易被拒絕的問題驗證模型的無審查限制表現。"
+      ],
+      "description_zh": "在你自己的電腦或手機上擁有無審查限制的 AI。一條指令即可偵測裝置、挑選排名最佳的模型，並在 Ollama 中安裝與調校。免費、離線、私密。",
+      "negativeConstraints_zh": [
+        "需要特定的本機硬體設定（GPU、RAM 或足夠的手機儲存空間）才能有效執行大型無審查模型。",
+        "效能與上下文調校指標目前僅在 Windows/RTX 環境中驗證；Mac、Linux 及手機的效能尚未測量。"
+      ],
+      "categories": [
+        "AI 框架"
+      ]
+    },
+    {
+      "id": "game-anything",
+      "name": "Game Anything",
+      "url": "https://github.com/HKUDS/Game-Anything",
+      "description": "Game-Anything: Play Games. Learn Anything",
+      "category": "AI 代理",
+      "language": "javascript",
+      "triggers": [
+        "game-anything",
+        "game",
+        "anything",
+        "agentic-ai",
+        "ai-agents",
+        "browser-games",
+        "edtech",
+        "game-based-learning"
+      ],
+      "install": {
+        "method": "npx",
+        "command": "npx game-anything",
+        "repoUrl": "https://github.com/HKUDS/Game-Anything"
+      },
+      "capabilities": [
+        "agentic-ai",
+        "ai-agents",
+        "browser-games",
+        "edtech",
+        "game-based-learning"
+      ],
+      "useCase": "Educators use it to convert specific academic subjects, such as algorithms or music theory, into interactive browser games where students learn concepts through gameplay decisions rather than passive memorization.",
+      "advantages": [
+        "Embeds knowledge directly into game rules and decisions rather than using passive quizzes, providing immediate feedback on outcomes.",
+        "Includes an offline art studio with 84 pre-built assets and tools to convert video clips into sprite sheets, facilitating rapid game prototyping without external API dependencies.",
+        "Supports a wide range of domains from AI/CS to Life Sciences, allowing customization of interactive challenges for various curricula."
+      ],
+      "negativeConstraints": [
+        "Requires Node.js 20.10+ and Python 3.10+ environments, making it incompatible with systems lacking these specific version dependencies.",
+        "Focused on converting structured knowledge into interactive decision-based games; not suitable for subjects requiring purely manual skill practice or physical simulation without cognitive decision-making."
+      ],
+      "addedAt": "2026-12-13T10:37:41.863Z",
+      "status": "active",
+      "stars": 6740,
+      "useCase_zh": "教育者使用它將特定學科（如演算法或樂理）轉換為互動式瀏覽器遊戲，讓學生透過遊戲決策而非被動記憶來學習概念。",
+      "advantages_zh": [
+        "將知識直接嵌入遊戲規則與決策中，取代被動測驗，並對結果提供即時回饋。",
+        "內建包含 84 個預建資產的離線藝術工作室，並提供將影片轉為精靈圖的工具，無需依賴外部 API 即可快速製作遊戲原型。",
+        "支援從 AI/電腦科學到生命科學的廣泛領域，允許針對不同課程定制互動挑戰。"
+      ],
+      "description_zh": "Game-Anything：玩遊戲，學任何事",
+      "negativeConstraints_zh": [
+        "需要 Node.js 20.10+ 與 Python 3.10+ 環境，缺乏這些特定版本相依性的系統將不相容。",
+        "專注於將結構化知識轉換為互動式決策遊戲；不適合需要純手動技能練習或無認知決策之物理模擬的主題。"
+      ]
     }
   ]
 }
