@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-03T13:55:10.179Z",
+  "lastUpdated": "2026-12-13T10:17:50.423Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -72477,7 +72477,7 @@
         "google-antigravity",
         "plugin"
       ],
-      "useCase": "Minimalist bilingual (ZH/EN) live context watermark monitor for Google Antigravity — watch the 200K pricing cliff & 250K active cap with zero token cost.",
+      "useCase": "A developer using Google Antigravity monitors their real-time context usage in the side panel to avoid crossing the 200K token pricing threshold and triggers a clean chat reset when approaching the limit.",
       "advantages": [
         "Zero model token consumption by directly reading local transcript.jsonl files instead of making API calls.",
         "Automated 'New Chat w/ Brief' action that extracts handoff summaries locally and spins up a clean zero-token session without consuming quota.",
@@ -72488,7 +72488,7 @@
         "Monitoring accuracy relies on the specific pricing cliff thresholds of Google Pro-tier Gemini models; may be irrelevant or misleading for other LLM providers."
       ],
       "addedAt": "2026-12-03T13:19:55.819Z",
-      "status": "experimental",
+      "status": "active",
       "stars": 1,
       "description_zh": "面向 Google Antigravity 的極簡雙語（繁中/英文）即時上下文浮水印監控器，以零 token 成本監督 20 萬計價關卡與 25 萬使用上限。",
       "useCase_zh": "面向 Google Antigravity 的極簡雙語（繁中/英文）即時上下文浮水印監控器，以零 token 成本監督 20 萬計價關卡與 25 萬使用上限。",
@@ -72825,6 +72825,540 @@
         "該工具僅提供參考資料與提示；不託管或執行實際生成影像所需的大型語言模型或擴散模型。",
         "離線瀏覽需要本機託管靜態檔案；若未連接外部 AI API 或 ComfyUI，則無法作為獨立 AI 影像生成器運作。"
       ]
+    },
+    {
+      "id": "apple-design-skill",
+      "name": "Apple Design Skill",
+      "url": "https://github.com/dickwu/apple-design-skill",
+      "description": "Cross-platform UI/UX design reviewer based on Apple HIG. Works with Flutter, Tauri, Electron, React Native. Compatible with Claude Code, Cursor, Codex.",
+      "category": "UI/UX設計",
+      "language": "javascript",
+      "triggers": [
+        "apple-design-skill",
+        "apple",
+        "design",
+        "skill",
+        "apple-hig",
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/dickwu/apple-design-skill.git",
+        "repoUrl": "https://github.com/dickwu/apple-design-skill"
+      },
+      "capabilities": [
+        "apple-hig",
+        "claude-code",
+        "codex",
+        "cursor",
+        "design-system"
+      ],
+      "useCase": "A mobile or desktop developer uses Claude Code or Cursor to audit a Flutter or Tauri application for accessibility compliance and Apple HIG adherence before submission.",
+      "advantages": [
+        "Grounded in 123 HIG pages pulled directly from developer.apple.com with specific numerical references for accessibility metrics.",
+        "Translates Apple's design vocabulary and guidelines into implementation specifics for Flutter, React Native, Tauri, Electron, SwiftUI, UIKit, and AppKit.",
+        "Compatible with major AI coding agents including Claude Code, Codex, Cursor, Antigravity, and Windsurf via the skills CLI or manual configuration.",
+        "Includes specialized evaluation modes for specific Apple ecosystem features such as Liquid Glass, iPhone Duo two-display layouts, and App Review rejection risks."
+      ],
+      "negativeConstraints": [
+        "Not affiliated with or endorsed by Apple, so interpretations of ambiguous guidelines are independent and may not reflect current official policy.",
+        "The marketplace plugin version omits Apple's original guideline text and scripts, relying instead on curated references and model knowledge for paraphrasing.",
+        "Reviews are text-based and do not execute the application, so visual layout integrity and runtime performance must be verified separately."
+      ],
+      "addedAt": "2026-12-13T10:10:33.233Z",
+      "status": "active",
+      "categories": [
+        "UI/UX設計",
+        "開發工具"
+      ],
+      "stars": 8031,
+      "useCase_zh": "行動裝置或桌面開發者使用 Claude Code 或 Cursor 審計 Flutter 或 Tauri 應用程式的無障礙合規性與 Apple HIG 準則，以便在提交前完成檢查。",
+      "advantages_zh": [
+        "基於從 developer.apple.com 直接擷取的 123 頁 HIG 文件，並提供無障礙指標的具體數值參考。",
+        "將 Apple 的設計詞彙與準則翻譯為 Flutter、React Native、Tauri、Electron、SwiftUI、UIKit 及 AppKit 的實作細節。",
+        "相容於主要 AI 編碼代理，包括 Claude Code、Codex、Cursor、Antigravity 及 Windsurf，可透過 skills CLI 或手動設定安裝。",
+        "包含專用的評估模式，涵蓋 Liquid Glass、iPhone Duo 雙螢幕佈局以及 App Review 拒絕風險等 Apple 生態系特性。"
+      ],
+      "description_zh": "跨平台 UI/UX 設計審查工具，基於 Apple HIG。可與 Flutter、Tauri、Electron、React Native 搭配使用。相容於 Claude Code、Cursor、Codex。",
+      "negativeConstraints_zh": [
+        "與 Apple 無隸屬或背書關係，因此對模糊指引的解讀為獨立判斷，可能不代表目前官方政策。",
+        "市場外掛版省略了 Apple 原始指引文字與腳本，改以精選參考資料與模型知識進行改寫。",
+        "審查結果為純文字，不會執行應用程式，因此視覺佈局完整性與執行時效能須另行驗證。"
+      ]
+    },
+    {
+      "id": "forma",
+      "name": "Forma",
+      "url": "https://github.com/google/forma",
+      "description": "A (thoroughly) parallelized experimental Rust vector-graphics renderer with both a software (CPU) and hardware (GPU) back-end having the following goals, in this order:",
+      "category": "開發工具",
+      "language": "rust",
+      "triggers": [
+        "forma",
+        "開發工具"
+      ],
+      "install": {
+        "method": "cargo",
+        "command": "cargo install --git https://github.com/google/forma",
+        "repoUrl": "https://github.com/google/forma"
+      },
+      "capabilities": [
+        "vector-graphics-rendering",
+        "parallel-cpu-gpu-backends",
+        "svg-rendering",
+        "curvature-aware-flattening",
+        "tile-based-incremental-updates",
+        "cross-platform-portability"
+      ],
+      "useCase": "Developers building high-performance, cross-platform Rust applications need to render complex vector graphics with low latency and minimal dependencies, and they use Forma as a parallelized software or GPU backend to achieve interactive framerates on large SVGs.",
+      "advantages": [
+        "Achieves interactive framerates on enormous SVGs using a highly parallelized 4-stage pipeline on CPU and GPU.",
+        "Implements curvature-aware flattening and O(1) parallel pixel grid intersection for efficient rendering.",
+        "Supports cheap translations and rotations without re-flattening curves, maintaining full quality.",
+        "Includes a fail-fast per-tile optimizer that skips painting steps for unchanged tiles, reducing CPU load."
+      ],
+      "negativeConstraints": [
+        "It is an experimental project with expected API breakage, making it unsuitable for stable production environments requiring strict API stability.",
+        "The GPU backend currently performs poorly on mobile, where the CPU backend is explicitly advised instead.",
+        "It lacks support for strokes, automated layer ordering, and extensive color spaces for blends and gradients, limiting it to basic vector graphics use cases."
+      ],
+      "addedAt": "2026-12-13T10:10:36.672Z",
+      "status": "active",
+      "stars": 2688,
+      "useCase_zh": "開發人員在建構需要低延遲與最少依賴性的高效能跨平台 Rust 應用程式時，會使用 Forma 作為並行化的軟體或 GPU 後端，以在大型 SVG 上達到互動式幀率。",
+      "advantages_zh": [
+        "透過高度並行化的四階段管線，在 CPU 與 GPU 上對巨大 SVG 達到互動式幀率。",
+        "實作曲率感知的平坦化與 O(1) 並行像素網格相交，以實現高效能渲染。",
+        "支援廉價的平移與旋轉操作，無需重新平坦化曲線即可維持完整品質。",
+        "包含快速失敗的每磁碟區最佳化器，跳過未變磁碟區的繪製步驟，降低 CPU 負載。"
+      ],
+      "description_zh": "一款（完全）平行化的實驗性 Rust 向量圖形渲染器，具備軟體（CPU）與硬體（GPU）後端，依以下順序達成目標：",
+      "negativeConstraints_zh": [
+        "屬於實驗性專案，預期會發生 API 不相容變更，不適合需要嚴格 API 穩定性的穩定生產環境。",
+        "GPU 後端目前在行動裝置上表現不佳，官方建議改使用 CPU 後端。",
+        "不支援描邊、自動圖層排序，以及混色與漸層的大量色彩空間，僅限於基礎向量圖形應用。"
+      ]
+    },
+    {
+      "id": "layout",
+      "name": "Layout",
+      "url": "https://github.com/Niko1221/Strata/tree/main/tools/layout",
+      "description": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+      "category": "AI 框架",
+      "language": "c++",
+      "triggers": [
+        "layout",
+        "ai 代理"
+      ],
+      "install": {
+        "method": "git-clone-sparse",
+        "command": "git clone https://github.com/Niko1221/Strata.git",
+        "repoUrl": "https://github.com/Niko1221/Strata",
+        "branch": "main",
+        "subpath": "tools/layout"
+      },
+      "capabilities": [
+        "local-llm-inference",
+        "cross-platform-support",
+        "mixed-precision-quantization",
+        "desktop-application",
+        "terminal-interface",
+        "hardware-accelerated-computation"
+      ],
+      "useCase": "A developer wants to run a large language model (e.g., Qwen or Hy4-Flash) locally on their Windows, Linux, or Mac machine without needing an API key or cloud server, using the Strata desktop app or terminal.",
+      "advantages": [
+        "Supports all major hardware vendors: Intel, AMD, Nvidia, and Apple silicon",
+        "One-click install for Windows, Linux, and Mac with no account required",
+        "Optimized model packs specifically sized for consumer-grade GPU memory limits (e.g., 12GB, 24GB, 32GB cards)"
+      ],
+      "negativeConstraints": [
+        "Requires specific consumer-grade hardware resources; larger model packs may not run on low-end GPUs with less than 6-8 GiB VRAM/RAM",
+        "Specific model packs (like ISTA-DASLab or Strata Compact) are tuned for exact memory tiers; using mismatched packs may cause performance issues or crashes",
+        "Engine download occurs on first start, requiring initial internet access to fetch the correct hardware-specific binaries"
+      ],
+      "addedAt": "2026-12-13T10:10:54.380Z",
+      "status": "active",
+      "stars": 61986,
+      "useCase_zh": "開發者希望在 Windows、Linux 或 Mac 本機上執行大型語言模型（例如 Qwen 或 Hy4-Flash），無需 API 金鑰或雲端伺服器，並透過 Strata 桌面應用程式或終端機進行操作。",
+      "advantages_zh": [
+        "支援所有主要硬體廠商：Intel、AMD、Nvidia 和 Apple 晶片",
+        "Windows、Linux 和 Mac 一鍵安裝，且無需註冊帳戶",
+        "針對消費級 GPU 記憶體限制（例如 12GB、24GB、32GB 顯卡）最佳化模型封裝大小"
+      ],
+      "description_zh": "在消費級硬體上執行大型 AI 模型：Windows / Linux / Mac 一鍵安裝。Strata 推理引擎支援所有 Intel、AMD、Nvidia 及 Apple 硬體。",
+      "negativeConstraints_zh": [
+        "需要特定的消費級硬體資源；較大的模型套件可能無法在低於 6-8 GiB VRAM/RAM 的低階 GPU 上執行。",
+        "特定模型套件（如 ISTA-DASLab 或 Strata Compact）針對確切的記憶體等級調校；使用不匹配的套件可能造成效能問題或當機。",
+        "引擎下載於首次啟動時進行，需連網以取得正確的硬體專屬二進位檔。"
+      ]
+    },
+    {
+      "id": "packaging",
+      "name": "Packaging",
+      "url": "https://github.com/Niko1221/Strata/tree/main/tools/packaging",
+      "description": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+      "category": "AI 框架",
+      "language": "c++",
+      "triggers": [
+        "packaging",
+        "ai 代理"
+      ],
+      "install": {
+        "method": "git-clone-sparse",
+        "command": "git clone https://github.com/Niko1221/Strata.git",
+        "repoUrl": "https://github.com/Niko1221/Strata",
+        "branch": "main",
+        "subpath": "tools/packaging"
+      },
+      "capabilities": [
+        "local-ai-inference",
+        "cross-platform-support",
+        "model-quantization",
+        "code-generation",
+        "image-processing",
+        "desktop-app"
+      ],
+      "useCase": "A software developer installs Strata on their Windows desktop to run Qwen3.6 models locally for code generation without sending data to the cloud.",
+      "advantages": [
+        "Supports all major hardware vendors including Intel, AMD, Nvidia, and Apple Silicon.",
+        "Requires no account creation or cloud dependencies for local inference.",
+        "Provides one-click installers for Windows, Linux, and Mac OS.",
+        "Optimized to run large models on consumer-grade hardware with as little as 6 GiB of GPU memory."
+      ],
+      "negativeConstraints": [
+        "Not suitable for environments without compatible consumer-grade GPUs or insufficient system RAM (some packs require up to 128 GiB).",
+        "Model availability is limited to specific curated packs and providers like ISTA-DASLab and Unsloth."
+      ],
+      "addedAt": "2026-12-13T10:10:54.476Z",
+      "status": "active",
+      "stars": 61986,
+      "useCase_zh": "軟體開發人員在 Windows 桌面安裝 Strata，在本地端運行 Qwen3.6 模型以進行程式碼生成，無需將資料傳輸至雲端。",
+      "advantages_zh": [
+        "支援所有主要硬體供應商，包括 Intel、AMD、Nvidia 和 Apple 晶片。",
+        "無需建立帳號或依賴雲端服務即可進行本地端推論。",
+        "提供 Windows、Linux 和 Mac OS 的一鍵安裝程式。",
+        "針對消費級硬體最佳化，僅需 6 GiB 的顯示卡記憶體即可運行大型模型。"
+      ],
+      "description_zh": "在消費級硬體上執行大型 AI 模型：Windows / Linux / Mac 一鍵安裝。Strata 推理引擎支援所有 Intel、AMD、Nvidia 及 Apple 硬體。",
+      "negativeConstraints_zh": [
+        "不適合沒有相容消費級 GPU 或系統 RAM 不足（部分套件最多需 128 GiB）的環境。",
+        "模型可用範圍限於特定精選套件與 ISTA-DASLab、Unsloth 等提供者。"
+      ]
+    },
+    {
+      "id": "usd-brep",
+      "name": "Usd Brep",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep",
+      "description": "USD BRep is a standalone C++ and Python library for NURBS-based boundary representation (BRep) solid modeling",
+      "category": "開發工具",
+      "language": "c++",
+      "triggers": [
+        "usd-brep",
+        "usd",
+        "brep"
+      ],
+      "install": {
+        "method": "pip",
+        "command": "pip install git+https://github.com/NVIDIA-Omniverse/usd-brep.git",
+        "repoUrl": "https://github.com/NVIDIA-Omniverse/usd-brep"
+      },
+      "capabilities": [
+        "brep-solids",
+        "usd-integration",
+        "nurbs-geometry",
+        "boolean-operations",
+        "topological-healing",
+        "occt-conversion"
+      ],
+      "useCase": "A CAD engineer converts complex NURBS solids from OpenCASCADE to USD and uses the built-in healer to repair topological defects while preserving scene hierarchy, instancing, and materials.",
+      "advantages": [
+        "Preserves layers, references, instancing, transforms, and materials during the healing process of USD scenes.",
+        "Supports specific analytic geometry types (plane, cylinder, cone, sphere, and torus) which are written as analytic surfaces rather than generic NURBS.",
+        "Includes dedicated tools for converting between OpenCASCADE and USD formats alongside built-in geometry and schema validators."
+      ],
+      "negativeConstraints": [
+        "Python package availability is currently restricted to CPython 3.12 on Linux (x86_64, aarch64) and Windows.",
+        "The project is not currently accepting external contributions, limiting community-driven feature development.",
+        "Specific SMLib types like parabolas and surfaces of revolution are written as NURBS, not as analytic curves."
+      ],
+      "addedAt": "2026-12-13T10:10:57.866Z",
+      "status": "active",
+      "stars": 2203,
+      "useCase_zh": "CAD 工程師將 OpenCASCADE 中的複雜 NURBS 實體轉換為 USD，並使用內建的修復工具修復拓撲缺陷，同時保留場景層級、例示化與材質。",
+      "advantages_zh": [
+        "在修復 USD 場景時，能完整保留圖層、參考、例示化、變換與材質。",
+        "支援特定解析幾何類型（平面、圓柱、錐、球與環面），並將其寫入為解析曲面而非一般 NURBS。",
+        "提供專門工具用於 OpenCASCADE 與 USD 格式間的轉換，並內建幾何與 schema 驗證器。"
+      ],
+      "description_zh": "USD BRep 是獨立的 C++ 與 Python 函式庫，用於基於 NURBS 的邊界表示法（BRep）固體建模。",
+      "negativeConstraints_zh": [
+        "Python 套件目前僅限於 Linux（x86_64、aarch64）及 Windows 上的 CPython 3.12。",
+        "專案目前不接受外部貢獻，限制了社群驅動的功能開發。",
+        "特定的 SMLib 型別（如拋物線與旋轉曲面）以 NURBS 表示，而非解析曲線。"
+      ]
+    },
+    {
+      "id": "tiny-charts",
+      "name": "Tiny Charts",
+      "url": "https://github.com/opentiny/tiny-charts",
+      "description": "OpenTiny HUICharts 是一套功能強大的前端可視化圖表庫，為Web開發者提供了40多個圖表組件，支持主題定製、響應式和無障礙等豐富的能力，且完全兼容 ECharts 的 API。",
+      "category": "開發工具",
+      "language": "javascript",
+      "triggers": [
+        "tiny-charts",
+        "tiny",
+        "charts",
+        "charting-library",
+        "data-visualization",
+        "echarts",
+        "frontend",
+        "opentiny"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/opentiny/tiny-charts.git",
+        "repoUrl": "https://github.com/opentiny/tiny-charts"
+      },
+      "capabilities": [
+        "charting-library",
+        "charts",
+        "data-visualization",
+        "echarts",
+        "frontend"
+      ],
+      "useCase": "A web developer building a data dashboard in Vue, React, or Angular uses this library to quickly render 40+ interactive chart components with built-in accessibility and theme customization without writing low-level canvas code.",
+      "advantages": [
+        "Fully compatible with ECharts API, allowing seamless migration from ECharts",
+        "One codebase supports Vue, Angular, and React frameworks simultaneously",
+        "Includes over 40 ready-to-use chart components out of the box",
+        "Built-in support for accessibility, responsiveness, and performance optimization"
+      ],
+      "negativeConstraints": [
+        "Requires Node.js version 10.13 or later for installation",
+        "Designed for web developers; no mention of native mobile or desktop support"
+      ],
+      "addedAt": "2026-12-13T10:10:59.614Z",
+      "status": "active",
+      "stars": 118,
+      "useCase_zh": "網頁開發者在 Vue、React 或 Angular 專案中建構數據儀表板時，可使用此函式庫快速渲染超過 40 個互動式圖表元件，無需手寫底層畫布程式碼，且具備內建的無障礙與主題自訂功能。",
+      "advantages_zh": [
+        "完全相容於 ECharts API，可無縫遷移",
+        "單一程式碼庫同時支援 Vue、Angular 與 React 框架",
+        "內建超過 40 個即插即用的圖表元件",
+        "內建無障礙、響應式與效能最佳化支援"
+      ],
+      "description_zh": "OpenTiny HUICharts 是一套功能強大的前端可視化圖表庫，為 Web 開發者提供 40 多個圖表元件，支援主題自訂、響應式和無障礙等豐富的能力，且完全相容於 ECharts 的 API。",
+      "negativeConstraints_zh": [
+        "安裝時需 Node.js 10.13 或更高版本",
+        "專為 Web 開發者設計；未提及原生行動裝置或桌面端支援"
+      ]
+    },
+    {
+      "id": "teardown",
+      "name": "Teardown",
+      "url": "https://github.com/elvarofficial/teardown",
+      "description": "A Claude Code skill that turns any machine into a 3D simulator you can take apart",
+      "category": "開發工具",
+      "language": "javascript",
+      "triggers": [
+        "teardown",
+        "開發工具"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/elvarofficial/teardown.git",
+        "repoUrl": "https://github.com/elvarofficial/teardown"
+      },
+      "capabilities": [
+        "3d-simulation",
+        "html-generation",
+        "machine-teardown",
+        "procedural-sound",
+        "video-capture",
+        "offline-rendering"
+      ],
+      "useCase": "An engineer needs to explain the internal mechanics of a specific device (like a V8 engine or hydraulic arm) to a team, so they ask Claude Code to build an interactive, offline HTML 3D simulator that can be disassembled and toured.",
+      "advantages": [
+        "Generates a completely offline single-page HTML application with inlined three.js and fonts, requiring no external network dependencies for viewing.",
+        "Includes a 'live' mode for manual interaction and a 'film' mode that automatically tours the machine when idle, enhancing educational value.",
+        "Integrates procedural sound effects and high-quality frame-by-frame video capture (60 fps mp4) directly into the simulation workflow.",
+        "Provides pre-built, complete examples (V8, Cessna, Strandbeest) to demonstrate the expected quality and structure of the output."
+      ],
+      "negativeConstraints": [
+        "Requires specific environment dependencies beyond Node.js, including ffmpeg for video generation and Python 3 for sound processing.",
+        "Output is tied to the Claude Code skill ecosystem and specifically targets the generation of HTML-based 3D simulators, not native desktop or mobile applications.",
+        "Video generation relies on frame-by-frame rendering via Playwright/Chromium, which can be computationally intensive for complex machines."
+      ],
+      "addedAt": "2026-12-13T10:11:00.803Z",
+      "status": "active",
+      "stars": 5083,
+      "useCase_zh": "工程師需要向團隊解釋特定裝置（如 V8 引擎或液壓臂）的內部機械結構，因此使用 Claude Code 建立一個可拆解、可互動的離線 HTML 3D 模擬器。",
+      "advantages_zh": [
+        "產生完全離線的單頁 HTML 應用程式，內嵌 three.js 與字型，檢視時無需外部網路連線。",
+        "包含「互動模式」與自動導覽的「影片模式」，在無人操作時能自我展示，提升教育價值。",
+        "整合程序化音效與高品質逐幀影片擷取（60 fps mp4）功能於模擬工作流中。",
+        "提供預建完整範例（V8、Cessna、Strandbeest），以展示期望的輸出品質與結構。"
+      ],
+      "description_zh": "一個 Claude Code skill，可將任何機器轉化為可拆解的 3D 模擬器",
+      "negativeConstraints_zh": [
+        "需要 Node.js 以外的特定環境相依性，包括用於影片產出的 ffmpeg 以及用於音效處理的 Python 3",
+        "輸出綁定 Claude Code skill 生態系，專用於產出基於 HTML 的 3D 模擬器，而非原生桌面或行動應用程式",
+        "影片產出依賴透過 Playwright/Chromium 逐幀渲染，對複雜機器可能耗費大量運算資源"
+      ]
+    },
+    {
+      "id": "factory-skill",
+      "name": "Factory Skill",
+      "url": "https://github.com/AirsupHQ/factory-skill",
+      "description": "Describe a factory in one line. Claude builds it as a live 3D simulation you can run. Open source agent skill: real discrete event simulation, tilt-shift miniature.",
+      "category": "開發工具",
+      "language": "javascript",
+      "triggers": [
+        "factory-skill",
+        "factory",
+        "skill",
+        "agent-skills",
+        "claude",
+        "claude-code",
+        "claude-skills",
+        "digital-twin"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/AirsupHQ/factory-skill.git",
+        "repoUrl": "https://github.com/AirsupHQ/factory-skill"
+      },
+      "capabilities": [
+        "agent-skills",
+        "claude",
+        "claude-code",
+        "claude-skills",
+        "digital-twin"
+      ],
+      "useCase": "Describe a factory in one line. Claude builds it as a live 3D simulation you can run. Open source agent skill: real discrete event simulation, tilt-shift miniature.",
+      "advantages": [],
+      "negativeConstraints": [],
+      "addedAt": "2026-12-13T10:11:01.685Z",
+      "status": "experimental",
+      "stars": 276,
+      "description_zh": "用一行描述一個工廠，Claude 會將其建為可執行的即時 3D 模擬。開源 agent skill：真實離散事件模擬、移軸微縮視覺風格",
+      "useCase_zh": "用一行描述一個工廠，Claude 會將其建為可執行的即時 3D 模擬。開源 agent skill：真實離散事件模擬、移軸微縮視覺風格"
+    },
+    {
+      "id": "seecode",
+      "name": "SeeCode",
+      "url": "https://github.com/Aryanutkarsh/SeeCode",
+      "description": "Animated, explorable diagrams for Claude and other coding agents, from a short JSON spec.",
+      "category": "AI 代理",
+      "language": "javascript",
+      "triggers": [
+        "seecode",
+        "agent-skills",
+        "ai-agents",
+        "architecture-diagram",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "coding-agents"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/Aryanutkarsh/SeeCode.git",
+        "repoUrl": "https://github.com/Aryanutkarsh/SeeCode"
+      },
+      "capabilities": [
+        "agent-skills",
+        "ai-agents",
+        "architecture-diagram",
+        "claude-code",
+        "claude-skills"
+      ],
+      "useCase": "Animated, explorable diagrams for Claude and other coding agents, from a short JSON spec.",
+      "advantages": [],
+      "negativeConstraints": [],
+      "addedAt": "2026-12-13T10:11:08.152Z",
+      "status": "experimental",
+      "stars": 1202,
+      "description_zh": "從簡短 JSON 規格產出可互動、可探索的動態圖表，適用於 Claude 及其他 coding agents",
+      "useCase_zh": "從簡短 JSON 規格產出可互動、可探索的動態圖表，適用於 Claude 及其他 coding agents"
+    },
+    {
+      "id": "anima",
+      "name": "Anima",
+      "url": "https://github.com/Garinmckayl/anima",
+      "description": "Anima: a Claude Code skill that turns a biology idea into an interactive, sourced, isometric figure. Dopamine receptors, stimulants, addiction circuits, semaglutide. https://pledgeswarm.com/p/anima-00f5",
+      "category": "開發工具",
+      "language": "javascript",
+      "triggers": [
+        "anima",
+        "biology",
+        "claude-code",
+        "claude-skill",
+        "data-visualization",
+        "neuroscience",
+        "pharmacology",
+        "svg"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/Garinmckayl/anima.git",
+        "repoUrl": "https://github.com/Garinmckayl/anima"
+      },
+      "capabilities": [
+        "biology",
+        "claude-code",
+        "claude-skill",
+        "data-visualization",
+        "neuroscience"
+      ],
+      "useCase": "Anima: a Claude Code skill that turns a biology idea into an interactive, sourced, isometric figure. Dopamine receptors, stimulants, addiction circuits, semaglutide…",
+      "advantages": [],
+      "negativeConstraints": [],
+      "addedAt": "2026-12-13T10:11:10.001Z",
+      "status": "experimental",
+      "stars": 450,
+      "description_zh": "Anima：一個 Claude Code skill，將生物學概念轉為可互動、附來源參考的等距圖。多巴胺受體、興奮劑、成癮迴路、semaglutide。https://pledgeswarm.com/p/anima-00f5",
+      "useCase_zh": "Anima：一個 Claude Code skill，將生物學概念轉為可互動、附來源參考的等距圖。多巴胺受體、興奮劑、成癮迴路、semaglutide…"
+    },
+    {
+      "id": "claude-code-skill-factory",
+      "name": "Claude Code Skill Factory",
+      "url": "https://github.com/alirezarezvani/claude-code-skill-factory",
+      "description": "Claude Code Skill Factory — A powerful open-source toolkit for building and deploying production-ready Claude Skills, Code Agents, custom Slash Commands, and LLM Prompts at scale. Easily generate structured skill templates, automate workflow integration, and accelerate AI agent development with a clean, developer-friendly setup.",
+      "category": "AI 代理",
+      "language": "python",
+      "triggers": [
+        "claude-code-skill-factory",
+        "claude",
+        "code",
+        "skill",
+        "factory",
+        "ai-agents",
+        "ai-tools",
+        "claude-ai"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/alirezarezvani/claude-code-skill-factory.git",
+        "repoUrl": "https://github.com/alirezarezvani/claude-code-skill-factory"
+      },
+      "capabilities": [
+        "ai-agents",
+        "ai-tools",
+        "claude-ai",
+        "claude-code",
+        "claude-skills"
+      ],
+      "useCase": "Claude Code Skill Factory — A powerful open-source toolkit for building and deploying production-ready Claude Skills, Code Agents, custom Slash Commands, and LLM Prompts at scale. Easily generate…",
+      "advantages": [],
+      "negativeConstraints": [],
+      "addedAt": "2026-12-13T10:11:15.201Z",
+      "status": "experimental",
+      "stars": 925,
+      "description_zh": "Claude Code Skill Factory — 強大的開源工具包，用於大規模建置與部署生產等級的 Claude Skills、Code Agents、自訂 Slash Commands 及 LLM Prompts。輕鬆產生結構化的 skill 範本、自動化工作流程整合，並加速 AI agent 開發，提供簡潔且開發者友善的設定。",
+      "useCase_zh": "Claude Code Skill Factory — 強大的開源工具包，用於大規模建置與部署生產等級的 Claude Skills、Code Agents、自訂 Slash Commands 及 LLM Prompts。輕鬆產生…"
     }
   ]
 }

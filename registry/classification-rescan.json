@@ -1,15 +1,18 @@
 {
-  "generatedAt": "2026-10-05T23:33:15.597Z",
+  "generatedAt": "2026-12-13T10:14:58.771Z",
   "decisionTree": "docs/CLASSIFICATION.md",
-  "totalTools": 748,
+  "totalTools": 836,
   "summary": {
-    "tier1_violations": 0,
-    "tier2_needsReview": 18,
+    "tier1_violations": 3,
+    "tier2_needsReview": 22,
     "tier3_domainHeuristic": 21,
-    "compliant": 211,
-    "noRuleMatched": 498
+    "compliant": 216,
+    "noRuleMatched": 574
   },
-  "moves": {},
+  "moves": {
+    "開發工具 → UI/UX設計": 1,
+    "AI 代理 → AI 框架": 2
+  },
   "compliant": [
     {
       "id": "ppt-master",
@@ -75,11 +78,6 @@
       "id": "whisper",
       "category": "音訊",
       "rule": "D12-T3"
-    },
-    {
-      "id": "superpowers",
-      "category": "開發工具",
-      "rule": "R5"
     },
     {
       "id": "agent-reach",
@@ -275,11 +273,6 @@
       "id": "the-book-of-secret-knowledge",
       "category": "學習資源",
       "rule": "R2"
-    },
-    {
-      "id": "claude-skills",
-      "category": "開發工具",
-      "rule": "R5"
     },
     {
       "id": "generative-media-skills",
@@ -1065,6 +1058,41 @@
       "id": "claude-howto",
       "category": "學習資源",
       "rule": "D3-T3"
+    },
+    {
+      "id": "strata",
+      "category": "AI 框架",
+      "rule": "R4"
+    },
+    {
+      "id": "vibe-coding-cn",
+      "category": "學習資源",
+      "rule": "D3-T3"
+    },
+    {
+      "id": "ingetrazo",
+      "category": "3D工程繪圖",
+      "rule": "D7-T3"
+    },
+    {
+      "id": "artcraft",
+      "category": "多媒體生成",
+      "rule": "D10-T3"
+    },
+    {
+      "id": "voxcpm",
+      "category": "音訊",
+      "rule": "D12-T3"
+    },
+    {
+      "id": "omnibox",
+      "category": "知識管理",
+      "rule": "D2-T3"
+    },
+    {
+      "id": "dsh-superagent-prototype",
+      "category": "AI 代理",
+      "rule": "R6"
     }
   ],
   "noRuleMatched": [
@@ -1106,6 +1134,7 @@
     "openai-codex-skills",
     "openai-mcpkit",
     "html-deck-editor",
+    "superpowers",
     "claude-mem",
     "humanizer-zh",
     "mini-agent",
@@ -1151,6 +1180,7 @@
     "agentic-awesome-skills",
     "claude-code-best-practice",
     "awesome-agent-skills-VoltAgent",
+    "claude-skills",
     "claude-code-guide",
     "continuous-claude-v3",
     "anime",
@@ -1506,7 +1536,6 @@
     "goldie",
     "delivery-harness",
     "stop-that-shit",
-    "tokentab",
     "timesfm",
     "fmt",
     "chrome-devtools-mcp",
@@ -1565,9 +1594,121 @@
     "heterogeneous-gpu-pd-lab",
     "ollama",
     "compositor",
-    "clash-verge-rev"
+    "clash-verge-rev",
+    "how-to-live-better",
+    "qingjian",
+    "rea",
+    "photocraft",
+    "droiddeck",
+    "wordcraft",
+    "filmcraft",
+    "dsh-our-free-model",
+    "wheresryan22-anatomy",
+    "lightcraft",
+    "math",
+    "pdfcraft",
+    "vectorcraft",
+    "effectcraft",
+    "diplay",
+    "shaders",
+    "removemacai",
+    "gridcraft",
+    "ultramotion",
+    "answer-me-with-html",
+    "huashu-art-motion",
+    "digup",
+    "ccbaga",
+    "deepseek-bot",
+    "plexo",
+    "playgta5",
+    "harness2",
+    "plugins",
+    "machine-skill",
+    "unslop",
+    "misterdownloadmanager",
+    "lichii",
+    "hghub",
+    "agent-skills",
+    "rea-video",
+    "cleanyourtv",
+    "gestaltx",
+    "rune",
+    "kiri",
+    "apkstart",
+    "sheeridverify",
+    "gestaltx-huami131",
+    "rust-anything",
+    "soduwork",
+    "phonebox",
+    "linger",
+    "google-qr-sms-helper",
+    "victory",
+    "xcl",
+    "portwatch-vi",
+    "victory-nvidia",
+    "xnulinux",
+    "dsh-superagent-feishu",
+    "dsh-superagent-github",
+    "asd-ste100-skill",
+    "simpleenglish",
+    "eigent",
+    "fast-anything",
+    "vlx-seek",
+    "openbot",
+    "context-meter-pane",
+    "mika",
+    "pixelfx",
+    "ub-mode",
+    "totk-pc-recomp",
+    "claude-cage",
+    "ai-pose-gallery-zh",
+    "forma",
+    "usd-brep",
+    "tiny-charts",
+    "teardown",
+    "factory-skill",
+    "seecode",
+    "anima",
+    "claude-code-skill-factory"
   ],
-  "tier1": [],
+  "tier1": [
+    {
+      "id": "apple-design-skill",
+      "name": "Apple Design Skill",
+      "url": "https://github.com/dickwu/apple-design-skill",
+      "current": "開發工具",
+      "proposed": "UI/UX設計",
+      "rule": "R10",
+      "ruleDesc": "領域專屬 skill・plugin 包 → 該領域",
+      "step": "決策樹 §2-4 ／ §3 邊界「skill・plugin 集合」",
+      "why": "name-domain:UI/UX設計",
+      "stars": 8031
+    },
+    {
+      "id": "layout",
+      "name": "Layout",
+      "url": "https://github.com/Niko1221/Strata/tree/main/tools/layout",
+      "current": "AI 代理",
+      "proposed": "AI 框架",
+      "rule": "R4",
+      "ruleDesc": "本地／推理引擎、模型運行時 → AI 框架",
+      "step": "決策樹 §2-5 ／ §3 邊界「本地推理引擎」",
+      "why": "body×2",
+      "stars": 61986
+    },
+    {
+      "id": "packaging",
+      "name": "Packaging",
+      "url": "https://github.com/Niko1221/Strata/tree/main/tools/packaging",
+      "current": "AI 代理",
+      "proposed": "AI 框架",
+      "rule": "R4",
+      "ruleDesc": "本地／推理引擎、模型運行時 → AI 框架",
+      "step": "決策樹 §2-5 ／ §3 邊界「本地推理引擎」",
+      "why": "body×2",
+      "stars": 61986
+    }
+  ],
   "tier2": [
     {
       "id": "impeccable",
@@ -1712,6 +1853,38 @@
       "proposed": "AI 代理",
       "rule": "R6",
       "reason": "自稱為編碼 agent / AI code assistant → AI 代理（Tier 2：語境裁決）"
+    },
+    {
+      "id": "magpie",
+      "name": "magpie",
+      "current": "AI 框架",
+      "proposed": "AI 代理",
+      "rule": "R6",
+      "reason": "自稱為編碼 agent / AI code assistant → AI 代理（Tier 2：語境裁決）"
+    },
+    {
+      "id": "cadcraft",
+      "name": "cadcraft",
+      "current": "3D工程繪圖",
+      "proposed": "AI 代理",
+      "rule": "R6",
+      "reason": "自稱為編碼 agent / AI code assistant → AI 代理（Tier 2：語境裁決）"
+    },
+    {
+      "id": "dsh-go",
+      "name": "dsh-Go",
+      "current": "AI 框架",
+      "proposed": "AI 代理",
+      "rule": "R6",
+      "reason": "自稱為編碼 agent / AI code assistant → AI 代理（Tier 2：語境裁決）"
+    },
+    {
+      "id": "craft-anything",
+      "name": "Craft Anything",
+      "current": "開發工具",
+      "proposed": "AI 代理",
+      "rule": "R6",
+      "reason": "自稱為編碼 agent / AI code assistant → AI 代理（Tier 2：語境裁決）"
     }
   ],
   "tier3": [
@@ -1723,7 +1896,7 @@
       "rule": "D8-T3",
       "ruleDesc": "爬蟲、Scraper、Headless 瀏覽器 → 瀏覽器自動化（敘述提及）",
       "why": "identity:\\bscrap(e|er|ing)\\b|web crawler|craw",
-      "stars": 97062
+      "stars": 101272
     },
     {
       "id": "heilcheng-awesome-agent-skills",
@@ -1733,7 +1906,7 @@
       "rule": "D3-T3",
       "ruleDesc": "教程、課程、書籍、Awesome Lists（以閱讀學習為主要價值） → 學習資源（敘述提及）",
       "why": "identity:tutorial",
-      "stars": 6258
+      "stars": 6442
     },
     {
       "id": "markitdown",
@@ -1743,7 +1916,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 188217
+      "stars": 198886
     },
     {
       "id": "browser-use",
@@ -1753,7 +1926,7 @@
       "rule": "D8-T3",
       "ruleDesc": "爬蟲、Scraper、Headless 瀏覽器 → 瀏覽器自動化（敘述提及）",
       "why": "identity:\\bscrap(e|er|ing)\\b|web crawler|craw",
-      "stars": 117083
+      "stars": 122302
     },
     {
       "id": "langflow",
@@ -1763,7 +1936,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 155488
+      "stars": 157013
     },
     {
       "id": "langchain",
@@ -1773,7 +1946,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 147416
+      "stars": 150118
     },
     {
       "id": "dify",
@@ -1783,7 +1956,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 157789
+      "stars": 162069
     },
     {
       "id": "harness",
@@ -1793,7 +1966,7 @@
       "rule": "D14-T3",
       "ruleDesc": "測試框架、CI/CD、自動化腳本 → 測試與自動化（敘述提及）",
       "why": "identity:test (runner|framework|automation|ha",
-      "stars": 38482
+      "stars": 38987
     },
     {
       "id": "duckdb",
@@ -1803,7 +1976,7 @@
       "rule": "D9-T3",
       "ruleDesc": "Pandas/Polars、資料框架、產品分析 → 數據分析（敘述提及）",
       "why": "identity:\\bpandas\\b|\\bpolars\\b|dataframe|expl",
-      "stars": 41889
+      "stars": 43470
     },
     {
       "id": "crawl4ai",
@@ -1813,7 +1986,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 84712
+      "stars": 88110
     },
     {
       "id": "llmsherpa",
@@ -1823,7 +1996,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 1752
+      "stars": 1748
     },
     {
       "id": "oh-my-hermes-salomondiei08",
@@ -1833,7 +2006,7 @@
       "rule": "D14-T3",
       "ruleDesc": "測試框架、CI/CD、自動化腳本 → 測試與自動化（敘述提及）",
       "why": "identity:test (runner|framework|automation|ha",
-      "stars": 866
+      "stars": 887
     },
     {
       "id": "hermes-plugins",
@@ -1843,7 +2016,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 520
+      "stars": 560
     },
     {
       "id": "yfinance",
@@ -1853,7 +2026,7 @@
       "rule": "D9-T3",
       "ruleDesc": "Pandas/Polars、資料框架、產品分析 → 數據分析（敘述提及）",
       "why": "identity:\\bpandas\\b|\\bpolars\\b|dataframe|expl",
-      "stars": 25422
+      "stars": 26042
     },
     {
       "id": "hello-agents",
@@ -1863,7 +2036,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 81605
+      "stars": 88156
     },
     {
       "id": "oil-motion",
@@ -1873,7 +2046,7 @@
       "rule": "D11-T3",
       "ruleDesc": "影片編輯、影片串流、影片客戶端 → 影片（敘述提及）",
       "why": "identity:video (edit|editor|generation|pipeli",
-      "stars": 2507
+      "stars": 3004
     },
     {
       "id": "llama-index",
@@ -1883,7 +2056,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 52401
+      "stars": 53054
     },
     {
       "id": "sqlmesh-sqlmesh",
@@ -1893,7 +2066,7 @@
       "rule": "D14-T3",
       "ruleDesc": "測試框架、CI/CD、自動化腳本 → 測試與自動化（敘述提及）",
       "why": "identity:test (runner|framework|automation|ha",
-      "stars": 3304
+      "stars": 3370
     },
     {
       "id": "figma-code-connect",
@@ -1903,7 +2076,7 @@
       "rule": "D1-T3",
       "ruleDesc": "前端框架、設計系統、網頁動畫、原型、圖標庫 → UI/UX設計（敘述提及）",
       "why": "identity:figma (plugin|api|library|sdk|widget",
-      "stars": 1588
+      "stars": 1614
     },
     {
       "id": "models-of-human-anatomy",
@@ -1913,7 +2086,7 @@
       "rule": "D7-T3",
       "ruleDesc": "CAD、3D 建模、3D 資產／零件庫 → 3D工程繪圖（敘述提及）",
       "why": "identity:\\bcad\\b|parametric (3d|model)|opensc",
-      "stars": 218
+      "stars": 330
     },
     {
       "id": "open-higgsfield",
@@ -1923,7 +2096,7 @@
       "rule": "D10-T3",
       "ruleDesc": "AI 圖像／影片生成 → 多媒體生成（敘述提及）",
       "why": "identity:image generation|text[- ]to[- ](imag",
-      "stars": 3986
+      "stars": 7174
     }
   ]
 }
