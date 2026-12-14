@@ -20578,12 +20578,12 @@
     "fullName": "VoltAgent/awesome-design-md",
     "owner": "VoltAgent",
     "repo": "awesome-design-md",
+    "category": "學習資源",
+    "addedAt": "2026-12-13T10:32:49.227Z",
+    "status": "tracking",
     "initialStars": 107282,
-    "discoveredAt": "2026-08-02T23:59:59.999Z",
     "sourceSnapshotWeek": "2026-W31",
-    "category": null,
-    "addedAt": "2026-12-13T10:32:48.938Z",
-    "status": "in_registry"
+    "discoveredAt": "2026-08-02T23:59:59.999Z"
   },
   "microsoft/terminal": {
     "fullName": "microsoft/terminal",
@@ -29989,12 +29989,12 @@
     "fullName": "Koimsurai/Arke",
     "owner": "Koimsurai",
     "repo": "Arke",
+    "category": "AI 代理",
+    "addedAt": "2026-12-13T10:37:25.141Z",
+    "status": "tracking",
     "initialStars": 2057,
-    "discoveredAt": "2026-11-30T11:08:04.500Z",
     "sourceSnapshotWeek": "2026-W49",
-    "category": null,
-    "addedAt": null,
-    "status": "tracked_not_in_registry"
+    "discoveredAt": "2026-11-30T11:08:04.500Z"
   },
   "xikhar/papercraft": {
     "fullName": "xikhar/papercraft",
@@ -30353,89 +30353,89 @@
     "fullName": "nvdriver/nvdriver",
     "owner": "nvdriver",
     "repo": "nvdriver",
+    "category": "開發工具",
+    "addedAt": "2026-12-13T10:32:49.227Z",
+    "status": "tracking",
     "initialStars": 7438,
-    "discoveredAt": "2026-12-07T11:01:19.943Z",
     "sourceSnapshotWeek": "2026-W50",
-    "category": null,
-    "addedAt": "2026-12-13T10:32:48.938Z",
-    "status": "in_registry"
+    "discoveredAt": "2026-12-07T11:01:19.943Z"
   },
   "larpcity/larp": {
     "fullName": "larpcity/larp",
     "owner": "larpcity",
     "repo": "larp",
+    "category": "開發工具",
+    "addedAt": "2026-12-13T10:32:49.227Z",
+    "status": "tracking",
     "initialStars": 7419,
-    "discoveredAt": "2026-12-07T11:01:19.943Z",
     "sourceSnapshotWeek": "2026-W50",
-    "category": null,
-    "addedAt": "2026-12-13T10:32:48.938Z",
-    "status": "in_registry"
+    "discoveredAt": "2026-12-07T11:01:19.943Z"
   },
   "krisgfx9/Wireless-Device-Battery-Monitor": {
     "fullName": "krisgfx9/Wireless-Device-Battery-Monitor",
     "owner": "krisgfx9",
     "repo": "Wireless-Device-Battery-Monitor",
+    "category": "開發工具",
+    "addedAt": "2026-12-13T10:32:49.227Z",
+    "status": "tracking",
     "initialStars": 6498,
-    "discoveredAt": "2026-12-07T11:01:19.943Z",
     "sourceSnapshotWeek": "2026-W50",
-    "category": null,
-    "addedAt": "2026-12-13T10:32:48.938Z",
-    "status": "in_registry"
+    "discoveredAt": "2026-12-07T11:01:19.943Z"
   },
   "mxhm11cr/WSM": {
     "fullName": "mxhm11cr/WSM",
     "owner": "mxhm11cr",
     "repo": "WSM",
+    "category": "API 整合",
+    "addedAt": "2026-12-13T10:32:49.227Z",
+    "status": "tracking",
     "initialStars": 4741,
-    "discoveredAt": "2026-12-07T11:01:19.943Z",
     "sourceSnapshotWeek": "2026-W50",
-    "category": null,
-    "addedAt": "2026-12-13T10:32:48.938Z",
-    "status": "in_registry"
+    "discoveredAt": "2026-12-07T11:01:19.943Z"
   },
   "microsoft/FreeHand": {
     "fullName": "microsoft/FreeHand",
     "owner": "microsoft",
     "repo": "FreeHand",
+    "category": "AI 框架",
+    "addedAt": "2026-12-13T10:32:49.227Z",
+    "status": "tracking",
     "initialStars": 4320,
-    "discoveredAt": "2026-12-07T11:01:19.943Z",
     "sourceSnapshotWeek": "2026-W50",
-    "category": null,
-    "addedAt": "2026-12-13T10:32:48.938Z",
-    "status": "in_registry"
+    "discoveredAt": "2026-12-07T11:01:19.943Z"
   },
   "baidu/Unlimited-SVG": {
     "fullName": "baidu/Unlimited-SVG",
     "owner": "baidu",
     "repo": "Unlimited-SVG",
+    "category": "開發工具",
+    "addedAt": "2026-12-13T10:32:49.227Z",
+    "status": "tracking",
     "initialStars": 3659,
-    "discoveredAt": "2026-12-07T11:01:19.943Z",
     "sourceSnapshotWeek": "2026-W50",
-    "category": null,
-    "addedAt": "2026-12-13T10:32:48.938Z",
-    "status": "in_registry"
+    "discoveredAt": "2026-12-07T11:01:19.943Z"
   },
   "erkamyaman/unslop-anything": {
     "fullName": "erkamyaman/unslop-anything",
     "owner": "erkamyaman",
     "repo": "unslop-anything",
+    "category": "AI 框架",
+    "addedAt": "2026-12-13T10:32:49.227Z",
+    "status": "tracking",
     "initialStars": 3239,
-    "discoveredAt": "2026-12-07T11:01:19.943Z",
     "sourceSnapshotWeek": "2026-W50",
-    "category": null,
-    "addedAt": "2026-12-13T10:32:48.938Z",
-    "status": "in_registry"
+    "discoveredAt": "2026-12-07T11:01:19.943Z"
   },
   "Nwflower/Reims-Go": {
     "fullName": "Nwflower/Reims-Go",
     "owner": "Nwflower",
     "repo": "Reims-Go",
+    "category": "開發工具",
+    "addedAt": "2026-12-13T10:32:49.227Z",
+    "status": "tracking",
     "initialStars": 2881,
-    "discoveredAt": "2026-12-07T11:01:19.943Z",
     "sourceSnapshotWeek": "2026-W50",
-    "category": null,
-    "addedAt": "2026-12-13T10:32:48.938Z",
-    "status": "in_registry"
+    "discoveredAt": "2026-12-07T11:01:19.943Z"
   },
   "openai/mcpfs": {
     "fullName": "openai/mcpfs",
@@ -30705,12 +30705,12 @@
     "fullName": "HKUDS/Game-Anything",
     "owner": "HKUDS",
     "repo": "Game-Anything",
+    "category": "AI 代理",
+    "addedAt": "2026-12-13T10:37:41.863Z",
+    "status": "tracking",
     "initialStars": 1545,
-    "discoveredAt": "2026-12-07T11:01:19.943Z",
     "sourceSnapshotWeek": "2026-W50",
-    "category": null,
-    "addedAt": null,
-    "status": "tracked_not_in_registry"
+    "discoveredAt": "2026-12-07T11:01:19.943Z"
   },
   "DEEIX-AI/cpui": {
     "fullName": "DEEIX-AI/cpui",
@@ -30899,11 +30899,43 @@
     "addedAt": null,
     "status": "tracked_not_in_registry"
   },
-  "_meta": {
-    "total": 3015,
-    "inRegistry": 795,
-    "trackedOnly": 2220,
-    "lastGenerated": "2026-12-13T10:32:48.980Z"
+  "wrong-nebula/sculta": {
+    "fullName": "wrong-nebula/sculta",
+    "owner": "wrong-nebula",
+    "repo": "sculta",
+    "category": "AI 代理",
+    "addedAt": "2026-12-13T10:36:58.712Z",
+    "status": "tracking"
   },
-  "lastGenerated": "2026-12-13T10:32:48.938Z"
+  "tiann/iDroid": {
+    "fullName": "tiann/iDroid",
+    "owner": "tiann",
+    "repo": "iDroid",
+    "category": "開發工具",
+    "addedAt": "2026-12-13T10:37:18.927Z",
+    "status": "tracking"
+  },
+  "skuza-oss/vodka": {
+    "fullName": "skuza-oss/vodka",
+    "owner": "skuza-oss",
+    "repo": "vodka",
+    "category": "開發工具",
+    "addedAt": "2026-12-13T10:37:30.586Z",
+    "status": "tracking"
+  },
+  "51bodila/all-uncensored-ai": {
+    "fullName": "51bodila/all-uncensored-ai",
+    "owner": "51bodila",
+    "repo": "all-uncensored-ai",
+    "category": "AI 框架",
+    "addedAt": "2026-12-13T10:37:33.691Z",
+    "status": "tracking"
+  },
+  "_meta": {
+    "total": 3019,
+    "inRegistry": 810,
+    "trackedOnly": 2209,
+    "lastGenerated": "2026-12-14T16:54:40.413Z"
+  },
+  "lastGenerated": "2026-12-14T16:54:40.369Z"
 }
