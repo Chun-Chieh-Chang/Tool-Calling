@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-14T16:55:02.855Z",
+  "lastUpdated": "2026-12-18T11:03:47.878Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -74173,6 +74173,65 @@
       "negativeConstraints_zh": [
         "需要 Node.js 20.10+ 與 Python 3.10+ 環境，缺乏這些特定版本相依性的系統將不相容。",
         "專注於將結構化知識轉換為互動式決策遊戲；不適合需要純手動技能練習或無認知決策之物理模擬的主題。"
+      ]
+    },
+    {
+      "id": "winrust",
+      "name": "WinRust",
+      "url": "https://github.com/Lemxy/WinRust",
+      "description": "Windows shell replacement in Rust: taskbar, file manager, NTFS search, task manager, disk cleaner. One installer exe.",
+      "category": "開發工具",
+      "language": "rust",
+      "triggers": [
+        "winrust",
+        "windows-shell",
+        "taskbar",
+        "file-manager",
+        "ntfs-search",
+        "task-manager",
+        "disk-cleaner",
+        "rust",
+        "explorer"
+      ],
+      "install": {
+        "method": "cargo",
+        "command": "cargo install --git https://github.com/Lemxy/WinRust",
+        "repoUrl": "https://github.com/Lemxy/WinRust"
+      },
+      "capabilities": [
+        "windows-shell",
+        "taskbar",
+        "file-manager",
+        "ntfs-search",
+        "task-manager",
+        "disk-cleaner",
+        "rust-native"
+      ],
+      "useCase": "Windows power users and developers replace the default Windows Explorer shell, taskbar, file manager, search, and task manager with a lightweight, native Rust suite delivered as a single reversible installer.",
+      "advantages": [
+        "Written in pure Rust with native Win32 binaries, avoiding heavy Electron or .NET runtime overhead.",
+        "Bundles taskbar (topbar), tabbed file manager (rust-explorer), in-memory NTFS MFT instant search (rust-search), lightweight task manager, and disk cleaner in a single installer exe.",
+        "Supports sandboxed Rhai plugin extensions and creates a system restore point so changes remain reversible."
+      ],
+      "negativeConstraints": [
+        "Windows-only; does not support macOS, Linux, or cross-platform desktop environments.",
+        "Replaces core Windows shell components and may conflict with other shell customization tools or corporate Group Policy restrictions.",
+        "Not suitable for headless servers, CI/CD automation pipelines, or non-GUI CLI workflows."
+      ],
+      "addedAt": "2026-12-18T11:03:47.875Z",
+      "status": "active",
+      "stars": 6145,
+      "useCase_zh": "Windows 進階使用者與開發者以輕量級純 Rust 原生套件取代預設的 Windows Explorer 介面、工作列、檔案管理員、搜尋與工作管理員，透過單一可還原安裝檔一鍵部署。",
+      "description_zh": "以 Rust 打造的 Windows Shell 替代方案：整合工作列、檔案管理員、NTFS 即時搜尋、工作管理員與磁碟清理，單一安裝檔部署。",
+      "advantages_zh": [
+        "以純 Rust 編寫為原生 Win32 執行檔，無須依賴沉重的 Electron 或 .NET 執行環境。",
+        "單一安裝檔整合工作列（topbar）、分頁檔案管理員（rust-explorer）、記憶體內 NTFS MFT 即時搜尋（rust-search）、輕量工作管理員與磁碟清理。",
+        "支援沙盒化 Rhai 外掛擴充，並於安裝時建立系統還原點確保變更可完整還原。"
+      ],
+      "negativeConstraints_zh": [
+        "僅限 Windows 平台，不支援 macOS、Linux 或其他跨平台桌面環境。",
+        "會替換 Windows 核心 Shell 元件，可能與其他桌面美化工具或企業群組原則（GPO）限制衝突。",
+        "不適用於無頭伺服器（headless server）、CI/CD 自動化管線或純 CLI 工作流程。"
       ]
     }
   ]
