@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14T16:54:40.369Z",
+  "lastUpdated": "2026-12-19T12:51:10.663Z",
   "snapshots": [
     {
       "week": "2026-W30",
@@ -11492,5 +11492,8 @@
         "microsoft/generative-ai-for-beginners": 125395
       }
     }
-  ]
+  ],
+  "walidboulanouar/freefall": 32385,
+  "anthropics/rattle": 16069,
+  "saadkamal/opensky": 5971
 }

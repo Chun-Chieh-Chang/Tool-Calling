@@ -1,7 +1,7 @@
 ﻿# HANDOFF — 交接文檔
 
 > 給接手的 AI 助手（Claude）。閱讀順序建議：**先讀「關鍵陷阱」，再讀「目前狀態」**。
-> 最後更新：2026-12-13（12 月多批次入庫與 UI/W49 補齊、專案過時檔案全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851——詳見「三、目前狀態」頂部一節。此行以下為 11-28/11-14/11-03/10-24/10-20/10-14/10-09/10-07 的快照式描述，保留作為歷史，數字已過期）
+> 最後更新：2026-12-19（啟動本地伺服器後 trending/UI 新工具納入工具箱，8 支 experimental 全數補齊升級 active，工具數 852 → 860——詳見「三、目前狀態」頂部一節。前一版 2026-12-13：此行以下為 11-28/11-14/11-03/10-24/10-20/10-14/10-09/10-07 的快照式描述，保留作為歷史，數字已過期）
 
 ---
 
@@ -366,7 +366,29 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ---
 
-## 三、目前狀態（頂部一節為 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
+## 三、目前狀態（頂部一節為 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
+
+### 2026-12-19 啟動本地伺服器後 trending/UI 新工具納入工具箱（工具數 852 → 860）
+
+**需求**：啟動本地伺服器並開啟前端 UI 後，將「剛剛新加入的多個工具」按系統流程（enrich → translate:zh → 升級 active）正式納入工具箱。
+
+**範圍判定（先診斷）**：啟動時 `npm start` 的跨日檢查自動觸發 trending，加上前端 UI 的加入動作，共新增 8 支 experimental 工具——5 支 trending 自動入庫（rscode／anneal／awesome-claude-trading／tailremote／quant-trading-math，addedAt 12:48）與 3 支 UI 加入（freefall／rattle／opensky，addedAt 12:51~12:52）。全庫 experimental 共 15 支，另 7 支為舊批次（12-13 及更早），**非本次範圍**，未動。
+
+**執行**：
+- `enrich-new-tools.js --ids=<5 支>` 補 useCase／advantages／negativeConstraints；API 有限流（429/404）但本次 5 支全數成功（0 失敗）。
+- `translate-to-zh.js --ids=<8 支>` 補 *_zh，7 支升級 active。anneal 因與背景服務競寫被覆蓋而停留在 experimental，單支重跑 enrich 後補齊並升級。
+- **最終：8 支全數 active、欄位齊全**；今日新增 active 數 = 8。
+
+**RCA／人工核對（repo-metadata-hygiene 鐵律 4）**：
+1. `rattle` 的 description 是公告「Research preview. Not maintained...」——上游 GitHub description 為 `null`，scanner 退回 README 首段抓到公告，正是「README 首段不可信」陷阱。依 README 改為可信功能描述（Rust-like、dependently-typed、end-to-end verification）並同步 description_zh。
+2. `awesome-claude-trading` 的 useCase_zh 出現誤譯「算法人類交易概念」（原文 algorithmic trading concepts），修正為「演算法交易概念」。
+3. `install.method = none` 是 trending 入庫既有設計（`trending-weekly.js:495`），非本次引入，未改。
+
+**CAPA**：
+- 競寫：enrich 與背景服務同時寫 registry 時曾覆蓋 anneal；教訓重申「跑完會寫 registry 的腳本別與其他寫入者並行」，事後逐支驗證狀態才發現。
+- `dist/registry/tools.json` 落後於 `registry/tools.json`（rattle 描述仍舊）→ 跑 `dist-sync` 同步，前端才讀到最新資料（「服務活著 ≠ 改動生效」再現）。
+
+**驗證**：`node cli.js validate` 0 錯誤／28 警告（5 支低品質皆為舊 experimental，非本次範圍）；`check-traditional --full registry/tools.json` 無簡體；`check-mece` 通過；`sync-categories --check` 初始 CATEGORY-SYSTEM.md 漂移，跑 `sync-categories` 後全數同步。
 
 ### 2026-12-13 12 月多批次入庫與 UI/W49 補齊 ＋ 全面清理 ＋ PR #7 合併（工具數 810 → 851）
 

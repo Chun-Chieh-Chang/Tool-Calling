@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-18T11:03:47.878Z",
+  "lastUpdated": "2026-12-19T12:57:30.121Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -74232,6 +74232,459 @@
         "僅限 Windows 平台，不支援 macOS、Linux 或其他跨平台桌面環境。",
         "會替換 Windows 核心 Shell 元件，可能與其他桌面美化工具或企業群組原則（GPO）限制衝突。",
         "不適用於無頭伺服器（headless server）、CI/CD 自動化管線或純 CLI 工作流程。"
+      ]
+    },
+    {
+      "id": "rscode",
+      "name": "rscode",
+      "url": "https://github.com/rokartur/rscode",
+      "description": "Visual Studio Code, rebuilt in Rust",
+      "category": "開發工具",
+      "language": "rust",
+      "triggers": [
+        "rscode"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/rokartur/rscode"
+      },
+      "capabilities": [
+        "vs-code-extension-compatibility",
+        "native-rust-editor",
+        "multi-platform-oss",
+        "telemetry-free",
+        "performance-optimization",
+        "settings-migration"
+      ],
+      "useCase": "A developer who relies heavily on VS Code extensions and custom keybindings uses RSCode as a daily driver when they need lower memory consumption or faster startup times than Electron-based editors.",
+      "advantages": [
+        "Directly compatible with existing VS Code settings, shortcuts, and extensions without requiring migration.",
+        "Significantly better performance benchmarks compared to VS Code and Zed, as tracked in its release notes.",
+        "Explicitly excludes telemetry, AI features, and Microsoft proprietary services by design.",
+        "Provides a structured 442-part ledger that explicitly tracks functional parity with VS Code 1.151.0, including 416 parts matching upstream 1:1."
+      ],
+      "negativeConstraints": [
+        "Lacks support for remote and tunnel workflows, as explicitly left out by design.",
+        "Intentionally omits Microsoft proprietary AI features and related services.",
+        "Functional gaps currently exist in Webview, SCM, and specific Editor/UI components, preventing full VS Code parity."
+      ],
+      "stars": 7503,
+      "addedAt": "2026-12-19T12:48:12.727Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W50",
+        "starsAtIngest": 7503,
+        "weeklyDelta": 7503,
+        "ingestedAt": "2026-12-19T12:48:12.727Z"
+      },
+      "useCase_zh": "嚴重依賴 VS Code 擴充功能與自訂捷徑的開發者，在需要比基於 Electron 的編輯器更低的記憶體佔用或更快的啟動速度時，可將 RSCode 作為日常使用的編譯器。",
+      "advantages_zh": [
+        "可直接相容於現有的 VS Code 設定、捷徑與擴充功能，無需遷移。",
+        "效能基準測試優於 VS Code 與 Zed，並持續追蹤於版本說明中。",
+        "依設計明確排除了遙測、AI 功能與微軟專屬服務。",
+        "提供結構化的 442 個專案清單，追蹤與 VS Code 1.151.0 的功能對齊進度，其中 416 個專案已達 1:1 一致。"
+      ],
+      "description_zh": "以 Rust 重構的 Visual Studio Code",
+      "negativeConstraints_zh": [
+        "不支援遠端與隧道工作流，此為設計上刻意排除的功能。",
+        "刻意省略 Microsoft 專有 AI 功能與相關服務。",
+        "Webview、SCM 及部分 Editor/UI 元件目前仍有功能缺口，無法達到與 VS Code 完整等價。"
+      ]
+    },
+    {
+      "id": "anneal",
+      "name": "anneal",
+      "url": "https://github.com/google/anneal",
+      "description": "Formal verification for Rust programs in Lean 4",
+      "category": "開發工具",
+      "language": "other",
+      "triggers": [
+        "anneal",
+        "formal-verification",
+        "lean4",
+        "rust",
+        "verification"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/google/anneal"
+      },
+      "capabilities": [
+        "formal-verification",
+        "lean4",
+        "rust",
+        "verification"
+      ],
+      "useCase": "A systems programmer needs to prove that a specific unsafe Rust module correctly implements a memory-safe interface before integrating it into a security-critical kernel component.",
+      "advantages": [
+        "Extends formal verification beyond safe Rust to cover unsafe code and user-defined correctness properties.",
+        "Utilizes Lean 4's small typechecking kernel to ensure soundness, keeping the trusted code base minimal and auditable.",
+        "Generates human-readable receipts that clearly distinguish proven correctness, assumptions, and known incorrectness."
+      ],
+      "negativeConstraints": [
+        "Alpha quality software that is not yet a trustworthy oracle for program correctness, only for bugginess",
+        "Code outside the Rust Abstract Machine (FFI, inline asm) is unchecked and must be axiomatized"
+      ],
+      "stars": 4597,
+      "addedAt": "2026-12-19T12:48:12.727Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W50",
+        "starsAtIngest": 4597,
+        "weeklyDelta": 4597,
+        "ingestedAt": "2026-12-19T12:48:12.727Z"
+      },
+      "description_zh": "使用 Lean 4 對 Rust 程式進行正式驗證",
+      "negativeConstraints_zh": [
+        "目前為 Alpha 階段軟體，尚未能作為程式正確性的可靠判據，僅可偵測缺陷",
+        "Rust 抽象機器範圍外的程式碼（FFI、inline asm）未經檢查，必須以公理化方式處理"
+      ],
+      "useCase_zh": "系統開發人員需要證明特定的 unsafe Rust 模組正確實現了記憶體安全介面，才能將其整合到安全關鍵的核心元件中。",
+      "advantages_zh": [
+        "將正式驗證擴展至 unsafe 程式碼及開發者定義的正確性屬性，超越 safe Rust 的範疇。",
+        "利用 Lean 4 小型型別檢查核心確保可靠性，使可信賴的程式碼基礎保持最小化且可稽核。",
+        "產生人類可讀的驗證報告，明確區分已被證明正確的、假設正確的及不正確的項目。"
+      ]
+    },
+    {
+      "id": "awesome-claude-trading",
+      "name": "awesome-claude-trading",
+      "url": "https://github.com/RitOnchain/awesome-claude-trading",
+      "description": "Curated list of awesome Claude trading resources.",
+      "category": "AI 框架",
+      "language": "python",
+      "triggers": [
+        "awesome-claude-trading",
+        "algorithmic-trading",
+        "claude"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/RitOnchain/awesome-claude-trading"
+      },
+      "capabilities": [
+        "algorithmic-trading",
+        "claude"
+      ],
+      "useCase": "A quantitative researcher uses the provided learning map and prompt templates to systematically study algorithmic trading concepts and validate strategy ideas using Claude Code.",
+      "advantages": [
+        "Provides 13 runnable Python backtests that include real costs and hold-out sets to prevent look-ahead bias",
+        "Integrates directly with Claude Code and MCP servers, allowing AI to read repository pages and execute scripts as a tutor or coder",
+        "Covers a wide spectrum of topics from fundamental math to on-chain crypto mechanics and MEV in a single open-source resource"
+      ],
+      "negativeConstraints": [
+        "Not a live trading execution engine; it is an educational course and toolkit that must be paired with external brokers or infrastructure for real money",
+        "Requires familiarity with Claude or specific AI IDEs to leverage the full 'Ask Claude' and 'Open in Claude Code' features",
+        "On-chain and crypto sections may require specific API keys or blockchain node access not guaranteed by the basic Python backtests"
+      ],
+      "stars": 4556,
+      "addedAt": "2026-12-19T12:48:12.727Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W50",
+        "starsAtIngest": 4556,
+        "weeklyDelta": 4556,
+        "ingestedAt": "2026-12-19T12:48:12.727Z"
+      },
+      "useCase_zh": "量化研究人員使用內建學習路線圖與提示模板，透過 Claude Code 系統性學習演算法交易概念並驗證策略構想。",
+      "advantages_zh": [
+        "提供 13 個可執行的 Python 回測腳本，包含真實成本與留出一部分數據，以防止過度擬合與前瞻偏差",
+        "與 Claude Code 及 MCP 伺服器無縫整合，讓 AI 能閱讀文件頁面並執行腳本，作為導師或編碼助手",
+        "涵蓋從基礎數學、鏈上加密貨幣機制到 MEV 等廣泛主題，單一開源資源即可滿足多元需求"
+      ],
+      "description_zh": "精選 Claude 交易相關資源清單。",
+      "negativeConstraints_zh": [
+        "並非實盤交易執行引擎；此為教學課程與工具集，進行真實資金操作時須搭配外部券商或基礎設施。",
+        "需熟悉 Claude 或特定 AI IDE，才能完整使用「Ask Claude」與「Open in Claude Code」功能。",
+        "鏈上與加密貨幣部分可能需要特定 API 金鑰或區塊鏈節點存取權限，基本 Python 回測無法保證其可用性。"
+      ]
+    },
+    {
+      "id": "tailremote",
+      "name": "tailremote",
+      "url": "https://github.com/LewisOrton/tailremote",
+      "description": "The fastest remote desktop. 0.5 MB native host (macOS · Windows · Omarchy), ultra-low-latency, butter smooth, over Tailscale & LAN.",
+      "category": "開發工具",
+      "language": "c",
+      "triggers": [
+        "tailremote",
+        "hevc",
+        "hyprland",
+        "linux",
+        "low-latency",
+        "macos"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/LewisOrton/tailremote"
+      },
+      "capabilities": [
+        "hevc",
+        "hyprland",
+        "linux",
+        "low-latency",
+        "macos",
+        "omarchy"
+      ],
+      "useCase": "A developer needs to remotely access and control a specific machine over an encrypted Tailscale network or local area network (LAN) by simply opening a URL in a standard web browser, without installing any client-side software.",
+      "advantages": [
+        "Extremely lightweight host binary size (0.5 MB on macOS/Windows, 272 KB on Omarchy) compared to competitors that often require 20-200 MB+ installations.",
+        "No vendor cloud, account, or relay server required; operates strictly over P2P WebRTC via Tailscale or standard LAN/VPN connections.",
+        "Viewer is built into any modern web browser, eliminating the need to install a dedicated client application on the viewing device.",
+        "Supports hardware-accelerated HEVC encoding at up to 120fps and includes native remote unlock capabilities for Lock and UAC screens."
+      ],
+      "negativeConstraints": [
+        "Requires a specific network infrastructure: Tailscale access or a shared LAN/VPN (e.g., WireGuard) between the host and viewer; it does not work over standard public internet without these tunneling layers.",
+        "Host must be one of the specific supported systems: macOS 13.0+ (Apple Silicon), Windows 10/11 (x64), or Omarchy (Arch Linux with Hyprland)."
+      ],
+      "stars": 4276,
+      "addedAt": "2026-12-19T12:48:12.727Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W50",
+        "starsAtIngest": 4276,
+        "weeklyDelta": 4276,
+        "ingestedAt": "2026-12-19T12:48:12.727Z"
+      },
+      "useCase_zh": "開發人員需要透過加密的 Tailscale 網路或區域網路（LAN）遠端存取並控制特定機器，只需在標準瀏覽器中開啟網址即可，無需安裝任何客戶端軟體。",
+      "advantages_zh": [
+        "主機二元檔積小，在 macOS/Windows 上僅 0.5 MB，Omarchy 上 272 KB，遠小於競爭對手所需的 20-200 MB 以上。",
+        "無需供應商雲端、帳號或中繼伺服器；僅透過 Tailscale 或標準 LAN/VPN 連接進行點對點 WebRTC 傳輸。",
+        "檢視端整合在任何現代瀏覽器中，無需在使用裝置上安裝專用客戶端應用程式。",
+        "支援硬體加速的 HEVC 編碼，最高達 120fps，並具備原生遠端解鎖功能（適用於 Lock 和 UAC 畫面）。"
+      ],
+      "description_zh": "最快遠端桌面。0.5 MB 原生 host（macOS、Windows、Omarchy），超低延遲、流暢無礙，支援 Tailscale 與 LAN。",
+      "negativeConstraints_zh": [
+        "需要特定網路基礎設施：host 與觀看端之間須有 Tailscale 存取權限或共用 LAN/VPN（如 WireGuard）；未透過這些隧道層時，無法在一般公共網路上使用。",
+        "Host 必須為下列特定支援系統之一：macOS 13.0+（Apple Silicon）、Windows 10/11（x64）或 Omarchy（配備 Hyprland 的 Arch Linux）。"
+      ]
+    },
+    {
+      "id": "quant-trading-math",
+      "name": "quant-trading-math",
+      "url": "https://github.com/51bodila/quant-trading-math",
+      "description": "The math behind quant trading bots: 10 levels, 50 formulas, 148 tested Python functions for any trading system. Interview questions included.",
+      "category": "開發工具",
+      "language": "python",
+      "triggers": [
+        "quant-trading-math",
+        "algorithmic-trading",
+        "black-scholes",
+        "python",
+        "quant",
+        "quant-interview"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/51bodila/quant-trading-math"
+      },
+      "capabilities": [
+        "algorithmic-trading",
+        "black-scholes",
+        "python",
+        "quant",
+        "quant-interview",
+        "quantitative-finance"
+      ],
+      "useCase": "A quant developer connects the MCP server to their AI coding assistant and asks it to price options or calculate Kelly criterion sizing for a new trading strategy, ensuring the AI uses tested formulas instead of guessing.",
+      "advantages": [
+        "Provides 152 tested Python functions across 10 levels of quant math, from probability to microstructure, all with 226 passing unit tests.",
+        "Acts as an MCP server with 150 tools, allowing AI assistants like Claude or Cursor to call precise quant functions instead of relying on LLM arithmetic.",
+        "Includes a CLI tool 'qtmath-check' that analyzes daily return CSVs to calculate Probabilistic and Deflated Sharpe ratios, VaR, and provide a plain-English verdict on strategy edge.",
+        "Depends only on numpy and scipy, keeping the footprint lightweight for integration into existing trading systems or backtesters."
+      ],
+      "negativeConstraints": [
+        "The 'qtmath-check' tool is a statistical check and cannot detect look-ahead bias, forgotten trading costs, or regime changes in the data.",
+        "It is not a backtesting engine or execution framework; it only provides the math functions and statistical validation steps for strategies."
+      ],
+      "stars": 3877,
+      "addedAt": "2026-12-19T12:48:12.727Z",
+      "status": "active",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W50",
+        "starsAtIngest": 3877,
+        "weeklyDelta": 3877,
+        "ingestedAt": "2026-12-19T12:48:12.727Z"
+      },
+      "useCase_zh": "量化開發者透過 MCP 伺服器將此工具連接到 AI 編碼助手，讓 AI 在設計交易策略時調用經過測試的公式（如 Black-Scholes 定價或 Kelly 公式），避免 LLM 的算術錯誤。",
+      "advantages_zh": [
+        "提供 152 個跨 10 個數學層級的已測試 Python 函數，且包含 226 個通過的單元測試。",
+        "作為 MCP 伺服器提供 150 個工具，讓 Claude 或 Cursor 等 AI 助手能調用精確的量化函數，取代 LLM 的盲目估算。",
+        "內建 CLI 工具 'qtmath-check'，可分析日收益率 CSV，計算概率 Sharpe 比率、VaR 等指標，並提供白話文的策略邊緣評估。",
+        "僅依賴 numpy 與 scipy，輕量易於整合至現有交易系統或回測框架。"
+      ],
+      "description_zh": "量化交易機器人背後的數學：10 個層次、50 個公式、148 個經測試的 Python 函式，適用於任何交易系統。附面試題目。",
+      "negativeConstraints_zh": [
+        "「qtmath-check」工具為統計檢查，無法偵測前視偏誤、遺漏的交易成本或資料中的制度轉換。",
+        "並非回測引擎或執行架構；僅提供策略的數學函式與統計驗證步驟。"
+      ]
+    },
+    {
+      "id": "freefall",
+      "name": "Freefall",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "category": "AI 代理",
+      "language": "python",
+      "triggers": [
+        "freefall",
+        "ai-agent",
+        "claude",
+        "computer-use",
+        "desktop-agent",
+        "gemini",
+        "linux",
+        "llm"
+      ],
+      "install": {
+        "method": "pip",
+        "command": "pip install git+https://github.com/walidboulanouar/freefall.git",
+        "repoUrl": "https://github.com/walidboulanouar/freefall"
+      },
+      "capabilities": [
+        "ai-agent",
+        "claude",
+        "computer-use",
+        "desktop-agent",
+        "gemini"
+      ],
+      "useCase": "A developer on macOS 14+ wants to automate complex desktop tasks (e.g., filling forms, navigating menus) by simply speaking voice commands to an agent that uses local or cloud AI models to click and type on the screen.",
+      "advantages": [
+        "Model-agnostic: supports OpenAI, Anthropic, Google Gemini, OpenRouter, or local models (Ollama).",
+        "Latency optimization: uses a fast decision model for quick judgments so the main model only handles planning.",
+        "Cross-platform support: available for macOS, with Windows and Linux in preview."
+      ],
+      "negativeConstraints": [
+        "Intel Macs are not supported; requires Apple Silicon.",
+        "Windows and Linux builds are in preview status.",
+        "macOS app is not signed with Apple Developer ID, requiring manual security bypass on first launch."
+      ],
+      "addedAt": "2026-12-19T12:51:42.823Z",
+      "status": "active",
+      "stars": 32385,
+      "useCase_zh": "在 macOS 14 以上環境的開發者，透過口語指令驅動能操作螢幕的 AI 智能體，以自動化填寫表單或導航選單等複雜桌面任務。",
+      "advantages_zh": [
+        "模型無關性：支援 OpenAI、Anthropic、Google Gemini、OpenRouter 或本機模型（Ollama）。",
+        "延遲優化：使用快速決策模型處理簡單判斷，讓主要模型專注於規劃。",
+        "跨平台支援：支援 macOS，Windows 與 Linux 為預覽版。"
+      ],
+      "description_zh": "OpenAI Skydive 的 #1 開源替代品。開口說，它就操作。macOS 上的語音＋畫面代理，支援任何模型。",
+      "negativeConstraints_zh": [
+        "不支援 Intel Mac；需使用 Apple Silicon。",
+        "Windows 與 Linux 版本尚處預覽階段。",
+        "macOS 應用程式未以 Apple Developer ID 簽章，首次啟動時需手動略過安全限制。"
+      ]
+    },
+    {
+      "id": "rattle",
+      "name": "Rattle",
+      "url": "https://github.com/anthropics/rattle",
+      "description": "Rattle is a Rust-like, dependently-typed language with the following goals: end-to-end verification down to executable bytes, memory safety by default, and fast incremental builds.",
+      "category": "研究",
+      "language": "rust",
+      "triggers": [
+        "rattle",
+        "研究"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/anthropics/rattle.git",
+        "repoUrl": "https://github.com/anthropics/rattle"
+      },
+      "capabilities": [
+        "dependent-type-theory",
+        "formal-verification",
+        "memory-safety",
+        "incremental-compilation",
+        "x86-code-generation",
+        "proof-assistant"
+      ],
+      "useCase": "A systems developer verifies a verified zlib decompressor implementation using Rattle to ensure its executable bytes run correctly on an x86 Linux target with memory safety and functional correctness guarantees.",
+      "advantages": [
+        "Enables end-to-end verification of general-purpose programs down to executable bytes, including memory safety by default and functional correctness proofs.",
+        "Aims for 10x faster debug builds than Rust, with incremental builds completing from edit to binary in less than 100ms.",
+        "Includes a fully verified, self-hosted O3 backend that is competitive with LLVM O3 for generating fast binaries.",
+        "Supports low-level systems programming suitable for OS kernels, drivers, language runtimes, and distributed systems."
+      ],
+      "negativeConstraints": [
+        "Is a research preview that is not maintained and does not accept contributions.",
+        "Has not been security audited and should not be used for deployment or verification of untrusted or malicious code.",
+        "The frontend compilation of Rattle source to MIR is trusted because the surface language does not currently have defined semantics."
+      ],
+      "addedAt": "2026-12-19T12:51:46.457Z",
+      "status": "active",
+      "stars": 16069,
+      "useCase_zh": "系統開發人員使用 Rattle 驗證經過驗證的 zlib 解壓縮函式實作，確保其可執行位元組在 x86 Linux 目標上正確運行，並提供記憶體安全與功能正確性保證。",
+      "advantages_zh": [
+        "支援從一般程式到可執行位元組的端到端驗證，預設包含記憶體安全並可擴展至大型系統的功能正確性證明。",
+        "目標調試構建速度比 Rust 快 10 倍，增量構建從編輯到二進位檔案耗時少於 100 毫秒。",
+        "包含一個完全驗證過的自宿主 O3 後端，其生成的高效二進位檔案效能與 LLVM O3 相當。",
+        "適用於低層級系統程式開發，可支援作業系統核心、驅動程式、語言執行環境及分散式系統。"
+      ],
+      "description_zh": "Rattle 是一種類似 Rust 的相依型別語言，目標包括端到端驗證至可執行位元組、預設記憶體安全，以及快速的增量建置。",
+      "negativeConstraints_zh": [
+        "為研究預覽版，未維護且不接受貢獻。",
+        "尚未進行安全稽核，不應用於部署或驗證不受信任或惡意的程式。",
+        "Rattle 原始碼的前端編譯至 MIR 被視為可信，因為該表層語言目前尚未定義語意。"
+      ]
+    },
+    {
+      "id": "opensky",
+      "name": "Opensky",
+      "url": "https://github.com/saadkamal/opensky",
+      "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
+      "category": "AI 代理",
+      "language": "javascript",
+      "triggers": [
+        "opensky",
+        "ai-agent",
+        "chatgpt",
+        "codex",
+        "computer-use",
+        "desktop-agent",
+        "desktop-automation",
+        "electron"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/saadkamal/opensky.git",
+        "repoUrl": "https://github.com/saadkamal/opensky"
+      },
+      "capabilities": [
+        "ai-agent",
+        "chatgpt",
+        "codex",
+        "computer-use",
+        "desktop-agent"
+      ],
+      "useCase": "Users on macOS, Windows, or Linux control their desktop via voice or text commands to navigate apps and perform clicks when they lack a paid AI Skydive subscription or want to keep data local using Ollama.",
+      "advantages": [
+        "Supports offline execution via local models like Ollama and Whisper, avoiding dependency on cloud AI services.",
+        "Cross-platform compatibility covering macOS, Windows, and Linux with signed downloads for Apple and Microsoft.",
+        "Integration with existing ChatGPT subscriptions or custom API keys instead of requiring a separate paid agent license."
+      ],
+      "negativeConstraints": [
+        "Linux voice support requires manual setup of Whisper or a speech-capable AI, as it is not included by default unlike macOS and Windows.",
+        "Wayland and experimental Linux window managers (niri, Sway, Hyprland) have limited or specific configuration requirements for full functionality."
+      ],
+      "addedAt": "2026-12-19T12:52:02.546Z",
+      "status": "active",
+      "stars": 5971,
+      "useCase_zh": "在 macOS、Windows 或 Linux 使用者透過語音或文字指令操控桌面應用程式、執行點擊操作時，特別是在沒有付費 AI Skydive 訂閱或希望使用 Ollama 保持資料在地化的情境下。",
+      "advantages_zh": [
+        "支援透過 Ollama 與 Whisper 等本地模型離線執行，避免依賴雲端 AI 服務。",
+        "跨平台相容性涵蓋 macOS、Windows 與 Linux，且 Apple 與 Microsoft 下載版本均經簽章。",
+        "可整合現有的 ChatGPT 訂閱或自訂 API 金鑰，無需額外購買付費代理授權。"
+      ],
+      "description_zh": "macOS、Windows 與 Linux 上 OpenAI Skydive 最佳的開源替代品。可透過 ChatGPT 或 Gemini Live 以語音或文字操控桌面，亦可搭配 Ollama 與 Whisper 離線執行。",
+      "negativeConstraints_zh": [
+        "Linux 的語音支援需手動設定 Whisper 或具備語音能力的 AI，與 macOS 及 Windows 不同，並未預設包含。",
+        "Wayland 及實驗性 Linux 視窗管理器（niri、Sway、Hyprland）要完全運作，需符合有限或特定的設定要求。"
       ]
     }
   ]

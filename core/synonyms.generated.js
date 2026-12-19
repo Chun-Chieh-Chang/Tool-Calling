@@ -9797,7 +9797,6 @@ export const SYNONYM_MAP = {
   "讓多個 ai 代理協作完成任務": [
     "autogen",
     "llm-framework",
-    "chatgpt",
     "microsoft"
   ],
   "autogen": [
@@ -9820,16 +9819,6 @@ export const SYNONYM_MAP = {
     "設計多 llm 協作對話系統",
     "用多代理框架實現任務自動化"
   ],
-  "chatgpt": [
-    "讓多個 ai 代理協作完成任務",
-    "編排多步驟 llm 對話流程",
-    "自動讓 ai 分角色討論問題",
-    "構建多智能體編程助手",
-    "讓 chatgpt 群聊解決複雜任務",
-    "自動化 ai 代理工作流編排",
-    "設計多 llm 協作對話系統",
-    "用多代理框架實現任務自動化"
-  ],
   "microsoft": [
     "讓多個 ai 代理協作完成任務",
     "編排多步驟 llm 對話流程",
@@ -9843,55 +9832,46 @@ export const SYNONYM_MAP = {
   "編排多步驟 llm 對話流程": [
     "autogen",
     "llm-framework",
-    "chatgpt",
     "microsoft"
   ],
   "自動讓 ai 分角色討論問題": [
     "autogen",
     "llm-framework",
-    "chatgpt",
     "microsoft"
   ],
   "構建多智能體編程助手": [
     "autogen",
     "llm-framework",
-    "chatgpt",
     "microsoft"
   ],
   "讓 chatgpt 群聊解決複雜任務": [
     "autogen",
     "llm-framework",
-    "chatgpt",
     "microsoft"
   ],
   "自動化 ai 代理工作流編排": [
     "autogen",
     "llm-framework",
-    "chatgpt",
     "microsoft"
   ],
   "設計多 llm 協作對話系統": [
     "autogen",
     "llm-framework",
-    "chatgpt",
     "microsoft"
   ],
   "用多代理框架實現任務自動化": [
     "autogen",
     "llm-framework",
-    "chatgpt",
     "microsoft"
   ],
   "讓 ai 團隊分工處理編程任務": [
     "autogen",
     "llm-framework",
-    "chatgpt",
     "microsoft"
   ],
   "搭建可自主協作的 ai 系統": [
     "autogen",
     "llm-framework",
-    "chatgpt",
     "microsoft"
   ],
   "自動寫程式": [
@@ -29587,7 +29567,6 @@ export const SYNONYM_MAP = {
     "system_prompts_leaks",
     "ai-prompts",
     "chatbot",
-    "chatgpt",
     "看 chatgpt 的隱藏指令",
     "洩漏的 ai 模型提示詞",
     "找 gemini 的 system prompt",
@@ -29600,14 +29579,12 @@ export const SYNONYM_MAP = {
     "找 gemini 的 system prompt",
     "grok 內建指令",
     "ai-prompts",
-    "chatbot",
-    "chatgpt"
+    "chatbot"
   ],
   "看 chatgpt 的隱藏指令": [
     "system_prompts_leaks",
     "ai-prompts",
     "chatbot",
-    "chatgpt",
     "查 claude 系統提示詞",
     "洩漏的 ai 模型提示詞",
     "找 gemini 的 system prompt",
@@ -29617,7 +29594,6 @@ export const SYNONYM_MAP = {
     "system_prompts_leaks",
     "ai-prompts",
     "chatbot",
-    "chatgpt",
     "查 claude 系統提示詞",
     "看 chatgpt 的隱藏指令",
     "找 gemini 的 system prompt",
@@ -29627,7 +29603,6 @@ export const SYNONYM_MAP = {
     "system_prompts_leaks",
     "ai-prompts",
     "chatbot",
-    "chatgpt",
     "查 claude 系統提示詞",
     "看 chatgpt 的隱藏指令",
     "洩漏的 ai 模型提示詞",
@@ -29637,7 +29612,6 @@ export const SYNONYM_MAP = {
     "system_prompts_leaks",
     "ai-prompts",
     "chatbot",
-    "chatgpt",
     "查 claude 系統提示詞",
     "看 chatgpt 的隱藏指令",
     "洩漏的 ai 模型提示詞",
@@ -37661,9 +37635,12 @@ export const SYNONYM_MAP = {
   "從零開始學azure openai": [
     "generative-ai-for-beginners",
     "azure",
-    "chatgpt",
     "dall-e",
-    "generative-ai"
+    "generative-ai",
+    "chatgpt入門指南",
+    "dall-e 畫圖教程",
+    "生成式ai應用開發",
+    "用gpt寫代碼"
   ],
   "generative-ai-for-beginners": [
     "從零開始學azure openai",
@@ -37672,8 +37649,8 @@ export const SYNONYM_MAP = {
     "生成式ai應用開發",
     "用gpt寫代碼",
     "azure",
-    "chatgpt",
-    "dall-e"
+    "dall-e",
+    "generative-ai"
   ],
   "dall-e": [
     "從零開始學azure openai",
@@ -37683,7 +37660,7 @@ export const SYNONYM_MAP = {
     "用gpt寫代碼",
     "generative-ai-for-beginners",
     "azure",
-    "chatgpt"
+    "generative-ai"
   ],
   "generative-ai": [
     "從零開始學azure openai",
@@ -37698,30 +37675,42 @@ export const SYNONYM_MAP = {
   "chatgpt入門指南": [
     "generative-ai-for-beginners",
     "azure",
-    "chatgpt",
     "dall-e",
-    "generative-ai"
+    "generative-ai",
+    "從零開始學azure openai",
+    "dall-e 畫圖教程",
+    "生成式ai應用開發",
+    "用gpt寫代碼"
   ],
   "dall-e 畫圖教程": [
     "generative-ai-for-beginners",
     "azure",
-    "chatgpt",
     "dall-e",
-    "generative-ai"
+    "generative-ai",
+    "從零開始學azure openai",
+    "chatgpt入門指南",
+    "生成式ai應用開發",
+    "用gpt寫代碼"
   ],
   "生成式ai應用開發": [
     "generative-ai-for-beginners",
     "azure",
-    "chatgpt",
     "dall-e",
-    "generative-ai"
+    "generative-ai",
+    "從零開始學azure openai",
+    "chatgpt入門指南",
+    "dall-e 畫圖教程",
+    "用gpt寫代碼"
   ],
   "用gpt寫代碼": [
     "generative-ai-for-beginners",
     "azure",
-    "chatgpt",
     "dall-e",
-    "generative-ai"
+    "generative-ai",
+    "從零開始學azure openai",
+    "chatgpt入門指南",
+    "dall-e 畫圖教程",
+    "生成式ai應用開發"
   ],
   "翻譯英文文件": [
     "cherry-studio",
@@ -38263,7 +38252,6 @@ export const SYNONYM_MAP = {
     "khoj",
     "assistant",
     "chat",
-    "chatgpt",
     "分析網頁內容",
     "搜尋本地知識庫",
     "進行深度研究",
@@ -38276,8 +38264,7 @@ export const SYNONYM_MAP = {
     "進行深度研究",
     "整合不同ai模型",
     "assistant",
-    "chat",
-    "chatgpt"
+    "chat"
   ],
   "chat": [
     "從我的文件找答案",
@@ -38293,7 +38280,6 @@ export const SYNONYM_MAP = {
     "khoj",
     "assistant",
     "chat",
-    "chatgpt",
     "從我的文件找答案",
     "搜尋本地知識庫",
     "進行深度研究",
@@ -38303,7 +38289,6 @@ export const SYNONYM_MAP = {
     "khoj",
     "assistant",
     "chat",
-    "chatgpt",
     "從我的文件找答案",
     "分析網頁內容",
     "進行深度研究",
@@ -38313,7 +38298,6 @@ export const SYNONYM_MAP = {
     "khoj",
     "assistant",
     "chat",
-    "chatgpt",
     "從我的文件找答案",
     "分析網頁內容",
     "搜尋本地知識庫",
@@ -38323,7 +38307,6 @@ export const SYNONYM_MAP = {
     "khoj",
     "assistant",
     "chat",
-    "chatgpt",
     "從我的文件找答案",
     "分析網頁內容",
     "搜尋本地知識庫",
@@ -56730,6 +56713,7 @@ export const SYNONYM_MAP = {
   ],
   "研究": [
     "praxist",
+    "rattle",
     "自動化研究",
     "可執行研究",
     "量化研究",
@@ -56742,7 +56726,8 @@ export const SYNONYM_MAP = {
     "可執行研究",
     "量化研究",
     "資料驅動研究",
-    "自動資料蒐集"
+    "自動資料蒐集",
+    "rattle"
   ],
   "自動化研究": [
     "praxist",
@@ -56750,7 +56735,8 @@ export const SYNONYM_MAP = {
     "可執行研究",
     "量化研究",
     "資料驅動研究",
-    "自動資料蒐集"
+    "自動資料蒐集",
+    "rattle"
   ],
   "可執行研究": [
     "praxist",
@@ -56758,7 +56744,8 @@ export const SYNONYM_MAP = {
     "自動化研究",
     "量化研究",
     "資料驅動研究",
-    "自動資料蒐集"
+    "自動資料蒐集",
+    "rattle"
   ],
   "量化研究": [
     "praxist",
@@ -56766,7 +56753,8 @@ export const SYNONYM_MAP = {
     "自動化研究",
     "可執行研究",
     "資料驅動研究",
-    "自動資料蒐集"
+    "自動資料蒐集",
+    "rattle"
   ],
   "資料驅動研究": [
     "praxist",
@@ -56774,7 +56762,8 @@ export const SYNONYM_MAP = {
     "自動化研究",
     "可執行研究",
     "量化研究",
-    "自動資料蒐集"
+    "自動資料蒐集",
+    "rattle"
   ],
   "自動資料蒐集": [
     "praxist",
@@ -56782,7 +56771,8 @@ export const SYNONYM_MAP = {
     "自動化研究",
     "可執行研究",
     "量化研究",
-    "資料驅動研究"
+    "資料驅動研究",
+    "rattle"
   ],
   "播放 spotify 音樂": [
     "fastpotify",
@@ -61301,7 +61291,6 @@ export const SYNONYM_MAP = {
   ],
   "串接多個 ai 工具協作": [
     "codex-with-chatgpt",
-    "chatgpt",
     "model-context-protocol",
     "用 ai agents 自動處理複雜任務",
     "用 mcp 協議整合各種 ai 服務",
@@ -61314,12 +61303,10 @@ export const SYNONYM_MAP = {
     "用 mcp 協議整合各種 ai 服務",
     "用 ai 自動執行程式碼任務",
     "讓 ai 幫你自動管理 oauth 認證",
-    "chatgpt",
     "model-context-protocol"
   ],
   "用 ai agents 自動處理複雜任務": [
     "codex-with-chatgpt",
-    "chatgpt",
     "model-context-protocol",
     "串接多個 ai 工具協作",
     "用 mcp 協議整合各種 ai 服務",
@@ -61328,7 +61315,6 @@ export const SYNONYM_MAP = {
   ],
   "用 mcp 協議整合各種 ai 服務": [
     "codex-with-chatgpt",
-    "chatgpt",
     "model-context-protocol",
     "串接多個 ai 工具協作",
     "用 ai agents 自動處理複雜任務",
@@ -61337,7 +61323,6 @@ export const SYNONYM_MAP = {
   ],
   "用 ai 自動執行程式碼任務": [
     "codex-with-chatgpt",
-    "chatgpt",
     "model-context-protocol",
     "串接多個 ai 工具協作",
     "用 ai agents 自動處理複雜任務",
@@ -61346,7 +61331,6 @@ export const SYNONYM_MAP = {
   ],
   "讓 ai 幫你自動管理 oauth 認證": [
     "codex-with-chatgpt",
-    "chatgpt",
     "model-context-protocol",
     "串接多個 ai 工具協作",
     "用 ai agents 自動處理複雜任務",
@@ -63966,6 +63950,15 @@ export const SYNONYM_MAP = {
     "socratic-tutor",
     "janestreet",
     "ai-tutor"
+  ],
+  "rattle": [
+    "研究",
+    "praxist",
+    "自動化研究",
+    "可執行研究",
+    "量化研究",
+    "資料驅動研究",
+    "自動資料蒐集"
   ],
   "翻譯": [
     "translate",

@@ -337,11 +337,11 @@ function renderCategoryChart(categoryCounts) {
       datasets: [{
         label: '工具數量',
         data: dataValues,
-        backgroundColor: 'rgba(53, 100, 212, 0.75)',
-        borderColor: '#3564d4',
+        backgroundColor: 'rgba(200, 57, 31, 0.80)',
+        borderColor: '#c8391f',
         borderWidth: 1,
-        borderRadius: 4,
-        hoverBackgroundColor: '#2a52b8'
+        borderRadius: 2,
+        hoverBackgroundColor: '#a82e18'
       }]
     },
     options: {
@@ -361,12 +361,12 @@ function renderCategoryChart(categoryCounts) {
       },
       scales: {
         x: {
-          ticks: { color: '#475569', font: { size: 11, weight: '600' } },
+          ticks: { color: '#57534b', font: { size: 11, weight: '600' } },
           grid: { display: false }
         },
         y: {
-          ticks: { color: '#475569', font: { size: 11, weight: '600' } },
-          grid: { color: 'rgba(203, 213, 225, 0.6)' }
+          ticks: { color: '#57534b', font: { size: 11, weight: '600' } },
+          grid: { color: 'rgba(201, 195, 181, 0.6)' }
         }
       },
       onClick: (event, elements) => {
@@ -395,8 +395,8 @@ function renderLanguageChart(languageCounts) {
   const dataValues = sortedLangs.map(item => item[1]);
 
   const palette = [
-    '#3564d4', '#06b6d4', '#0d9488', '#10b981', 
-    '#f59e0b', '#6366f1', '#8b5cf6', '#64748b'
+    '#c8391f', '#8c8577', '#a9791a', '#b5a999',
+    '#2f7d5b', '#6b665c', '#c9c3b5', '#57534b'
   ];
 
   if (languageChartInstance) {
@@ -411,7 +411,7 @@ function renderLanguageChart(languageCounts) {
       datasets: [{
         data: dataValues,
         backgroundColor: palette.slice(0, labels.length),
-        borderColor: '#ffffff',
+        borderColor: '#f7f5ef',
         borderWidth: 2,
         hoverOffset: 6
       }]
@@ -423,7 +423,7 @@ function renderLanguageChart(languageCounts) {
         legend: {
           position: 'right',
           labels: {
-            color: '#475569',
+            color: '#57534b',
             font: { size: 12, weight: '500' },
             boxWidth: 12,
             padding: 10

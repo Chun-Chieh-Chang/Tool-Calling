@@ -7560,6 +7560,74 @@
         "專注於將結構化知識轉換為互動式決策遊戲；不適合需要純手動技能練習或無認知決策之物理模擬的主題。"
       ],
       "at": "2026-12-13T10:41:14.892Z"
+    },
+    "rscode": {
+      "description_zh": "以 Rust 重構的 Visual Studio Code",
+      "negativeConstraints_zh": [
+        "不支援遠端與隧道工作流，此為設計上刻意排除的功能。",
+        "刻意省略 Microsoft 專有 AI 功能與相關服務。",
+        "Webview、SCM 及部分 Editor/UI 元件目前仍有功能缺口，無法達到與 VS Code 完整等價。"
+      ],
+      "at": "2026-12-19T12:56:01.332Z"
+    },
+    "anneal": {
+      "description_zh": "使用 Lean 4 對 Rust 程式進行正式驗證",
+      "negativeConstraints_zh": [
+        "目前為 Alpha 階段軟體，尚未能作為程式正確性的可靠判據，僅可偵測缺陷",
+        "Rust 抽象機器範圍外的程式碼（FFI、inline asm）未經檢查，必須以公理化方式處理"
+      ],
+      "at": "2026-12-19T12:56:01.334Z"
+    },
+    "awesome-claude-trading": {
+      "description_zh": "精選 Claude 交易相關資源清單。",
+      "negativeConstraints_zh": [
+        "並非實盤交易執行引擎；此為教學課程與工具集，進行真實資金操作時須搭配外部券商或基礎設施。",
+        "需熟悉 Claude 或特定 AI IDE，才能完整使用「Ask Claude」與「Open in Claude Code」功能。",
+        "鏈上與加密貨幣部分可能需要特定 API 金鑰或區塊鏈節點存取權限，基本 Python 回測無法保證其可用性。"
+      ],
+      "at": "2026-12-19T12:56:01.334Z"
+    },
+    "tailremote": {
+      "description_zh": "最快遠端桌面。0.5 MB 原生 host（macOS、Windows、Omarchy），超低延遲、流暢無礙，支援 Tailscale 與 LAN。",
+      "negativeConstraints_zh": [
+        "需要特定網路基礎設施：host 與觀看端之間須有 Tailscale 存取權限或共用 LAN/VPN（如 WireGuard）；未透過這些隧道層時，無法在一般公共網路上使用。",
+        "Host 必須為下列特定支援系統之一：macOS 13.0+（Apple Silicon）、Windows 10/11（x64）或 Omarchy（配備 Hyprland 的 Arch Linux）。"
+      ],
+      "at": "2026-12-19T12:56:01.334Z"
+    },
+    "quant-trading-math": {
+      "description_zh": "量化交易機器人背後的數學：10 個層次、50 個公式、148 個經測試的 Python 函式，適用於任何交易系統。附面試題目。",
+      "negativeConstraints_zh": [
+        "「qtmath-check」工具為統計檢查，無法偵測前視偏誤、遺漏的交易成本或資料中的制度轉換。",
+        "並非回測引擎或執行架構；僅提供策略的數學函式與統計驗證步驟。"
+      ],
+      "at": "2026-12-19T12:56:01.334Z"
+    },
+    "freefall": {
+      "description_zh": "OpenAI Skydive 的 #1 開源替代品。開口說，它就操作。macOS 上的語音＋畫面代理，支援任何模型。",
+      "negativeConstraints_zh": [
+        "不支援 Intel Mac；需使用 Apple Silicon。",
+        "Windows 與 Linux 版本尚處預覽階段。",
+        "macOS 應用程式未以 Apple Developer ID 簽章，首次啟動時需手動略過安全限制。"
+      ],
+      "at": "2026-12-19T12:56:08.202Z"
+    },
+    "rattle": {
+      "description_zh": "研究預覽版。未維護，不接受貢獻。",
+      "negativeConstraints_zh": [
+        "為研究預覽版，未維護且不接受貢獻。",
+        "尚未進行安全稽核，不應用於部署或驗證不受信任或惡意的程式。",
+        "Rattle 原始碼的前端編譯至 MIR 被視為可信，因為該表層語言目前尚未定義語意。"
+      ],
+      "at": "2026-12-19T12:56:08.202Z"
+    },
+    "opensky": {
+      "description_zh": "macOS、Windows 與 Linux 上 OpenAI Skydive 最佳的開源替代品。可透過 ChatGPT 或 Gemini Live 以語音或文字操控桌面，亦可搭配 Ollama 與 Whisper 離線執行。",
+      "negativeConstraints_zh": [
+        "Linux 的語音支援需手動設定 Whisper 或具備語音能力的 AI，與 macOS 及 Windows 不同，並未預設包含。",
+        "Wayland 及實驗性 Linux 視窗管理器（niri、Sway、Hyprland）要完全運作，需符合有限或特定的設定要求。"
+      ],
+      "at": "2026-12-19T12:56:08.202Z"
     }
   },
   "failed": {}
