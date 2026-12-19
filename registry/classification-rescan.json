@@ -1,17 +1,16 @@
 {
-  "generatedAt": "2026-12-13T10:41:35.206Z",
+  "generatedAt": "2026-12-19T14:14:18.638Z",
   "decisionTree": "docs/CLASSIFICATION.md",
-  "totalTools": 851,
+  "totalTools": 860,
   "summary": {
-    "tier1_violations": 2,
+    "tier1_violations": 1,
     "tier2_needsReview": 22,
     "tier3_domainHeuristic": 22,
-    "compliant": 219,
-    "noRuleMatched": 586
+    "compliant": 221,
+    "noRuleMatched": 594
   },
   "moves": {
-    "UI/UX設計 → 學習資源": 1,
-    "AI 代理 → AI 框架": 1
+    "開發工具 → 金融與投資": 1
   },
   "compliant": [
     {
@@ -1108,6 +1107,16 @@
       "id": "packaging",
       "category": "AI 框架",
       "rule": "R4"
+    },
+    {
+      "id": "awesome-design-md",
+      "category": "學習資源",
+      "rule": "R3"
+    },
+    {
+      "id": "all-uncensored-ai",
+      "category": "AI 框架",
+      "rule": "R4"
     }
   ],
   "noRuleMatched": [
@@ -1696,32 +1705,28 @@
     "idroid",
     "arke",
     "vodka",
-    "game-anything"
+    "game-anything",
+    "winrust",
+    "rscode",
+    "anneal",
+    "awesome-claude-trading",
+    "tailremote",
+    "freefall",
+    "rattle",
+    "opensky"
   ],
   "tier1": [
     {
-      "id": "awesome-design-md",
-      "name": "awesome-design-md",
-      "url": "https://github.com/VoltAgent/awesome-design-md",
-      "current": "UI/UX設計",
-      "proposed": "學習資源",
-      "rule": "R3",
-      "ruleDesc": "Awesome／curated 清單，條目非 API 端點、非可執行 agent/skill 包 → 學習資源",
-      "step": "決策樹 §2-2 ／ §3 邊界「Awesome 清單」",
-      "why": "identity:awesome[- ]?lists?",
-      "stars": 136343
-    },
-    {
-      "id": "all-uncensored-ai",
-      "name": "All Uncensored Ai",
-      "url": "https://github.com/51bodila/all-uncensored-ai",
-      "current": "AI 代理",
-      "proposed": "AI 框架",
-      "rule": "R4",
-      "ruleDesc": "本地／推理引擎、模型運行時 → AI 框架",
-      "step": "決策樹 §2-5 ／ §3 邊界「本地推理引擎」",
-      "why": "identity:\\bgguf\\b|\\bvram\\b",
-      "stars": 6002
+      "id": "quant-trading-math",
+      "name": "quant-trading-math",
+      "url": "https://github.com/51bodila/quant-trading-math",
+      "current": "開發工具",
+      "proposed": "金融與投資",
+      "rule": "D6-T1",
+      "ruleDesc": "交易、量化、股票分析 → 金融與投資（名稱明確）",
+      "step": "決策樹 §2-7 領域關鍵詞（精確）",
+      "why": "name:\\btrading\\b|quant(itative)? (trading",
+      "stars": 3877
     }
   ],
   "tier2": [
@@ -1911,7 +1916,7 @@
       "rule": "D8-T3",
       "ruleDesc": "爬蟲、Scraper、Headless 瀏覽器 → 瀏覽器自動化（敘述提及）",
       "why": "identity:\\bscrap(e|er|ing)\\b|web crawler|craw",
-      "stars": 101909
+      "stars": 102416
     },
     {
       "id": "heilcheng-awesome-agent-skills",
@@ -1921,7 +1926,7 @@
       "rule": "D3-T3",
       "ruleDesc": "教程、課程、書籍、Awesome Lists（以閱讀學習為主要價值） → 學習資源（敘述提及）",
       "why": "identity:tutorial",
-      "stars": 6468
+      "stars": 6490
     },
     {
       "id": "markitdown",
@@ -1931,7 +1936,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 199957
+      "stars": 201336
     },
     {
       "id": "browser-use",
@@ -1941,7 +1946,7 @@
       "rule": "D8-T3",
       "ruleDesc": "爬蟲、Scraper、Headless 瀏覽器 → 瀏覽器自動化（敘述提及）",
       "why": "identity:\\bscrap(e|er|ing)\\b|web crawler|craw",
-      "stars": 122844
+      "stars": 123345
     },
     {
       "id": "langflow",
@@ -1951,7 +1956,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 157118
+      "stars": 157249
     },
     {
       "id": "langchain",
@@ -1961,7 +1966,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 150439
+      "stars": 150728
     },
     {
       "id": "dify",
@@ -1971,7 +1976,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 162487
+      "stars": 162956
     },
     {
       "id": "harness",
@@ -1981,7 +1986,7 @@
       "rule": "D14-T3",
       "ruleDesc": "測試框架、CI/CD、自動化腳本 → 測試與自動化（敘述提及）",
       "why": "identity:test (runner|framework|automation|ha",
-      "stars": 39036
+      "stars": 39084
     },
     {
       "id": "duckdb",
@@ -1991,7 +1996,7 @@
       "rule": "D9-T3",
       "ruleDesc": "Pandas/Polars、資料框架、產品分析 → 數據分析（敘述提及）",
       "why": "identity:\\bpandas\\b|\\bpolars\\b|dataframe|expl",
-      "stars": 43780
+      "stars": 43959
     },
     {
       "id": "crawl4ai",
@@ -2001,7 +2006,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 88549
+      "stars": 88929
     },
     {
       "id": "llmsherpa",
@@ -2021,7 +2026,7 @@
       "rule": "D14-T3",
       "ruleDesc": "測試框架、CI/CD、自動化腳本 → 測試與自動化（敘述提及）",
       "why": "identity:test (runner|framework|automation|ha",
-      "stars": 900
+      "stars": 918
     },
     {
       "id": "hermes-plugins",
@@ -2031,7 +2036,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 560
+      "stars": 561
     },
     {
       "id": "yfinance",
@@ -2041,7 +2046,7 @@
       "rule": "D9-T3",
       "ruleDesc": "Pandas/Polars、資料框架、產品分析 → 數據分析（敘述提及）",
       "why": "identity:\\bpandas\\b|\\bpolars\\b|dataframe|expl",
-      "stars": 26097
+      "stars": 26158
     },
     {
       "id": "hello-agents",
@@ -2051,7 +2056,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 88786
+      "stars": 89837
     },
     {
       "id": "oil-motion",
@@ -2061,7 +2066,7 @@
       "rule": "D11-T3",
       "ruleDesc": "影片編輯、影片串流、影片客戶端 → 影片（敘述提及）",
       "why": "identity:video (edit|editor|generation|pipeli",
-      "stars": 3234
+      "stars": 3334
     },
     {
       "id": "llama-index",
@@ -2071,7 +2076,7 @@
       "rule": "D2-T3",
       "ruleDesc": "agent 記憶、RAG、知識圖譜、codebase 索引 → 知識管理（敘述提及）",
       "why": "identity:\\brag\\b",
-      "stars": 53155
+      "stars": 53243
     },
     {
       "id": "sqlmesh-sqlmesh",
@@ -2081,7 +2086,7 @@
       "rule": "D14-T3",
       "ruleDesc": "測試框架、CI/CD、自動化腳本 → 測試與自動化（敘述提及）",
       "why": "identity:test (runner|framework|automation|ha",
-      "stars": 3371
+      "stars": 3378
     },
     {
       "id": "figma-code-connect",
@@ -2091,7 +2096,7 @@
       "rule": "D1-T3",
       "ruleDesc": "前端框架、設計系統、網頁動畫、原型、圖標庫 → UI/UX設計（敘述提及）",
       "why": "identity:figma (plugin|api|library|sdk|widget",
-      "stars": 1620
+      "stars": 1622
     },
     {
       "id": "models-of-human-anatomy",
@@ -2101,7 +2106,7 @@
       "rule": "D7-T3",
       "ruleDesc": "CAD、3D 建模、3D 資產／零件庫 → 3D工程繪圖（敘述提及）",
       "why": "identity:\\bcad\\b|parametric (3d|model)|opensc",
-      "stars": 354
+      "stars": 375
     },
     {
       "id": "open-higgsfield",
@@ -2111,7 +2116,7 @@
       "rule": "D10-T3",
       "ruleDesc": "AI 圖像／影片生成 → 多媒體生成（敘述提及）",
       "why": "identity:image generation|text[- ]to[- ](imag",
-      "stars": 7748
+      "stars": 8194
     },
     {
       "id": "sculta",
