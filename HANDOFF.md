@@ -381,6 +381,9 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 **CAPA**：跑 `node scripts/rescan-classification.js --apply`（只套 Tier 1，1 筆），
 再跑 `scripts/sync-categories.js` 同步 `docs/CATEGORY-SYSTEM.md`（分類計數 155→154／23→24），
 `sync-categories --check` 與 `check-mece` 皆綠、`rescan-classification --ci` 退出碼 0。
+**驗證**：`npm test` 574 pass／0 fail／2 skip（沙盒 node 子行程封鎖已解除，首次完整跑通）；
+commit `6a4f16c` push 後 CI run 50497808093 **全綠**（Validate／Build／Rescan／Deploy Pages 全過），
+僅剩 GitHub Actions 的 Node.js 20 deprecated 平台警告（非失敗）。
 Tier 2（22 筆）與 Tier 3（22 筆）仍待人工裁決，非本次範圍。
 
 ### 2026-12-19 七題裁決執行（Q1=B／Q2~Q7=A）：三題前提已消失，二題受 API 額度阻塞
