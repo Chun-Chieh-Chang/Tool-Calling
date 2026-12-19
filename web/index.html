@@ -416,6 +416,10 @@
       </div>
       <div class="card-footer">
         <span class="category-tag"></span>
+        <button type="button" class="explain-btn" title="以四面向解說這支工具">
+          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          解說
+        </button>
         <a class="github-link" href="#" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
           查看原始碼
@@ -426,6 +430,23 @@
       </div>
     </article>
   </template>
+
+  <!-- 影片式四面向工具解說對話框（由 app.js 動態填入；共用 core/explain.js） -->
+  <dialog id="explainDialog" class="explain-dialog" aria-labelledby="explainTitle">
+    <div class="explain-dialog-inner">
+      <div class="explain-dialog-header">
+        <div>
+          <p class="explain-eyebrow">工具解說 · 四面向</p>
+          <h2 id="explainTitle"></h2>
+        </div>
+        <button type="button" id="explainCloseBtn" class="explain-close-btn" aria-label="關閉解說">×</button>
+      </div>
+      <div id="explainBody" class="explain-body"></div>
+      <div class="explain-dialog-footer">
+        <span class="explain-hint">定位與痛點 · 安裝與用法 · 適用與限制 · 競品比較</span>
+      </div>
+    </div>
+  </dialog>
 
   <script type="module" src="app.js"></script>
 </body>

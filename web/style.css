@@ -1110,8 +1110,34 @@ select:focus {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   padding-top: 12px;
   border-top: var(--border-subtle);
+}
+
+/* 影片式解說按鈕：與 GitHub 連結並列，維持觸控≥44px */
+.explain-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--brand-cobalt);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--surface-panel);
+  border: none;
+  box-shadow: var(--shadow-micro);
+  transition: var(--transition-fast);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.explain-btn:hover {
+  background: var(--brand-cobalt);
+  color: #ffffff;
 }
 
 .category-tag {
@@ -2519,4 +2545,100 @@ button {
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 900;
+}
+
+/* ─── 影片式四面向工具解說對話框 ─────────────────────────────── */
+.explain-dialog {
+  width: min(680px, 92vw);
+  max-height: 85vh;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--surface-panel);
+  color: var(--text-primary);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+.explain-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.explain-dialog-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+}
+
+.explain-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 26px 16px;
+  border-bottom: var(--border-subtle);
+}
+
+.explain-eyebrow {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--brand-cobalt);
+}
+
+.explain-dialog-header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.explain-close-btn {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  font-size: 22px;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.explain-close-btn:hover {
+  color: var(--brand-cobalt);
+}
+
+.explain-body {
+  padding: 12px 26px 20px;
+  overflow-y: auto;
+}
+
+.explain-section-title {
+  margin: 18px 0 8px;
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: var(--brand-cobalt);
+}
+
+.explain-list {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.7;
+  font-size: 0.92rem;
+}
+
+.explain-list li {
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.explain-dialog-footer {
+  padding: 12px 26px;
+  border-top: var(--border-subtle);
+}
+
+.explain-hint {
+  font-size: 11px;
+  color: var(--text-secondary);
 }

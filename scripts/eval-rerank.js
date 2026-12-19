@@ -26,6 +26,7 @@
  *   AGNES_API_KEY=sk-... node scripts/eval-rerank.js --paired        # 配對 A/B
  *   AGNES_API_KEY=sk-... node scripts/eval-rerank.js --topK=50       # 對齊上線
  *   node scripts/eval-rerank.js --verbose          # 列出未命中明細
+ *   node scripts/eval-rerank.js --delay=2000       # 每次 rerank 間隔 2 秒（預設，抗 TPM 限流）
  *   node scripts/eval-rerank.js                    # 無 key：只跑 baseline（離線安全）
  *
  * ⚠️ topK 預設 20，但上線的 retrieval-fusion.js 用 recallK=50。
@@ -73,6 +74,11 @@ const MODEL_B = args.find((a) => a.startsWith('--modelB='))?.split('=')[1] || 'a
 const K_A = Number(args.find((a) => a.startsWith('--ka='))?.split('=')[1]) || 30;
 const K_B = Number(args.find((a) => a.startsWith('--kb='))?.split('=')[1]) || 50;
 const LIMIT = Number(args.find((a) => a.startsWith('--limit='))?.split('=')[1]) || Infinity;
+// 🔴 2026-12-19 Q2=A：TPM 限制下，序列跑仍會累積超量（v1.4.1 成功呼叫僅 122/257）。
+// 節流只加在**評測腳本**（不在 llm-rerank.js 核心），避免拖慢上線搜尋延遲。
+// 每次 rerank 呼叫前等待「距上次呼叫完成至少 DELAY_MS」，給 token 桶時間回補。
+// 0 表示停用（還原舊行為）。可用 --delay= 調整。
+const DELAY_MS = Number(args.find((a) => a.startsWith('--delay='))?.split('=')[1] ?? 2000);
 
 // 與正式路徑（retrieval-fusion.js）共用同一份候選描述產生邏輯，
 // 否則評測數字會與實際上線行為脫節。（真正的定義在下方，因為它需要用到
@@ -99,13 +105,22 @@ function descOf(id, { withIntents = false } = {}) {
   return `${base} ｜ 使用者情境：${intents.slice(0, 3).join('；')}`.slice(0, DESC_LIMIT);
 }
 
+let lastRerankAt = 0;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 async function rerankOnce(query, cands, opts = {}) {
   const model = opts.model || MODEL;
+  // 節流：給 token 桶時間回補，降低 429 機率（Q2=A）。上線路徑不受影響。
+  if (DELAY_MS > 0) {
+    const wait = DELAY_MS - (Date.now() - lastRerankAt);
+    if (wait > 0) await sleep(wait);
+  }
   const { picked, error } = await rerankCandidates(
     query,
     cands.map((id) => ({ id, description: descOf(id, opts) })),
     { ...(model ? { model } : {}), descLimit: DESC_LIMIT },
   );
+  lastRerankAt = Date.now();
   return { picked, error };
 }
 
@@ -115,7 +130,7 @@ const pct = (a, d = n) => `${((a / d) * 100).toFixed(1)}%`;
 console.log(`\n═══ LLM rerank 評測 ═══`);
 console.log(`評測集 v${bench.version}　可命中 ${n} 筆　top-${K}　模型=${MODEL || '(預設)'}　模式=${PAIRED ? `配對 A/B（${VARIANT}）` : '單一路徑'}　描述上限=${DESC_LIMIT}`);
 console.log(`知識詞檔：${WIKI ? `${Object.keys(WIKI.entries).length} 筆（Tier 1：${Object.values(WIKI.entries).filter((e) => e.tier === 1).length}）` : '無（V5 停用）'}`);
-console.log(`API key：${hasKey ? '已設定' : '未設定（僅跑 baseline）'}\n`);
+console.log(`API key：${hasKey ? '已設定' : '未設定（僅跑 baseline）'}　節流間隔：${DELAY_MS}ms\n`);
 
 // ── 配對模式 ───────────────────────────────────────────────────────────────
 if (PAIRED) {

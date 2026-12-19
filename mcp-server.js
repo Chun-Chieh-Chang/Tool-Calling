@@ -262,6 +262,29 @@ server.tool(
   }
 );
 
+server.tool(
+  "explain_tool",
+  "影片式四面向解說單一工具：定位與痛點／安裝與用法／適用與限制／競品比較。" +
+  "適合 agent 在決定是否調度某工具前，先向使用者清楚說明它是什麼、怎麼用、何時不要用。",
+  {
+    tool_id: z.string().min(1).describe("工具 ID"),
+  },
+  async (args) => {
+    try {
+      const tools = loadRegistry().tools;
+      const tool = tools.find((t) => t.id === args.tool_id);
+      if (!tool) {
+        return { content: [{ type: "text", text: JSON.stringify({ error: `找不到工具: ${args.tool_id}` }) }], isError: true };
+      }
+      const { explainTool } = await import("./core/explain.js");
+      const explanation = explainTool(tool, tools);
+      return { content: [{ type: "text", text: JSON.stringify(explanation, null, 2) }] };
+    } catch (err) {
+      return server.createToolError(`工具解說失敗: ${err.message}`);
+    }
+  }
+);
+
 // === Async Job Execution (Phase 5) ===
 
 server.tool(
@@ -437,7 +460,14 @@ server.tool(
       const { loadRecipes, matchRecipe } = await import("./core/recipes.js");
       const recipes = loadRecipes();
       const recipe = recipes ? matchRecipe(args.task, recipes) : null;
-      if (recipe) {
+        if (recipe) {
+        const { deriveVerification } = await import("./core/verification.js");
+        const recipeVerification = recipe.steps.map((s) => deriveVerification({
+          action: s.action,
+          inputFormat: s.input,
+          outputFormat: s.output,
+          recommendedTool: { id: s.toolId },
+        }, tools));
         return {
           content: [{
             type: "text",
@@ -445,12 +475,18 @@ server.tool(
               task: args.task,
               source: "recipe-library",
               recipe,
+              // 雙軌驗證（配方路徑）：與 planToolSet 路徑同格式
+              verification: recipeVerification,
+              validatedHow: recipe.validatedHow || null,
             }, null, 2),
           }],
         };
       }
       const { planToolSet } = await import("./core/tool-chain.js");
-      const plan = planToolSet(tools, args.task, { topK: args.topK || 3 });
+      const { attachVerification } = await import("./core/verification.js");
+      const plan = attachVerification(
+        planToolSet(tools, args.task, { topK: args.topK || 3 }), tools
+      );
       return {
         content: [{
           type: "text",
@@ -474,8 +510,11 @@ server.tool(
               inputFormat: s.inputFormat,
               outputFormat: s.outputFormat,
               alternatives: s.alternatives,
+              // 雙軌：每個開發步驟配對驗證設計（向後相容，舊消費端忽略即可）
+              verify: s.verify || null,
             })),
             summary: plan.summary,
+            verificationMode: plan.verificationMode || null,
           }, null, 2),
         }],
       };

@@ -2,6 +2,7 @@ import { search, listByCategory, warmSearchIndex, getCachedSearch as getInMemory
 import { persistCache } from './persist-cache.js';
 import { behaviorTracker } from './behavior-tracker.js';
 import { initAgentsGuide } from './agents-guide.js';
+import { explainTool } from './core/explain.js';
 
 let registryTools = [];
 let categoryChartInstance = null;
@@ -159,6 +160,9 @@ async function init() {
     if (agentsGuideTabBtn) agentsGuideTabBtn.addEventListener('click', () => switchTab('agents-guide'));
 
     initAgentsGuide();
+
+    // 綁定影片式工具解說對話框（四面向解說）
+    bindExplainDialog();
 
     // 綁定每週漲星榜即時刷新按鈕
     setupRefreshTrendingButton();
@@ -1088,6 +1092,77 @@ function renderSearchResults(results) {
 
 // ─── 建立卡片 DOM ─────────────────────────────────────────────────────
 
+/**
+ * 開啟影片式四面向解說對話框。
+ * 共用 core/explain.js 的結構化解說，與 CLI explain／MCP explain_tool 同源。
+ */
+function openExplainDialog(tool) {
+  const dialog = document.getElementById('explainDialog');
+  const titleEl = document.getElementById('explainTitle');
+  const bodyEl = document.getElementById('explainBody');
+  if (!dialog || !titleEl || !bodyEl) return;
+
+  const ex = explainTool(tool, registryTools);
+  titleEl.textContent = `${ex.name}（${ex.id}）`;
+
+  // 用 DOM API 逐段建立，避免把工具描述（可能含 HTML）直接注入 innerHTML。
+  bodyEl.replaceChildren();
+  const section = (heading, items) => {
+    const h = document.createElement('h3');
+    h.className = 'explain-section-title';
+    h.textContent = heading;
+    bodyEl.appendChild(h);
+    const ul = document.createElement('ul');
+    ul.className = 'explain-list';
+    for (const item of items) {
+      const li = document.createElement('li');
+      li.textContent = item;
+      ul.appendChild(li);
+    }
+    bodyEl.appendChild(ul);
+  };
+
+  section('一、定位與痛點', [
+    `是什麼：${ex.positioning.oneLiner || '尚無登錄描述'}`,
+    `解決什麼：${ex.positioning.problem || '尚無登錄場景'}`,
+  ]);
+
+  const usageItems = [
+    `安裝：${ex.usage.installCommand || '尚無登錄安裝指令'}`,
+    `本系統調用：${ex.usage.invocation}`,
+  ];
+  if (ex.usage.capabilities.length) usageItems.push(`能力：${ex.usage.capabilities.join('、')}`);
+  section('二、安裝與用法', usageItems);
+
+  const boundaryItems = [
+    ...ex.boundaries.advantages.map((a) => `✅ 優勢：${a}`),
+    ...ex.boundaries.limits.map((l) => `🚫 限制：${l}`),
+  ];
+  if (boundaryItems.length === 0) boundaryItems.push('尚無登錄優勢或限制');
+  section('三、適用與限制', boundaryItems);
+
+  const comparisonItems = ex.comparison.peers.length
+    ? ex.comparison.peers.map((p) => `${p.name}（${p.id}，⭐ ${p.stars}）：${p.oneLiner}`)
+    : ['同分類尚無其他工具可比較'];
+  section('四、競品比較', comparisonItems);
+
+  if (typeof dialog.showModal === 'function') dialog.showModal();
+  else dialog.setAttribute('open', '');
+}
+
+/** 綁定解說對話框的關閉行為（只綁一次）。 */
+function bindExplainDialog() {
+  const dialog = document.getElementById('explainDialog');
+  if (!dialog || dialog.dataset.bound) return;
+  dialog.dataset.bound = '1';
+  const closeBtn = document.getElementById('explainCloseBtn');
+  if (closeBtn) closeBtn.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => {
+    // 點背景關閉：dialog 本身的 bounding box 之外的點擊
+    if (e.target === dialog) dialog.close();
+  });
+}
+
 function createToolCard(tool, score = null, matchLevel = null, matchedKeywords = [], currentCategory = null) {
   if (!tool || typeof tool !== 'object' || !tool.name) {
     console.warn('createToolCard received invalid tool object:', tool);
@@ -1161,6 +1236,15 @@ function createToolCard(tool, score = null, matchLevel = null, matchedKeywords =
       tag.textContent = '匹配：' + matchedKeywords.slice(0, 2).join('、');
       tagsContainer.appendChild(tag);
     }
+  }
+
+  // 解說按鈕：點開影片式四面向解說（與 CLI / MCP 同源）
+  const explainBtn = article.querySelector('.explain-btn');
+  if (explainBtn) {
+    explainBtn.addEventListener('click', (e) => {
+      e.stopPropagation(); // 避免觸發卡片的記錄點擊行為
+      openExplainDialog(tool);
+    });
   }
 
   // 記錄工具點擊行為

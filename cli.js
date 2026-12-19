@@ -592,6 +592,29 @@ function cmdInfo(id) {
   console.log();
 }
 
+// ─── 命令：explain（影片式四面向解說） ─────────────────────────────────────
+
+async function cmdExplain(id) {
+  if (!id) {
+    error('請提供工具 ID。用法: node cli.js explain playwright');
+    process.exit(1);
+  }
+
+  const registry = loadRegistry();
+  const tool = getById(registry.tools, id);
+  if (!tool) {
+    error(`未找到工具: ${id}`);
+    process.exit(1);
+  }
+
+  const { explainTool, formatExplainText } = await import('./core/explain.js');
+  const ex = explainTool(tool, registry.tools);
+
+  header(`🎬 工具解說：${ex.name}`);
+  console.log(formatExplainText(ex));
+  console.log(`\n  ${c.dim}完整原始欄位請用: node cli.js info ${ex.id}${c.reset}\n`);
+}
+
 // ─── 命令：index-subtools ───────────────────────────────────────────────────
 
 function cmdIndexSubtools(id) {
@@ -850,7 +873,8 @@ ${c.bold}用法:${c.reset}
 ${c.bold}工具管理命令:${c.reset}
   ${c.cyan}list${c.reset}                    列出所有已註冊工具
   ${c.cyan}search${c.reset} <query> [-c category]  搜尋最適工具（支援自然語言與分類過濾）
-  ${c.cyan}info${c.reset} <id>                查看工具詳細資訊
+  ${c.cyan}info${c.reset} <id>                查看工具詳細資訊（原始欄位）
+  ${c.cyan}explain${c.reset} <id>              影片式四面向解說（定位／用法／限制／競品）
   ${c.cyan}add${c.reset} <github-url>         新增工具（自動解析類型：tool/resource/monorepo）
   ${c.cyan}batch-add${c.reset} <file>         從檔案批量新增
   ${c.cyan}remove${c.reset} <id|url>          移除工具
@@ -897,12 +921,21 @@ async function cmdPlan(taskDescription) {
   if (recipe) {
     console.log(`${c.cyan}${c.bold}原始長任務:${c.reset} ${taskDescription}\n`);
     console.log(`${c.green}${c.bold}📐 命中人工驗證配方:${c.reset} ${c.bold}${recipe.name}${c.reset} ${c.dim}(${recipe.id}｜validated ${recipe.validatedAt})${c.reset}\n`);
+    const { deriveVerification } = await import('./core/verification.js');
     recipe.steps.forEach((s) => {
       const tool = registry.tools.find((t) => t.id === s.toolId);
       console.log(`  ${c.bold}【步驟 ${s.order}】${c.reset} ${c.cyan}${s.action}${c.reset}`);
       console.log(`    ⭐ 工具: ${c.green}${c.bold}${tool ? tool.name : s.toolId}${c.reset} ${c.dim}(${s.toolId})${c.reset}`);
       if (s.input) console.log(`    📥 輸入: ${s.input}`);
       if (s.output) console.log(`    📤 輸出: ${s.output}`);
+      const verify = deriveVerification({
+        action: s.action,
+        inputFormat: s.input,
+        outputFormat: s.output,
+        recommendedTool: { id: s.toolId },
+      }, registry.tools);
+      console.log(`    ${c.magenta}✅ 驗證方法: ${c.reset}${verify.method}`);
+      console.log(`    ${c.red}   反向檢查: ${c.reset}${verify.negativeCheck}`);
     });
     console.log(`\n  ${c.magenta}🔗 資料流: ${recipe.dataFlow}${c.reset}`);
     console.log(`  ${c.dim}驗證方式: ${recipe.validatedHow}${c.reset}\n`);
@@ -914,7 +947,8 @@ async function cmdPlan(taskDescription) {
   // 實例：「抓取網頁資料然後做成簡報」第二步從 officecli 改選 codex-ppt-skill。
   // 三端（CLI／MCP／Web）必須用同一條路徑，否則引擎改善無法反映到 CLI。
   const { planToolSet } = await import('./core/tool-chain.js');
-  const plan = planToolSet(registry.tools, taskDescription);
+  const { attachVerification } = await import('./core/verification.js');
+  const plan = attachVerification(planToolSet(registry.tools, taskDescription), registry.tools);
 
   console.log(`${c.cyan}${c.bold}原始長任務:${c.reset} ${plan.task}\n`);
   console.log(`${c.yellow}${c.bold}🗺️ 執行流程圖:${c.reset}`);
@@ -936,10 +970,17 @@ async function cmdPlan(taskDescription) {
     if (s.alternatives && s.alternatives.length > 0) {
       console.log(`    💡 備選工具: ${s.alternatives.map(a => `${a.name} (${a.id})`).join(', ')}`);
     }
+    if (s.verify) {
+      console.log(`    ${c.magenta}✅ 驗證方法: ${c.reset}${s.verify.method}`);
+      console.log(`    ${c.magenta}   檢查: ${c.reset}${s.verify.check}`);
+      console.log(`    ${c.magenta}   通過條件: ${c.reset}${s.verify.passCriteria}`);
+      console.log(`    ${c.red}   反向檢查: ${c.reset}${s.verify.negativeCheck}`);
+    }
   });
 
   console.log(`\n${c.dim}─────────────────────────────────────────${c.reset}`);
-  console.log(`${c.green}✓ ${plan.summary}${c.reset}\n`);
+  console.log(`${c.green}✓ ${plan.summary}${c.reset}`);
+  console.log(`${c.dim}  雙軌模式: 每個開發步驟皆附驗證設計（dev+verify paired）${c.reset}\n`);
 }
 
 function cmdCompare(query) {
@@ -1156,6 +1197,9 @@ async function main() {
     }
     case 'info':
       cmdInfo(args[0]);
+      break;
+    case 'explain':
+      await cmdExplain(args[0]);
       break;
     case 'install':
       await cmdInstall(args[0]);
