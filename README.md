@@ -4,7 +4,7 @@
 
 ## 這是什麼？
 
-想像你有一個 **全功能 AI 工具箱**，裡面收錄了 **852 個頂尖開源 AI 工具與 Agent 技能**（截至 2026-12-18，實際數量以 `registry/tools.json` 為準）：
+想像你有一個 **全功能 AI 工具箱**，裡面收錄了 **860 個頂尖開源 AI 工具與 Agent 技能**（截至 2026-12-19，實際數量以 `registry/tools.json` 為準）：
 
 - 📊 **數據與分析**：Grafana、Pandas-AI、PostHog、PyGWalker
 - 📄 **簡報與檔案生產力**：AIPPT、NotebookLM2PPT、Docling、Reader3、PPT Master
@@ -124,12 +124,15 @@
 ## ⚡ 核心亮點功能
 
 1. 🌌 **Obsidian 風格 2D / 3D 雙視角動態知識圖譜 (Interactive Knowledge Graph)**：
-   - 整合 852 個 AI 工具與技能的深層拓撲星系，支援 2D Vis.js 平面與 3D Three.js 宇宙視角無縫切換。
+   - 整合 860 個 AI 工具與技能的深層拓撲星系，支援 2D Vis.js 平面與 3D Three.js 宇宙視角無縫切換。
    - **第一性原理零位移縮放 (Zero-Drift Mouse Pivot Zoom)**：滾輪縮放時精確鎖定滑鼠當前游標位置，支援 `0.05x ~ 20.0x` 雙向縮放，完全 0 像素偏移。
    - 支援 18 個領域分類篩選、多關鍵字即時檢索、一鍵「🔄 重置全景視角」與抽屜式詳細資料卡。
 2. 🗺️ **複雜任務多工具鏈自動規劃 (Tool Chain Planner)**：
    - 專案開發往往需要多個工具協同（例如：`網頁爬蟲` + `LLM RAG 清洗` + `簡報生成`）。
    - 自動將長任務 Prompt 拆解為 DAG 執行串流程圖，定義輸入／輸出 Data Flow 介面與備選競品。
+   - **開發＋驗證雙軌**：每個開發步驟都配對驗證方法、檢查、通過條件與反向檢查，確保「做完」等於「做對」。
+   - **系統定位**：做為工具箱，先讓 agent 擬定開發與驗證計畫，再接入本系統調度工具——工具是手段，計畫是先決條件。
+   - 🎬 **影片式四面向工具解說**：`explain` / `explain_tool` / Web 工具卡「解說」按鈕共用同一份解說層 (`core/explain.js`)，把原始欄位組裝成連貫的四面向——定位與痛點／安裝與用法／適用與限制／競品比較。顯示優先繁體譯文，但不覆寫原文欄位（原文是檢索索引與 rerank 內容）。
 3. 🏆 **五維度競品適配重排矩陣 (5D Disambiguation Matrix)**：
    - 解決同類工具混淆問題（如 6 大網頁爬蟲工具之選擇）。
    - 計算程式語言對齊 (+30%/-35%)、下游場景匹配 (RAG/E2E/Pipeline)、禁用場景硬性門禁 (Negative Constraints -60%) 與 GitHub Stars 加權。
@@ -165,7 +168,7 @@ node cli.js interview "網頁爬蟲"
 | 功能類別 | CLI 指令 | 說明 |
 |---------|----------|------|
 | 核心指令 | `node cli.js search "<查詢>" [-c 分類] [--no-rerank]` | 搜尋最適工具（自然語言 + 分類過濾；設定 API key 時自動啟用 LLM rerank，`--no-rerank` 可停用） |
-| 核心指令 | `node cli.js plan "<長任務>"` | 多工具鏈 DAG 規劃 |
+| 核心指令 | `node cli.js plan "<長任務>"` | 多工具鏈 DAG 規劃（每步附開發＋驗證雙軌設計） |
 | 核心指令 | `node cli.js interview "<需求>"` | 白話互動問答 |
 | 核心指令 | `node cli.js compare <id1> <id2>` | 工具比較 |
 | 核心指令 | `node cli.js invoke <id> [args...]` | 在 Docker 沙盒中安全執行工具（自動安裝） |
@@ -176,7 +179,8 @@ node cli.js interview "網頁爬蟲"
 | 核心指令 | `node cli.js cleanup` | 移除所有暫時工具，復歸系統 |
 | 核心指令 | `node cli.js export-dataset [path]` | 匯出 Telemetry 作為 LLM 微調資料集 |
 | 管理指令 | `node cli.js list [-c 分類]` | 列出所有已註冊工具（可依分類過濾） |
-| 管理指令 | `node cli.js info <id>` | 查看工具詳細資訊 |
+| 管理指令 | `node cli.js info <id>` | 查看工具詳細資訊（原始欄位） |
+| 管理指令 | `node cli.js explain <id>` | 影片式四面向解說（定位／用法／限制／競品） |
 | 管理指令 | `node cli.js add <github-url>` | 新增工具（自動解析類型：tool/resource/monorepo） |
 | 管理指令 | `node cli.js batch-add <file>` | 從檔案批次新增（多行 URL，自動分類與去重） |
 | 管理指令 | `node cli.js remove <id\|url>` | 移除工具 |
@@ -256,7 +260,7 @@ Tool-Calling/
 │   └── check-mece.js       # MECE 分類檢查 ＋ 來源一致性守衛
 ├── registry/           # 工具函式庫（單一真理來源）
 │   ├── categories.json   # 18 個分類的單一機器可讀來源
- │   ├── tools.json        # 852 工具（截至 2026-12-18）
+ │   ├── tools.json        # 860 工具（截至 2026-12-19）
 │   ├── eval-queries.json # 評測集 v1.3.0（267 題）
 │   └── compiled-entries.json # 知識編譯詞條（744 筆＝Tier 1 732＋Tier 0 12；新工具需重跑 compile:wiki）
 ├── docs/               # 文件（依主題分類的索引見 docs/README.md）
@@ -297,7 +301,7 @@ node scripts/rescan-classification.js --ci  # 全庫重掃，Tier 1 必須為 0
 ---
 
 > Developed by Wesley Chang, August-2026.  
-> Tool-Calling v2.0 - 852 個工具（截至 2026-12-18）、自動挖掘同義詞、即時更新與雙週趨勢
+> Tool-Calling v2.0 - 860 個工具（截至 2026-12-19）、自動挖掘同義詞、即時更新與雙週趨勢
 ---
 
 ## 🌐 網頁版 UI

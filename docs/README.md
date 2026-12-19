@@ -45,6 +45,7 @@
 | 文件 | 內容 |
 |---|---|
 | [USAGE-GUIDE.md](./USAGE-GUIDE.md) | 三端（CLI／MCP／Web）使用說明 |
+| [TOOL-EXPLANATION-AND-VERIFICATION.md](./TOOL-EXPLANATION-AND-VERIFICATION.md) | ⭐ 系統定位修訂：影片式四面向工具解說＋開發／驗證雙軌規劃的設計與驗證（2026-12-19） |
 | [AGENTS-Integration-Guide.md](./AGENTS-Integration-Guide.md) | 如何把本專案 `AGENTS.md` 與 IDE 全域規則整合 |
 | [PLUGIN-INSTALL.md](./PLUGIN-INSTALL.md) | 🔌 一鍵安裝為各 Agentic IDE 外掛（MCP + Skill 雙介面） |
 | [batch-add-automation.md](./batch-add-automation.md) | 「批次加入工具庫」的自動化流程（解析 → 分類 → 寫入） |
@@ -76,6 +77,7 @@
 
 | 文件 | 內容 |
 |---|---|
+| [decisions-2026-12-19.html](./decisions-2026-12-19.html) | 2026-12-19 七題裁決頁（**已裁：Q1=B、Q2~Q7=A**）：陷阱 28 的 `*_zh` 簡體／eval 基線 TPM 限流／真人遙測 0 筆／後端端點精簡／npm audit fix／semantic 缺口／本次解說與雙軌驗證的 commit 收尾。每題附白話說明、事實錨點與建議。執行結果見 HANDOFF §三 同名快照（Q1／Q5 前提已消失、Q2／Q6 受 API 額度阻塞） |
 | [decisions-2026-10-15.html](./decisions-2026-10-15.html) | 2026-10-15 五題裁決頁（第六輪，已裁已執行）：Pages「加入工具庫」路線／真人遙測 0 筆／多值分類回填／159 支缺 capabilities／語義天花板。附白話說明、實測數據錨點與建議 |
 | [decisions-2026-10-15b.html](./decisions-2026-10-15b.html) | 2026-10-15 第七輪七題裁決頁（**已裁：Q1～Q7 全 A**）：Worker 部署／live 重發佈與 allowlist／評測集 9 題簡體／查詢端簡轉繁／精實補 capabilities／守門假綠機制化／未追蹤目錄處置。落地結果見下方執行紀錄 |
 | [decisions-2026-10-15c.html](./decisions-2026-10-15c.html) | 2026-10-15 第八輪七題裁決頁（**已裁：Q1～Q7 全 A**）：registry 簡體清洗／`check:lang:full` 綠燈／Worker 部署指南／rerank 基線重跑／live 網址輪替守門／裁決頁上 Pages／每週遙測自動檢查。每題附白話說明、實測數據錨點與建議 |

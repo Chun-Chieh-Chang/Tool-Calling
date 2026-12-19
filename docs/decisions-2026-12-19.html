@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tool-Calling 裁決頁 2026-12-19 — 未做／待裁一頁選</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2330;
+    --border: #2d333f;
+    --text: #e6e9ef;
+    --muted: #9aa4b2;
+    --accent: #58a6ff;
+    --accent-dim: rgba(88, 166, 255, 0.14);
+    --good: #3fb950;
+    --warn: #d29922;
+    --bad: #f85149;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.65;
+    padding: 24px 16px 120px;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  header h1 { font-size: 1.5rem; letter-spacing: 0.5px; }
+  header .sub { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+  .chip {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .chip b { color: var(--text); font-weight: 600; }
+  .chip.done b { color: var(--good); }
+  .chip.todo b { color: var(--warn); }
+  .intro {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin: 16px 0 24px;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 22px;
+  }
+  .card h2 { font-size: 1.08rem; margin-bottom: 4px; }
+  .card h2 .qno { color: var(--accent); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; margin-right: 6px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+  .fact {
+    font-size: 0.75rem;
+    background: rgba(210, 153, 34, 0.12);
+    border: 1px solid rgba(210, 153, 34, 0.35);
+    color: #e8b85a;
+    border-radius: 6px;
+    padding: 2px 9px;
+  }
+  .plain { font-size: 0.92rem; color: var(--text); margin-bottom: 12px; }
+  .plain b { color: var(--accent); font-weight: 600; }
+  .plain .so { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 8px; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    width: 100%;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .opt:hover { border-color: var(--accent); }
+  .opt .mark {
+    flex: none;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--muted);
+    margin-top: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: transparent;
+  }
+  .opt .body { flex: 1; }
+  .opt .tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    border-radius: 4px;
+    padding: 0 6px;
+    margin-left: 6px;
+    vertical-align: 1px;
+  }
+  .tag.rec { background: rgba(63, 185, 80, 0.16); color: var(--good); border: 1px solid rgba(63, 185, 80, 0.4); }
+  .tag.no { background: rgba(248, 81, 73, 0.14); color: var(--bad); border: 1px solid rgba(248, 81, 73, 0.4); }
+  .opt .why { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 3px; }
+  .opt.selected { border-color: var(--accent); background: var(--accent-dim); }
+  .opt.selected .mark { border-color: var(--accent); background: var(--accent); color: #0d1117; font-weight: 700; }
+  .opt.rec-hint:not(.selected) { border-style: dashed; border-color: rgba(63, 185, 80, 0.45); }
+  .bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: rgba(13, 17, 23, 0.94);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+  .bar .inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .summary {
+    flex: 1;
+    min-width: 260px;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 0.82rem;
+    color: var(--muted);
+    white-space: pre-wrap;
+  }
+  .summary b { color: var(--accent); font-weight: 600; }
+  .summary .pending { color: var(--warn); }
+  button.act {
+    background: var(--accent);
+    color: #0d1117;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  button.act:hover { filter: brightness(1.1); }
+  button.act.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  button.act.ghost:hover { color: var(--text); border-color: var(--accent); }
+  .toast {
+    position: fixed;
+    bottom: 76px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--good);
+    color: #0d1117;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 8px 18px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .toast.show { opacity: 1; }
+  footer { margin-top: 8px; color: var(--muted); font-size: 0.8rem; }
+  footer code { background: var(--panel-2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 0.78rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🧭 Tool-Calling 裁決頁 — 2026-12-19</h1>
+    <div class="sub">✅ <b style="color:var(--good)">已裁決（Q1=B／Q2~Q7=A）</b>。執行結果見 <code>HANDOFF.md §三</code> 同名快照；本頁保留作為裁決記錄。</div>
+    <div class="chips">
+      <span class="chip done">本次六項工作 <b>已完成</b>（未提交）</span>
+      <span class="chip todo">裁決頁 <b>7 題</b></span>
+      <span class="chip">工具數 <b>860</b></span>
+      <span class="chip todo">真人遙測 <b>2 筆（皆測試）</b></span>
+      <span class="chip todo">eval 基線 <b>v1.4.1 不可信</b></span>
+      <span class="chip">數據錨點 <b>2026-12-19 21:47 實測</b></span>
+    </div>
+  </header>
+
+  <div class="intro">
+    💡 <b>怎麼用：</b>每題 2–4 個選項，<b>綠色虛線框＝我的建議</b>、紅色標籤＝不建議。點一下就是選定，可隨時改；
+    選擇存在瀏覽器（重整不丟）。選完按「📋 複製裁決摘要」貼回對話，我就照著執行並記錄到 <code>HANDOFF.md §三</code>。
+    <br><br>
+    <b>哪些是「卡在外部動作」：</b>Q3 需要你在發佈平台設環境變數、Q5 會動到依賴鎖定檔。其餘五題我都能直接動手。
+    <b>Q7 是本次工作的收尾</b>，與前六題無關，可單獨裁。
+  </div>
+
+  <div id="cards"></div>
+
+  <footer>
+    產出：<code>docs/decisions-2026-12-19.html</code>。裁決結果將記錄至 <code>HANDOFF.md §三</code>。
+    本頁不修改任何 registry 或程式碼。數據來源：<code>HANDOFF.md</code>／<code>docs/round7-execution-2026-10-15.md</code>／
+    <code>docs/round8-execution-2026-10-15.md</code>／<code>.workbuddy-ai/memory/MEMORY.md</code> 與本機實測。
+  </footer>
+</div>
+
+<div class="bar">
+  <div class="inner">
+    <div class="summary" id="summary"></div>
+    <button class="act ghost" id="btn-reset">重選</button>
+    <button class="act ghost" id="btn-rec">採用全部建議</button>
+    <button class="act" id="btn-copy">📋 複製裁決摘要</button>
+  </div>
+</div>
+<div class="toast" id="toast">✅ 已複製，貼回對話即可</div>
+
+<script>
+const STORE_KEY = 'tool-calling-decisions-2026-12-19';
+const QUESTIONS = [
+  {
+    id: 'Q1',
+    title: '陷阱 28：`*_zh` 顯示欄位的真簡體字要不要修？',
+    facts: ['round7 發現 17 筆真簡體', 'registry/ 整檔豁免導致免檢', '改 *_zh = SSOT 變更，須重跑全部基線'],
+    plain: '工具庫的繁中譯文欄位（`description_zh`／`useCase_zh`／`advantages_zh`）裡有 <b>17 筆真簡體字</b>，例如「就緒」的「緒」、「無需」的「無」被誤寫成簡體形。它們一直沒被抓到，是因為 <code>check-traditional.js</code> 把整個 <code>registry/</code> 列為豁免（理由正當：要保留簡體檢索關鍵詞），但副作用是<b>顯示欄位也一併免檢</b>。'
+      + '<span class="so">麻煩的是：譯文<b>有進檢索索引</b>（當年「譯文納入索引」是史上最大單次改善），改它會改變檢索結果，等於又一次 SSOT 變更，必須重跑全部基線。我建議先只把 <code>*_zh</code> 欄位<b>納入門禁抓出</b>（不改資料），把風險分成「看得見」與「要不要改」兩步——資料的改動不可輕率。</span>',
+    options: [
+      { key: 'A', label: '清洗 17 筆並發 v1.4.1、重跑全部基線', rec: false, tag: 'no', why: '最乾淨，但代價最大：SSOT 變更＋全部基線重跑，且基線目前還有 Q2 的限流問題沒解，現在做會把兩件事混在一起。' },
+      { key: 'B', label: '先把 *_zh 欄位納入門禁抓出，不改資料', rec: true, tag: 'rec', why: '把隱形問題變成看得見的清單，零 SSOT 變動、零基線重跑；之後才依清單決定要不要洗。' },
+      { key: 'C', label: '只記錄備查，不改門禁也不改資料', rec: false, why: '完全不動。風險是下一次翻譯批次可能又導入新的簡體譯文，仍舊沒人發現。' }
+    ]
+  },
+  {
+    id: 'Q2',
+    title: 'eval:rerank 基線不可信（TPM 限流）與 round8 四項收尾怎麼處理？',
+    facts: ['v1.4.1 成功呼叫僅 122/257', 'round8 四項待辦未完成', 'tools.json version 仍是 1.0.0'],
+    plain: '上線路徑的評測 <code>eval:rerank</code> 上一次跑時<b>成功呼叫只有 122/257</b>——其餘被 API 的 TPM 限流擋掉。失敗時 rerank 被略過、數字看似正常但其實全廢，所以那批 v1.4.1 基線<b>不可採信</b>。round8 還留了四件收尾：產出基線檔、確認 benchmarks 索引、更新 <code>tools.json</code> 的 version、推送 commit。'
+      + '<span class="so">限流是「每分鐘 token 數」不是請求數，多開 API key 也沒用（額度綁帳號／IP）。我建議先加節流（throttle）再重跑，拿到可信基線才談 version 與推送——否則是把垃圾數字寫進基線。</span>',
+    options: [
+      { key: 'A', label: '先加節流重跑 eval，拿到可信基線再收尾', rec: true, tag: 'rec', why: '從根因解：節流後成功呼叫數才會完整，基線可信；之後 version／索引／推送才有意義。' },
+      { key: 'B', label: '換供應商或模型再跑（避開限流）', rec: false, why: '可能更快，但換供應商等於換了評測條件，舊基線全部不可比，要重跑更多東西。' },
+      { key: 'C', label: '先用現有不可信基線完成 round8 收尾', rec: false, why: '最快，但等於把 122/257 的殘缺數字當成基線——正是記憶裡明令禁止的「只看成功數不看呼叫數」陷阱。' }
+    ]
+  },
+  {
+    id: 'Q3',
+    title: '真人遙測仍然 0 筆：要不要重新發佈 live 並設 allowlist？',
+    facts: ['telemetry-events.jsonl 只有 2 筆（皆測試）', 'worker 部署指南已寫', 'live 環境變數未設'],
+    plain: '累積真人查詢語料的目標到現在<b>還是 0 筆真人事件</b>（檔案裡 2 筆都是部署冒煙測試）。此前診斷出兩個原因：入口不可見（已用導流橫幅修正）＋跨域 allowlist 沒設，Pages 訪客的搜尋事件會被 403 擋掉。'
+      + '<span class="so">這是<b>卡在外部動作</b>的一題：要你在發佈平台重新發佈 live，並設 <code>TELEMETRY_ALLOWED_ORIGINS=https://chun-chieh-chang.github.io</code>。我能產出逐步指令，但平台操作要你本人做。另有 F3「補排行榜點擊事件」——那會放大語料量但稀釋「真人查詢」純度，建議等語料開始累積、觀察 2–4 週再評估，本次不列入。</span>',
+    options: [
+      { key: 'A', label: '我產出指令，你重新發佈並設 allowlist', rec: true, tag: 'rec', why: '打通最後一哩，語料從今天開始累積；否則橫幅導來的流量仍然完全不會被記錄。' },
+      { key: 'B', label: '先只設 allowlist，不重新發佈', rec: false, why: '環境變數要在重新發佈時才生效，只設不發等於沒設。' },
+      { key: 'C', label: '暫緩，先觀察橫幅導流效果', rec: false, why: '能看到有沒有人點過來，但那些搜尋行為仍然不會被記錄，語料繼續是 0。' }
+    ]
+  },
+  {
+    id: 'Q4',
+    title: '後端 12 支 API 端點要不要精簡？',
+    facts: ['/api/chain、/api/clarify、/api/ingest、/api/keys 等仍在', '先前判斷需先評測對照', '三端目前都依賴這些端點'],
+    plain: '後端目前有 <code>/api/chain</code>、<code>/api/clarify</code>、<code>/api/ingest</code>、<code>/api/keys</code> 等十幾支端點。之前曾考慮精簡，但當時的結論是<b>要先跑 267 題評測對照 Hit@1 才能裁決</b>——砍掉任一條都可能讓對應功能（雙軌規劃、需求釐清、素材擷取）失效。'
+      + '<span class="so">本次新增的解說能力走的是本機 <code>core/explain.js</code>，不依賴後端端點；但 Web 的規劃／釐清功能仍有依賴。我建議先別砍——除非你能確認那些功能沒人用（而這又回到 Q3 的語料問題）。</span>',
+    options: [
+      { key: 'A', label: '先不精簡，等語料與評測對照再說', rec: true, tag: 'rec', why: '端點彼此獨立、成本低，砍錯的代價（功能失效）遠大於留著的成本；等 Q3 語料進來再判斷誰沒人用。' },
+      { key: 'B', label: '跑 267 題評測對照後，砍掉無貢獻的端點', rec: false, why: '有數據依據，但評測本身又卡在 Q2 的限流問題，現在做會被同一個瓶頸拖住。' },
+      { key: 'C', label: '直接砍掉較少用的 /api/ingest 與 /api/keys', rec: false, tag: 'no', why: '無數據支撐的移除；ingest 是知識庫管線、keys 設定 LLM 金鑰，都有明確用途，砍了要重建很麻煩。' }
+    ]
+  },
+  {
+    id: 'Q5',
+    title: 'npm audit 的 7 條 advisory 要不要跑 npm audit fix？',
+    facts: ['遠端回報 7 項（1 critical／1 high／5 moderate）', 'package-lock.json 仍未動', 'fix 會順手把 playwright 裝回來'],
+    plain: '推送時遠端回報 <b>7 條依賴安全通告</b>。先前做過影響面報告，結論是弱點鏈在我們實際載入的模組圖裡<b>零命中</b>，而「本地 4 項 vs 遠端 7 項」只是計數粒度不同，不是資料不同。<code>package-lock.json</code> 到現在<b>沒動過</b>。'
+      + '<span class="so">上次留下的待裁就是這句：願不願意為了 7 條 advisory，換一次 <code>npm audit fix</code>＋e2e 首次真跑（fix 會順手把 playwright 裝回來，讓從沒真跑過的 e2e 第一次跑起來）。注意 <code>package-lock.json</code> 是受保護路徑，需你明確許可才動。</span>',
+    options: [
+      { key: 'A', label: '跑 npm audit fix 並首次真跑 e2e', rec: true, tag: 'rec', why: '順手清掉通告並讓 e2e 從沒跑過變成跑過，一次解決兩個長期缺口；代價是動到鎖定檔，需你許可。' },
+      { key: 'B', label: '只更新 lock 檔，不跑 e2e', rec: false, why: '安全通告清了，但 e2e 首次真跑的缺口仍在；兩件事其實同一次 fix 就能一起做。' },
+      { key: 'C', label: '維持現狀（影響面報告已說明零命中）', rec: false, why: '既然零命中就不急，但 critical 通告留著，日後維護者會一直看到它。' }
+    ]
+  },
+  {
+    id: 'Q6',
+    title: 'semantic 檢索缺口（約 48%）要不要再攻？',
+    facts: ['semantic 仍是最弱類型', '已知無效：HyDE／subTools／CoT 等', 'API 端點無 embedding 模型'],
+    plain: 'semantic -type 查詢仍是最弱的檢索類型。過去已實測<b>淘汰掉一長串無效手段</b>：HyDE（簡單版與 v2）、subTools 餵進 rerank、允許 CoT、只加 capabilities、agnes-3.0-flash、top-30 等——這些都寫在「刻意不做」清單裡，不要重試。'
+      + '<span class="so">剩下兩條路：① 更精緻的意圖抽取（動 <code>query-intent.js</code>，零外部依賴）；② 接納 embedding 的技術債——但已查證現用 API 端點根本<b>沒有 embedding 模型</b>，所以這條現在走不通。我建議走①，且要先確認改善幅度大於雜訊（現有評測集至少需要 +5pp 才偵測得到），別再栽在「小於雜訊的假改善」上。</span>',
+    options: [
+      { key: 'A', label: '試精緻意圖抽取，先確認改善 > 5pp', rec: true, tag: 'rec', why: '唯一零外部依賴、不與已淘汰清單重疊的方向；先把量測門檻講清楚，避免又一次假改善。' },
+      { key: 'B', label: '等 API 端點有 embedding 模型再說', rec: false, why: '目前端點沒有模型，等於無限期擱置；但至少不會浪費力氣在注定做不成的事上。' },
+      { key: 'C', label: '不再投入，專注在工具覆蓋與文件', rec: false, why: '承認天花板，把資源轉到已證實有效的地方（解說品質、工具收錄）；合理，但等於放棄最弱的一塊。' }
+    ]
+  },
+  {
+    id: 'Q7',
+    title: '本次「解說＋雙軌驗證」的收尾：commit／push／CI 怎麼安排？',
+    facts: ['六項工作已完成，尚未 commit', 'npm test 在沙盒無法跑', 'check-doc-stats 漂移已順手修好'],
+    plain: '本次新增 <code>core/explain.js</code>（四面向解說）與 <code>core/verification.js</code>（雙軌驗證），CLI／MCP／Web 三端都接上了，文件也同步。目前<b>尚未 commit、尚未 push</b>；<code>npm test</code> 因沙盒封鎖 node 子行程跑不了，已用等價的逐檔 <code>node --check</code>＋守門腳本＋Playwright 實測替代（全綠），但 <b>CI 仍需另跑</b>。'
+      + '<span class="so">依專案慣例：commit 訊息也受繁體門禁且無豁免；push 需你明確許可。我建議先把這批做成 1–2 個原子 commit（功能一筆、文件一筆），commit 前自檢繁體，push 前再用 <code>git ls-remote</code> 對 hash。CI 會在你 push 後自動跑，能曝光沙盒裡看不見的真失敗。</span>',
+    options: [
+      { key: 'A', label: '拆 2 個原子 commit，push 後看 CI', rec: true, tag: 'rec', why: '功能與文件分開、好回溯；push 後 CI 自然跑起來，補上沙盒缺少的那一層驗證。' },
+      { key: 'B', label: '先 commit 不 push，等上面幾題一起', rec: false, why: '安全，但如果 Q1~Q6 還要很久才裁完，這批工作會一直卡在本機。' },
+      { key: 'C', label: '全部併成一個 commit 一起 push', rec: false, why: '快，但違反專案的原子提交慣例，日後回溯會很痛。' }
+    ]
+  }
+];
+
+let choices = {};
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) choices = JSON.parse(raw) || {};
+  } catch { choices = {}; }
+}
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(choices)); } catch {}
+}
+function render() {
+  const host = document.getElementById('cards');
+  host.innerHTML = '';
+  for (const q of QUESTIONS) {
+    const card = document.createElement('section');
+    card.className = 'card';
+    const chosen = choices[q.id];
+    let html = '<h2><span class="qno">' + q.id + '</span>' + q.title + '</h2>';
+    html += '<div class="facts">' + q.facts.map(f => '<span class="fact">' + f + '</span>').join('') + '</div>';
+    html += '<p class="plain">' + q.plain + '</p>';
+    html += '<div class="options">';
+    for (const o of q.options) {
+      const cls = ['opt'];
+      if (chosen === o.key) cls.push('selected');
+      if (o.rec && chosen !== o.key) cls.push('rec-hint');
+      const tag = o.tag === 'rec' ? '<span class="tag rec">⭐ 建議</span>'
+                : o.tag === 'no' ? '<span class="tag no">不建議</span>' : '';
+      html += '<button class="' + cls.join(' ') + '" data-q="' + q.id + '" data-k="' + o.key + '">'
+            + '<span class="mark">✓</span>'
+            + '<span class="body"><b>' + o.key + '. ' + o.label + '</b>' + tag
+            + '<span class="why">' + o.why + '</span></span>'
+            + '</button>';
+    }
+    html += '</div>';
+    card.innerHTML = html;
+    host.appendChild(card);
+  }
+  host.querySelectorAll('.opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const q = btn.dataset.q, k = btn.dataset.k;
+      if (choices[q] === k) delete choices[q]; else choices[q] = k;
+      save(); render();
+    });
+  });
+  renderSummary();
+}
+function summaryText() {
+  const lines = [];
+  const pending = [];
+  for (const q of QUESTIONS) {
+    const c = choices[q.id];
+    if (c) lines.push(q.id + '=' + c);
+    else pending.push(q.id);
+  }
+  let out = '2026-12-19 裁決（自 docs/decisions-2026-12-19.html）：\n';
+  out += lines.length ? lines.join('／') : '（尚未選擇）';
+  if (pending.length) out += '\n尚未裁決：' + pending.join('、');
+  return out;
+}
+function renderSummary() {
+  const lines = [];
+  const pending = [];
+  for (const q of QUESTIONS) {
+    const c = choices[q.id];
+    if (c) lines.push('<b>' + q.id + '=' + c + '</b>');
+    else pending.push(q.id);
+  }
+  const el = document.getElementById('summary');
+  el.innerHTML = '目前選擇：' + (lines.length ? lines.join('　') : '（尚未選擇）')
+    + (pending.length ? '\n<span class="pending">尚未裁決：' + pending.join('、') + '</span>' : '\n✅ 七題皆已裁決');
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+document.getElementById('btn-rec').addEventListener('click', () => {
+  for (const q of QUESTIONS) {
+    const rec = q.options.find(o => o.rec);
+    if (rec) choices[q.id] = rec.key;
+  }
+  save(); render(); toast('✅ 已採用全部建議');
+});
+document.getElementById('btn-reset').addEventListener('click', () => {
+  choices = {};
+  save(); render(); toast('🧹 已重選');
+});
+document.getElementById('btn-copy').addEventListener('click', async () => {
+  const text = summaryText();
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('✅ 已複製，貼回對話即可');
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast('✅ 已複製，貼回對話即可'); }
+    catch { toast('⚠️ 請手動複製底部摘要'); }
+    document.body.removeChild(ta);
+  }
+});
+load();
+render();
+</script>
+</body>
+</html>

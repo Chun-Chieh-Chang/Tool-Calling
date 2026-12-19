@@ -26,7 +26,8 @@ node cli.js health-check    # 檢查系統健康狀態
 |------|------|------|
 | `list` | 列出所有已註冊工具 | `node cli.js list` |
 | `search` | 搜尋最適工具 | `node cli.js search "做簡報"` |
-| `info` | 查看工具詳細資訊 | `node cli.js info playwright` |
+| `info` | 查看工具詳細資訊（原始欄位） | `node cli.js info playwright` |
+| `explain` | 影片式四面向解說（定位／用法／限制／競品） | `node cli.js explain graphify` |
 | `add` | 新增工具 | `node cli.js add https://github.com/xxx/tool` |
 | `batch-add` | 批量新增 | `node cli.js batch-add tools.json` |
 | `remove` | 移除工具 | `node cli.js remove my-tool` |
@@ -53,7 +54,7 @@ node cli.js health-check    # 檢查系統健康狀態
 
 | 命令 | 說明 | 範例 |
 |------|------|------|
-| `plan` | 多工具鏈自動規劃 | `node cli.js plan "抓取網頁內容並生成報告"` |
+| `plan` | 多工具鏈自動規劃（每步附開發＋驗證雙軌） | `node cli.js plan "抓取網頁內容並生成報告"` |
 | `compare` | 競品選型對比 | `node cli.js compare "playwright" "puppeteer"` |
 | `interview` | 互動式需求釐清 | `node cli.js interview "我要做自動化測試"` |
 | `verify-environment` | 沙盒環境預檢 | `node cli.js verify-environment playwright` |
@@ -148,7 +149,8 @@ npm run mcp
 |--------|------|
 | `list_tools` | 列出所有工具 |
 | `search_tools` | 搜尋工具 |
-| `get_tool_detail` | 獲取工具詳情 |
+| `explain_tool` | 影片式四面向解說（定位／用法／限制／競品） |
+| `get_tool_detail` | 獲取工具詳情（原始欄位） |
 
 #### 背景作業
 | 工具名 | 功能 |
@@ -178,6 +180,49 @@ npm run mcp
   }
 }
 ```
+
+---
+
+## 🎬 工具解說與雙軌規劃（新開發任務的標準路徑）
+
+本系統定位為**工具箱**：使用者帶著新任務進來時，先請 agent 擬定開發與驗證計畫，
+再接入系統調度工具。兩項核心能力如下。
+
+### 影片式四面向工具解說
+
+`explain` / `explain_tool` / Web 工具卡的「解說」按鈕共用 `core/explain.js`，
+把工具的原始欄位組裝成連貫解說，而不是直接丟 JSON：
+
+```powershell
+node cli.js explain graphify
+```
+
+輸出固定四面向：
+1. **定位與痛點** — 是什麼、解決什麼問題
+2. **安裝與用法** — 安裝指令、系統調用方式、能力與觸發詞
+3. **適用與限制** — 優勢與禁用場景
+4. **競品比較** — 同分類、按星數排序的相近工具（最多三筆）
+
+> 顯示優先繁體譯文（`*_zh`），但**不覆寫原文欄位**（原文是檢索索引與 rerank 內容）。
+> 工具卡右上角「解說」按鈕會開啟同一份解說的對話框。
+
+### 開發＋驗證雙軌規劃
+
+`plan` / `plan_tool_chain` 在每個開發步驟後附上一組驗證設計：
+
+```powershell
+node cli.js plan "抓取網頁資料然後做成簡報"
+```
+
+每一步除了首選工具與 I/O 格式，還會印出：
+- **驗證方法**：用哪個工具、看什麼產出
+- **檢查**：輸出如何回驗輸入的銜接
+- **通過條件**：什麼樣算做對了（取自工具的 `useCase`）
+- **反向檢查**：確認沒踩到 `negativeConstraints` 的禁用場景
+
+回傳物件在 `steps[i].verify` 與 `verificationMode` 欄位，舊消費端忽略即可（向後相容）。
+
+> 紀律：**沒有驗證設計的開發步驟不算完整計畫**。agent 應先完成雙軌計畫，再調度工具。
 
 ---
 
