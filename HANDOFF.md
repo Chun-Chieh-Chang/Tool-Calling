@@ -368,6 +368,20 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-22 升級 7 支舊 experimental 工具為 active（experimental 清零）
+
+**範圍**：`wsm`／`freehand`／`unlimited-svg`／`unslop-anything`／`reims-go`（12-13 批，缺 useCase／advantages／NC 與其 *_zh）與
+`huashu-art-motion`／`ai-pose-gallery-zh`（缺 `description_zh`）。
+
+**執行**：前 5 支跑 `enrich-new-tools.js --ids=`（5/5 成功、當下已升級）→ `translate-to-zh.js --ids=`（7 筆譯文套用）。
+後 2 支翻譯腳本沒補 `description_zh`：兩者 description **本身已是繁體中文**，翻譯步驟判定無需翻譯，
+而升級判準要求 `description_zh`。處理：先用 opencc `cn→tw` 確認無簡體差異，再 `description_zh = description`，
+呼叫 `activateIfComplete` 升級。
+
+**驗證**：experimental 剩 0；`validate` 0 錯誤／13 警告、品質 99.8；`check-traditional --full registry/tools.json`、
+`check-mece`、`sync-categories --check` 皆綠。未跑 `npm test`、未 dist-sync、未 commit。
+**待人工留意**：enrich 內容取自 README（如 unlimited-svg 的 benchmark 分數），未逐條對照上游核實。
+
 ### 2026-12-19 CI 分類違反修復：`quant-trading-math` 改歸「金融與投資」
 
 **背景**：Q7（commit/push）後 CI（run 50497411711）失敗，失敗點是

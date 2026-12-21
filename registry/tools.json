@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-21T08:27:17.141Z",
+  "lastUpdated": "2026-12-21T23:57:44.765Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -68550,7 +68550,7 @@
       ],
       "stars": 8912,
       "addedAt": "2026-10-13T23:56:03.251Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W41",
@@ -68567,7 +68567,8 @@
       "negativeConstraints_zh": [
         "需要特定的外部相依套件，包括 uv、ffmpeg 與 Playwright Chromium，用於渲染及執行。",
         "不適合用於複雜的 3D 建模或即時互動式遊戲引擎，因其專注於 2D 程式碼渲染之影格與合成影像。"
-      ]
+      ],
+      "description_zh": "藝術動畫skill：35種藝術風格、9種解說語法，用代碼讓畫動起來。"
     },
     {
       "id": "digup",
@@ -72808,7 +72809,7 @@
       ],
       "stars": 10769,
       "addedAt": "2026-12-03T13:51:28.397Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly-w48",
         "addedAt": "2026-12-03T13:51:28.397Z"
@@ -72824,7 +72825,8 @@
         "嚴格限於個人學習與合法藝術創作；禁止商業轉售影像資料庫或用於生成非法／色情內容。",
         "該工具僅提供參考資料與提示；不託管或執行實際生成影像所需的大型語言模型或擴散模型。",
         "離線瀏覽需要本機託管靜態檔案；若未連接外部 AI API 或 ComfyUI，則無法作為獨立 AI 影像生成器運作。"
-      ]
+      ],
+      "description_zh": "中文版 AI 姿勢參考圖庫 · 1439 組 / 2878 張圖片 / 完整漢化 · 零依賴靜態畫廊"
     },
     {
       "id": "apple-design-skill",
@@ -73680,13 +73682,29 @@
         "method": "none",
         "repoUrl": "https://github.com/mxhm11cr/WSM"
       },
-      "capabilities": [],
-      "useCase": "",
-      "advantages": [],
-      "negativeConstraints": [],
+      "capabilities": [
+        "macos-emulation",
+        "app-windowing",
+        "ios-simulator",
+        "xcode-integration",
+        "gpu-acceleration",
+        "desktop-integration"
+      ],
+      "useCase": "A macOS developer on a Windows PC runs Xcode and iOS Simulator in individual windows to test and debug Mac/iOS applications without needing a physical Mac.",
+      "advantages": [
+        "Runs macOS apps, including Xcode and iOS Simulator, directly in individual Windows desktop windows with approximately 60 fps streaming",
+        "Integrates with the Windows taskbar and provides desktop/Start menu shortcuts alongside shared clipboard and Windows drive access",
+        "Supports both Windows x64 and Windows on ARM64 architectures via a single installer",
+        "Includes 38 built-in macOS system apps like Finder, Terminal, and Console"
+      ],
+      "negativeConstraints": [
+        "macOS 27 support is experimental and workflows may be slower",
+        "Requires a PC with at least 16 GB RAM for optimal iOS Simulator performance",
+        "Not supported on all hardware; virtualization must be available or software emulation is used on Windows on ARM64"
+      ],
       "stars": 8015,
       "addedAt": "2026-12-13T10:32:49.227Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W49",
@@ -73694,7 +73712,19 @@
         "weeklyDelta": 4741,
         "ingestedAt": "2026-12-13T10:32:49.227Z"
       },
-      "description_zh": "在 Windows 上於各自獨立的視窗中執行 macOS 應用程式。WSM 管理執行環境，包含 Xcode、iOS Simulator、USB 裝置轉送與桌面整合。macOS 27 支援為實驗性功能。"
+      "description_zh": "在 Windows 上於各自獨立的視窗中執行 macOS 應用程式。WSM 管理執行環境，包含 Xcode、iOS Simulator、USB 裝置轉送與桌面整合。macOS 27 支援為實驗性功能。",
+      "useCase_zh": "Windows PC 上的 macOS 開發者透過獨立視窗執行 Xcode 與 iOS 模擬器，無需實體 Mac 即可測試與除錯 Mac/iOS 應用。",
+      "advantages_zh": [
+        "直接以獨立 Windows 桌面視窗執行 macOS 應用（含 Xcode 與 iOS 模擬器），流暢度約 60 fps",
+        "整合 Windows 工作列、提供桌面與開始功能選單捷徑，並支援共享剪貼簿與 Windows 磁碟存取",
+        "單一安裝程式支援 Windows x64 與 Windows on ARM64 架構",
+        "內建 38 個 macOS 系統應用，包含 Finder、Terminal 與 Console"
+      ],
+      "negativeConstraints_zh": [
+        "macOS 27 的支援仍屬實驗階段，工作流程可能較慢",
+        "需要配備至少 16 GB RAM 的 PC 才能發揮最佳 iOS Simulator 效能",
+        "非所有硬體皆支援；必須可啟用虛擬化，否則在 Windows on ARM64 上會使用軟體模擬"
+      ]
     },
     {
       "id": "freehand",
@@ -73723,12 +73753,20 @@
         "coding-agent",
         "llm-agents"
       ],
-      "useCase": "",
-      "advantages": [],
-      "negativeConstraints": [],
+      "useCase": "A developer wants to run coding tasks using a frontier LLM that can self-manage its context, choosing Freehand for its minimal prompt overhead and high performance.",
+      "advantages": [
+        "Outperforms major agent harnesses like Codex and Claude Code in score, cost, and speed on benchmarks.",
+        "Uses a minimal ~200-word system prompt, allowing the model to manage its own context more freely.",
+        "MIT licensed and available as a Python package or native CLI with cross-platform support."
+      ],
+      "negativeConstraints": [
+        "Less effective when paired with weaker models that benefit from rigid, preset workflows.",
+        "Lacks a built-in sandbox, requiring users to run untrusted code in containers or VMs to prevent permission escalation.",
+        "Native Windows support is currently in preview and requires building from source or using specific install scripts."
+      ],
       "stars": 13692,
       "addedAt": "2026-12-13T10:32:49.227Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W49",
@@ -73736,7 +73774,18 @@
         "weeklyDelta": 4320,
         "ingestedAt": "2026-12-13T10:32:49.227Z"
       },
-      "description_zh": "將 bitter lesson 應用於 agent harness：預設工作流對較弱的模型有幫助，卻會束縛前沿模型。Freehand 僅保留一個 bash 工具、約 200 字的 prompt，以及由模型自行管理的 context"
+      "description_zh": "將 bitter lesson 應用於 agent harness：預設工作流對較弱的模型有幫助，卻會束縛前沿模型。Freehand 僅保留一個 bash 工具、約 200 字的 prompt，以及由模型自行管理的 context",
+      "useCase_zh": "開發人員希望使用前沿 LLM 執行編碼任務，並讓模型自行管理上下文，因此選擇效能高且提示詞精簡的 Freehand。",
+      "advantages_zh": [
+        "在基準測試中，其評分、成本與速度均優於 Codex、Claude Code 等主要 Agent 框架。",
+        "使用極簡（約 200 字）的系統提示詞，讓模型能更自由地管理自身上下文。",
+        "採用 MIT 授權，可透過 Python 套件或原生 CLI 安裝，支援多平台。"
+      ],
+      "negativeConstraints_zh": [
+        "與較弱的模型搭配時效果較差，因為那些模型較適合固定的預設工作流程",
+        "缺乏內建的 sandbox，使用者需將不可信的程式執行於 container 或 VM 中以防止權限提升",
+        "原生 Windows 支援目前仍為預覽版，需從原始碼編譯或使用特定安裝腳本"
+      ]
     },
     {
       "id": "unlimited-svg",
@@ -73752,13 +73801,27 @@
         "method": "none",
         "repoUrl": "https://github.com/baidu/Unlimited-SVG"
       },
-      "capabilities": [],
-      "useCase": "",
-      "advantages": [],
-      "negativeConstraints": [],
+      "capabilities": [
+        "image-to-svg-conversion",
+        "vectorization",
+        "local-deployment",
+        "vision-token-compression",
+        "real-time-generation",
+        "structured-svg-output"
+      ],
+      "useCase": "Designers and developers use Unlimited-SVG to locally convert high-resolution raster images into structured, editable SVG files in real-time without relying on heavy frontier APIs.",
+      "advantages": [
+        "Activates only 0.5B parameters per token, enabling real-time generation for long-horizon tasks exceeding 10,000 tokens.",
+        "Compresses 2048x2048 images into just 1024 vision tokens while preserving fine details like small text and thin strokes.",
+        "Locally deployable, avoiding the speed and cost prohibitions of relying on heavy frontier APIs like GPT or Gemini."
+      ],
+      "negativeConstraints": [
+        "Achieves lower overall benchmark scores (68.6/100) compared to top frontier models like GPT-6.2 Astra (77.7/100).",
+        "Has the lowest pass rate on attribute fidelity (60.8%) among its evaluated dimensions, limiting precision in complex semantic details."
+      ],
       "stars": 5786,
       "addedAt": "2026-12-13T10:32:49.227Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W49",
@@ -73766,7 +73829,17 @@
         "weeklyDelta": 3659,
         "ingestedAt": "2026-12-13T10:32:49.227Z"
       },
-      "description_zh": "Unlimited SVG Works: Trace On — 將視覺世界投射為 SVG-Anything"
+      "description_zh": "Unlimited SVG Works: Trace On — 將視覺世界投射為 SVG-Anything",
+      "useCase_zh": "設計師與開發人員使用 Unlimited-SVG 在本地將高分辨率點陣圖轉換為結構化、可編輯的 SVG 檔案，無需依賴重型前沿 API 即可實現即時生成。",
+      "advantages_zh": [
+        "每個 token 僅激活 0.5B 參數，能對超過 10,000 token 的長任務實現即時生成。",
+        "將 2048x2048 影像壓縮為僅 1024 個視覺 token，同時保留小文字、細筆觸等細節。",
+        "可本地部署，避免了依賴 GPT 或 Gemini 等重型前沿 API 的速度與成本瓶頸。"
+      ],
+      "negativeConstraints_zh": [
+        "整體 benchmark 得分（68.6/100）低於 GPT-6.2 Astra（77.7/100）等前沿模型",
+        "在各評量維度中 attribute fidelity 通過率最低（60.8%），限制了複雜語意細節的精確度"
+      ]
     },
     {
       "id": "unslop-anything",
@@ -73795,12 +73868,20 @@
         "agentskills",
         "ai-slop"
       ],
-      "useCase": "",
-      "advantages": [],
-      "negativeConstraints": [],
+      "useCase": "A developer uses a coding agent to audit and rewrite a newly generated UI, replacing AI-typical patterns like gradient banners and nested cards with standard design system components before deployment.",
+      "advantages": [
+        "Directly integrates into popular coding agents like Claude Code, Cursor, and GitHub Copilot to automate UI cleanup within the IDE workflow",
+        "Automatically adjusts layouts for mobile platforms by removing web-specific patterns like hero sections and hamburger menus",
+        "Verifies and fixes accessibility issues such as low text contrast, missing focus rings, and undersized touch targets during the code analysis phase"
+      ],
+      "negativeConstraints": [
+        "Does not perform visual rendering or execute code in a live simulator; visual fixes rely on static code analysis",
+        "Cannot generate novel visual designs or illustrations from scratch; it only corrects existing UI elements and structures",
+        "Requires the project to be built with supported code languages that the underlying coding agent can parse and edit"
+      ],
       "stars": 4661,
       "addedAt": "2026-12-13T10:32:49.227Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W49",
@@ -73808,7 +73889,18 @@
         "weeklyDelta": 3239,
         "ingestedAt": "2026-12-13T10:32:49.227Z"
       },
-      "description_zh": "你的 App 看起來像 AI 產出的，Vincent Van Gogh 注意到了。一項 agent 技能，可在行動 App、網頁 App 與網站中找出並修正具有 AI 感的 UI 與 UX。"
+      "description_zh": "你的 App 看起來像 AI 產出的，Vincent Van Gogh 注意到了。一項 agent 技能，可在行動 App、網頁 App 與網站中找出並修正具有 AI 感的 UI 與 UX。",
+      "useCase_zh": "開發人員使用 AI 編碼代理來檢查並重寫剛生成的 UI，將 AI 常見的紫色漸層橫幅與巢狀卡片替換為標準的設計系統元件，以便於部署。",
+      "advantages_zh": [
+        "直接整合至 Claude Code、Cursor 和 GitHub Copilot 等流行編碼代理，在 IDE 中自動執行 UI 清理",
+        "自動調整手機版面的排版，移除漢堡選單與 Hero 區塊等不適合行動裝置的網頁模式",
+        "在程式碼分析階段驗證並修正低對比文字、缺少焦點邊框與觸控目標過小等無障礙問題"
+      ],
+      "negativeConstraints_zh": [
+        "不會執行視覺渲染，也不會在即時模擬器中執行程式；視覺修補僅依賴靜態程式分析",
+        "無法從零開始產出新穎的視覺設計或插圖；僅能修正現有的 UI 元件與結構",
+        "需要專案使用受支援的程式語言建立，且底層 coding agent 必須能解析與編輯該語言"
+      ]
     },
     {
       "id": "reims-go",
@@ -73837,12 +73929,20 @@
         "reims-vgpu",
         "virtual-machine"
       ],
-      "useCase": "",
-      "advantages": [],
-      "negativeConstraints": [],
+      "useCase": "A Windows user with a discrete NVIDIA RTX GPU runs macOS Tahoe applications that require Metal graphics acceleration on their x86 Windows 10/11 machine, without needing a physical Mac.",
+      "advantages": [
+        "Runs macOS Metal graphics on a Windows discrete GPU via Vulkan",
+        "No manual typing during macOS installation; installers are fetched directly from Apple with one-click recovery setup",
+        "Native interop between the VM and Windows including clipboard, shared folders, drag-and-drop, Windows IME, SSH, and VS Code Remote-SSH"
+      ],
+      "negativeConstraints": [
+        "Requires a Vulkan-capable discrete GPU (NVIDIA RTX recommended); testing so far has focused on NVIDIA RTX GPUs and macOS Tahoe 26",
+        "Requires at least 16 GB of RAM and at least 150 GB of free disk space outside the system drive",
+        "Only supports 64-bit Windows 10/11 with virtualization enabled in BIOS"
+      ],
       "stars": 4880,
       "addedAt": "2026-12-13T10:32:49.227Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W49",
@@ -73850,7 +73950,18 @@
         "weeklyDelta": 2881,
         "ingestedAt": "2026-12-13T10:32:49.227Z"
       },
-      "description_zh": "可攜式 GPU 加速 macOS 虛擬機啟動器，適用於 Windows。在 x86 Windows 平台上執行具有圖形加速的 macOS 虛擬機。"
+      "description_zh": "可攜式 GPU 加速 macOS 虛擬機啟動器，適用於 Windows。在 x86 Windows 平台上執行具有圖形加速的 macOS 虛擬機。",
+      "useCase_zh": "一位裝有 NVIDIA RTX 顯示卡的 Windows 使用者，在 x86 Windows 10/11 系統上執行需要 Metal 圖形加速的 macOS Tahoe 應用程式，而無需實體 Mac 裝置。",
+      "advantages_zh": [
+        "透過 Vulkan 在 Windows 獨立顯示卡上執行 macOS Metal 圖形",
+        "安裝 macOS 全程免手動輸入；安裝器直接從 Apple 取得，在復原模式點擊一次即可啟動安裝",
+        "VM 與 Windows 原生互通，包括剪貼簿、共用資料夾、拖曳傳輸、Windows 輸入法、SSH 及 VS Code Remote-SSH"
+      ],
+      "negativeConstraints_zh": [
+        "需要支援 Vulkan 的獨立顯卡（建議 NVIDIA RTX）；目前測試主要針對 NVIDIA RTX 顯卡與 macOS Tahoe 26",
+        "需要至少 16 GB RAM 及系統磁碟以外至少 150 GB 的可用磁碟空間",
+        "僅支援在 BIOS 中啟用虛擬化的 64 位元 Windows 10/11"
+      ]
     },
     {
       "id": "sculta",
