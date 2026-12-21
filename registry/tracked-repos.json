@@ -30979,7 +30979,7 @@
     "fullName": "51bodila/quant-trading-math",
     "owner": "51bodila",
     "repo": "quant-trading-math",
-    "category": "開發工具",
+    "category": "金融與投資",
     "addedAt": "2026-12-19T12:48:12.727Z",
     "status": "tracking",
     "initialStars": 3877,
@@ -31338,11 +31338,35 @@
     "addedAt": null,
     "status": "tracked_not_in_registry"
   },
-  "_meta": {
-    "total": 3056,
-    "inRegistry": 816,
-    "trackedOnly": 2240,
-    "lastGenerated": "2026-12-19T12:51:10.722Z"
+  "walidboulanouar/freefall": {
+    "fullName": "walidboulanouar/freefall",
+    "owner": "walidboulanouar",
+    "repo": "freefall",
+    "category": "AI 代理",
+    "addedAt": "2026-12-19T12:51:42.823Z",
+    "status": "tracking"
   },
-  "lastGenerated": "2026-12-19T12:51:10.663Z"
+  "anthropics/rattle": {
+    "fullName": "anthropics/rattle",
+    "owner": "anthropics",
+    "repo": "rattle",
+    "category": "研究",
+    "addedAt": "2026-12-19T12:51:46.457Z",
+    "status": "tracking"
+  },
+  "saadkamal/opensky": {
+    "fullName": "saadkamal/opensky",
+    "owner": "saadkamal",
+    "repo": "opensky",
+    "category": "AI 代理",
+    "addedAt": "2026-12-19T12:52:02.546Z",
+    "status": "tracking"
+  },
+  "_meta": {
+    "total": 3059,
+    "inRegistry": 819,
+    "trackedOnly": 2240,
+    "lastGenerated": "2026-12-21T08:26:55.001Z"
+  },
+  "lastGenerated": "2026-12-21T08:26:54.932Z"
 }
