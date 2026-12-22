@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-11-01T13:26:40.681Z",
+  "generatedAt": "2026-12-22T12:16:40.513Z",
   "entries": {
     "ppt-master": {
       "intents": [
@@ -4637,33 +4637,39 @@
     },
     "claude-code-best-practice": {
       "intents": [
-        "想用更穩定的提示詞模板讓 Claude Code 輸出結果保持一致",
-        "團隊開發時需要標準化的 AI 輔助工作流避免每個人各寫各的",
-        "面對大型 AI 輔助專案時希望有可擴充的流程指南",
-        "遇到 Claude Code 調試效率低落，需要系統化優化方法"
+        "我 Claude Code 跑久了，一直只靠一條 prompt 搞不定，想搞清楚到底該什麼時候開 skill、什麼時候拆子代理、什麼時候掛 hook，有沒有系統性的比較",
+        "我們團隊要跨 Claude 跟其他模型一起跑同一條工作流，誰有整理過跨模型編排的實際範例，不是那種只有概念的",
+        "我卡在 context engineering 這塊，想知道怎麼把專案記憶、MCP 伺服器、skills 這幾個東西排在一起才不會打架",
+        "想一次把社群整理的那些零散技巧跟精選 skill 集收羅起來，不要再一個一個挖了",
+        "我剛從 vibe coding 轉到代理式工程，想看到從「隨便 prompt 一下」到「有架構的 agentic workflow」中間到底差了什麼，有沒有圖解跟步驟"
       ],
       "objects": [
-        "Claude Code 提示模板",
-        "AI 代理工作流程文件",
-        "跨專案最佳實踐指南"
+        "Claude Code 工作階段",
+        "skill 設定檔",
+        "子代理（subagent）配置",
+        "MCP 伺服器連接",
+        "hooks 與編排流程圖",
+        "Markdown 閱讀指南（含 84 則技巧）"
       ],
       "actions": [
-        "套用標準提示結構",
-        "自動化重複開發流程",
-        "擴展 AI 協作專案規模"
+        "規劃代理式工作流結構",
+        "比取與取捨（skill vs 子代理 vs hook vs MCP）",
+        "參照圖解與範例專案",
+        "檢索技巧清單"
       ],
       "constraints": [
-        "需基於 Claude Code 生態使用",
-        "不適用於嚴格合規環境"
+        "是 MIT 授權的 Markdown 閱讀資源，不需安裝、直接在 GitHub 看",
+        "內容針對 Claude Code 生態，許多範例不通用其他編碼代理",
+        "社群整理、更新頻繁，建議搭配官方文件交叉確認"
       ],
       "negative": [
-        "與 AI 協作無關的純軟體開發任務",
-        "需完全依賴人工程式碼審查的合規專案",
-        "無法相容現代 AI 編碼助理的舊版系統"
+        "不是可安裝的外掛或執行工具，內容本身不會跑任何程式碼",
+        "不適用於 Codex、Gemini CLI 等其他編碼代理的架構問題",
+        "沒有線上互動、不能替你做決策，只是閱讀素材"
       ],
       "tier": 1,
       "epistemic": "S",
-      "compiled_at": "2026-09-20T14:47:37.959Z"
+      "compiled_at": "2026-12-22T12:16:38.790Z"
     },
     "awesome-agent-skills-VoltAgent": {
       "intents": [
@@ -12003,37 +12009,37 @@
     },
     "claude-plugins-official": {
       "intents": [
-        "需要官方認證的MCP伺服器來擴充Claude Code功能",
-        "想為Claude Code安裝技能型插件提升編碼效率",
-        "需要查找可客製化的指令快捷鍵插件",
-        "想整合官方hooks插件實現自動化工作流程"
+        "我要在 Claude Code 裡直接 /plugin install 裝一個 Anthropic 自己維護的 skill 或 MCP 外掛，去哪找清單",
+        "我想自己寫一個 Claude Code 外掛，但不知道資料夾結構怎麼擺、hook 跟 skill 要放哪個位置，有沒有官方範例可以抄",
+        "我需要一個能同時帶 slash command、agent、hook 跟 MCP server 配置的標準外掛骨架，省得自己從零猜",
+        "之前收錄的第三方外掛現在要去哪裡裝？這個倉庫裡還找得到嗎",
+        "我 Claude Code 想接一個新的 MCP 伺服器，想看看官方市集有沒有現成設定檔可以直接引用"
       ],
       "objects": [
-        "技能定義檔",
-        "命令腳本",
-        "代理配置",
-        "hooks腳本",
-        "MCP伺服器設定"
+        "Claude Code 外掛資料夾（skills、commands、agents、hooks、MCP 伺服器）",
+        "plugins/example-plugin 結構範本",
+        "/plugins 與 /external_plugins 目錄",
+        "claude.ai/plugins 完整外掛目錄",
+        "Claude Code 指令列（/plugin install）"
       ],
       "actions": [
-        "瀏覽官方插件目錄",
-        "篩選符合需求的插件類型",
-        "安裝配置選定插件",
-        "整合插件到Claude Code環境"
+        "以名稱安裝官方外掛",
+        "參考外掛目錄結構自製外掛",
+        "索引並深檢外掛內的 skill 與子工具"
       ],
       "constraints": [
-        "需由Anthropic官方維護的插件源",
-        "插件需逐項安裝配置",
-        "適用於Claude Code生態系統"
+        "外掛以 Claude Code 為目標，不能原樣載入其他編碼代理",
+        "市集檔正逐步縮減為只含 Anthropic 自家外掛，完整目錄已遷到 claude.ai/plugins",
+        "外掛內含的第三方 MCP 伺服器或檔案 Anthropic 不負責，安裝前需自行審閱"
       ],
       "negative": [
-        "不適用直接安裝執行的軟體套件",
-        "不適用於非Claude Code平台的插件需求",
-        "無法替代需深度修改官方插件行為的進階用例"
+        "不是所有 Claude 外掛的完整清單，不能當作全域外掛搜尋引擎用",
+        "不適用於非 Claude Code 的代理環境",
+        "外掛內第三方元件的安全性與相容性須自行把關，官方不擔保"
       ],
       "tier": 1,
       "epistemic": "S",
-      "compiled_at": "2026-09-20T14:47:37.959Z"
+      "compiled_at": "2026-12-22T12:16:38.791Z"
     },
     "executor": {
       "intents": [
@@ -24370,6 +24376,148 @@
       "tier": 1,
       "epistemic": "S",
       "compiled_at": "2026-11-01T13:20:30.590Z"
+    },
+    "context-mode": {
+      "intents": [
+        "我 Claude Code 跑長任務，一讀完十幾個檔案、抓幾筆 API 回應，上下文視窗就爆了，有沒有辦法讓工具輸出不要直接灌進模型、只讓它看到要的那幾行",
+        "我們團隊用十一種編碼代理（Codex、Gemini CLI 都有），想裝一個本機外掛，不管誰在跑都能把沙盒輸出壓成可搜尋的索引",
+        "我跑 ctx_execute 回傳兩萬字的 log，不想讓代理全讀，只想它搜到關鍵幾行就行，有沒有本地 FTS 方案不用把資料送外",
+        "想讓代理 session 中斷後重開，之前那堆工具輸出還在，不用重新跑一遍",
+        "我專案在 ~/.context-mode 裡有 SQLite 索引，想確認它真的完全本機、沒有 telemetry、斷網也能用"
+      ],
+      "objects": [
+        "編碼代理上下文視窗（11 種代理：Claude Code、Codex、Gemini CLI、Copilot CLI、OpenCode 等）",
+        "SQLite FTS5 本地索引（~/.context-mode）",
+        "沙盒工具執行結果",
+        "MCP 伺服器端點（ctx_execute、ctx_batch、ctx_search、ctx_index）",
+        "代理 hooks 與 skills"
+      ],
+      "actions": [
+        "沙盒執行工具呼叫並離線索引",
+        "從本地 FTS5 檢索片段取代完整輸出",
+        "跨 session 恢復工作階段",
+        "壓縮代理回傳內容（中位數減 99.4%）"
+      ],
+      "constraints": [
+        "需要 Node.js 24.15.0 以上；Windows 上 shell 工具需另裝 Git for Windows（Git Bash）",
+        "授權為 Elastic License 2.0（原始碼公開但非 OSI 開源），不可作為託管或代管服務提供給他人",
+        "跨工作階段的對話回溯與共享記憶屬另行付費的 Context Mode Gateway，不在此外掛內"
+      ],
+      "negative": [
+        "不能把原始碼拿去架公開 SaaS 給別人用（Elastic License 限制）",
+        "不解決跨工作階段的共享記憶問題，那部分要另外付費",
+        "對不支援 hooks 或 MCP 的代理無法完整發揮，需該代理支援 hooks 與 MCP 端點"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-22T12:16:38.791Z"
+    },
+    "openai-plugins": {
+      "intents": [
+        "我 Figma 上設計稿畫好了，想直接丟給 Codex 變成 React 元件，不用自己一格一格翻規格",
+        "Notion 裡面這季的 sprint 規劃表，想讓 coding agent 自動讀出來然後建對應的程式架構，不用我手動複製貼上",
+        "我現在用 Codex 寫 SwiftUI 的 iOS 跟 macOS app，想一次裝好整套開發流程（建置、部署、Expo），不用每次自己配 MCP 伺服器",
+        "前端寫完想讓 Codex 直接幫我 deploy 到 Netlify，不用切去瀏覽器開 console 跑指令",
+        "想自己寫一個 Codex 外掛給團隊共用，需要參考 OpenAI 官方的 .codex-plugin 清單格式跟 marketplace.json 結構"
+      ],
+      "objects": [
+        "Codex 外掛（.codex-plugin/plugin.json）",
+        "Figma 設計檔",
+        "Notion 空間",
+        "SwiftUI iOS／macOS 專案",
+        "網頁應用（Expo、Netlify、Remotion）",
+        "Google Slides 簡報"
+      ],
+      "actions": [
+        "安裝外掛（一次帶入 skills、MCP 設定、代理、指令與 hooks）",
+        "索引外掛與個別 skill 供深度檢索",
+        "依官方 marketplace 格式自製或修改外掛"
+      ],
+      "constraints": [
+        "目標平台是 Codex 編碼代理，外掛需符合 .codex-plugin 清單格式",
+        "整合型外掛（Figma、Notion、Netlify、Google Slides）需要各服務的帳號與授權",
+        "倉庫沒有授權檔，修改或再散布外掛的條件不明確"
+      ],
+      "negative": [
+        "不是獨立 CLI 工具，不能離開 Codex 單獨執行",
+        "不能原樣載入其他代理（Claude Code、Cursor、Windsurf 等）",
+        "不是通用 MCP 工具市場，特定綁定 Codex 生態與 OpenAI 維護"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-22T12:16:40.491Z"
+    },
+    "argus": {
+      "intents": [
+        "內建工作管理員反應超慢、資訊又不夠，我想要一個秒開的程式同時看 CPU、記憶體、網路佔用",
+        "昨晚某支程式突然吃爆 CPU 但當下沒抓到，想回看 30 天歷史找出到底是哪個程序在何時飆上去",
+        "一個檔案刪不掉，想直接看是哪支程式鎖住這個檔案，不用重開電腦",
+        "CPU 溫度一直飙，想同時監控溫度跟磁碟 SMART 健康度，怕硬碟快掛了",
+        "某支服務啟動後佔用某個連接埠，想快速列出所有 listening 跟 established 的連線對應到哪個程序"
+      ],
+      "objects": [
+        "Windows 10/11 程序（processes）",
+        "CPU 溫度感測器",
+        "磁碟 SMART 資料",
+        "網路連接埠與連線",
+        "檔案鎖定（file lock）",
+        "30 天資源使用歷史紀錄"
+      ],
+      "actions": [
+        "即時監控與排序程序資源占用",
+        "回看歷史時間點的程序資源紀錄",
+        "查詢檔案占用、連接埠、連線對應的程序",
+        "讀取硬體感測器（CPU 溫度、磁碟 SMART）"
+      ],
+      "constraints": [
+        "僅支援 Windows 10 22H2 以上、x64 或 ARM64、需 DirectX 11 顯示卡",
+        "桌面圖形介面（GPUI Kit），沒有 CLI 或 API 供編碼代理或腳本呼叫",
+        "AGPL-3.0 授權：散布修改版（含透過網路提供）必須公開原始碼"
+      ],
+      "negative": [
+        "沒有 macOS 或 Linux 版本",
+        "不能取代 Windows 排程器、群組策略管理或伺服器端監控（Zabbix、Prometheus）",
+        "不是被動日誌分析工具，不支援遠端主機"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-22T12:16:40.491Z"
+    },
+    "decepticon": {
+      "intents": [
+        "拿到客戶書面授權要滲透測試他們的內部網路，想讓 AI 自己規劃攻擊路徑然後在沙盒裡跑工具，不用我一個一個手動開 BloodHound、Sliver",
+        "紅隊演練時想自動化偵察階段：跑 AD 攻擊圖、設 C2、逆向目標二進位檔，整套流程代理自己排",
+        "藍隊調查時想把事件日誌跟網路流量丟進去，讓代理幫我追根朔源、標記 IOC",
+        "我在 Claude Code 寫安全稽核腳本，想透過 MCP 直接叫 decepticon 執行滲透測試子任務",
+        "整套 Docker Compose 服務太吃記憶體，想確認最低硬體需求再決定公司 16GB 筆記型電腦跑不跑得動"
+      ],
+      "objects": [
+        "已授權的目標網路／系統",
+        "BloodHound CE（Active Directory 攻擊圖）",
+        "Sliver C2 框架",
+        "Ghidra（逆向工程）",
+        "Neo4j 圖資料庫",
+        "Docker 沙盒容器"
+      ],
+      "actions": [
+        "規劃並執行滲透測試任務（偵察、攻擊、權限提升）",
+        "依需求啟動重型工具（BloodHound CE、Sliver、Ghidra）",
+        "將發現結果寫入圖資料庫",
+        "暴露 MCP 伺服器供外部代理（Claude Code、Codex）呼叫"
+      ],
+      "constraints": [
+        "需 Docker、Docker Compose v2 與 LLM 服務的 API 金鑰；整套服務對低規格電腦負擔大",
+        "僅限已取得系統擁有者書面授權的目標，未授權使用屬違法行為",
+        "Rust 執行環境與桌面應用尚未發布，目前可安裝的是 Python CLI 與 Compose 堆疊"
+      ],
+      "negative": [
+        "不是被動漏洞掃描器（不像 Nessus、Nmap 跑完出報告），是主動代理式攻擊",
+        "不能對未獲授權的目標執行，無合規豁免",
+        "不能以原生 binary 部署（Rust 版仍為原始碼預覽，需自行啟用）"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-22T12:16:40.491Z"
     }
   },
   "generatedBy": "compile-wiki LLM (Tier 1, agnes-2.5-flash)"

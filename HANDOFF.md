@@ -368,6 +368,57 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-22 批量加入 8 個網址：新增 4 支、修正 2 支、查證 1 支無須改、不收錄 1 支（工具數 860 → 864）
+
+**需求**：批量加入 `mksglu/context-mode`、`shanraisshan/claude-code-best-practice`、`cursor/plugins`、`openai/plugins`、
+`flutter-team-archive/plugins`、`anthropics/claude-plugins-official`、`ray-lea/argus`、`BitterSecurity/Decepticon`，
+並逐一判定是否拆解。判準沿用上一節「批量加入 5 個網址」：同一產品的內部模組、各端、範例 fixtures 不拆；
+集合型倉庫（plugins 目錄）才列 subTools。
+
+| 網址 | 結論 | 分類 | 拆解判定與理由 |
+|---|---|---|---|
+| mksglu/context-mode | **新增** `context-mode` | 開發工具 | **不拆**：`skills/ctx-*` 是本產品的指令，`plugins/claude-code` 與各代理清單是同一外掛的封裝 |
+| openai/plugins | **新增** `openai-plugins` | AI 代理 | **列 subTools 567 筆**：65 支 Codex 外掛各自有 `.codex-plugin/plugin.json`，屬集合型（比照 cursor/plugins）；剔除 `plugins/plugin-eval/fixtures/*` 4 筆測試 fixtures |
+| ray-lea/argus | **新增** `argus` | 開發工具 | **不拆**：`crates/*` 是同一應用的內部模組 |
+| BitterSecurity/Decepticon | **新增** `decepticon` | 安全性 | **不拆**：`clients/`、`runtime/`、`packages/`、`skills/decepticon` 是同一產品的各端與操作指南 |
+| anthropics/claude-plugins-official | **已在庫，已修正** | AI 代理 | **補 subTools 60 筆**（原本 0）：`plugins/` 與 `external_plugins/` 共 57 支外掛，屬集合型；剔除 `plugins/example-plugin/*` 2 筆範例 |
+| shanraisshan/claude-code-best-practice | **已在庫，已修正** | 學習資源 | **不拆**：各目錄是同一份閱讀指南的章節，不是可個別安裝的工具 |
+| cursor/plugins | **已在庫，查證無須改** | 開發工具 | 既有 169 筆 subTools 的頂層目錄與上游現況一致（無新增、無消失），中文譯文 169/169 齊全 |
+| flutter-team-archive/plugins | **不收錄** | — | 見下 |
+
+**不收錄 flutter-team-archive/plugins 的原因**：GitHub API `archived: true`，最後推送 2023-02-22；README 標明
+「This repository is no longer in use」，原始碼已搬到 `flutter/packages`。內容是 Flutter 第一方平台外掛（相機、地圖等 Dart 套件），
+與 AI 工具或編碼代理無關——名稱裡的 plugins 與 Codex／Claude／Cursor 外掛是不同概念。收錄已封存倉庫只會被
+`getRecommendableTools()` 立即排除，沒有檢索價值。
+
+**新增工具的處理**：`node cli.js add` 掃描並以 LLM 補齊後，逐筆讀 README 改寫——自動產生的內容有三類錯誤：
+- context-mode 分類誤為「API 整合」→ **開發工具**（定義含「token 壓縮」，與 rtk 一致）；useCase 原為描述的截斷複製。
+- Decepticon 的 description 抓到 README 第一段引言（「> What you can install…」）→ 改寫為產品描述。
+- openai/plugins 的 id 自動成 `plugins-openai`（`plugins` 已被 cursor 占用）→ 改 `openai-plugins`；name 改 `OpenAI Plugins`。
+- 4 支都補 `negativeConstraints_zh`（cli add 不產生）、改寫 triggers／capabilities（原為 GitHub topics 照抄）、install 改為上游實際安裝方式，
+  `repoMeta` 由 GitHub API 寫入（`extractRepoMeta`，與 sync-daemon 同一函式）。
+- 授權重點寫進禁用場景：context-mode 為 Elastic License 2.0（GitHub 顯示 NOASSERTION，原始碼公開但不可作託管服務）、
+  argus 為 AGPL-3.0、openai/plugins 無授權檔、Decepticon 限已授權目標。
+
+**Argus 的定位判斷**：它是 Windows 任務管理員，不是 AI 工具。仍收錄的理由是庫內已有同類先例（`winrust`，Windows 殼層替代品，歸開發工具），
+且分類表含非 AI 類別（影片客戶端、音樂播放）。禁用場景明寫「不是 AI 或代理工具，沒有供編碼代理呼叫的 CLI 或 API」，避免被誤推薦給代理任務。
+若日後決定庫只收 AI 相關工具，`winrust` 與 `argus` 應一起重審。
+
+**既有資料的 RCA 與修正**：
+- `claude-plugins-official`：英文欄 useCase／advantages／negativeConstraints 原為中文 → 改英文；`advantages_zh` 是字串（違反陷阱 #14）→ 陣列；
+  描述過期——上游已改為「只放 Anthropic 自家外掛」，第三方外掛改到 claude.ai/directory/manage 提交，`marketplace.json` 逐步縮減 → 描述與禁用場景同步；
+  install `none` → `plugin-marketplace`（`/plugin install <name>@claude-plugins-official`）。
+- `claude-code-best-practice`：capabilities 含 GitHub topic `pakistan`（非能力）；triggers 含「訓練語言模型」（與內容無關，會造成誤命中）；
+  advantages 宣稱「structured prompt templates」不符 README；`advantages_zh` 為字串 → 依 README 目錄（概念、編排／開發／跨模型工作流程、
+  skill 與代理集合、84 則技巧）全部改寫。
+
+**連動**：README 與 AGENTS.md 工具數 860 → 864；`npm run categories:sync` 重算分類計數；`compile-wiki --ids=` 為 6 支改動工具重新編譯詞條；
+`translate-subtools` 為兩個集合補齊子工具中文描述（claude-plugins-official 60/60、openai-plugins 567/567）。
+
+**驗證**：`npm test` 610／608 pass／0 fail／2 skip；`node cli.js validate` 0 errors（13 warnings 皆非本輪工具）；`check-mece` 通過；`rescan-classification --ci` 通過；`check-traditional --full`（tools.json、compiled-entries.json、subtool-zh-state.json、README、AGENTS.md、CATEGORY-SYSTEM.md）無簡體；`check-doc-stats` 864 一致。抽查：「減少編碼代理上下文用量」首選 context-mode，「AI 自主滲透測試紅隊」首選 decepticon。
+
+**未做**：沒有 commit 或 push。
+
 ### 2026-12-22 評測集 c46／c188／c197 改期望（eval-queries v1.6.0 → v1.6.1）
 
 **需求**：三題的期望工具倉庫已刪除（404）並 deprecated，題目必然判錯。
