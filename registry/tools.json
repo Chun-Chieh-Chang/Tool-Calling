@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-22T12:37:57.802Z",
+  "lastUpdated": "2026-12-22T12:48:53.110Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -78808,11 +78808,19 @@
       "id": "nvdriver",
       "name": "nvdriver",
       "url": "https://github.com/nvdriver/nvdriver",
-      "description": "No description provided.",
+      "description": "Clean-room, open-source #![no_std] Rust Linux kernel driver for NVIDIA GPUs — a drop-in replacement for the proprietary kernel module that runs unmodified NVIDIA userspace (libcuda, nvidia-smi, PyTorch, Vulkan/OpenGL, NVENC) on Maxwell through Blackwell/Rubin.",
       "category": "開發工具",
       "language": "rust",
       "triggers": [
-        "nvdriver"
+        "nvdriver",
+        "nvidia driver",
+        "nvidia kernel driver",
+        "open-source nvidia driver",
+        "nvidia kernel module",
+        "nvidia 驅動",
+        "開源 NVIDIA 驅動",
+        "替換 NVIDIA 官方驅動",
+        "linux 顯卡驅動"
       ],
       "install": {
         "method": "none",
@@ -78853,7 +78861,7 @@
         "單一Rust codebase涵蓋Pre-GSP（Maxwell/Pascal/Volta）與GSP-RM（Turing至Blackwell/Rubin）架構，並支援x86_64與ARM64 PCIe platforms（RK3588, Ampere Altra, Apple Silicon Linux）",
         "提供opt-in HBM2/GDDR5X memory tuning與live telemetry（hwmon/NVML），包括V100 HBM2 overclocking至1107 MHz（+26.2% bandwidth）與dynamic P0 boost，並具備per-partition lock checks與automatic rollback"
       ],
-      "description_zh": "未提供說明。",
+      "description_zh": "以 Rust（#![no_std]）從零撰寫的開源 NVIDIA GPU Linux 核心驅動，可直接替換官方閉源核心模組，搭配未修改的 NVIDIA 使用者空間（libcuda、nvidia-smi、PyTorch、Vulkan/OpenGL、NVENC）運作，涵蓋 Maxwell 至 Blackwell／Rubin 架構。",
       "negativeConstraints_zh": [
         "目前僅支援 Linux 平台（README 明確標示為 Linux driver repository，Windows 需使用 nvdriver/nvdriver-windows 倉庫）",
         "ARM64 支援依賴明確的 non-coherent DMA cache sync 處理，未經驗證的 ARM64 PCIe boards 可能無法保證效能或穩定性",

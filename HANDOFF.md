@@ -368,6 +368,19 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-22 補齊 nvdriver 描述與觸發詞
+
+**需求**：nvdriver 的 `description` 是上游空值帶來的「No description provided.」（`description_zh`「未提供說明。」），觸發詞只有 `nvdriver`（validate 警告）。
+
+**修正**（依 README，經 `saveRegistry()` 寫入）：描述改為「Rust（#![no_std]）從零撰寫的開源 NVIDIA GPU Linux 核心驅動，可直接替換官方閉源核心模組、搭配未修改的使用者空間，涵蓋 Maxwell 至 Blackwell／Rubin」（英中兩欄）。
+觸發詞加 8 個**片語**：nvidia driver、nvidia kernel driver、open-source nvidia driver、nvidia kernel module、nvidia 驅動、開源 NVIDIA 驅動、替換 NVIDIA 官方驅動、linux 顯卡驅動。
+刻意**不加**單字 `nvidia`／`gpu`／`cuda`／`kernel`／`driver`：L1.5 以 trigger 整詞精確命中會提前回傳，單字會搶走 nvidia-skills、sglang、linux 等工具的查詢（同日 c28「Rust」誤命中 herdr 即此機制）。
+
+**驗證**：「linux 上換掉 nvidia 官方閉源驅動」「install open-source nvidia driver on linux」#1 皆為 nvdriver；「linux kernel driver development」#1 仍為 linux。
+validate 警告 13 → 12；`npm test` 610／608 pass／0 fail／2 skip；benchmark Hit@1／Hit@3 不變（fusion 52.3%／61.6%、agent 51.6%／67.4%），MRR 各降 0.001（trigger IDF 表連動，非前三名變動）。
+
+**未處理**：nvdriver 的英文欄 `useCase`／`advantages`／`negativeConstraints` 內容是中文（與 `_zh` 重複），未在本次範圍。
+
 ### 2026-12-22 收錄範圍規則首批套用：50 筆候選逐筆查 README，30 支純 GUI App 改 deprecated（評測集 v1.6.1 → v1.7.0）
 
 **需求**：使用者裁定收錄規則——**Agent 可呼叫（CLI／函式庫／API／MCP／Skill）或服務開發／測試流程，二擇一即收**；
