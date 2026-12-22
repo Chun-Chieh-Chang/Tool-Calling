@@ -176,3 +176,11 @@ test('agent：單一複合詞撐起的子功能覆蓋率只參與排序，不宣
   const r = agentRetrieve(playlistTools(), '用 Rust 寫的音樂播放程式，要很輕量那種', { topK: 3, wiki: null });
   assert.notEqual(r.decision, 'high-confidence', `實際：${r.decision}（top1=${r.topK[0]?.id}）`);
 });
+
+test('subToolTokenize：數量詞 bigram（一個／一些…）視為功能詞，但不誤傷 統一／個人', () => {
+  const tokens = subToolTokenize('把一個 node.js 服務部署上去，要一些統一的個人設定');
+  assert.ok(!tokens.includes('一個'), '「一個」不應進入查詢 token（e05：曾以 IDF 5.48 撐起專用工具基準）');
+  assert.ok(!tokens.includes('一些'));
+  assert.ok(tokens.includes('統一'), '「統一」是實詞，不應被濾掉');
+  assert.ok(tokens.includes('個人'), '「個人」是實詞，不應被濾掉');
+});

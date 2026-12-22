@@ -368,6 +368,33 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-22 e05 Helm 子功能浮不上來：數量詞過濾（保留）、同詞扣基準（量測後撤回）
+
+**需求**：e05「把一個 node.js 服務部署到 kubernetes 叢集上」的期望 claude-skills（Helm Chart Builder）不在 agent 前 5。
+
+**RCA（三層疊加）**：
+1. **詞彙缺口**：只索引 SKILL.md front-matter 的 description（「Use for any Helm chart to create, review or harden…」），完全不提 Kubernetes／部署；
+   正文有 22 處（「turns ad-hoc Kubernetes manifests into…charts」）。Helm 子功能在 claude-skills 內連前 4 都排不到。
+2. **數量詞灌大專用工具基準**：sheeridverify 只靠 `node.js`＋「一個」就拿到 0.26；「一個」IDF 5.48、佔查詢權重約 11%。
+   最對題的集合子功能 awesome-copilot／Gem Devops Guidelines（kubernetes＋部署）0.20，扣基準後歸零。
+3. **基準扣法不看詞**：集合有效覆蓋率＝集合最佳 − 專用工具最佳，專用工具覆蓋的是 node.js、集合覆蓋的是 kubernetes 部署，照樣整個扣掉。
+
+**保留：數量詞 bigram 視為功能詞**（`core/subtool-index.js`、`core/search-engine.js` 同步）：一個、一些、一下、一種、一份、一套、一款、一支、幾個、每個、某個。
+不把「一」「個」整字列為功能字（會誤傷 統一／一致／個人／個別）。同一份 registry 快照上比對 HEAD：agent 排序只變 2 題且都改善
+（m07 第 4 → 第 3、b33 前 5 外 → 第 2）、零退步；`search()` 全部不變；e05 不變。測試新增 1 筆。
+
+**撤回：只扣「專用工具也覆蓋的詞」**（effective = coverage(集合命中 − 專用工具命中)，即 subtool-index 檔頭「集合比專用工具還多什麼」的字面定義）。
+同快照比對 HEAD：e05 進前 5（第 5）、monorepo Hit@3 26 → 34，但 agent Hit@1 160 → 157（c05、c84、c116、c156、c158、c172、c180、c253 的專用正解被集合頂掉）、
+空集誠實 16/16 → 15/16（e04 對 financial-services 判 high-confidence），另有 m09、b13、b18、b25、b37 的錯誤集合升為 high-confidence。
+🔴 **教訓**：舊的「整體覆蓋率相減」不只是近似——集合取數百個 subTool 的最大值，本身就有「抽籤」偏誤，整體相減在默默抵銷它。
+改成同詞扣法等於拿掉這個抵銷，正是檔頭警告的現象（257 題非集合題中 82 題有集合覆蓋率 ≥ 0.35）。之後要動基準，必須同時處理「取最大值」的選擇偏誤。
+
+**e05 現況**：仍未進前 5。剩下的路：(a) 子功能另索引 SKILL.md 正文首段（改 `scripts/scan-monorepo.js` 入庫，等並行的 subTool 描述修復 session 結束再做）；
+(b) 語意通道（V0 向量；「不用 embedding」是既定設計決策，需使用者裁示）。
+
+**驗證**：`npm test` 633／631 pass／0 fail／2 skip；benchmark 空集誠實 16/16。⚠️ benchmark 絕對值同時含並行 session 未提交的 `registry/tools.json` 修復
+（fusion 52.4%／61.4%、agent 51.8%／67.5%），本節的歸因一律以同快照逐題比對為準。
+
 ### 2026-12-22 子工具描述只剩 YAML block 指示符（269 筆修復＋前置資料解析器收斂）
 
 **需求**：`registry/tools.json` 有 269 筆 `subTools[].description` 只剩 `>`（177）、`|`（63）、`>-`（27）、`|-`（2），分布在 20 個集合

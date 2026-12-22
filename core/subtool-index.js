@@ -52,7 +52,11 @@ const CJK_FUNCTION_CHARS = new Set(
   '的了是在和與或也都就而但這那我你他她它們要能可會把被給從到用之其所以於更最很太再又才只已未不沒別嗎呢吧啊呀麼怎樣什'
 );
 
-const isFunctionBigram = (b) => CJK_FUNCTION_CHARS.has(b[0]) || CJK_FUNCTION_CHARS.has(b[1]);
+// 數量詞 bigram（2026-12-22，評測 e05）：「把一個 node.js 服務部署到…」的「一個」IDF 5.48，佔查詢權重約 11%，
+// sheeridverify 只靠 node.js＋一個 就拿到專用工具基準 0.26，壓掉所有集合。不能把「一」「個」整字列為功能字
+// （會誤傷 統一／一致／個人／個別），故只列整個數量詞。
+const CJK_QUANTIFIER_BIGRAMS = new Set(['一個', '一些', '一下', '一種', '一份', '一套', '一款', '一支', '幾個', '每個', '某個']);
+const isFunctionBigram = (b) => CJK_QUANTIFIER_BIGRAMS.has(b) || CJK_FUNCTION_CHARS.has(b[0]) || CJK_FUNCTION_CHARS.has(b[1]);
 
 /**
  * subTool 通道專用斷詞
