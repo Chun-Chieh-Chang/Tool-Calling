@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
+  "version": "1.7.1",
   "created": "2026-09-14",
   "description": "工具選用評測集。查詢刻意避開工具名與 trigger 詞，以衡量真正的匹配能力。expected 為可接受答案集合，任一命中即算對。empty-set 類型用於衡量引擎是否誠實回報「無對應工具」。",
   "methodology": {
@@ -64,7 +64,7 @@
       ]
     },
     "collectionTranslationBaseline": {
-      "version": "1.7.0",
+      "version": "1.7.1",
       "capturedAt": "2026-11-02T13:16:37.413Z",
       "note": "尺子建立當下（擴大翻譯套用前）的集合中文化狀態。四象限分組用它當分組依據；擴大翻譯後 registry 現況會全部變成「已中文化」，若不凍結就無法做配對 A/B。重新定基準時請同步更新此快照與評測集版本。",
       "partition": {
@@ -81,10 +81,11 @@
         "skill": false
       },
       "reviewedAt": "2026-12-22",
-      "reviewNote": "v1.6.1 只改 c46／c188／c197（皆非 monorepo 題），monorepo 題目與目標集合未變，故分組值刻意沿用 2026-11-02 的凍結值、只更新版本標籤。若以 --live-partition 重凍，擴大翻譯後全為「已中文化」，A/B 基準端會消失。；v1.7.0 未動 monorepo 題的目標集合（b37 只移除一個 alsoAcceptable），分組值沿用，僅更新版本標籤"
+      "reviewNote": "v1.6.1 只改 c46／c188／c197（皆非 monorepo 題），monorepo 題目與目標集合未變，故分組值刻意沿用 2026-11-02 的凍結值、只更新版本標籤。若以 --live-partition 重凍，擴大翻譯後全為「已中文化」，A/B 基準端會消失。；v1.7.0 未動 monorepo 題的目標集合（b37 只移除一個 alsoAcceptable），分組值沿用，僅更新版本標籤；v1.7.1 只改 e05（非 monorepo 題），分組值沿用，僅更新版本標籤"
     },
     "expected_replacement_2026_12_22": "v1.6.1：c46／c188／c197 的原期望工具倉庫已刪除（404）並於 2026-12-22 改為 deprecated，題目本身仍有效，故改期望而非刪題。新期望一律依 README 查證「滿足查詢全部限制」（同 expected_widening 判準），駁回理由記在各題 note。改動前基線（v1.6.0，327 題）：fusion Hit@1 53.0%／Hit@3 61.8%；agent Hit@1 52.4%／Hit@3 67.2%。三題改動影響 direct 與 semantic 兩型，與 v1.6.0 以前的基線比較時相差最多 3 題。",
-    "scope_rule_2026_12_22": "v1.7.0：依 docs/CLASSIFICATION.md「收錄範圍」規則，30 個純 GUI 終端使用者 App 標為 deprecated。其中 7 題（c08 freetube、c27 musicfree、c28 fastpotify、c63 polybar-themes、c141 moviebox-tui、c214 dopamine、c215 spotifast）的唯一期望落在範圍外，逐題確認庫內沒有在範圍內又滿足查詢的工具後改為 empty-set（保留原 id 與 category，原期望記在 note），不刪題：這類需求的正確行為就是誠實回報「無對應工具」。b37 的 alsoAcceptable 移除 openstock。題型分佈改變（direct −2、semantic −2、constrained −3、empty-set +7），與 v1.6.1 以前的整體與分型基線不可直接比較。改動前基線（v1.6.1 題目、deprecated 已套用）：fusion Hit@1 51.1%／Hit@3 60.3%；agent 50.5%／65.9%；空集誠實率 9/10。"
+    "scope_rule_2026_12_22": "v1.7.0：依 docs/CLASSIFICATION.md「收錄範圍」規則，30 個純 GUI 終端使用者 App 標為 deprecated。其中 7 題（c08 freetube、c27 musicfree、c28 fastpotify、c63 polybar-themes、c141 moviebox-tui、c214 dopamine、c215 spotifast）的唯一期望落在範圍外，逐題確認庫內沒有在範圍內又滿足查詢的工具後改為 empty-set（保留原 id 與 category，原期望記在 note），不刪題：這類需求的正確行為就是誠實回報「無對應工具」。b37 的 alsoAcceptable 移除 openstock。題型分佈改變（direct −2、semantic −2、constrained −3、empty-set +7），與 v1.6.1 以前的整體與分型基線不可直接比較。改動前基線（v1.6.1 題目、deprecated 已套用）：fusion Hit@1 51.1%／Hit@3 60.3%；agent 50.5%／65.9%；空集誠實率 9/10。",
+    "expected_replacement_e05_2026_12_22": "v1.7.1：e05「把一個 node.js 服務部署到 kubernetes 叢集上」由空集題改為 direct，期望 claude-skills（Helm Chart Builder 子功能），alsoAcceptable kiri、awesome-copilot（皆讀 README／子功能描述查證）。原因：建題後庫內已有在範圍內的工具，空集標註過期；agent 對此題的 high-confidence（kiri 的 kubernetes trigger）並非誤判。改動前（v1.7.0）：空集誠實率 16/17，唯一判錯即 e05。題型分佈 empty-set −1、direct +1。"
   },
   "cases": [
     {
@@ -504,8 +505,16 @@
     {
       "id": "e05",
       "query": "把一個 node.js 服務部署到 kubernetes 叢集上",
-      "expected": [],
-      "type": "empty-set"
+      "expected": [
+        "claude-skills"
+      ],
+      "type": "direct",
+      "alsoAcceptable": [
+        "kiri",
+        "awesome-copilot"
+      ],
+      "alsoAcceptableReason": "kiri：README 載明 `kiri k8s start` 建立單節點 k3s 叢集並設為 kubectl context，提供可部署的叢集；awesome-copilot：子功能 Gem Devops Guidelines 涵蓋部署、Docker、Kubernetes 的設計與審查",
+      "note": "v1.7.1（2026-12-22）：原為空集題（2026-09 建題時庫內無 Kubernetes 部署工具）。現 claude-skills 的子功能 Helm Chart Builder（chart 骨架、values.yaml、範本、helm lint／test）直接滿足需求 → 改期望，不刪題。題型取 direct 而非 monorepo：monorepo 題組是凍結的中文化 A/B 基準，加題會改變其分組"
     },
     {
       "id": "c43",

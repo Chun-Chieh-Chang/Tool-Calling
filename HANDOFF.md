@@ -368,6 +368,24 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-22 評測集 e05 由空集題改期望（eval-queries v1.7.0 → v1.7.1）
+
+**需求**：修正 e05「把一個 node.js 服務部署到 kubernetes 叢集上」的空集誤判（agent high-confidence、fusion adopt-with-warning）。
+
+**判斷：錯的是尺子，不是引擎。** e05 建於 2026-09，當時庫內沒有 Kubernetes 部署工具；之後集合入庫帶進在範圍內的子功能。逐一讀 README／子功能描述查證：
+- **claude-skills → Helm Chart Builder**：chart 骨架、values.yaml 設計、範本、依賴管理、`helm lint`／`test`——直接滿足需求 → **新期望**。
+- **kiri**（agent 的 top1，靠 `kubernetes` trigger，V1 0.41）：`kiri k8s start` 建立單節點 k3s 叢集並設為 kubectl context、LoadBalancer 發佈在 localhost——提供可部署的叢集，部分滿足 → alsoAcceptable。
+- **awesome-copilot → Gem Devops Guidelines**：部署、Docker、Kubernetes 的設計與審查 → alsoAcceptable。
+- github-copilot-for-azure → Azure Kubernetes 只針對 AKS，未列入。
+
+若改引擎讓此題回 no-match，等於叫引擎隱瞞庫內確實存在且在範圍內的工具去配合過期標註，故改尺子（沿用 c46 前例：改期望、不刪題）。
+題型取 `direct` 而非 `monorepo`：monorepo 題組是凍結的中文化 A/B 基準端，加題會改變其分組。`collectionTranslationBaseline` 只更新版本標籤。
+
+**結果**：空集誠實率 16/17 → **16/16**。e05 嚴格判定未中（agent top5：kiri、sie、sdkmate；fusion：kiri、directus、nvm、sie、sdkmate），
+計入 alsoAcceptable 則 Hit@1——claude-skills 的 Helm 子功能沒浮上前 5，是真實的集合子功能檢索缺口。
+benchmark（v1.7.1，311 可命中＋16 空集）：fusion 52.1%／61.4%、agent 51.4%／67.2%、L2 13.5%／18.6%；含近義 fusion 53.7%／63.7%、agent 53.1%／70.7%。
+與 v1.7.0 差 1 題（e05 由空集移入 direct），不可逐位比較。`npm test` 632／630 pass／0 fail／2 skip（含並行 session 新增的 front-matter 測試）。
+
 ### 2026-12-22 agent 子功能通道：單一複合詞不得撐起 high-confidence（c28 空集題轉正）
 
 **需求**：c28 改走 L1.5 修正後仍判錯——agent 對「用 Rust 寫的音樂播放程式，要很輕量那種」給 high-confidence，top1 minimax-ppt-skills（V2 0.48）。
