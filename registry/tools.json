@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-22T12:48:53.110Z",
+  "lastUpdated": "2026-12-22T12:57:18.869Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -78834,11 +78834,11 @@
         "vulkan-opengl",
         "wayland-x11-desktop"
       ],
-      "useCase": "Linux 系統管理員在部署 NVIDIA GPU 集群或工作站時，替換proprietary kernel driver以支援CUDA compute、3D graphics與Linux桌面輸出，並移除軟體限制的部署場景",
+      "useCase": "Linux administrators deploying NVIDIA GPU clusters or workstations who want to replace the proprietary kernel driver while keeping CUDA compute, 3D graphics and desktop output, without NVIDIA's software restrictions.",
       "advantages": [
-        "支援未修改的NVIDIA userspace library與工具（libcuda.so, nvidia-smi, PyTorch等），同時移除NVIDIA closed driver的software restrictions（如PCIe P2P、NVENC sessions、mining card compute等artificial locks）",
-        "單一Rust codebase涵蓋Pre-GSP（Maxwell/Pascal/Volta）與GSP-RM（Turing至Blackwell/Rubin）架構，並支援x86_64與ARM64 PCIe platforms（RK3588, Ampere Altra, Apple Silicon Linux）",
-        "提供opt-in HBM2/GDDR5X memory tuning與live telemetry（hwmon/NVML），包括V100 HBM2 overclocking至1107 MHz（+26.2% bandwidth）與dynamic P0 boost，並具備per-partition lock checks與automatic rollback"
+        "Runs unmodified NVIDIA userspace (libcuda.so, nvidia-smi, PyTorch and more) and removes the closed driver's artificial locks: PCIe/BAR1 P2P, unrestricted NVENC sessions, full compute on mining cards.",
+        "One Rust codebase covers pre-GSP (Maxwell/Pascal/Volta) and GSP-RM (Turing through Blackwell/Rubin) GPUs, on x86_64 and ARM64 PCIe platforms (RK3588, Ampere Altra, Apple Silicon Linux).",
+        "Opt-in HBM2/GDDR5X memory tuning and live hwmon/NVML telemetry, e.g. V100 HBM2 at 1107 MHz (+26.2% bandwidth) and dynamic P0 boost, with per-partition lock checks and automatic rollback."
       ],
       "negativeConstraints": [
         "目前僅支援Linux平台（README明確標示為Linux driver repository，Windows需使用nvdriver/nvdriver-windows倉庫）",
