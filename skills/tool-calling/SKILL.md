@@ -95,7 +95,8 @@ CLI `explain`、MCP `explain_tool`、Web 工具卡的「解說」按鈕共用 `c
 輸出固定四面向：
 1. **定位與痛點**：一句話定位（是什麼）＋它解決什麼問題。
 2. **安裝與用法**：安裝指令、本系統調用方式、能力與觸發詞。
-3. **適用與限制**：優勢（`advantages`）與禁用場景（`negativeConstraints`）。
+3. **適用與限制**：優勢（`advantages`）、禁用場景（`negativeConstraints`），以及授權與維護（`boundaries.repo`：
+   授權義務、是否封存或長期未更新；`search_tools` 結果也帶同一份 `repo`）。
 4. **競品比較**：同分類、按星數排序的相近工具（最多三筆）。
 
 > 顯示層優先繁體譯文（`*_zh`），但不覆寫原文欄位——原文同時是檢索索引與 rerank 內容。

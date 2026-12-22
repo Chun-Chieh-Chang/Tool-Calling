@@ -121,6 +121,7 @@ async function cmdSearch(query, options = {}) {
   });
 
   // 轉為既有輸出格式（tool / score / matchLevel / matchedKeywords）
+  const { summarizeRepo } = await import('./core/adaptability.js');
   const byId = new Map(registry.tools.map((t) => [t.id, t]));
   const results = fused.results.map((x) => ({
     tool: byId.get(x.id) || { id: x.id, name: x.name, description: x.description || '', url: '' },
@@ -159,6 +160,11 @@ async function cmdSearch(query, options = {}) {
     }
     if (matchedKeywords && matchedKeywords.length > 0) {
       console.log(`   ${c.magenta}匹配:${c.reset} ${matchedKeywords.slice(0, 5).join(', ')}`);
+    }
+    const repo = summarizeRepo(tool);
+    if (repo) {
+      const tone = repo.caution ? c.yellow : c.dim;
+      console.log(`   ${tone}📜 ${repo.licenseShort}｜🛠 ${repo.maintenanceShort}${c.reset}`);
     }
     console.log(`   ${c.blue}${tool.url}${c.reset}`);
     console.log();

@@ -3,7 +3,8 @@ import { persistCache } from './persist-cache.js';
 import { behaviorTracker } from './behavior-tracker.js';
 import { initAgentsGuide } from './agents-guide.js';
 import { initTaskPlanner } from './task-planner.js';
-import { explainTool } from './core/explain.js';
+import { explainTool, formatRepoLines } from './core/explain.js';
+import { summarizeRepo } from './core/adaptability.js';
 
 let registryTools = [];
 let categoryChartInstance = null;
@@ -1103,13 +1104,22 @@ function renderSearchResults(results) {
  * 開啟影片式四面向解說對話框。
  * 共用 core/explain.js 的結構化解說，與 CLI explain／MCP explain_tool 同源。
  */
+/**
+ * 取完整工具物件：/api/search 只回傳精簡欄位（無 repoMeta 等），以 id 回查已載入的工具庫。
+ * 查不到就用原物件（不編造）。
+ */
+function resolveFullTool(tool) {
+  if (!tool || tool.repoMeta) return tool;
+  return registryTools.find((t) => t && t.id === tool.id) || tool;
+}
+
 function openExplainDialog(tool) {
   const dialog = document.getElementById('explainDialog');
   const titleEl = document.getElementById('explainTitle');
   const bodyEl = document.getElementById('explainBody');
   if (!dialog || !titleEl || !bodyEl) return;
 
-  const ex = explainTool(tool, registryTools);
+  const ex = explainTool(resolveFullTool(tool), registryTools);
   titleEl.textContent = `${ex.name}（${ex.id}）`;
 
   // 用 DOM API 逐段建立，避免把工具描述（可能含 HTML）直接注入 innerHTML。
@@ -1146,6 +1156,7 @@ function openExplainDialog(tool) {
     ...ex.boundaries.limits.map((l) => `🚫 限制：${l}`),
   ];
   if (boundaryItems.length === 0) boundaryItems.push('尚無登錄優勢或限制');
+  boundaryItems.push(...formatRepoLines(ex.boundaries.repo));
   section('三、適用與限制', boundaryItems);
 
   const comparisonItems = ex.comparison.peers.length
@@ -1241,6 +1252,15 @@ function createToolCard(tool, score = null, matchLevel = null, matchedKeywords =
       const tag = document.createElement('span');
       tag.className = 'tag';
       tag.textContent = '匹配：' + matchedKeywords.slice(0, 2).join('、');
+      tagsContainer.appendChild(tag);
+    }
+    // 授權與維護：值得多看一眼的（無授權檔、GPL／AGPL、封存、長期未更新）用提醒色
+    const repo = summarizeRepo(resolveFullTool(tool));
+    if (repo) {
+      const tag = document.createElement('span');
+      tag.className = repo.caution ? 'tag repo-tag repo-tag--caution' : 'tag repo-tag';
+      tag.textContent = `📜 ${repo.licenseShort}｜${repo.maintenanceShort}`;
+      tag.title = `${repo.obligation}\n${repo.maintenanceLabel}`;
       tagsContainer.appendChild(tag);
     }
   }

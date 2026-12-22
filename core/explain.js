@@ -16,13 +16,20 @@
  *
  * 設計守則
  * ────────
- * - 純函式、零 I/O、零 import：CLI / MCP / Web 三端共用，瀏覽器可直接 import
- *   （見 scripts/browser-module-graph.js，相對 import 會被遞迴複製到 dist）。
+ * - 純函式、零 I/O：CLI / MCP / Web 三端共用，瀏覽器可直接 import。只 import 同樣
+ *   零 import 的純函式模組（adaptability.js），scripts/browser-module-graph.js 會遞迴複製到 dist。
+ * - 授權與維護（2026-12-22）：放在「適用與限制」——它們回答的正是「能不能這樣用」。
+ *   無 repoMeta 時為 null，不編造。競品只列可推薦的工具（排除 deprecated／archived），
+ *   與檢索入口的過濾一致。
  * - 顯示層優先繁中譯文（*_zh），但不覆寫原文欄位——原文同時是檢索索引與
  *   rerank 提示內容（見 core/registry.js displayText 的註解）。
  * - 不編造：registry 沒有 input/output 契約欄位，就不假裝有；改以 capabilities
  *   與 useCase 如實描述，詳細 I/O 契約由 plan 的步驟提供。
  */
+
+import { summarizeRepo } from './adaptability.js';
+
+const NON_RECOMMENDABLE = new Set(['deprecated', 'archived']);
 
 /** 取出顯示用文字或陣列：優先繁中譯文，缺漏回退原文。 */
 function pickLocalized(tool, field) {
@@ -56,14 +63,15 @@ function text(value) {
  *
  * @param {object} tool - registry/tools.json 中的單一工具
  * @param {object[]} [allTools] - 完整工具庫；提供時才做競品比較
+ * @param {{now?: number}} [options] - now：維護狀態的基準時間（測試注入）
  * @returns {object|null} 四面向解說物件；tool 無效時回 null
  */
-export function explainTool(tool, allTools = []) {
+export function explainTool(tool, allTools = [], options = {}) {
   if (!tool || typeof tool !== 'object' || !tool.id) return null;
 
   const install = tool.install && typeof tool.install === 'object' ? tool.install : {};
   const peers = (Array.isArray(allTools) ? allTools : [])
-    .filter((t) => t && t.id !== tool.id && t.category === tool.category)
+    .filter((t) => t && t.id !== tool.id && t.category === tool.category && !NON_RECOMMENDABLE.has(t.status))
     .sort((a, b) => (b.stars || 0) - (a.stars || 0))
     .slice(0, 3)
     .map((p) => ({
@@ -98,6 +106,8 @@ export function explainTool(tool, allTools = []) {
     boundaries: {
       advantages: asList(pickLocalized(tool, 'advantages')),
       limits: asList(pickLocalized(tool, 'negativeConstraints')),
+      // 授權與維護：能不能改、能不能商用、還有沒有人維護（無 repoMeta 為 null）
+      repo: summarizeRepo(tool, options),
     },
     // 面向四：競品比較
     comparison: {
@@ -105,6 +115,20 @@ export function explainTool(tool, allTools = []) {
       basis: '同分類工具，按星數排序（最多三筆）',
     },
   };
+}
+
+/**
+ * 授權與維護的兩行文字（CLI 解說與 Web 解說對話框共用）。
+ *
+ * @param {object|null} repo - explainTool().boundaries.repo
+ * @returns {string[]}
+ */
+export function formatRepoLines(repo) {
+  if (!repo) return ['📜 授權與維護：尚無倉庫資料'];
+  return [
+    `📜 授權：${repo.obligation}`,
+    `🛠 維護：${repo.maintenanceLabel}`,
+  ];
 }
 
 /**
@@ -140,6 +164,7 @@ export function formatExplainText(ex) {
   } else {
     lines.push('  🚫 尚無登錄限制');
   }
+  lines.push(...formatRepoLines(ex.boundaries.repo).map((l) => `  ${l}`));
   lines.push('');
   lines.push('四、競品比較');
   if (ex.comparison.peers.length) {

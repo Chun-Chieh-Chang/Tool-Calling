@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join, resolve } from "node:path";
 import { loadRegistry, getToolById, displayText } from "./core/registry.js";
 import { subToolTokenize } from "./core/subtool-index.js";
+import { summarizeRepo } from "./core/adaptability.js";
 import { createJob, getJob, cancelJob, listJobs, getStats } from "./core/job-manager.js";
 import { 
   searchAllSkills, 
@@ -121,6 +122,8 @@ export function formatToolForAgent(tool, { query = "", ...extra } = {}) {
     useCase: (displayText(tool, "useCase") || "").slice(0, 300),
     negativeConstraints: displayArray(tool, "negativeConstraints"),
     advantages: displayArray(tool, "advantages"),
+    // 授權與維護（無倉庫資料為 null）：agent 選用前判斷能否改、能否商用、是否仍有人維護
+    repo: summarizeRepo(tool),
     ...(subCount > 0 ? { subToolCount: subCount, matchedSubTools } : {}),
     ...extra,
   };

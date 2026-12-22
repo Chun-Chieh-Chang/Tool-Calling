@@ -24,7 +24,7 @@
 |---|---|---|
 | 定位與痛點 | 是什麼、解決什麼 | `description_zh`／`useCase_zh`（回退原文） |
 | 安裝與用法 | 安裝指令、系統調用、能力與觸發詞 | `install`／`capabilities`／`triggers` |
-| 適用與限制 | 優勢與禁用場景 | `advantages`／`negativeConstraints` |
+| 適用與限制 | 優勢、禁用場景、授權與維護 | `advantages`／`negativeConstraints`／`repoMeta`（經 `summarizeRepo`，無資料時為 null） |
 | 競品比較 | 同分類、按星數排序（最多三筆） | 傳入的完整工具庫 |
 
 三個入口：

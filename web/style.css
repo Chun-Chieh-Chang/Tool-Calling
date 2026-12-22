@@ -2804,3 +2804,6 @@ button {
   border-radius: var(--radius-sm);
   background: var(--surface-muted);
 }
+/* 工具卡的授權與維護標籤（2026-12-22）：一般為中性灰，需多看一眼的用提醒色 */
+.tag.repo-tag { color: var(--text-secondary); background: var(--surface-muted); }
+.tag.repo-tag--caution { color: var(--status-warning); background: var(--status-warning-bg); }

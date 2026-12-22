@@ -70,6 +70,54 @@ export function classifyMaintenance(repoMeta, now = Date.now()) {
   return { class: 'stale', label: `長期未更新（${days} 天前有推送，改造後可能需自行維護）`, days };
 }
 
+const LICENSE_CLASS_LABEL = {
+  permissive: '寬鬆授權',
+  'weak-copyleft': '弱 copyleft',
+  'strong-copyleft': 'GPL 類',
+  'network-copyleft': 'AGPL 類',
+  content: '內容授權',
+  none: '無授權檔',
+  unknown: '授權待確認',
+};
+const MAINTENANCE_SHORT = {
+  active: '活躍',
+  slow: '更新趨緩',
+  stale: '長期未更新',
+  archived: '已封存',
+  unknown: '維護狀態不明',
+};
+
+/**
+ * 授權與維護的顯示摘要（解說、搜尋結果、工具卡共用，確保四處文字一致）。
+ *
+ * caution：值得使用者在選用前多看一眼——無授權檔、需開源的強 copyleft、
+ * 已封存或長期未更新。只是提醒，不代表不能用。
+ *
+ * @param {object} tool
+ * @param {{now?: number}} [options]
+ * @returns {object|null} 尚無 repoMeta（例如非 GitHub 工具或尚未同步）時回 null，不編造
+ */
+export function summarizeRepo(tool, options = {}) {
+  const meta = tool && tool.repoMeta ? tool.repoMeta : null;
+  if (!meta) return null;
+  const lic = classifyLicense(meta.license);
+  const mnt = classifyMaintenance(meta, options.now);
+  const spdx = typeof meta.license === 'string' && meta.license !== 'NOASSERTION' ? meta.license : null;
+  const licenseShort = spdx || LICENSE_CLASS_LABEL[lic.class];
+  return {
+    license: meta.license ?? null,
+    licenseClass: lic.class,
+    licenseShort,
+    obligation: lic.obligation,
+    maintenance: mnt.class,
+    maintenanceShort: MAINTENANCE_SHORT[mnt.class],
+    maintenanceLabel: mnt.label,
+    caution: ['none', 'strong-copyleft', 'network-copyleft'].includes(lic.class)
+      || ['archived', 'stale'].includes(mnt.class),
+    checkedAt: meta.checkedAt || null,
+  };
+}
+
 /** 改造方式（四類，裁決範圍）。順序＝一般成本由低到高。 */
 export const ADAPTATION_KINDS = [
   { key: 'configure', label: '設定或外掛擴充' },
