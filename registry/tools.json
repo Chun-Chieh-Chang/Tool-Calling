@@ -3367,7 +3367,7 @@
         "批量處理影片",
         "用Python產生影片",
         "自動化影片後製",
-        "用Flux生成影片",
+        "用 Flux 生圖（fal.ai）",
         "合成AI語音影片"
       ],
       "install": {
@@ -3393,7 +3393,8 @@
       "negativeConstraints": [
         "Unsuitable for non-technical users requiring a simple, GUI-based drag-and-drop video editor.",
         "Not appropriate for real-time live streaming or instant video rendering needs due to pipeline processing overhead.",
-        "Inefficient for single-frame image manipulation tasks better handled by dedicated photo editing software."
+        "Inefficient for single-frame image manipulation tasks better handled by dedicated photo editing software.",
+        "FLUX images and premium video models run through the fal.ai cloud API (FAL_KEY); it is not a fully local Flux setup"
       ],
       "stars": 90343,
       "description_zh": "開源代理式影片製作系統，提供 12 條管線與 500+ 代理技能。",
@@ -3402,7 +3403,8 @@
       "negativeConstraints_zh": [
         "不適合需要簡易 GUI 拖放式影片編輯器的非技術使用者。",
         "因管線處理開銷，不適合即時串流或即時影片渲染需求。",
-        "對單影格影像操作任務效率不佳，此類任務更適合由專用相片編輯軟體處理。"
+        "對單影格影像操作任務效率不佳，此類任務更適合由專用相片編輯軟體處理。",
+        "FLUX 生圖與進階影片模型走 fal.ai 雲端 API（需 FAL_KEY），不是完全本機的 Flux 環境"
       ],
       "repoMeta": {
         "license": "AGPL-3.0",
@@ -22878,7 +22880,11 @@
         "智能交易機器人",
         "用大語言模型下單",
         "自動化投資組合再平衡",
-        "LLM輔助交易決策"
+        "LLM輔助交易決策",
+        "股票策略回測",
+        "券商串接下單",
+        "模擬交易帳戶",
+        "持倉權重警示"
       ],
       "install": {
         "method": "pip",
@@ -22890,11 +22896,16 @@
         "trading",
         "mcp",
         "multi-agent",
-        "fintech"
+        "fintech",
+        "backtest",
+        "paper-trading",
+        "broker-integration",
+        "stocks",
+        "portfolio-alerts"
       ],
       "addedAt": "2026-07-19T11:47:56.328Z",
       "status": "active",
-      "useCase": "Best for developers prototyping autonomous trading bots that require natural language orchestration of market analysis and execution.",
+      "useCase": "Running stock and multi-asset strategies end to end: backtest, paper-trade, then connect brokers such as IBKR for live orders that require confirmation, with portfolio weight alerts and an always-on server.",
       "advantages": [
         "Integrates Model Context Protocol (MCP) for flexible tool connectivity.",
         "Uses multi-agent architecture for collaborative financial decision-making.",
@@ -22907,7 +22918,7 @@
       ],
       "stars": 42061,
       "description_zh": "使用 MCP 的多 Agent LLM 交易系統，用於自動化財務策略執行。",
-      "useCase_zh": "最適合正在原型構建自主交易機器人（需以自然語言協調市場分析與執行）的開發者。",
+      "useCase_zh": "端到端執行股票與多資產策略：先回測、再模擬交易，接著串接 IBKR 等券商送出需確認的實盤委託，並有持倉權重警示與常駐伺服器。",
       "advantages_zh": "整合 Model Context Protocol (MCP)，提供靈活的工具串接。採用多 Agent 架構進行協作式財務決策。Python 基底設計，利於快速客製化 fintech 工作流程。",
       "negativeConstraints_zh": [
         "不適合需要微秒級執行速度的超高延遲高頻交易。",
@@ -40900,7 +40911,11 @@
         "GSAP動畫生成",
         "FFmpeg視頻合成",
         "程式化動畫",
-        "HTML動畫渲染"
+        "HTML動畫渲染",
+        "產品發表影片",
+        "社群短影音",
+        "動態字幕影片",
+        "免費本機渲染影片"
       ],
       "install": {
         "method": "npm",
@@ -40912,27 +40927,34 @@
         "animation",
         "ffmpeg",
         "framework",
-        "gsap"
+        "gsap",
+        "launch-video",
+        "social-video",
+        "captions",
+        "motion-graphics"
       ],
       "addedAt": "2026-07-24T00:58:15.627Z",
       "status": "active",
-      "useCase": "Programmatically generating dynamic video content and motion graphics from HTML/CSS layouts using AI agents.",
+      "useCase": "Producing product launch videos, social clips with animated captions and motion graphics as MP4, composed in HTML/CSS/GSAP and rendered locally with the free CLI or through AI coding agents.",
       "advantages": [
         "Renders HTML/CSS DOM directly into frame-accurate video output",
         "Integrated GSAP animation engine with FFmpeg hardware accelerated encoding",
-        "Designed for headless AI agent web video synthesis pipelines"
+        "Designed for headless AI agent web video synthesis pipelines",
+        "Free and open source (Apache 2.0); the local CLI renders without an account"
       ],
       "negativeConstraints": [
         "Interactive real-time user-facing video streaming or live broadcasting",
-        "Raw video editing without HTML/DOM layout requirements"
+        "Raw video editing without HTML/DOM layout requirements",
+        "The hosted HyperFrames Studio requires a HeyGen account; use the local CLI to avoid sign-up"
       ],
       "stars": 111803,
       "description_zh": "由 GSAP 和 FFmpeg 驅動的代理 HTML 轉影片渲染框架，用於程式化生成動畫。",
-      "useCase_zh": "使用 AI 代理從 HTML/CSS 佈局程式化生成動態影片內容和動態圖形。",
-      "advantages_zh": "直接將 HTML/CSS DOM 渲染為幀精準的影片輸出，內建 GSAP 動畫引擎與 FFmpeg 硬體加速編碼，專為無頭 AI 代理網頁影片合成管線設計",
+      "useCase_zh": "以 HTML／CSS／GSAP 編排並輸出 MP4：產品發表影片、附動態字幕的社群短片與動態圖形；可用免費的本機 CLI 渲染，或交給 AI 編碼代理產生。",
+      "advantages_zh": "直接將 HTML/CSS DOM 渲染為幀精準的影片輸出，內建 GSAP 動畫引擎與 FFmpeg 硬體加速編碼，專為無頭 AI 代理網頁影片合成管線設計，免費開源（Apache 2.0），本機 CLI 不需帳號即可渲染",
       "negativeConstraints_zh": [
         "互動式即時使用者介面的影片串流或即時直播",
-        "無 HTML/DOM 配置需求的原始影片編輯"
+        "無 HTML/DOM 配置需求的原始影片編輯",
+        "線上版 HyperFrames Studio 需要 HeyGen 帳號；不想註冊請用本機 CLI"
       ],
       "subTools": [
         {
@@ -56809,7 +56831,12 @@
         "搭建 AI 繪圖流程",
         "跑 Stable Diffusion 模型",
         "設計圖節點工作流",
-        "用節點介面畫 AI 圖"
+        "用節點介面畫 AI 圖",
+        "Flux 生圖",
+        "本機跑 Flux 模型",
+        "本機生成 AI 影片",
+        "Wan 影片模型",
+        "離線 AI 生圖"
       ],
       "install": {
         "method": "none",
@@ -56821,13 +56848,20 @@
         "comfyui",
         "python",
         "pytorch",
-        "stable-diffusion"
+        "stable-diffusion",
+        "flux",
+        "text-to-image",
+        "image-editing",
+        "video-generation",
+        "local-inference",
+        "offline"
       ],
-      "useCase": "需要精確控制 AI 圖像生成管線（多模型、多步驟）的專業創作者或開發者。",
+      "useCase": "在本機執行開源擴散模型的節點式工作流：Flux、SDXL 等文字生圖與圖片編輯，以及 Wan、LTX-Video、HunyuanVideo 等影片生成；核心可完全離線，也提供本機 API 串接自動化。",
       "advantages": [
         "節點圖形介面，複雜 workflow 可視化編排，調參無須改碼",
         "支援 Stable Diffusion 全系列、LoRA、ControlNet 等最新擴充",
-        "API 介面完整，可串接自動化管線或批量產製"
+        "API 介面完整，可串接自動化管線或批量產製",
+        "核心可完全離線執行（--offline 會停用選用的付費 API 節點），模型與資料留在本機"
       ],
       "stars": 152459,
       "addedAt": "2026-08-12T13:04:24.020Z",
@@ -56838,19 +56872,18 @@
         "weeklyDelta": 2182
       },
       "description_zh": "功能最強大且模組化的擴散模型 GUI、API 和後端，採用圖形/節點介面。",
-      "advantages_zh": "節點圖形介面，複雜 workflow 可視化編排，調參無須改碼，支援 Stable Diffusion 全系列、LoRA、ControlNet 等最新擴充，API 介面完整，可串接自動化管線或批量產製",
-      "useCase_zh": "視覺專業人士使用 ComfyUI 透過建立圖形化節點流程來執行特定的影片生成管線，並利用內建的佇列系統在本地端處理輸出。",
+      "advantages_zh": "節點圖形介面，複雜 workflow 可視化編排，調參無須改碼，支援 Stable Diffusion 全系列、LoRA、ControlNet 等最新擴充，API 介面完整，可串接自動化管線或批量產製，核心可完全離線執行（--offline 會停用選用的付費 API 節點），模型與資料留在本機",
+      "useCase_zh": "在本機執行開源擴散模型的節點式工作流：Flux、SDXL 等文字生圖與圖片編輯，以及 Wan、LTX-Video、HunyuanVideo 等影片生成；核心可完全離線，也提供本機 API 串接自動化。",
       "negativeConstraints": [
-        "Requires local GPU hardware or a paid cloud subscription; not suitable for users without access to capable compute resources.",
+        "Requires capable local GPU hardware (paid Comfy Cloud and API nodes are optional); not suitable for users without access to compute resources.",
         "The node-based graph interface has a steep learning curve compared to simple web UIs, making it less effective for casual users who do not need fine-grained control."
       ],
       "negativeConstraints_zh": [
-        "需要本地 GPU 硬體或付費雲端訂閱；無足夠運算資源存取的使用者不適用",
+        "需要足夠的本機 GPU（付費的 Comfy Cloud 與 API 節點只是選用）；沒有運算資源的使用者不適用",
         "與簡單網頁 UI 相比，基於節點的圖形介面學習曲線較陡峭，對不需微調控制的使用者效果較差"
       ],
       "negativeFacets": [
-        "-deployment:free-cloud",
-        "-pricing:free"
+        "-deployment:free-cloud"
       ],
       "repoMeta": {
         "license": "GPL-3.0",
