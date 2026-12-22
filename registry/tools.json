@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-22T13:45:47.886Z",
+  "lastUpdated": "2026-12-22T13:52:19.608Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -19050,13 +19050,6 @@
           "description_zh": "為頁面、元件或功能撰寫 Playwright 或 e2e 測試（「寫測試」、「加 e2e test」）時使用。"
         },
         {
-          "name": "Init",
-          "description": "Set up Playwright in a project. Use when user says \"set up playwright\", \"add e2e tests\", \"configure playwright\", \"testing setup\", \"init playwright\", or \"add test infrastructure\".",
-          "subpath": "engineering-team/playwright-pro/skills/init",
-          "name_zh": "Init",
-          "description_zh": "在專案中設定 Playwright。使用者說「set up playwright」、「加 e2e 測試」、「設定 Playwright」或「建立測試基礎架構」時使用。"
-        },
-        {
           "name": "Migrate",
           "description": "Use when moving tests from Cypress or Selenium to Playwright ('migrate tests', 'convert tests', 'replace selenium').",
           "subpath": "engineering-team/playwright-pro/skills/migrate",
@@ -19076,13 +19069,6 @@
           "subpath": "engineering-team/playwright-pro/skills/report",
           "name_zh": "Report",
           "description_zh": "彙整 Playwright 測試結果。當使用者詢問測試狀況、要求報告或狀態時使用。"
-        },
-        {
-          "name": "Review",
-          "description": "Review Playwright tests for quality. Use when user says \"review tests\", \"check test quality\", \"audit tests\", \"improve tests\", \"test code review\", or \"playwright best practices check\".",
-          "subpath": "engineering-team/playwright-pro/skills/review",
-          "name_zh": "審查",
-          "description_zh": "審查 Playwright 測試品質。適用於「審查測試」、「檢查測試品質」、「稽核測試」、「改善測試」、「測試程式審查」或「Playwright 最佳實踐檢查」。"
         },
         {
           "name": "Testrail",
@@ -25299,20 +25285,6 @@
           "description_zh": "掃描 HubSpot 找出陳舊業務、重複聯絡人及遺漏欄位，經主人同意後進行修復。可選參數指定針對業務、聯絡人或全部。"
         },
         {
-          "name": "Crm Maintenance",
-          "description": "Keeps HubSpot current without the owner opening it: creates and updates contacts and deals from email and calendar context, logs notes and calls, and flags stale records. The \"stop doing data entry\" skill. Use when the user asks to update the CRM, log a call, clean up HubSpot, or add context to a deal.",
-          "subpath": "small-business/skills/crm-maintenance",
-          "name_zh": "CRM 維護",
-          "description_zh": "免手動開啟 HubSpot：從 Email 與行事曆自動建立更新聯絡人與交易，記錄通話備註並標記陳舊資料。"
-        },
-        {
-          "name": "Customer Pulse",
-          "description": "Aggregates PayPal disputes, HubSpot feedback and tickets, and email sentiment (plus pasted or exported Google/Yelp reviews) into a themes report with verbatim evidence and a \"do these three things this week\" list. Use when the user asks how customers are feeling, for review analysis, what people are saying, or about disputes.",
-          "subpath": "small-business/skills/customer-pulse",
-          "name_zh": "客戶動態",
-          "description_zh": "彙整 PayPal 爭議、HubSpot 回饋、Email 情緒與 Google／Yelp 評論，產出主題報告與本週行動清單。"
-        },
-        {
           "name": "Customer Pulse Check",
           "description": "Synthesizes themes from PayPal disputes, HubSpot tickets, and review exports into a top-3 fixable issues list with drafted response templates. Accepts optional since-date argument.",
           "subpath": "small-business/skills/customer-pulse-check",
@@ -25353,13 +25325,6 @@
           "subpath": "small-business/skills/lead-triage",
           "name_zh": "潛在客戶篩選",
           "description_zh": "依互動訊號、企業匹配度與急迫性為 HubSpot 潛線評分排序，附談話重點、草擬跟進信並建議約談時段。"
-        },
-        {
-          "name": "Margin Analyzer",
-          "description": "Analyzes unit economics by product or service using PayPal merchant insights and QuickBooks cost data, benchmarks against inflation and cost changes, and shows pricing-scenario data (e.g. \"a 5% increase historically correlates with ~3% volume drop\"). Surfaces analysis only — does not recommend a price. Use when the user asks about raising prices, pricing, margin analysis, what to charge, whether costs are eating into profit, or how a price change might affect their business. Trigger even if the…",
-          "subpath": "small-business/skills/margin-analyzer",
-          "name_zh": "毛利率分析師",
-          "description_zh": "依 PayPal 與 QuickBooks 資料分析單位利潤，對照通膨與成本變動，呈現定價情境資料，僅分析不建議價格。"
         },
         {
           "name": "Monday Brief",
@@ -37488,13 +37453,6 @@
           "description_zh": "稽核並修復 HTML 無障礙問題，包含 ARIA 標籤、鍵盤導航、焦點管理、色彩對比與表單錯誤。新增互動控制項、表單、對話框或審查 WCAG 合規性時使用。"
         },
         {
-          "name": "Fixing Metadata",
-          "description": "Audit and fix HTML metadata including page titles, meta descriptions, canonical URLs, Open Graph tags, Twitter cards, favicons, JSON-LD structured data, and robots directives. Use when adding SEO metadata, fixing social share previews, reviewing Open Graph tags, setting up canonical URLs, or shipping new pages that need correct meta tags.",
-          "subpath": "skills/fixing-metadata",
-          "name_zh": "修復中繼資料",
-          "description_zh": "稽核並修正 HTML 中繼資料，涵蓋頁面標題、meta 描述、正規化 URL、Open Graph、JSON-LD 結構化資料等。適用於新增 SEO 中繼資料、修復社群分享預覽或發布新頁面。"
-        },
-        {
           "name": "Fixing Motion Performance",
           "description": "Audit and fix animation performance issues including layout thrashing, compositor properties, scroll-linked motion, and blur effects. Use when animations stutter, transitions jank, or reviewing CSS/JS animation performance.",
           "subpath": "skills/fixing-motion-performance",
@@ -38543,13 +38501,6 @@
           "description_zh": "以阿德勒心理學框架診斷執行阻滯。使用者知道該做什麼卻遲遲不做、反覆拖延或行動中斷時使用。"
         },
         {
-          "name": "Dbs Agent Migration",
-          "description": "審計項目規則文件、識別真源、統一命名並生成橋接，把項目遷移成多端一致的 Agent 工作台。用戶要求遷移 Claude Code、Codex、Grok、通用 Agents 或整理 AGENTS.md 時使用。",
-          "subpath": "skills/dbs-agent-migration",
-          "name_zh": "Dbs Agent Migration",
-          "description_zh": "審計專案規則檔案、識別真源、統一命名並生成橋接，將專案遷移成多端一致的 Agent 工作台。使用者要求遷移 Claude Code、Codex、Grok、通用 Agents 或整理 AGENTS.md 時使用。"
-        },
-        {
           "name": "Dbs Ai Check",
           "description": "掃描公眾號長文、短視頻文稿、推文等文案中的 AI 寫作特徵並輸出檢測報告，默認只診斷不改寫；用戶看完報告說「我想改」後，逐條追問寫法背後的意圖並給出修改方向。用戶要求檢查 AI 味、AI 痕跡或機器化表達時使用。",
           "subpath": "skills/dbs-ai-check",
@@ -38562,13 +38513,6 @@
           "subpath": "skills/dbs-benchmark",
           "name_zh": "Dbs Benchmark",
           "description_zh": "用五重過濾法尋找值得模仿的對標，並排除主體差異造成的噪音。使用者要求找對標、選擇模仿對象或分析競爭參照時使用。"
-        },
-        {
-          "name": "Dbs Bridge",
-          "description": "將單個 Skill 或 Skill 集合自動橋接到通用 Agents、Claude Code、Codex、WorkBuddy、Grok、Hermes Agent、Kiro、Qwen Code、Cline 等 Agent。用戶要求跨 Agent 安裝、同步、查看、去重或取消 Skill 鏈接時使用。",
-          "subpath": "skills/dbs-bridge",
-          "name_zh": "Dbs Bridge",
-          "description_zh": "將單個 Skill 或 Skill 集合自動橋接到通用 Agents、Claude Code、Codex、WorkBuddy、Grok、Hermes Agent、Kiro、Qwen Code、Cline 等 Agent。使用者要求跨 Agent 安裝、同步、查看、去重或取消 Skill 鏈接時使用。"
         },
         {
           "name": "Dbs Chatroom",
@@ -38634,13 +38578,6 @@
           "description_zh": "把模糊提問改寫成 Agent 可推理、可批評、可驗證的問題說明書，並判斷自動化可解程度。使用者要改進問題表述、研究問題或評估 Agent 可解性時使用；任務交付目標已明確時不重複澄清目標。"
         },
         {
-          "name": "Dbs Hook",
-          "description": "【deprecated】舊版兼容入口。僅在用戶明確調用 dbs-hook 或要求對照舊版時使用；新任務優先使用 dbs-title-cover-intro。",
-          "subpath": "skills/dbs-hook",
-          "name_zh": "DBS Hook",
-          "description_zh": "【已棄用】舊版相容入口。僅在使用者明確調用 dbs-hook 或要求對照舊版時使用；新任務優先使用 dbs-title-cover-intro。"
-        },
-        {
           "name": "Dbs Knowledge",
           "description": "把本地文件夾建成 Agent 可穩定查找、收錄和維護的知識庫，並支持導航、版本判斷、健康檢查及 SOT 分層治理。用戶要求搭建、查詢、更新、整理或瘦身知識庫時使用。",
           "subpath": "skills/dbs-knowledge",
@@ -38690,20 +38627,6 @@
           "description_zh": "檢查短影片逐字稿的段落銜接、資訊密度和口播流暢度，定位觀眾可能划走的位置。使用者要求檢查邏輯延續、文稿順暢度或流失風險時使用。"
         },
         {
-          "name": "Dbs Skill Cleaner",
-          "description": "掃描本地 Skill 中的廣告導流、隱蔽商業意圖、任務劫持、可疑外部調用和敏感數據讀取，默認只報告。用戶要求審查、清理或隔離問題 Skill 時使用。",
-          "subpath": "skills/dbs-skill-cleaner",
-          "name_zh": "Dbs 技能清理工具",
-          "description_zh": "掃描本地 Skill 中的廣告導流、隱蔽商業意圖、任務劫持、可疑外部調用和敏感資料讀取，預設只報告。使用者要求審查、清理或隔離問題 Skill 時使用。"
-        },
-        {
-          "name": "Dbs Slowisfast",
-          "description": "識別關鍵環節中的貪快與必要摩擦，尋找能長期積累資產的方法。用戶擔心推進過快、反覆返工或希望設計長期複利路徑時使用。",
-          "subpath": "skills/dbs-slowisfast",
-          "name_zh": "Dbs 慢即是快",
-          "description_zh": "識別關鍵環節中的貪快與必要摩擦，尋找能長期積累資產的方法。使用者擔心推進過快、反覆返工或希望設計長期複利路徑時使用。"
-        },
-        {
           "name": "Dbs Spread",
           "description": "解釋一段已有內容為什麼引發共鳴、情緒或分享，識別傳播機制、有效立場和受眾動機，並提煉討論方向。適用於傳播機制解讀；不負責整篇逐句改稿或整體流量和商業價值評估。",
           "subpath": "skills/dbs-spread",
@@ -38723,13 +38646,6 @@
           "subpath": "skills/dbs-wechat-html",
           "name_zh": "Dbs 微信 HTML",
           "description_zh": "將 Markdown 轉為可貼上微信公眾號後台的 HTML，提供 15 種內建風格。使用者要求產生公眾號 HTML、製作微信版本或排版公眾號文章時使用。"
-        },
-        {
-          "name": "Dbs Xhs Title",
-          "description": "【deprecated】舊版兼容入口。僅在用戶明確調用 dbs-xhs-title 或要求對照舊版時使用；新任務優先使用 dbs-title-cover-intro。",
-          "subpath": "skills/dbs-xhs-title",
-          "name_zh": "Dbs 小紅書標題",
-          "description_zh": "【已棄用】舊版相容入口。僅當使用者明確呼叫 dbs-xhs-title 或要求比對舊版時使用；新任務請優先使用 dbs-title-cover-intro。"
         }
       ],
       "useCase": "Use this tool to perform structured commercial diagnostics and strategic assessments for startups or enterprises.",
@@ -41104,13 +41020,6 @@
           "description_zh": "HyperFrames 發布影片中場景間縫合的渲染正確性法則——確保轉場在主時間軸上正常合成的前置條件。在組裝主時間軸／index.html、出現白色閃光切割或淡入淡出縫合（特別是暗色影片）、分析轉場透明度凹陷透出原因，或驗證渲染結果時載入。"
         },
         {
-          "name": "Embedded Captions",
-          "description": "Add captions or subtitles to an existing single-subject talking-head video without editing the footage. Use for plain verbatim captions, cinematic captions embedded behind the subject, VFX captions, “炸/特效/酷炫字幕,” or a named identity from the 35-style catalog. Route by visual identity, not by backend engine. The quiet `anchor` rail is the default; embed every word only when the user explicitly wants a fully cinematic treatment. The workflow runs locally end to end, including transcription and…",
-          "subpath": "skills/embedded-captions",
-          "name_zh": "嵌入式字幕",
-          "description_zh": "為單一人物演講影片加入字幕，無需剪輯原始素材。適用於逐字字幕、人物後方電影感字幕、VFX 字幕、「炸／特效／酷炫字幕」，或 35 種風格目錄中的指定樣式。依視覺識別路由，非依後端引擎。預設使用安靜的 anchor 軌道，僅在明確要求時逐字嵌入。"
-        },
-        {
           "name": "Faceless Explainer",
           "description": "Turn arbitrary text — an article, notes, a topic, a brief — into a faceless explainer video: there is no site or footage to capture, so the visuals are invented per scene (typography, abstract graphics, diagrams, data-viz). Use for topic explainers, concept breakdowns, how-tos, listicles. Not a video built from a website (/product-launch-video — promo or tour). Unclear → /hyperframes.",
           "subpath": "skills/faceless-explainer",
@@ -41125,13 +41034,6 @@
           "description_zh": "將 Figma 內容導入 HyperFrames 組合，含渲染資產、品牌標識、元件與分鏡區塊。框架會以狀態方式被讀取並重建動態效果，支援 REST/CLI、connctor 輔助動畫與 shader 特效。當使用者貼上 figma.com 連結或要求將 Figma 設計、框架、Logo、品牌或動畫嵌入影片時使用。"
         },
         {
-          "name": "General Video",
-          "description": "Author or edit a custom HyperFrames composition when no specialized workflow fits, or when BRIEF.md sets flow: companion. Use for longer or multi-scene pieces, brand and sizzle reels, montages, static loops, static title cards, footage remixes, and freeform builds. Use motion-graphics instead for a short unnarrated motion-first unit, including an animated title. Route fresh creation through hyperframes before using this skill.",
-          "subpath": "skills/general-video",
-          "name_zh": "一般影片",
-          "description_zh": "無專門流程適用或 BRIEF.md 設定 flow: companion 時，建立或編輯自訂 HyperFrames 合成。適用於多場景作品、品牌預告、混剪、靜態循環、靜態標題卡、素材重剪及自由創作。短且無旁白、以動態為主的作品（含動態標題）改用 motion-graphics。新建立透過 hyperf"
-        },
-        {
           "name": "Hyperframes",
           "description": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.",
           "subpath": "skills/hyperframes",
@@ -41144,13 +41046,6 @@
           "subpath": "skills/hyperframes-animation",
           "name_zh": "Hyperframes Animation 動畫",
           "description_zh": "HyperFrames 全套動畫知識：原子級動作規則、多階段場景藍圖、場景轉場與運動設計技術，以及七大執行時適配器（預設 GSAP，另有 Lottie、Three.js、Anime.js、CSS keyframes、Web Animations API、TypeGPU）。任何動效任務都適用：挑 2-4 條規則組件化、載入藍圖，或查特定 runtime API。"
-        },
-        {
-          "name": "Hyperframes Audio",
-          "description": "Use when audio already placed in a HyperFrames composition needs to be mixed: fade-in/fade-out, crossfade, track gain or volume, volume automation, ducking, a music bed that fights a voiceover (voiceover carve), effects on a track (EQ, compressor, limiter, gate, saturation, delay, reverb, chorus, phaser, bitcrush), automation envelopes drawn on a track's volume or any effect parameter, or one submix bus carrying a chain, a fader and an automation clock for several tracks at once…",
-          "subpath": "skills/hyperframes-audio",
-          "name_zh": "Hyperframes Audio",
-          "description_zh": "HyperFrames 合成中已放置音訊需混音時使用：淡入淡出、交疊淡變、軌道增益或音量、音量自動化、閃避、與旁白衝突的背景音樂（旁白開口）、軌道效果（EQ、壓縮、限制器、閘門、飽和、延遲、殘響、合唱、相位器、bitcrush）、軌道音量或任何效果參數的自動化包絡，或一個 subm"
         },
         {
           "name": "Hyperframes Cli",
@@ -41174,13 +41069,6 @@
           "description_zh": "HyperFrames 影片的非動畫創意方向。用於設計規範（frame.md / design.md）處理、配色、字體、旁白、節拍規劃、音訊反應視覺、組成模式與品牌／風格決策。原子運動模式與場景藍圖請改用 `hyperframes-animation`。"
         },
         {
-          "name": "Hyperframes Keyframes",
-          "description": "Use when a HyperFrames composition needs a punch-in, punch-out, zoom, reframe, Ken Burns treatment, camera move, visual match/whip handoff, or other seek-safe 2D/3D keyframes; also for GSAP, CSS keyframes, Anime.js, WAAPI, FLIP, paths, masks, SVG morph/draw, text trails, 3D depth, or `hyperframes keyframes` diagnostics. Don't use for broad scene strategy, brand design, media sourcing, captions, or general video planning.",
-          "subpath": "skills/hyperframes-keyframes",
-          "name_zh": "HyperFrames Keyframes",
-          "description_zh": "HyperFrames 合成需要推近、拉遠、縮放、重新構圖、Ken Burns 運鏡、鏡頭移動、視覺匹配／甩拍交接，或其他 seek 安全的 2D/3D 關鍵影格時使用；也適用於 GSAP、CSS keyframes、Anime.js、WAAPI、FLIP、路徑、遮罩、SVG 變形／描邊、文字軌跡、3D 深度，或 `hyperframes keyframes` 診斷。不適用於整體場景策略、品牌設計、素材取得、字幕或"
-        },
-        {
           "name": "Hyperframes Registry",
           "description": "Search, install, and wire registry blocks and components into HyperFrames compositions. Use BEFORE hand-building any named visual — whenever a brief, a user, or a storyboard names a look, effect, treatment, or transition such as CRT scanlines, glitch, chromatic aberration, film grain, a shimmer sweep, a chart, a code or terminal window, a map, or a confetti burst — because roughly 400 hosted items already cover many of them and the search ranks all of them with nothing installed, no project, and no account. Also use when running hyperframes add or hyperframes catalog, installing one item or every block matching a tag, wiring an installed item into index.html, or working with hyperframes.json. Covers discovery, install locations, block sub-composition wiring, component snippet merging, and authoring a new block or component to contribute upstream (idea → scaffold → validate → PR).",
           "subpath": "skills/hyperframes-registry",
@@ -41188,25 +41076,11 @@
           "description_zh": "搜尋、安裝並接入註冊表區塊與元件至 HyperFrames 組成。凡簡報、使用者或分鏡表提到特定外觀、效果、處理或轉場（如 CRT 掃描線、故障、色差、電影顆粒、閃爍掃掠、圖表、程式碼或終端視窗、地圖、紙花爆發等），請優先使用——註冊表內約有 400 個托管項目。"
         },
         {
-          "name": "Hyperframes Studio",
-          "description": "Use when working with a person on a HyperFrames project in Studio: first, whether their message asks for a change at all (questions, loose ideas and \"don't change anything\" get an answer and a plan, not an edit); for a new film, the plan, storyboard and build order that the HyperFrames launch films follow; and how the timeline should be laid out so it reads well (one caption track, one element kind per track, every scene a sub-composition) and where captions and key content may sit (safe…",
-          "subpath": "skills/hyperframes-studio",
-          "name_zh": "Hyperframes Studio",
-          "description_zh": "在 Studio 與使用者合作 HyperFrames 專案時使用：先判斷訊息是否要求修改（提問、模糊構想或「不改」給回答與計畫，非直接編輯）；新影片依 HyperFrames 品牌片的計畫、分鏡與建置順序；時間軸佈局須讀得清楚（一條字幕軌、一個元素動"
-        },
-        {
           "name": "Media Use",
           "description": "Agent Media OS, the single skill for every media need in a HyperFrames project. Resolve BGM, SFX, image, icon, brand logo, voice, color grade, or LUT into a frozen local file or paste-ready block + ledger record (one verb, `resolve`); generate via TTS / music / image models when the catalog misses; produce voiceover, transcription, captions, and background removal through one shared audio engine; operate on media (cut / reframe / transform); and reuse assets across projects. Also use for vague feedback that real footage looks dark, flat, boring, should feel retro/camcorder/print/ASCII, needs privacy, or needs a media reveal.",
           "subpath": "skills/media-use",
           "name_zh": "媒體使用",
           "description_zh": "Agent Media OS，HyperFrames 專案中唯一滿足所有媒體需求的技能。從目錄解析 BGM、音效、圖片、圖示、品牌 Logo、語音、調色或 LUT，輸出凍結本機檔案或可直接貼上的程式碼區塊，並產生帳目紀錄（動詞：resolve）；目錄缺少時透過 TTS／音樂／影像模型生成；透過共用音訊引擎產出旁白、轉錄、字幕與背景移除。"
-        },
-        {
-          "name": "Motion Graphics",
-          "description": "Use when creating a short, design-led motion graphic where motion is the message — kinetic typography, stat count-up, chart/data-viz hit, logo sting / brand lockup, lower-third / callout / social overlay, animated map (highlight regions, connect places, zoom to a location), animated tweet / news-article / headline, webpage / UI animation (scroll, cursor, callouts), or fusing a real image's geometry into a chart. Usually under 10s (up to ~30s), no narration or live-action subject; renders to MP4…",
-          "subpath": "skills/motion-graphics",
-          "name_zh": "動態圖形",
-          "description_zh": "建立短小、設計導向的動態平面作品，動態即訊息時使用：動效字體、資料跳動、圖表／資料視覺化亮點、Logo 短閃／品牌標識、下標／提示／社群疊加、動態地圖（高亮區域、連通地點、縮放至特定位置）、動態推文／新聞標題、網頁／UI 動畫（捲動、游標、提示），或將真實影像的幾何"
         },
         {
           "name": "Music To Video",

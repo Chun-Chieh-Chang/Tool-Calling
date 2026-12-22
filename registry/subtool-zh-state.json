@@ -11568,11 +11568,6 @@
           "description_zh": "彙整 Playwright 測試結果。當使用者詢問測試狀況、要求報告或狀態時使用。",
           "at": "2026-12-22T13:39:57.858Z"
         },
-        "engineering-team/playwright-pro/skills/review": {
-          "name_zh": "審查",
-          "description_zh": "審查 Playwright 測試品質。適用於「審查測試」、「檢查測試品質」、「稽核測試」、「改善測試」、「測試程式審查」或「Playwright 最佳實踐檢查」。",
-          "at": "2026-12-22T13:39:57.858Z"
-        },
         "engineering-team/playwright-pro/skills/testrail": {
           "name_zh": "Testrail",
           "description_zh": "同步 Playwright 測試與 TestRail（「TestRail」、「同步測試案例」、「推送結果至 TestRail」、「從 TestRail 匯入」）。",
@@ -11616,11 +11611,6 @@
         "engineering-team/playwright-pro/skills/generate": {
           "name_zh": "產生",
           "description_zh": "為頁面、元件或功能撰寫 Playwright 或 e2e 測試（「寫測試」、「加 e2e test」）時使用。",
-          "at": "2026-12-22T13:40:00.398Z"
-        },
-        "engineering-team/playwright-pro/skills/init": {
-          "name_zh": "Init",
-          "description_zh": "在專案中設定 Playwright。使用者說「set up playwright」、「加 e2e 測試」、「設定 Playwright」或「建立測試基礎架構」時使用。",
           "at": "2026-12-22T13:40:00.398Z"
         }
       },
@@ -12633,16 +12623,6 @@
           "description_zh": "從本機、Email、雲端或 DocuSign 讀取 NDA／MSA／供應商合約，標記非標準條款、說明風險並輸出 DOCX 修改稿。",
           "at": "2026-12-22T13:40:40.164Z"
         },
-        "small-business/skills/crm-maintenance": {
-          "name_zh": "CRM 維護",
-          "description_zh": "免手動開啟 HubSpot：從 Email 與行事曆自動建立更新聯絡人與交易，記錄通話備註並標記陳舊資料。",
-          "at": "2026-12-22T13:40:40.164Z"
-        },
-        "small-business/skills/customer-pulse": {
-          "name_zh": "客戶動態",
-          "description_zh": "彙整 PayPal 爭議、HubSpot 回饋、Email 情緒與 Google／Yelp 評論，產出主題報告與本週行動清單。",
-          "at": "2026-12-22T13:40:40.164Z"
-        },
         "small-business/skills/invoice-chase": {
           "name_zh": "發票追蹤",
           "description_zh": "依帳務與 PayPal、Stripe、Airwallex 紀錄草擬逾期催款信，依客戶歷史調整語氣，存為 Email 草稿或經 PayPal 發送。",
@@ -12657,11 +12637,6 @@
           "name_zh": "潛在客戶篩選",
           "description_zh": "依互動訊號、企業匹配度與急迫性為 HubSpot 潛線評分排序，附談話重點、草擬跟進信並建議約談時段。",
           "at": "2026-12-22T13:40:40.165Z"
-        },
-        "small-business/skills/margin-analyzer": {
-          "name_zh": "毛利率分析師",
-          "description_zh": "依 PayPal 與 QuickBooks 資料分析單位利潤，對照通膨與成本變動，呈現定價情境資料，僅分析不建議價格。",
-          "at": "2026-12-22T13:41:36.239Z"
         },
         "small-business/skills/month-end-prep": {
           "name_zh": "月結準備",
@@ -17613,45 +17588,15 @@
           "description_zh": "建立 HyperFrames 簡報供即時演示，支援逐步顯示、分支熱區及附講者備忘的簡報員模式，由 `hyperframes present` 執行；亦可將現有頁面轉為簡報。適用於需要簡報而非渲染影片的場合。",
           "at": "2026-12-22T13:44:29.310Z"
         },
-        "skills/embedded-captions": {
-          "name_zh": "嵌入式字幕",
-          "description_zh": "為單一人物演講影片加入字幕，無需剪輯原始素材。適用於逐字字幕、人物後方電影感字幕、VFX 字幕、「炸／特效／酷炫字幕」，或 35 種風格目錄中的指定樣式。依視覺識別路由，非依後端引擎。預設使用安靜的 anchor 軌道，僅在明確要求時逐字嵌入。",
-          "at": "2026-12-22T13:45:01.891Z"
-        },
-        "skills/general-video": {
-          "name_zh": "一般影片",
-          "description_zh": "無專門流程適用或 BRIEF.md 設定 flow: companion 時，建立或編輯自訂 HyperFrames 合成。適用於多場景作品、品牌預告、混剪、靜態循環、靜態標題卡、素材重剪及自由創作。短且無旁白、以動態為主的作品（含動態標題）改用 motion-graphics。新建立透過 hyperf",
-          "at": "2026-12-22T13:45:01.891Z"
-        },
         "skills/hyperframes": {
           "name_zh": "Hyperframes",
           "description_zh": "建立、編輯、動畫化或輸出任何 HyperFrames 影片前應先閱讀（HTML 轉影片），涵蓋品牌片、說明影片、音樂影片、圖表、地圖、直式短片、標題卡、字幕與疊加。內含輸出規範、工作流程及各類影片的要素。",
-          "at": "2026-12-22T13:45:01.891Z"
-        },
-        "skills/hyperframes-audio": {
-          "name_zh": "Hyperframes Audio",
-          "description_zh": "HyperFrames 合成中已放置音訊需混音時使用：淡入淡出、交疊淡變、軌道增益或音量、音量自動化、閃避、與旁白衝突的背景音樂（旁白開口）、軌道效果（EQ、壓縮、限制器、閘門、飽和、延遲、殘響、合唱、相位器、bitcrush）、軌道音量或任何效果參數的自動化包絡，或一個 subm",
           "at": "2026-12-22T13:45:01.891Z"
         },
         "skills/hyperframes-cli": {
           "name_zh": "Hyperframes Cli",
           "description_zh": "HyperFrames CLI：建立骨架、檢查幀、編輯時間軸、預覽、輸出、分享與專案歷程；讀取 JSON 並從失敗中恢復。",
           "at": "2026-12-22T13:45:01.891Z"
-        },
-        "skills/hyperframes-keyframes": {
-          "name_zh": "HyperFrames Keyframes",
-          "description_zh": "HyperFrames 合成需要推近、拉遠、縮放、重新構圖、Ken Burns 運鏡、鏡頭移動、視覺匹配／甩拍交接，或其他 seek 安全的 2D/3D 關鍵影格時使用；也適用於 GSAP、CSS keyframes、Anime.js、WAAPI、FLIP、路徑、遮罩、SVG 變形／描邊、文字軌跡、3D 深度，或 `hyperframes keyframes` 診斷。不適用於整體場景策略、品牌設計、素材取得、字幕或",
-          "at": "2026-12-22T13:45:01.891Z"
-        },
-        "skills/hyperframes-studio": {
-          "name_zh": "Hyperframes Studio",
-          "description_zh": "在 Studio 與使用者合作 HyperFrames 專案時使用：先判斷訊息是否要求修改（提問、模糊構想或「不改」給回答與計畫，非直接編輯）；新影片依 HyperFrames 品牌片的計畫、分鏡與建置順序；時間軸佈局須讀得清楚（一條字幕軌、一個元素動",
-          "at": "2026-12-22T13:45:01.891Z"
-        },
-        "skills/motion-graphics": {
-          "name_zh": "動態圖形",
-          "description_zh": "建立短小、設計導向的動態平面作品，動態即訊息時使用：動效字體、資料跳動、圖表／資料視覺化亮點、Logo 短閃／品牌標識、下標／提示／社群疊加、動態地圖（高亮區域、連通地點、縮放至特定位置）、動態推文／新聞標題、網頁／UI 動畫（捲動、游標、提示），或將真實影像的幾何",
-          "at": "2026-12-22T13:45:01.892Z"
         }
       },
       "failed": {}
@@ -18153,11 +18098,6 @@
           "description_zh": "把模糊提問改寫成 Agent 可推理、可批評、可驗證的問題說明書，並判斷自動化可解程度。使用者要改進問題表述、研究問題或評估 Agent 可解性時使用；任務交付目標已明確時不重複澄清目標。",
           "at": "2026-12-22T13:43:48.262Z"
         },
-        "skills/dbs-hook": {
-          "name_zh": "DBS Hook",
-          "description_zh": "【已棄用】舊版相容入口。僅在使用者明確調用 dbs-hook 或要求對照舊版時使用；新任務優先使用 dbs-title-cover-intro。",
-          "at": "2026-12-22T13:43:48.262Z"
-        },
         "skills/dbs-knowledge": {
           "name_zh": "Dbs 知識庫",
           "description_zh": "把本地資料夾建成 Agent 可穩定查找、收錄和維護的知識庫，並支援導航、版本判斷、健康檢查及 SOT 分層治理。使用者要求搭建、查詢、更新、整理或瘦身知識庫時使用。",
@@ -18193,16 +18133,6 @@
           "description_zh": "檢查短影片逐字稿的段落銜接、資訊密度和口播流暢度，定位觀眾可能划走的位置。使用者要求檢查邏輯延續、文稿順暢度或流失風險時使用。",
           "at": "2026-12-22T13:43:48.941Z"
         },
-        "skills/dbs-skill-cleaner": {
-          "name_zh": "Dbs 技能清理工具",
-          "description_zh": "掃描本地 Skill 中的廣告導流、隱蔽商業意圖、任務劫持、可疑外部調用和敏感資料讀取，預設只報告。使用者要求審查、清理或隔離問題 Skill 時使用。",
-          "at": "2026-12-22T13:43:48.941Z"
-        },
-        "skills/dbs-slowisfast": {
-          "name_zh": "Dbs 慢即是快",
-          "description_zh": "識別關鍵環節中的貪快與必要摩擦，尋找能長期積累資產的方法。使用者擔心推進過快、反覆返工或希望設計長期複利路徑時使用。",
-          "at": "2026-12-22T13:43:48.941Z"
-        },
         "skills/dbs-spread": {
           "name_zh": "Dbs 分散",
           "description_zh": "解釋內容為何引發共鳴、情緒或分享，識別傳播機制、有效立場與受眾動機，提煉討論方向。不負責逐句改稿或整體流量、商業價值評估。",
@@ -18218,11 +18148,6 @@
           "description_zh": "將 Markdown 轉為可貼上微信公眾號後台的 HTML，提供 15 種內建風格。使用者要求產生公眾號 HTML、製作微信版本或排版公眾號文章時使用。",
           "at": "2026-12-22T13:43:59.501Z"
         },
-        "skills/dbs-xhs-title": {
-          "name_zh": "Dbs 小紅書標題",
-          "description_zh": "【已棄用】舊版相容入口。僅當使用者明確呼叫 dbs-xhs-title 或要求比對舊版時使用；新任務請優先使用 dbs-title-cover-intro。",
-          "at": "2026-12-22T13:43:59.501Z"
-        },
         "skills/dbs": {
           "name_zh": "Dbs",
           "description_zh": "dontbesilent 商業工具箱的技能調度台，根據當前問題與反饋選擇下一步，在對話中直接執行、澄清、組合或對照嘗試 Skill。使用者不知道從哪裡開始、需要調整處理方式、第一次使用 dbskill、輸入三位編號或查詢隱藏款目錄時使用；僅需推薦或可複製提示詞時按請求交付。",
@@ -18231,11 +18156,6 @@
         "skills/dbs-action": {
           "name_zh": "Dbs Action",
           "description_zh": "以阿德勒心理學框架診斷執行阻滯。使用者知道該做什麼卻遲遲不做、反覆拖延或行動中斷時使用。",
-          "at": "2026-12-22T13:44:04.996Z"
-        },
-        "skills/dbs-agent-migration": {
-          "name_zh": "Dbs Agent Migration",
-          "description_zh": "審計專案規則檔案、識別真源、統一命名並生成橋接，將專案遷移成多端一致的 Agent 工作台。使用者要求遷移 Claude Code、Codex、Grok、通用 Agents 或整理 AGENTS.md 時使用。",
           "at": "2026-12-22T13:44:04.996Z"
         },
         "skills/dbs-ai-check": {
@@ -18247,11 +18167,6 @@
           "name_zh": "Dbs Benchmark",
           "description_zh": "用五重過濾法尋找值得模仿的對標，並排除主體差異造成的噪音。使用者要求找對標、選擇模仿對象或分析競爭參照時使用。",
           "at": "2026-12-22T13:44:04.996Z"
-        },
-        "skills/dbs-bridge": {
-          "name_zh": "Dbs Bridge",
-          "description_zh": "將單個 Skill 或 Skill 集合自動橋接到通用 Agents、Claude Code、Codex、WorkBuddy、Grok、Hermes Agent、Kiro、Qwen Code、Cline 等 Agent。使用者要求跨 Agent 安裝、同步、查看、去重或取消 Skill 鏈接時使用。",
-          "at": "2026-12-22T13:44:04.997Z"
         },
         "skills/dbs-chatroom-austrian": {
           "name_zh": "Dbs 聊天室（奧地利學派）",
@@ -19660,11 +19575,6 @@
           "name_zh": "UI Skills 根目錄",
           "description_zh": "進行 UI 相關工作前，透過 ui-skills CLI 選取最精簡有用的 UI Skills 上下文。",
           "at": "2026-11-02T15:07:11.819Z"
-        },
-        "skills/fixing-metadata": {
-          "name_zh": "修復中繼資料",
-          "description_zh": "稽核並修正 HTML 中繼資料，涵蓋頁面標題、meta 描述、正規化 URL、Open Graph、JSON-LD 結構化資料等。適用於新增 SEO 中繼資料、修復社群分享預覽或發布新頁面。",
-          "at": "2026-12-22T13:43:35.880Z"
         }
       },
       "failed": {}

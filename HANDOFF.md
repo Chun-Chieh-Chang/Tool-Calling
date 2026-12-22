@@ -416,7 +416,10 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 - `tests/front-matter.test.js` 12 筆。
 - 資料回填：以 `gh api` 重抓 269 個 SKILL.md。249 筆在原路徑；2 筆改名搬家（system_prompts_leaks `Claude Code/bundled-skills` → `claude-code/skills`）；
   **18 筆上游已刪除**，從 git 歷史最後一版取回（claude-skills playwright-pro init／review、knowledge-work-plugins small-business 3 筆、
-  ui-skills fixing-metadata、dbskill 6 筆、hyperframes 6 筆）——這 18 個子工具在上游已不存在，是否下架另議。
+  ui-skills fixing-metadata、dbskill 6 筆、hyperframes 6 筆）——這 18 個子工具在上游已不存在。
+  **後續（同日）已下架**：從 `subTools` 移除這 18 筆（經 `saveRegistry()`），並刪掉 `subtool-zh-state.json` 的對應快取；
+  子工具數 claude-skills 798→796、knowledge-work-plugins 212→209、ui-skills 7→6、dbskill 29→23、hyperframes 33→27。
+  評測集與測試皆未引用這些子工具；benchmark 配對 A/B（HEAD vs 僅移除這 18 筆）逐位完全相同；`npm test` 637／635 pass／0 fail／2 skip，validate／MECE／繁體守門通過。
   描述：完整取值、空白收斂成單行、超過 500 字在詞界截斷；32 筆中文原文（dbskill 等）經 `toTraditional()` 轉繁（沿用該集合既有慣例）。經 `saveRegistry()` 寫入，只動 `description`。
 - `description_zh`：清掉快取中這 269 筆的陳舊項目，逐集合跑 `translate-subtools.js --tool=<id>`（**不加 `--apply`**：該旗標會用 `writeFileSync` 重寫整個集合，
   且不經 `saveRegistry()`），269／269 成功、0 筆照抄原文；再以 `saveRegistry()` 只寫這 269 筆的 `description_zh`（含替換上述 1 筆猜測譯文），`name_zh` 保留原值。
