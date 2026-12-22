@@ -168,7 +168,7 @@ node cli.js interview "網頁爬蟲"
 | 功能類別 | CLI 指令 | 說明 |
 |---------|----------|------|
 | 核心指令 | `node cli.js search "<查詢>" [-c 分類] [--no-rerank]` | 搜尋最適工具（自然語言 + 分類過濾；設定 API key 時自動啟用 LLM rerank，`--no-rerank` 可停用） |
-| 核心指令 | `node cli.js plan "<長任務>"` | 多工具鏈 DAG 規劃（每步附開發＋驗證雙軌設計） |
+| 核心指令 | `node cli.js plan "<長任務>" [--steps="步驟一\|步驟二"] [--json]` | 多工具鏈 DAG 規劃（每步附開發＋驗證雙軌設計與協作訊號：信心度、工具庫缺口、拆步建議、跨步檢查、Agent 待辦；`--steps` 由 agent 自行拆步） |
 | 核心指令 | `node cli.js interview "<需求>"` | 白話互動問答 |
 | 核心指令 | `node cli.js compare <id1> <id2>` | 工具比較 |
 | 核心指令 | `node cli.js invoke <id> [args...]` | 在 Docker 沙盒中安全執行工具（自動安裝） |

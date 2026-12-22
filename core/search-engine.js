@@ -1548,7 +1548,15 @@ export function planToolChain(registryTools, taskDescription, options = {}) {
     .map(s => s.trim().replace(/^[\s,，。、；;：:!！?？\-_/\\]+/g, '').replace(/[\s,，。、；;：:!！?？\-_/\\]+$/g, '').replace(/^(並|並且|且|與|或|接著|然後)+/g, '').replace(/(並|並且|且|與|或)+$/g, '').trim())
     .filter(s => s.length > 0);
 
-  const segments = rawSegments.length > 0 ? rawSegments : [taskDescription];
+  // options.segments：呼叫端（通常是 agent）已自行拆好的步驟，直接採用、不再啟發式切分。
+  // agent 拆步的品質遠高於標點切分（2026-12-22：「含登入、資料庫、Stripe 付款與 E2E 測試」
+  // 被當成一步，四個關注點擠在一起只選到一個工具）。
+  const agentSegments = Array.isArray(options.segments)
+    ? options.segments.map((s) => (typeof s === 'string' ? s.trim() : '')).filter(Boolean)
+    : [];
+  const segments = agentSegments.length > 0
+    ? agentSegments
+    : (rawSegments.length > 0 ? rawSegments : [taskDescription]);
   const steps = [];
 
   segments.forEach((seg, idx) => {

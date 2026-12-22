@@ -447,18 +447,22 @@ server.tool(
 
 server.tool(
   "plan_tool_chain",
-  "把多步驟任務拆解成一組可搭配使用的工具鏈（走融合引擎，非單一最佳解）。" +
-  "適合「抓資料然後做成簡報」這類需要多個工具接力完成的專案型需求。",
+  "把多步驟任務拆解成一組可搭配使用的工具鏈（走融合引擎，非單一最佳解），每步附驗證設計與協作訊號。" +
+  "建議：由你（agent）先把任務拆成一步一個關注點，以 steps 傳入；" +
+  "回應的 agentChecklist 列出你接著該做的事（拆開過粗的步驟、工具庫缺口改用一般套件、低信心步驟比對候選、跨步重複、把 verify 改寫成可執行檢查）。",
   {
-    task: z.string().min(1).describe("多步驟任務描述（用『然後／接著／轉成』等連接詞分隔，例如：抓取網頁資料然後轉成簡報）"),
+    task: z.string().min(1).describe("任務描述（整體目標；未提供 steps 時以『然後／接著／逗號』等切分步驟）"),
+    steps: z.array(z.string().min(1)).max(20).optional().describe("agent 已拆好的步驟，一步一個關注點（建議提供；提供時不再啟發式切分、也不比對配方庫）"),
     topK: z.number().min(1).max(10).optional().describe("每個步驟保留幾個備選工具（預設 3）"),
   },
   async (args) => {
     try {
       const tools = loadRegistry().tools;
-      // 人工驗證配方庫（Batch 3b）：命中即採用，回應帶 source 標記；未命中走原規劃
+      const agentSteps = Array.isArray(args.steps) ? args.steps : [];
+      // 人工驗證配方庫（Batch 3b）：命中即採用，回應帶 source 標記；未命中走原規劃。
+      // agent 自行拆步時跳過配方：配方是整段任務的固定拆法，會蓋掉 agent 的拆步。
       const { loadRecipes, matchRecipe } = await import("./core/recipes.js");
-      const recipes = loadRecipes();
+      const recipes = agentSteps.length ? null : loadRecipes();
       const recipe = recipes ? matchRecipe(args.task, recipes) : null;
         if (recipe) {
         const { deriveVerification } = await import("./core/verification.js");
@@ -485,7 +489,7 @@ server.tool(
       const { planToolSet } = await import("./core/tool-chain.js");
       const { attachVerification } = await import("./core/verification.js");
       const plan = attachVerification(
-        planToolSet(tools, args.task, { topK: args.topK || 3 }), tools
+        planToolSet(tools, args.task, { topK: args.topK || 3, steps: agentSteps }), tools
       );
       return {
         content: [{
@@ -510,9 +514,22 @@ server.tool(
               inputFormat: s.inputFormat,
               outputFormat: s.outputFormat,
               alternatives: s.alternatives,
+              // 協作訊號（2026-12-22，向後相容新增）：agent 依此判斷要不要覆核、拆步或改用一般套件
+              confidence: s.confidence ?? null,
+              decision: s.decision ?? null,
+              lowConfidence: Boolean(s.lowConfidence),
+              registryGap: Boolean(s.registryGap),
+              fallbackHint: s.fallbackHint || null,
+              candidates: s.candidates || [],
+              needsDecomposition: Boolean(s.needsDecomposition),
+              suggestedSubSteps: s.suggestedSubSteps || null,
+              constraintHits: s.constraintHits || [],
               // 雙軌：每個開發步驟配對驗證設計（向後相容，舊消費端忽略即可）
               verify: s.verify || null,
             })),
+            decomposedBy: plan.decomposedBy || null,
+            crossStepIssues: plan.crossStepIssues || [],
+            agentChecklist: plan.agentChecklist || [],
             summary: plan.summary,
             verificationMode: plan.verificationMode || null,
           }, null, 2),

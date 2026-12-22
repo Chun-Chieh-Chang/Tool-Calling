@@ -48,7 +48,8 @@ description: 工具箱＋Agent 協作調度系統。當用戶說「啟動全自�
 ```bash
 node "$TOOL_CALLING_HOME/cli.js" search "<需求>"       # 三層檢索
 node "$TOOL_CALLING_HOME/cli.js" explain <tool-id>     # 影片式四面向解說
-node "$TOOL_CALLING_HOME/cli.js" plan "<長任務>"       # 雙軌規劃（每步附驗證）
+node "$TOOL_CALLING_HOME/cli.js" plan "<長任務>"       # 雙軌規劃（每步附驗證＋協作訊號）
+node "$TOOL_CALLING_HOME/cli.js" plan "<目標>" --steps="步驟一|步驟二" --json  # agent 自行拆步（建議）
 node "$TOOL_CALLING_HOME/cli.js" interview "<需求>"    # 白話互動問答
 node "$TOOL_CALLING_HOME/cli.js" compare "<需求>"      # 五維度競品矩陣
 node "$TOOL_CALLING_HOME/cli.js" verify-environment <id>  # 沙盒環境預檢
@@ -58,15 +59,28 @@ node "$TOOL_CALLING_HOME/cli.js" verify-environment <id>  # 沙盒環境預檢
 
 1. **模糊需求白話釐清**：禁止盲目猜測。關鍵問題（開發語言、真實用途、動態畫面與防護）
    先用直覺情境提問釐清；或呼叫 `clarify_requirement` / `cli.js interview`。
-2. **擬定開發＋驗證雙軌計畫**：這是新的第一步，先於工具調度。呼叫
-   `plan_tool_chain` / `cli.js plan`，為每個子步驟同時產出首選工具、備選競品、
-   Input/Output 介面格式，以及**驗證方法／檢查／通過條件／反向檢查**。
-3. **工具解說與比對（選工具的依據）**：對候選工具呼叫 `explain_tool` / `cli.js explain`，
-   用四面向解說向使用者講清楚「是什麼、為什麼選它、何時不要用」，而不是直接丟原始欄位。
+2. **擬定開發＋驗證雙軌計畫**：這是新的第一步，先於工具調度。**由你（agent）先拆步**，
+   一步只放一個關注點（框架骨架／登入／資料庫／金流／E2E 測試各自一步），再以
+   `plan_tool_chain`（`steps` 陣列）或 `cli.js plan --steps="步驟一|步驟二" --json` 規劃。
+   系統的標點切分只是後備：它不在「、／與」切，整段丟進去常會把多個關注點擠成一步。
+   每步回傳首選工具、備選、Input/Output，以及**驗證方法／檢查／通過條件／反向檢查**。
+3. **依協作訊號選工具（選工具的依據）**：讀回應的 `agentChecklist`，逐項處理：
+   - `needsDecomposition`：該步混了多個關注點 → 依 `suggestedSubSteps` 拆開後重新規劃。
+   - `registryGap`（`decision = no-match`）：工具庫沒有可靠對應 → 先補技術棧／動作／對象
+     重寫該步再查；仍無就改用該領域一般套件或官方 SDK，**不要硬套候選**。
+     工具庫以 AI 工具與 Agent Skill 為主，不是通用套件目錄。
+   - `lowConfidence`（信心 < 30%）：對 `candidates` 逐一 `explain_tool`，先用 `whenNotToUse`
+     淘汰，再從剩下的選；首選命中率約 6 成，正確答案常在前 3 名。
+   - `crossStepIssues`：同一工具被多步選為首選 → 確認它真的涵蓋，否則改採備選。
+   - `constraintHits`：首選工具的禁用場景與任務內容可能衝突 → 核對後再決定。
+   對最後選定的工具用 `explain_tool` / `cli.js explain` 向使用者講清楚
+   「是什麼、為什麼選它、何時不要用」，而不是直接丟原始欄位。
 4. **彈性協同執行**：工具可作為 npm/pip 相依、獨立 CLI、Docker 或 MCP 服務運作；
    執行前先 `verify-environment` 預檢 Node/Python/Docker。
-5. **逐步驗證**：每個開發步驟完成後，用步驟的 `verify` 欄位回驗——
-   檢視產出格式是否符合宣告、是否落在工具的使用場景、有沒有踩到禁用場景。
+5. **逐步驗證**：`verify` 是驗證**方向**（`executable: false`），不是命令——系統不知道
+   目標專案的測試框架。你要依 `verify.concretize` 把通過條件改寫成可執行檢查
+   （例如 `npx playwright test auth.spec.ts` 全綠、webhook 回 200），每步完成即執行並記錄；
+   同時核對是否落在工具的使用場景、有沒有踩到禁用場景（`negativeCheck`）。
 6. **任務結束自動解耦**：若目標專案不需永久保留工具，執行 `cli.js cleanup <tool-id>`，
    保持目標代碼庫零冗餘依賴。
 

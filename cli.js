@@ -903,21 +903,27 @@ ${c.bold}觸發咒語:${c.reset}
 `);
 }
 
-async function cmdPlan(taskDescription) {
-  if (!taskDescription) {
-    error('請提供任務描述。用法: node cli.js plan "<長任務描述>"');
+async function cmdPlan(taskDescription, opts = {}) {
+  const agentSteps = Array.isArray(opts.steps) ? opts.steps : [];
+  if (!taskDescription && agentSteps.length === 0) {
+    error('請提供任務描述。用法: node cli.js plan "<長任務描述>" [--steps="步驟一|步驟二"] [--json]');
     process.exit(1);
   }
 
-  header('🤖 多工具鏈自動規劃 (Tool Chain Planner)');
   const registry = loadRegistry();
 
   // 人工驗證配方庫（Batch 3b）：命中即採用——人類核對過的資料流契約
   // 優先於啟發式拆解；未命中才走 planToolSet 自動規劃（配方庫不存在或
   // 格式壞時 loadRecipes 回 null，行為與未上線前完全一致）。
+  // agent 自行拆步時不比對配方：配方是整段任務的固定拆法，會蓋掉 agent 的拆步。
   const { loadRecipes, matchRecipe } = await import('./core/recipes.js');
-  const recipes = loadRecipes();
+  const recipes = agentSteps.length ? null : loadRecipes();
   const recipe = recipes ? matchRecipe(taskDescription, recipes) : null;
+  if (!opts.json) header('🤖 多工具鏈自動規劃 (Tool Chain Planner)');
+  if (recipe && opts.json) {
+    console.log(JSON.stringify({ task: taskDescription, source: 'recipe-library', recipe }, null, 2));
+    return;
+  }
   if (recipe) {
     console.log(`${c.cyan}${c.bold}原始長任務:${c.reset} ${taskDescription}\n`);
     console.log(`${c.green}${c.bold}📐 命中人工驗證配方:${c.reset} ${c.bold}${recipe.name}${c.reset} ${c.dim}(${recipe.id}｜validated ${recipe.validatedAt})${c.reset}\n`);
@@ -948,9 +954,17 @@ async function cmdPlan(taskDescription) {
   // 三端（CLI／MCP／Web）必須用同一條路徑，否則引擎改善無法反映到 CLI。
   const { planToolSet } = await import('./core/tool-chain.js');
   const { attachVerification } = await import('./core/verification.js');
-  const plan = attachVerification(planToolSet(registry.tools, taskDescription), registry.tools);
+  const plan = attachVerification(
+    planToolSet(registry.tools, taskDescription, { steps: agentSteps }), registry.tools
+  );
 
-  console.log(`${c.cyan}${c.bold}原始長任務:${c.reset} ${plan.task}\n`);
+  if (opts.json) {
+    console.log(JSON.stringify(plan, null, 2));
+    return;
+  }
+
+  console.log(`${c.cyan}${c.bold}原始長任務:${c.reset} ${plan.task}`);
+  console.log(`${c.dim}拆步來源: ${plan.decomposedBy === 'agent' ? 'agent 提供' : '系統啟發式（建議由 agent 拆步後以 --steps 重跑）'}${c.reset}\n`);
   console.log(`${c.yellow}${c.bold}🗺️ 執行流程圖:${c.reset}`);
   console.log(`  ${c.green}${plan.asciiPipeline}${c.reset}\n`);
 
@@ -970,6 +984,22 @@ async function cmdPlan(taskDescription) {
     if (s.alternatives && s.alternatives.length > 0) {
       console.log(`    💡 備選工具: ${s.alternatives.map(a => `${a.name} (${a.id})`).join(', ')}`);
     }
+    if (typeof s.confidence === 'number') {
+      const pct = Math.round(s.confidence * 100);
+      const flag = s.registryGap
+        ? `${c.red}⚠ 工具庫無可靠對應${c.reset}`
+        : (s.lowConfidence ? `${c.yellow}⚠ 信心偏低，請比對候選${c.reset}` : `${c.green}可採用${c.reset}`);
+      console.log(`    📶 信心度: ${pct}%（${s.decision}）— ${flag}`);
+    }
+    if (s.lowConfidence && Array.isArray(s.candidates)) {
+      s.candidates.forEach((cand) => {
+        if (cand.whenNotToUse) console.log(`       ${c.dim}${cand.name}：不適用於 ${cand.whenNotToUse}${c.reset}`);
+      });
+    }
+    if (s.needsDecomposition) {
+      console.log(`    ${c.yellow}✂ 混有多個關注點，建議拆為: ${s.suggestedSubSteps.join(' ｜ ')}${c.reset}`);
+    }
+    (s.constraintHits || []).forEach((h) => console.log(`    ${c.red}⚠ 禁用場景可能衝突: ${h}${c.reset}`));
     if (s.verify) {
       console.log(`    ${c.magenta}✅ 驗證方法: ${c.reset}${s.verify.method}`);
       console.log(`    ${c.magenta}   檢查: ${c.reset}${s.verify.check}`);
@@ -977,6 +1007,12 @@ async function cmdPlan(taskDescription) {
       console.log(`    ${c.red}   反向檢查: ${c.reset}${s.verify.negativeCheck}`);
     }
   });
+
+  (plan.crossStepIssues || []).forEach((i) => console.log(`\n${c.yellow}⚠ 跨步檢查: ${i.advice}${c.reset}`));
+  if (Array.isArray(plan.agentChecklist) && plan.agentChecklist.length) {
+    console.log(`\n${c.blue}${c.bold}🧭 Agent 待辦:${c.reset}`);
+    plan.agentChecklist.forEach((item, i) => console.log(`  ${i + 1}. ${item}`));
+  }
 
   console.log(`\n${c.dim}─────────────────────────────────────────${c.reset}`);
   console.log(`${c.green}✓ ${plan.summary}${c.reset}`);
@@ -1167,9 +1203,15 @@ async function main() {
     case 'list':
       cmdList();
       break;
-    case 'plan':
-      await cmdPlan(args.join(' '));
+    case 'plan': {
+      // --steps="步驟一|步驟二"：agent 已拆好的步驟（建議做法）；--json：機器可讀輸出
+      const stepsArg = args.find((a) => a.startsWith('--steps='));
+      const steps = stepsArg ? stepsArg.slice('--steps='.length).split('|').map((s) => s.trim()).filter(Boolean) : [];
+      const json = args.includes('--json');
+      const text = args.filter((a) => !a.startsWith('--steps=') && a !== '--json').join(' ');
+      await cmdPlan(text, { steps, json });
       break;
+    }
     case 'ingest':
       await cmdIngest(args[0]);
       break;

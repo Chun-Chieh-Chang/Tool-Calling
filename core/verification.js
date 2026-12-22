@@ -74,6 +74,11 @@ export function deriveVerification(step, tools = []) {
     negativeCheck: negatives.length
       ? `確認未落入禁用場景：${negatives[0]}`
       : '確認沒有把該工具用在它不支援的場景',
+    // 上面四欄是從工具欄位推導的「驗證方向」，不是可直接執行的命令——
+    // 本系統不知道目標專案的測試框架與路徑，硬給命令就是編造。
+    // 明確標示，交給 agent 依目標專案改寫成可執行檢查。
+    executable: false,
+    concretize: `把「${action}」的通過條件改寫成目標專案可執行的檢查（測試指令、HTTP 請求、檔案比對等），完成此步即執行並記錄結果`,
   };
 }
 

@@ -54,13 +54,34 @@ rerank 提示內容（見 `core/registry.js` 的 `displayText` 註解）。`regi
 頂層多出 `verificationMode: 'dev+verify paired'`。舊消費端忽略即可。
 `cli.js plan`、MCP `plan_tool_chain`、配方庫路徑（`validatedHow`）三條路徑一致覆蓋。
 
+2026-12-22 起 `verify` 另有 `executable: false` 與 `concretize`：上面四欄是驗證**方向**，
+系統不知道目標專案的測試框架，不能代為產生命令；由 agent 改寫成可執行檢查。
+
+### 2.3 Agent 協作訊號（`core/tool-chain.js`，2026-12-22）
+
+`planToolSet` 原本只回工具，融合引擎的 `decision`／`confidence` 在規劃途中被丟掉，
+agent 無從判斷哪一步可信。現在每步保留並新增：
+
+| 欄位 | 意義與 agent 該做的事 |
+|---|---|
+| `confidence`／`decision` | 融合引擎原始訊號 |
+| `registryGap` | `no-match` 或無首選：工具庫沒有可靠對應 → 重寫該步再查，仍無則改用一般套件／官方 SDK |
+| `lowConfidence` | 信心 < 0.30（`LOW_CONFIDENCE`）→ 對 `candidates` 逐一 explain 比對 |
+| `candidates[].whenNotToUse` | 每個候選的第一條禁用場景，供快速淘汰 |
+| `needsDecomposition`／`suggestedSubSteps` | 該步含列舉（、／與／和）→ 建議子步驟；**只建議不自動切**（「參與」等詞會被誤切） |
+| `constraintHits` | 首選工具禁用場景裡的專有名詞（Vue、Windows…）出現在任務中 → 核對 |
+
+整份另有 `decomposedBy`（agent／heuristic）、`crossStepIssues`（同一工具被多步選為首選）、
+`agentChecklist`（依上述訊號產生的待辦）。agent 可用 `steps` 陣列（MCP）、`--steps="a|b"`（CLI）
+或 `/api/chain` 的 `steps` 傳入自己拆好的步驟，此時不做啟發式切分、也不比對配方庫。
+
 ## 三、工作流（Agent 該怎麼用）
 
 ```
 新開發任務
   → ① 需求釐清（clarify_requirement / interview）
-  → ② 擬「開發＋驗證」雙軌計畫（plan / plan_tool_chain）
-  → ③ 對候選工具用四面向解說比對（explain / explain_tool）
+  → ② agent 自行拆步（一步一個關注點），擬「開發＋驗證」雙軌計畫（plan --steps / plan_tool_chain steps）
+  → ③ 依 agentChecklist 處理缺口、低信心與跨步問題；對候選用四面向解說比對（explain / explain_tool）
   → ④ 彈性協同執行（verify-environment → install / invoke）
   → ⑤ 逐步用.verify 回驗
   → ⑥ 任務結束解耦清理（cleanup）

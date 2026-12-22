@@ -368,6 +368,34 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-22 工具鏈規劃加入 Agent 協作訊號（拆步、缺口、低信心、跨步、可執行驗證）
+
+**需求**：讓系統自動偕同 AI agent 運作，落實「先擬計畫再調度工具」的細節要點。
+
+**RCA（實測「Next.js SaaS＋登入、資料庫、Stripe、E2E」）**：
+1. 拆步粒度：`planToolChain` 只在「然後／逗號」等處切，「含登入、資料庫、Stripe 付款與 E2E 測試」成一步，
+   四個關注點只選到一個工具（Open Saas），且兩步首選相同。
+2. 誠實訊號被丟掉：`fusionToolFinder` 只回工具陣列，`retrieve()` 的 `decision`／`confidence` 在規劃途中遺失，
+   agent 無從得知「登入」「E2E 測試」是 `no-match`。
+3. `verify` 是範本推導的方向，卻沒有標明不可直接執行。
+4. 工具庫以 AI 工具／Agent Skill 為主（無 Stripe／Prisma／auth 套件），缺口需明示而非硬套。
+
+**CAPA**：
+- `planToolChain` 加 `options.segments`；`planToolSet` 加 `options.steps`（agent 自行拆步，不再啟發式切分）。
+- 新 `annotatePlan`：每步 `confidence`／`decision`／`registryGap`／`lowConfidence`（< 0.30）／`candidates[].whenNotToUse`／
+  `needsDecomposition`＋`suggestedSubSteps`／`constraintHits`；整份 `decomposedBy`／`crossStepIssues`／`agentChecklist`。
+  🔴 拆步**只建議不自動切**：「與／和」常是詞的一部分（參與），自動切會靜默拆錯；拆步交給 agent。
+  跨步重複只標記不自動替換（一工具真的可能涵蓋多步）。
+- `verify` 加 `executable: false`＋`concretize`（不編造命令）。
+- 三端：CLI `plan --steps="a|b" --json`、MCP `plan_tool_chain` 加 `steps` 與新欄位、`/api/chain` 接 `steps` 並回傳新欄位。
+  agent 自行拆步時跳過配方庫比對（配方是整段任務的固定拆法）。
+- `SKILL.md` SOP 第 2、3、5 步改寫為依協作訊號行動；README／`docs/TOOL-EXPLANATION-AND-VERIFICATION.md` 同步。
+
+**驗證**：新 `tests/tool-chain-collab.test.js` 8 項（合成資料為主，避免入庫變動漂移）；`npm test` 584／582 pass／0 fail／2 skip；
+CLI 文字與 `--json`、MCP stdio 實呼叫皆回傳新欄位；繁體／UTF-8／doc-stats 守門綠。
+**未做**：Web 前端未顯示新欄位（後端已回傳）；檢索本身準確率未改（例：「用 Next.js 建立 SaaS 專案骨架」首選 claude-skills、
+E2E 步驟首選 selenium 而 playwright 在候選）——這正是協作訊號要 agent 覆核的情況。
+
 ### 2026-12-22 升級 7 支舊 experimental 工具為 active（experimental 清零）
 
 **範圍**：`wsm`／`freehand`／`unlimited-svg`／`unslop-anything`／`reims-go`（12-13 批，缺 useCase／advantages／NC 與其 *_zh）與

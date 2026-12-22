@@ -471,7 +471,11 @@ const server = http.createServer(async (req, res) => {
     // 專案型需求通常不是單一工具能解決（例：「抓網頁資料然後做成簡報」）。
     // 這個端點把任務拆成步驟，每步給主力工具 + 備選，並標出資料怎麼接力。
     if (decodedUrl === '/api/chain' && req.method === 'POST') {
-      const { task, topK = 3 } = JSON.parse(req._body || '{}');
+      const { task, topK = 3, steps: rawSteps } = JSON.parse(req._body || '{}');
+      // steps：agent 已拆好的步驟（選填，與 MCP plan_tool_chain 同義）
+      const agentSteps = Array.isArray(rawSteps)
+        ? rawSteps.filter((s) => typeof s === 'string' && s.trim()).slice(0, 20)
+        : [];
       if (!task || !String(task).trim()) {
         res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8', ...corsHeaders(req) });
         res.end(JSON.stringify({ error: 'task 不可為空' }));
@@ -485,7 +489,7 @@ const server = http.createServer(async (req, res) => {
         // 未命中走原 planToolSet（回應形狀不變，前端零改動風險）
         const { loadRecipes, matchRecipe } = await import('../core/recipes.js');
         const recipes = loadRecipes();
-        const recipe = recipes ? matchRecipe(String(task).trim(), recipes) : null;
+        const recipe = (recipes && agentSteps.length === 0) ? matchRecipe(String(task).trim(), recipes) : null;
         if (recipe) {
           res.writeHead(200, {
             'Content-Type': 'application/json; charset=utf-8',
@@ -495,7 +499,7 @@ const server = http.createServer(async (req, res) => {
           res.end(JSON.stringify({ task, source: 'recipe-library', recipe }));
           return;
         }
-        const plan = planToolSet(registry.tools, String(task).trim(), { topK: Math.min(Number(topK) || 3, 10) });
+        const plan = planToolSet(registry.tools, String(task).trim(), { topK: Math.min(Number(topK) || 3, 10), steps: agentSteps });
         const byId = new Map(registry.tools.map((t) => [t.id, t]));
         const steps = plan.steps.map((s) => ({
           ...s,
@@ -505,7 +509,13 @@ const server = http.createServer(async (req, res) => {
           } : null,
         }));
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', ...corsHeaders(req) });
-        res.end(JSON.stringify({ task: plan.task, totalSteps: plan.totalSteps, engine: plan.engine, asciiPipeline: plan.asciiPipeline, steps, summary: plan.summary }));
+        res.end(JSON.stringify({
+          task: plan.task, totalSteps: plan.totalSteps, engine: plan.engine, asciiPipeline: plan.asciiPipeline, steps, summary: plan.summary,
+          // 協作訊號（2026-12-22，向後相容新增；前端未使用時忽略即可）
+          decomposedBy: plan.decomposedBy || null,
+          crossStepIssues: plan.crossStepIssues || [],
+          agentChecklist: plan.agentChecklist || [],
+        }));
       } catch (err) {
         res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8', ...corsHeaders(req) });
         res.end(JSON.stringify({ error: err.message }));
