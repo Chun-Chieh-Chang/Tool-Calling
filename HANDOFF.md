@@ -379,7 +379,7 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 **驗證**：「linux 上換掉 nvidia 官方閉源驅動」「install open-source nvidia driver on linux」#1 皆為 nvdriver；「linux kernel driver development」#1 仍為 linux。
 validate 警告 13 → 12；`npm test` 610／608 pass／0 fail／2 skip；benchmark Hit@1／Hit@3 不變（fusion 52.3%／61.6%、agent 51.6%／67.4%），MRR 各降 0.001（trigger IDF 表連動，非前三名變動）。
 
-**後續（同日）**：英文欄 `useCase`／`advantages` 改寫為英文（三點優勢逐項對 README 查證：P2P／NVENC session 解鎖／礦卡全算力、Pre-GSP 至 Rubin 與 ARM64 平台、HBM2 1107 MHz 與自動回滾），`_zh` 欄未動；`npm test` 與 benchmark 不變。`negativeConstraints` 英文欄仍為中文，未處理。
+**後續（同日）**：英文欄 `useCase`／`advantages` 改寫為英文（三點優勢逐項對 README 查證：P2P／NVENC session 解鎖／礦卡全算力、Pre-GSP 至 Rubin 與 ARM64 平台、HBM2 1107 MHz 與自動回滾），`_zh` 欄未動；`npm test` 與 benchmark 不變。`negativeConstraints` 英文欄亦改寫為英文；第二點原寫「未經驗證的 ARM64 PCIe boards 可能無法保證效能或穩定性」，README 無此說法，改為 README 明載的限制「優先支援獨立 PCIe 顯卡，Jetson Orin／Thor 尚未支援」，`negativeConstraints_zh` 第二點同步修正（其餘 `_zh` 未動）。
 
 ### 2026-12-22 收錄範圍規則首批套用：50 筆候選逐筆查 README，30 支純 GUI App 改 deprecated（評測集 v1.6.1 → v1.7.0）
 

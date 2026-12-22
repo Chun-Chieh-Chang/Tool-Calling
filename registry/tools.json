@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-22T12:57:18.869Z",
+  "lastUpdated": "2026-12-22T13:02:08.216Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -78841,9 +78841,9 @@
         "Opt-in HBM2/GDDR5X memory tuning and live hwmon/NVML telemetry, e.g. V100 HBM2 at 1107 MHz (+26.2% bandwidth) and dynamic P0 boost, with per-partition lock checks and automatic rollback."
       ],
       "negativeConstraints": [
-        "目前僅支援Linux平台（README明確標示為Linux driver repository，Windows需使用nvdriver/nvdriver-windows倉庫）",
-        "ARM64支援依賴明確的non-coherent DMA cache sync處理，未經驗證的ARM64 PCIe boards可能無法保證效能或穩定性",
-        "HBM2/GDDR5X memory tuning與overclocking為opt-in功能，需手動參數啟用（如v100_hbm_ndiv=82），預設值為safety-focused（stock 877.5 MHz）"
+        "Linux only: this is the Linux driver repository; Windows users need the separate nvdriver/nvdriver-windows repository.",
+        "Targets discrete PCIe GPUs first: Jetson Orin and Thor SoCs are not supported yet (only offline Jetson AGX Xavier bring-up is wired).",
+        "HBM2/GDDR5X memory tuning and overclocking are opt-in and need module parameters (e.g. v100_hbm_ndiv=82); defaults stay at safe stock clocks (877.5 MHz HBM2 on V100)."
       ],
       "stars": 9917,
       "addedAt": "2026-12-13T10:32:49.227Z",
@@ -78864,7 +78864,7 @@
       "description_zh": "以 Rust（#![no_std]）從零撰寫的開源 NVIDIA GPU Linux 核心驅動，可直接替換官方閉源核心模組，搭配未修改的 NVIDIA 使用者空間（libcuda、nvidia-smi、PyTorch、Vulkan/OpenGL、NVENC）運作，涵蓋 Maxwell 至 Blackwell／Rubin 架構。",
       "negativeConstraints_zh": [
         "目前僅支援 Linux 平台（README 明確標示為 Linux driver repository，Windows 需使用 nvdriver/nvdriver-windows 倉庫）",
-        "ARM64 支援依賴明確的 non-coherent DMA cache sync 處理，未經驗證的 ARM64 PCIe boards 可能無法保證效能或穩定性",
+        "優先支援獨立 PCIe 顯卡：Jetson Orin 與 Thor SoC 尚未支援（僅接通 Jetson AGX Xavier 的離線 bring-up）",
         "HBM2/GDDR5X memory tuning 與 overclocking 為 opt-in 功能，需手動參數啟用（如 v100_hbm_ndiv=82），預設值為 safety-focused（stock 877.5 MHz）"
       ],
       "repoMeta": {
