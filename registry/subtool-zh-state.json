@@ -3238,12 +3238,6 @@
           "description_zh": "使用 pyWhisker、Whisker 和 Certipy 將替代憑證金鑰寫入 msDS-KeyCredentialLink（Shadow Credentials），接管 Active Directory 使用者與電腦帳號，再透過 PKINIT 進行身分驗證。",
           "at": "2026-11-02T12:44:01.188Z"
         },
-        "skills/achieving-cmmc-level-2-compliance": {
-          "name_zh": "達成 CMMC 第 2 階層合規",
-          "description_zh": ">-",
-          "at": "2026-11-02T12:44:01.190Z",
-          "noProse": true
-        },
         "skills/analyzing-active-directory-acl-abuse": {
           "name_zh": "分析 Active Directory ACL 濫用",
           "description_zh": "使用 ldap3 偵測 Active Directory 中危險的 ACL 錯誤設定。",
@@ -3313,12 +3307,6 @@
           "name_zh": "分析入侵指標",
           "description_zh": "分析入侵指標（IOC），包含 IP 位址、網域等",
           "at": "2026-11-02T12:44:04.152Z"
-        },
-        "skills/analyzing-ios-app-security-with-objection": {
-          "name_zh": "使用 Objection 分析 iOS 應用程式安全",
-          "description_zh": ">-",
-          "at": "2026-11-02T12:44:04.154Z",
-          "noProse": true
         },
         "skills/analyzing-kubernetes-audit-logs": {
           "name_zh": "分析 Kubernetes 稽核記錄",
@@ -3660,12 +3648,6 @@
           "description_zh": "使用 AADInternals PowerShell 工具組執行 Microsoft Entra ID 租使用者偵察、權杖取得與操作，以及聯結後門測試，以驗證身份攻擊防護力。",
           "at": "2026-11-02T12:45:46.461Z"
         },
-        "skills/auditing-foundry-smart-contract-security": {
-          "name_zh": "稽核 Foundry 智慧合約安全性",
-          "description_zh": ">-",
-          "at": "2026-11-02T12:45:46.463Z",
-          "noProse": true
-        },
         "skills/building-c2-infrastructure-with-sliver-framework": {
           "name_zh": "C2 基礎設施建置（Sliver Framework）",
           "description_zh": "使用 Sliver Framework 建置具韌性的指揮與控制基礎設施",
@@ -3981,12 +3963,6 @@
           "description_zh": "在 Active Directory 中部署基於欺騙的蜜標記，包含虛假的",
           "at": "2026-11-02T12:50:27.612Z"
         },
-        "skills/deploying-cloud-deception-with-decoy-resources": {
-          "name_zh": "使用誘餌資源部署雲端欺騙",
-          "description_zh": ">-",
-          "at": "2026-11-02T13:32:38.228Z",
-          "noProse": true
-        },
         "skills/deploying-cloudflare-access-for-zero-trust": {
           "name_zh": "部署 Cloudflare Access 實現零信任",
           "description_zh": "搭配 Cloudflare Tunnel 部署 Cloudflare Access，提供零信任網路存取",
@@ -4111,12 +4087,6 @@
           "name_zh": "部署Tailscale零信任VPN",
           "description_zh": "部署並配置Tailscale作為基於WireGuard的零信任網狀VPN",
           "at": "2026-11-02T12:51:08.528Z"
-        },
-        "skills/designing-adversary-engagement-with-mitre-engage": {
-          "name_zh": "使用 MITRE Engage 設計敵對參與",
-          "description_zh": ">-",
-          "at": "2026-11-02T12:51:08.530Z",
-          "noProse": true
         },
         "skills/detecting-ai-model-prompt-injection-attacks": {
           "name_zh": "偵測 AI 模型提示注入攻擊",
@@ -4547,12 +4517,6 @@
           "name_zh": "執行Active Directory攻擊模擬",
           "description_zh": "對Active Directory環境執行授權的攻擊模擬",
           "at": "2026-11-02T12:53:50.862Z"
-        },
-        "skills/executing-nist-rmf-authorization-to-operate": {
-          "name_zh": "執行NIST RMF營運授權",
-          "description_zh": ">-",
-          "at": "2026-11-02T12:53:50.864Z",
-          "noProse": true
         },
         "skills/executing-phishing-simulation-campaign": {
           "name_zh": "執行釣魚模擬活動",
@@ -5269,12 +5233,6 @@
           "description_zh": "實作 HashiCorp Vault 用於資料庫憑證的動態憑證引擎",
           "at": "2026-11-02T12:59:47.080Z"
         },
-        "skills/implementing-hipaa-security-rule-safeguards": {
-          "name_zh": "實施 HIPAA 安全規則保障措施",
-          "description_zh": ">-",
-          "at": "2026-11-02T12:59:47.082Z",
-          "noProse": true
-        },
         "skills/implementing-honeypot-for-ransomware-detection": {
           "name_zh": "實施蜜罐用於勒索軟件檢測",
           "description_zh": "部署金絲雀檔案、蜜罐共享與誘餌系統以檢測勒索軟件",
@@ -5778,11 +5736,6 @@
         "skills/managing-intelligence-lifecycle": {
           "name_zh": "管理情報生命週期",
           "description_zh": "管理網路威脅情報的端到端生命週期，從規劃階段開始。",
-          "at": "2026-11-02T13:03:02.526Z"
-        },
-        "skills/managing-third-party-vendor-risk": {
-          "name_zh": "管理第三方供應商風險",
-          "description_zh": "第三方供應商風險管理。",
           "at": "2026-11-02T13:03:02.526Z"
         },
         "skills/mapping-attack-paths-with-bloodhound-ce": {
@@ -7120,12 +7073,6 @@
           "description_zh": "遵循程序從受污染系統收集易逝的數位鑑識證據",
           "at": "2026-11-02T15:22:20.901Z"
         },
-        "skills/conducting-cyber-risk-assessment-with-nist-800-30": {
-          "name_zh": "執行 NIST SP 800-30 網路風險評估",
-          "description_zh": ">-",
-          "at": "2026-11-02T15:22:19.182Z",
-          "noProse": true
-        },
         "skills/configuring-identity-aware-proxy-with-google-iap": {
           "name_zh": "設定 Google IAP 的身分感知代理",
           "description_zh": "設定 Google Cloud 身分感知代理 (IAP)，以強制執行每個請求的存取控制。",
@@ -7280,6 +7227,51 @@
           "name_zh": "使用 dd 和 dcfldd 取得磁碟映像",
           "description_zh": "使用 dd 與 dcfldd 建立符合法醫標準的位元對位元磁碟映像。",
           "at": "2026-11-02T15:14:54.442Z"
+        },
+        "skills/managing-third-party-vendor-risk": {
+          "name_zh": "管理第三方供應商風險",
+          "description_zh": "建置並執行符合 NIST SP 800-161 C-SCRM 的第三方／供應商風險管理（TPRM）方案：盤點並分級供應商、發放 SIG/CAIQ 問卷、審查 SOC 2/ISO 27001 證據、設定合約稽核權條款、持續監控供應商及安全退場。適用於評估新供應商、建立風險方案、分級組合、審查 SOC 2/CAIQ。",
+          "at": "2026-12-22T13:43:10.399Z"
+        },
+        "skills/achieving-cmmc-level-2-compliance": {
+          "name_zh": "達成 CMMC 第 2 階層合規",
+          "description_zh": "為國防承攬商環境準備 CMMC Level 2 認證：界定 CUI 與 FCI 範圍、落實 14 個家族的 110 項 NIST SP 800-171 Rev 2 安全要求、以 DoD 評估方法計算 SPRS 分數、管理合規 POA&M，並備妥 C3PAO 評估。適用於處理 DoD 合約下 CUI 之組織…",
+          "at": "2026-12-22T13:43:20.413Z"
+        },
+        "skills/analyzing-ios-app-security-with-objection": {
+          "name_zh": "使用 Objection 分析 iOS 應用程式安全",
+          "description_zh": "以 Objection（Frida）進行 iOS 應用程式執行階段安全測試：檢視 keychain 與檔案系統資料、探索應用程式內部運作，並在建制核准之行動裝置評估中驗證或繞過端側防護機制。",
+          "at": "2026-12-22T13:43:20.415Z"
+        },
+        "skills/auditing-foundry-smart-contract-security": {
+          "name_zh": "稽核 Foundry 智慧合約安全性",
+          "description_zh": "於部署前稽核 Foundry 專案中 Solidity 智慧合約：結合靜態分析（Slither、Aderyn）、符號執行（Mythril）與性質驅動測試（forge fuzz + invariant tests with handlers），在部署至 EVM 鏈前攔截重入、存取控制、oracle/價格操縱及算術缺陷。並強制金鑰衛生規範（禁止明文私鑰…",
+          "at": "2026-12-22T13:43:20.416Z"
+        },
+        "skills/conducting-cyber-risk-assessment-with-nist-800-30": {
+          "name_zh": "執行 NIST SP 800-30 網路風險評估",
+          "description_zh": "依 NIST SP 800-30 Rev 1 方法執行可辯護的資安風險評估：建立範圍與風險模型、辨識威脅來源與事件、辨識弱點與誘發條件、判定發生機率與影響、計算風險值，並以優先排序之風險登記表呈現。適用於需正式風險評估（而非成熟度評級）之組織…",
+          "at": "2026-12-22T13:43:20.416Z"
+        },
+        "skills/deploying-cloud-deception-with-decoy-resources": {
+          "name_zh": "使用誘餌資源部署雲端欺騙",
+          "description_zh": "跨 AWS、Azure、GCP 部署雲端原生欺騙：使用誘餌資源在攻擊者觸碰時立即觸發高保真警報，包含 canary IAM 存取金鑰、無權限誘餌使用者/角色/service principal、蜜罐物件儲存桶、以及 Secrets Manager / Key Vault / Secret Manager 中的誘餌密鑰。偵測透過 CloudTrail + EventBr…",
+          "at": "2026-12-22T13:43:20.416Z"
+        },
+        "skills/designing-adversary-engagement-with-mitre-engage": {
+          "name_zh": "使用 MITRE Engage 設計敵對參與",
+          "description_zh": "以 MITRE Engage 框架規劃、執行並衡量敵手互動作業，使欺騙部署由策略驅動而非臨時為之。涵蓋 Engage Matrix（Prepare、Expose、Affect、Elicit、Understand）、10 步驟作業流程、將互動 Activity 對應至所暴露之 ATT&CK 技法，並定義可衡量的目標與作戰目標…",
+          "at": "2026-12-22T13:43:20.416Z"
+        },
+        "skills/executing-nist-rmf-authorization-to-operate": {
+          "name_zh": "執行NIST RMF營運授權",
+          "description_zh": "引導聯邦系統依 NIST Risk Management Framework（SP 800-37 Rev 2）完成 ATO：準備、分類（FIPS 199）、選取控制基準（FIPS 200 / SP 800-53 Rev 5）、實施、評估（SP 800-53A）、授權及持續監控。適用於需取得或更新 ATO、處理 FISMA/FedRAMP 授權案、或建置與審閱…",
+          "at": "2026-12-22T13:43:20.416Z"
+        },
+        "skills/implementing-hipaa-security-rule-safeguards": {
+          "name_zh": "實施 HIPAA 安全規則保障措施",
+          "description_zh": "實施 HIPAA 資安規則（45 CFR Part 164 Subpart C）以保護 ePHI：執行必要風險分析、部署管理性／實體性／技術性防護措施、處理必要與可調整之實施規範、簽訂 Business Associate Agreement、建立洩漏通知應變機制。適用於 HIPAA 相關組織…",
+          "at": "2026-12-22T13:43:20.417Z"
         }
       },
       "failed": {}
@@ -10283,12 +10275,6 @@
           "description_zh": "當使用者希望 AI 回應更擬人化、減少機械感與條列式、更真誠時使用。觸發詞：「behuman」、「像真人」、「少一點 AI 味」等，或對話涉及情感議題（悲傷、失業、感情建議、恐懼）。不適用於技術問題、程式碼產生或事實查詢。",
           "at": "2026-11-02T13:50:58.979Z"
         },
-        "engineering/caveman/skills/caveman": {
-          "name_zh": "Caveman",
-          "description_zh": ">",
-          "at": "2026-11-02T13:50:58.979Z",
-          "noProse": true
-        },
         "engineering/chaos-engineering/skills/chaos-engineering": {
           "name_zh": "Chaos Engineering",
           "description_zh": "用於規劃、執行或學習故障注入實驗。觸發詞：「chaos experiment」、「fault injection」、「gameday」、「resilience test」、「blast radius」、「steady state」、「abort criteria」、「Chaos Toolkit」、「Chaos Mesh」、「Litmus」、「Gremlin」、「AWS FIS」或任何刻意引入失敗的提問。提供實驗設計器、blast radius 計算器與事後回顧生成器。",
@@ -10534,18 +10520,6 @@
           "description_zh": "管理本地開發與生產環境的環境變數衛生與密碼安全。包含實用稽核、偏移感知與旋轉準備。審視 .env 檔案中的提交密碼、規劃憑證旋轉、除錯生產環境缺失環境變數事故，或強化新專案以防密碼洩漏時使用。",
           "at": "2026-11-02T13:53:36.139Z"
         },
-        "engineering/skills/ship-gate": {
-          "name_zh": "Ship Gate",
-          "description_zh": ">",
-          "at": "2026-11-02T13:53:38.456Z",
-          "noProse": true
-        },
-        "engineering/skills/skill-security-auditor": {
-          "name_zh": "Skill Security Auditor",
-          "description_zh": ">",
-          "at": "2026-11-02T13:53:38.456Z",
-          "noProse": true
-        },
         "engineering/skills/skill-tester": {
           "name_zh": "Skill Tester",
           "description_zh": "驗證、測試並評分 claude-skills 生態系中 skills 的品質。完整 meta-skill：結構驗證、Python 腳本測試（語法＋匯入＋執行時間＋輸出格式）、多維度品質評分搭配字母等級與分級（BASIC/STANDARD/POWERFUL）。撰寫新 skill、審查現有 skill 升級分級、設定 pre-commit 檢查時使用。",
@@ -10621,24 +10595,6 @@
           "description_zh": "生產級 Playwright 測試工具包。適用於 Playwright 測試、端到端測試、瀏覽器自動化、修復不穩定測試、測試遷移、CI/CD 測試或測試套件。提供 55 個範本、3 個代理、智慧報告，並支援從 Cypress/Selenium 遷移、與 TestRail 同步、於 BrowserStack 執行。",
           "at": "2026-11-02T13:54:54.079Z"
         },
-        "engineering-team/playwright-pro/skills/report": {
-          "name_zh": "Report",
-          "description_zh": ">-",
-          "at": "2026-11-02T13:54:54.079Z",
-          "noProse": true
-        },
-        "engineering-team/playwright-pro/skills/review": {
-          "name_zh": "審查",
-          "description_zh": ">-",
-          "at": "2026-11-02T13:54:54.079Z",
-          "noProse": true
-        },
-        "engineering-team/playwright-pro/skills/testrail": {
-          "name_zh": "Testrail",
-          "description_zh": ">-",
-          "at": "2026-11-02T13:54:54.080Z",
-          "noProse": true
-        },
         "engineering-team/self-improving-agent/skills/extract": {
           "name_zh": "提取",
           "description_zh": "將經驗證的模式或除錯方案，透過 SKILL.md、參考文件與範例，包裝成獨立且可重複使用的技能。當使用者執行 /si:extract 或要求將記憶中的常見解決方案打包成技能時使用。",
@@ -10709,36 +10665,6 @@
           "description_zh": "透過 gws 命令列管理 Google Workspace。安裝、驗證並自動化 Gmail、Drive、Sheets、Calendar、Docs、Chat 與 Tasks。執行安全稽核並使用在地配方模板與角色套件。",
           "at": "2026-11-02T13:55:57.587Z"
         },
-        "engineering-team/playwright-pro/skills/browserstack": {
-          "name_zh": "BrowserStack",
-          "description_zh": ">-",
-          "at": "2026-11-02T13:55:57.588Z",
-          "noProse": true
-        },
-        "engineering-team/playwright-pro/skills/coverage": {
-          "name_zh": "覆蓋率",
-          "description_zh": ">-",
-          "at": "2026-11-02T13:55:57.588Z",
-          "noProse": true
-        },
-        "engineering-team/playwright-pro/skills/fix": {
-          "name_zh": "修復",
-          "description_zh": ">-",
-          "at": "2026-11-02T13:55:57.588Z",
-          "noProse": true
-        },
-        "engineering-team/playwright-pro/skills/generate": {
-          "name_zh": "產生",
-          "description_zh": ">-",
-          "at": "2026-11-02T13:55:57.588Z",
-          "noProse": true
-        },
-        "engineering-team/playwright-pro/skills/migrate": {
-          "name_zh": "遷移",
-          "description_zh": ">-",
-          "at": "2026-11-02T13:55:57.588Z",
-          "noProse": true
-        },
         "engineering-team/skills/email-template-builder": {
           "name_zh": "電子郵件模板建構器",
           "description_zh": "建構完整的交易郵件系統：React Email 模板、提供者整合（Resend、Postmark、SendGrid、AWS SES）、預覽伺服器、i18n 支援、暗色模式、垃圾郵件最佳化、分析追蹤。用於為新產品加入交易郵件、遷移郵件提供者、重構舊版模板以提升無障礙性，或為既有模板加入國際化。",
@@ -10748,12 +10674,6 @@
           "name_zh": "工程技能",
           "description_zh": "Claude Code、Codex、Gemini CLI、Cursor、OpenClaw 等工具的 engineering-team 技能套件索引。涵蓋架構、前端、後端、QA、DevOps、安全性、AI/ML、資料工程，以及 Playwright、Stripe、AWS、MS365（僅限 stdlib Python 工具）。用於瀏覽或選擇 engineering-team 角色技能——請只載入所需的單一專業 SKILL.md，避免大量載入整個套件。",
           "at": "2026-11-02T13:56:18.998Z"
-        },
-        "engineering-team/skills/epic-design": {
-          "name_zh": "史詩設計",
-          "description_zh": ">",
-          "at": "2026-11-02T13:56:18.998Z",
-          "noProse": true
         },
         "engineering-team/skills/gcp-cloud-architect": {
           "name_zh": "GCP 雲端架構師",
@@ -11613,12 +11533,6 @@
           "description_zh": "用於建立產品說明影片、功能展示、動畫簡報、行銷影片或從截圖／場景描述製作 GIF。協調 Playwright、ffmpeg 和 edge-tts MCP 來生成高品質影片內容。",
           "at": "2026-11-02T15:15:03.111Z"
         },
-        "engineering-team/playwright-pro/skills/init": {
-          "name_zh": "Init",
-          "description_zh": ">-",
-          "at": "2026-11-02T15:15:03.583Z",
-          "noProse": true
-        },
         "engineering/docker-development/skills/docker-development": {
           "name_zh": "Docker 開發",
           "description_zh": "Docker 與容器開發的代理技能與插件，用於 Dockerfile 最佳化、docker-compose 編排、多階段建構及容器安全強化。當使用者想要最佳化 Dockerfile、建立或改進 docker-compose 設定、實作多階段建構、審計容器安全、減少映像檔大小，或遵循容器最佳實踐時使用。涵蓋建構效能",
@@ -11643,6 +11557,71 @@
           "name_zh": "LLM 成本最佳化器",
           "description_zh": "Whenever LLM API 成本相關問題出現時主動使用。觸發條件包括：『我的 AI 成本太高』、『最佳化 token 使用量』、『該用哪個模型』、『LLM 開銷失控』、『實作提示快取』、『即將推出 AI 功能』、『幫我建置 AI 端點』。不要等到明確抱怨成本才行動——若有人正在建置 AI 功能、設計 LLM 端點，或選擇模型時，就該介入",
           "at": "2026-11-02T15:42:12.633Z"
+        },
+        "engineering-team/playwright-pro/skills/migrate": {
+          "name_zh": "遷移",
+          "description_zh": "適用於將測試從 Cypress 或 Selenium 遷移到 Playwright（「遷移測試」、「轉換測試」、「替換 Selenium」）。",
+          "at": "2026-12-22T13:39:57.857Z"
+        },
+        "engineering-team/playwright-pro/skills/report": {
+          "name_zh": "Report",
+          "description_zh": "彙整 Playwright 測試結果。當使用者詢問測試狀況、要求報告或狀態時使用。",
+          "at": "2026-12-22T13:39:57.858Z"
+        },
+        "engineering-team/playwright-pro/skills/review": {
+          "name_zh": "審查",
+          "description_zh": "審查 Playwright 測試品質。適用於「審查測試」、「檢查測試品質」、「稽核測試」、「改善測試」、「測試程式審查」或「Playwright 最佳實踐檢查」。",
+          "at": "2026-12-22T13:39:57.858Z"
+        },
+        "engineering-team/playwright-pro/skills/testrail": {
+          "name_zh": "Testrail",
+          "description_zh": "同步 Playwright 測試與 TestRail（「TestRail」、「同步測試案例」、「推送結果至 TestRail」、「從 TestRail 匯入」）。",
+          "at": "2026-12-22T13:39:57.858Z"
+        },
+        "engineering-team/skills/epic-design": {
+          "name_zh": "史詩設計",
+          "description_zh": "適用於電影感著陸頁、主視覺區塊或捲動式網頁設計（視差、滾動敘事、區塊重疊、文字漸現、Apple 風格動畫），寫程式前使用。以 inspect-assets.py 檢查素材，用 45 種以上 2.5D 技巧建置，不用 WebGL。",
+          "at": "2026-12-22T13:39:57.859Z"
+        },
+        "engineering/caveman/skills/caveman": {
+          "name_zh": "Caveman",
+          "description_zh": "精簡模式：去除填充詞與客套話，保留技術準確性，token 約減 75%。使用者要求少字、caveman 模式或 /caveman 時載入。",
+          "at": "2026-12-22T13:40:00.397Z"
+        },
+        "engineering/skills/ship-gate": {
+          "name_zh": "Ship Gate",
+          "description_zh": "部署或上線前使用（「能發了嗎」、「預檢」）。以 ship_gate_scanner.py 掃描安全、資料庫、部署、AI、相依性與觀測性，關鍵項目未過則擋下。",
+          "at": "2026-12-22T13:40:00.397Z"
+        },
+        "engineering/skills/skill-security-auditor": {
+          "name_zh": "Skill Security Auditor",
+          "description_zh": "安裝來路不明的 skill 或 plugin 前使用。以 skill_security_auditor.py 掃描腳本、SKILL.md 與相依性，偵測資料外洩、危險呼叫與 prompt 注入。",
+          "at": "2026-12-22T13:40:00.397Z"
+        },
+        "engineering-team/playwright-pro/skills/browserstack": {
+          "name_zh": "BrowserStack",
+          "description_zh": "在 BrowserStack 上執行 Playwright 測試或跨瀏覽器矩陣（「cross-browser」、「Safari 或 Firefox 測試」、「瀏覽器相容性」）時使用。",
+          "at": "2026-12-22T13:40:00.398Z"
+        },
+        "engineering-team/playwright-pro/skills/coverage": {
+          "name_zh": "覆蓋率",
+          "description_zh": "找出未被測試的頁面與流程，標示覆蓋率缺口。使用者問「哪些需要測試」、「缺什麼測試」或「測試覆蓋率」時使用。",
+          "at": "2026-12-22T13:40:00.398Z"
+        },
+        "engineering-team/playwright-pro/skills/fix": {
+          "name_zh": "修復",
+          "description_zh": "診斷並修復失敗或不穩定的 Playwright 測試。測試失敗、時過時不過、間歇性出錯或需修復時使用。",
+          "at": "2026-12-22T13:40:00.398Z"
+        },
+        "engineering-team/playwright-pro/skills/generate": {
+          "name_zh": "產生",
+          "description_zh": "為頁面、元件或功能撰寫 Playwright 或 e2e 測試（「寫測試」、「加 e2e test」）時使用。",
+          "at": "2026-12-22T13:40:00.398Z"
+        },
+        "engineering-team/playwright-pro/skills/init": {
+          "name_zh": "Init",
+          "description_zh": "在專案中設定 Playwright。使用者說「set up playwright」、「加 e2e 測試」、「設定 Playwright」或「建立測試基礎架構」時使用。",
+          "at": "2026-12-22T13:40:00.398Z"
         }
       },
       "failed": {}
@@ -11678,18 +11657,6 @@
           "name_zh": "開始",
           "description_zh": "設定 bio-research 環境並探索可用工具。初次使用此插件、檢查已連接的文獻或藥物發現 MCP 伺服器，或在開始新專案前檢視可用的分析技能時使用。",
           "at": "2026-11-02T14:01:24.908Z"
-        },
-        "cowork-plugin-management/skills/cowork-plugin-customizer": {
-          "name_zh": "Cowork 插件客製化工具",
-          "description_zh": ">",
-          "at": "2026-11-02T14:01:24.908Z",
-          "noProse": true
-        },
-        "cowork-plugin-management/skills/create-cowork-plugin": {
-          "name_zh": "建立 Cowork 插件",
-          "description_zh": ">",
-          "at": "2026-11-02T14:01:24.908Z",
-          "noProse": true
         },
         "customer-support/skills/customer-escalation": {
           "name_zh": "客戶問題升級處理",
@@ -11730,12 +11697,6 @@
           "name_zh": "建立視覺化圖表",
           "description_zh": "使用 Python 建立出版品質的視覺化圖表。適用於：將查詢結果或 DataFrame 轉為圖表、為趨勢或比較選擇適當圖表類型、產生報告或簡報用圖，或需要帶懸停與縮放功能的互動式圖表。",
           "at": "2026-11-02T14:01:36.372Z"
-        },
-        "data/skills/data-context-extractor": {
-          "name_zh": "資料情境萃取器",
-          "description_zh": ">",
-          "at": "2026-11-02T14:01:38.940Z",
-          "noProse": true
         },
         "data/skills/data-visualization": {
           "name_zh": "資料視覺化",
@@ -12027,24 +11988,6 @@
           "description_zh": "尋找符合條件的潛在客戶，並批次新增至 Apollo 推廣序列。在單一流程中處理豐富資料、建立聯絡人、去重及入檔。",
           "at": "2026-11-02T14:04:21.470Z"
         },
-        "partner-built/brand-voice/skills/brand-voice-enforcement": {
-          "name_zh": "品牌語氣執行",
-          "description_zh": ">",
-          "at": "2026-11-02T14:04:21.470Z",
-          "noProse": true
-        },
-        "partner-built/brand-voice/skills/discover-brand": {
-          "name_zh": "探索品牌",
-          "description_zh": ">",
-          "at": "2026-11-02T14:04:21.470Z",
-          "noProse": true
-        },
-        "partner-built/brand-voice/skills/guideline-generation": {
-          "name_zh": "指南生成",
-          "description_zh": ">",
-          "at": "2026-11-02T14:04:21.470Z",
-          "noProse": true
-        },
         "partner-built/common-room/skills/account-research": {
           "name_zh": "帳戶研究",
           "description_zh": "使用 Common Room 資料研究公司。當偵測到「research [company]」、「tell me about [domain]」、「pull up signals for [account]」、「what's going on with [company]」或任何帳戶層級問題時觸發。",
@@ -12150,69 +12093,15 @@
           "description_zh": "Zoom Meeting SDK 參考技能。路由至會議嵌入工作流程後，實作直接加入會議、平台特定 SDK 行為、驗證與加入流程、等候室問題或會議機器人模式時使用。",
           "at": "2026-11-02T14:05:02.904Z"
         },
-        "partner-built/zoom-plugin/skills/meeting-sdk/android": {
-          "name_zh": "Android",
-          "description_zh": "|",
-          "at": "2026-11-02T14:05:02.905Z",
-          "noProse": true
-        },
-        "partner-built/zoom-plugin/skills/meeting-sdk/electron": {
-          "name_zh": "Electron",
-          "description_zh": "|",
-          "at": "2026-11-02T14:05:02.905Z",
-          "noProse": true
-        },
-        "partner-built/zoom-plugin/skills/meeting-sdk/ios": {
-          "name_zh": "iOS",
-          "description_zh": "|",
-          "at": "2026-11-02T14:05:02.905Z",
-          "noProse": true
-        },
         "partner-built/zoom-plugin/skills/meeting-sdk/linux": {
           "name_zh": "Linux",
           "description_zh": "Zoom Meeting SDK for Linux – C++ 無頭會議機器人，具備原始音訊／視訊存取、轉錄、錄影與 AI 整合，用於伺服器端自動化",
           "at": "2026-11-02T14:05:02.905Z"
         },
-        "partner-built/zoom-plugin/skills/meeting-sdk/macos": {
-          "name_zh": "macOS",
-          "description_zh": "|",
-          "at": "2026-11-02T14:05:02.906Z",
-          "noProse": true
-        },
         "partner-built/zoom-plugin/skills/meeting-sdk/react-native": {
           "name_zh": "React Native",
           "description_zh": "Zoom Meeting SDK for React Native。用於將 Zoom 會議嵌入 React Native iOS/Android 應用程式、JWT 認證、加入/開始流程、平台設定與原生橋接除錯。",
           "at": "2026-11-02T14:05:31.051Z"
-        },
-        "partner-built/zoom-plugin/skills/meeting-sdk/unreal": {
-          "name_zh": "Unreal",
-          "description_zh": "|",
-          "at": "2026-11-02T14:05:31.053Z",
-          "noProse": true
-        },
-        "partner-built/zoom-plugin/skills/meeting-sdk/web": {
-          "name_zh": "Web",
-          "description_zh": "|",
-          "at": "2026-11-02T14:05:31.054Z",
-          "noProse": true
-        },
-        "partner-built/zoom-plugin/skills/meeting-sdk/web/client-view": {
-          "name_zh": "Client View",
-          "description_zh": "|",
-          "at": "2026-11-02T14:05:31.054Z",
-          "noProse": true
-        },
-        "partner-built/zoom-plugin/skills/meeting-sdk/web/component-view": {
-          "name_zh": "Component View",
-          "description_zh": "|",
-          "at": "2026-11-02T14:05:31.054Z",
-          "noProse": true
-        },
-        "partner-built/zoom-plugin/skills/meeting-sdk/windows": {
-          "name_zh": "Windows",
-          "description_zh": "|",
-          "at": "2026-11-02T14:05:31.055Z",
-          "noProse": true
         },
         "partner-built/zoom-plugin/skills/oauth": {
           "name_zh": "OAuth",
@@ -12349,24 +12238,6 @@
           "description_zh": "Linux 版 Zoom Video SDK — C++ 無頭機器人，原始音訊／視訊擷取與注入，Qt／GTK 整合，Docker 支援",
           "at": "2026-11-02T14:06:19.489Z"
         },
-        "partner-built/zoom-plugin/skills/video-sdk/macos": {
-          "name_zh": "macOS",
-          "description_zh": "|",
-          "at": "2026-11-02T14:06:19.489Z",
-          "noProse": true
-        },
-        "partner-built/zoom-plugin/skills/video-sdk/react-native": {
-          "name_zh": "React Native",
-          "description_zh": "|",
-          "at": "2026-11-02T14:06:19.490Z",
-          "noProse": true
-        },
-        "partner-built/zoom-plugin/skills/video-sdk/unity": {
-          "name_zh": "Unity",
-          "description_zh": "|",
-          "at": "2026-11-02T14:06:19.490Z",
-          "noProse": true
-        },
         "partner-built/zoom-plugin/skills/video-sdk/web": {
           "name_zh": "Web",
           "description_zh": "Zoom Video SDK for Web——適用於瀏覽器的 JavaScript/TypeScript 整合，支援即時影片通話、螢幕分享、錄製與即時轉錄功能",
@@ -12417,12 +12288,6 @@
           "description_zh": "隨附 Zoom MCP 連接器的指引。路由至 MCP 工作流程後使用，用於規劃或排除會議、錄影、會議資產或逐字稿的基於工具存取問題。Zoom Docs 請求請導向專屬 Docs MCP 伺服器，Whiteboard 特定請求導向 `zoom-mcp/whiteboard`。",
           "at": "2026-11-02T14:06:23.257Z"
         },
-        "partner-built/zoom-plugin/skills/zoom-mcp/whiteboard": {
-          "name_zh": "Whiteboard",
-          "description_zh": "|",
-          "at": "2026-11-02T14:06:23.257Z",
-          "noProse": true
-        },
         "pdf-viewer/skills/view-pdf": {
           "name_zh": "查看 Pdf",
           "description_zh": "互動式 PDF 檢視器。當使用者想要開啟、顯示或檢視 PDF 並共同視覺協作時使用——可註解、標示、蓋章、填寫表單欄位、放置簽名／縮寫，或共同檢視標記。不適用於摘要或文字擷取（請改用原生閱讀）。",
@@ -12452,24 +12317,6 @@
           "name_zh": "Video SDK",
           "description_zh": "Zoom Video SDK 的參考技能。當使用者需要對影片體驗擁有完整控制權，而非使用實際的 Zoom 會議時，在導向自訂工作階段工作流後使用此技能。",
           "at": "2026-11-02T14:06:41.421Z"
-        },
-        "partner-built/zoom-plugin/skills/video-sdk/android": {
-          "name_zh": "Android",
-          "description_zh": "|",
-          "at": "2026-11-02T14:06:41.421Z",
-          "noProse": true
-        },
-        "partner-built/zoom-plugin/skills/video-sdk/flutter": {
-          "name_zh": "Flutter",
-          "description_zh": "|",
-          "at": "2026-11-02T14:06:41.421Z",
-          "noProse": true
-        },
-        "partner-built/zoom-plugin/skills/video-sdk/ios": {
-          "name_zh": "iOS",
-          "description_zh": "|",
-          "at": "2026-11-02T14:06:41.421Z",
-          "noProse": true
         },
         "productivity/skills/memory-management": {
           "name_zh": "記憶管理",
@@ -12536,62 +12383,20 @@
           "description_zh": "分析漏斗健康狀況：優先處理商機、標記風險、產出每週行動計畫。適用於每週漏斗檢視、決定本週重點、識別停滯或卡住的機會、審查資料完整性（如錯亂的成交日），或找出單一對接的商機。",
           "at": "2026-11-02T14:07:34.761Z"
         },
-        "small-business/skills/business-pulse": {
-          "name_zh": "企業脈動",
-          "description_zh": ">",
-          "at": "2026-11-02T14:07:34.761Z",
-          "noProse": true
-        },
         "small-business/skills/call-list": {
           "name_zh": "拜訪名單",
           "description_zh": "排出今日最值得拜訪的前五名名單，提供 Email 往來重點作為談話參考，並排定時間與草擬後續訊息。可接受選用參數 count 與 date。",
           "at": "2026-11-02T14:07:34.761Z"
-        },
-        "small-business/skills/canva-creator": {
-          "name_zh": "圖像設計",
-          "description_zh": ">",
-          "at": "2026-11-02T14:07:34.761Z",
-          "noProse": true
-        },
-        "small-business/skills/cash-flow-snapshot": {
-          "name_zh": "現金流概覽",
-          "description_zh": ">",
-          "at": "2026-11-02T14:07:38.809Z",
-          "noProse": true
         },
         "small-business/skills/close-month": {
           "name_zh": "月結",
           "description_zh": "完成月結 — 對帳 QB 與支付處理商，標記差額，撰寫損益表敘述，匯出結帳包。支援可選的月份與儲存參數。",
           "at": "2026-11-02T14:07:38.810Z"
         },
-        "small-business/skills/content-strategy": {
-          "name_zh": "內容策略",
-          "description_zh": ">",
-          "at": "2026-11-02T14:07:38.810Z",
-          "noProse": true
-        },
-        "small-business/skills/contract-review": {
-          "name_zh": "合約審查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:07:38.810Z",
-          "noProse": true
-        },
         "small-business/skills/crm-cleanup": {
           "name_zh": "CRM 清理",
           "description_zh": "掃描 HubSpot 找出陳舊業務、重複聯絡人及遺漏欄位，經主人同意後進行修復。可選參數指定針對業務、聯絡人或全部。",
           "at": "2026-11-02T14:07:38.810Z"
-        },
-        "small-business/skills/crm-maintenance": {
-          "name_zh": "CRM 維護",
-          "description_zh": ">",
-          "at": "2026-11-02T14:07:38.810Z",
-          "noProse": true
-        },
-        "small-business/skills/customer-pulse": {
-          "name_zh": "客戶動態",
-          "description_zh": ">",
-          "at": "2026-11-02T14:07:38.811Z",
-          "noProse": true
         },
         "small-business/skills/customer-pulse-check": {
           "name_zh": "客戶動態檢查",
@@ -12608,63 +12413,15 @@
           "description_zh": "完整處理顧客投訴——提取相關資料、撰寫回覆，並建議營運改善方案。可選輸入電子郵件或工單ID。",
           "at": "2026-11-02T14:08:37.390Z"
         },
-        "small-business/skills/invoice-chase": {
-          "name_zh": "發票追蹤",
-          "description_zh": ">",
-          "at": "2026-11-02T14:08:37.390Z",
-          "noProse": true
-        },
-        "small-business/skills/job-post-builder": {
-          "name_zh": "職缺公告製作",
-          "description_zh": ">",
-          "at": "2026-11-02T14:08:37.391Z",
-          "noProse": true
-        },
-        "small-business/skills/lead-triage": {
-          "name_zh": "潛在客戶篩選",
-          "description_zh": ">",
-          "at": "2026-11-02T14:08:37.391Z",
-          "noProse": true
-        },
-        "small-business/skills/margin-analyzer": {
-          "name_zh": "毛利率分析師",
-          "description_zh": ">",
-          "at": "2026-11-02T14:08:37.391Z",
-          "noProse": true
-        },
         "small-business/skills/monday-brief": {
           "name_zh": "週一簡報",
           "description_zh": "產生一頁週一晨間簡報——現金、銷售、銷售線、本週預計事項、前三優先待辦。支援可選的發布目的地與儲存位置參數。",
           "at": "2026-11-02T14:08:37.391Z"
         },
-        "small-business/skills/month-end-prep": {
-          "name_zh": "月結準備",
-          "description_zh": ">",
-          "at": "2026-11-02T14:08:37.391Z",
-          "noProse": true
-        },
-        "small-business/skills/smb-router": {
-          "name_zh": "SMB 路由",
-          "description_zh": ">",
-          "at": "2026-11-02T14:09:45.211Z",
-          "noProse": true
-        },
         "small-business/skills/tax-prep": {
           "name_zh": "稅務準備",
           "description_zh": "準備稅季相關材料——包括季度預估稅計算或年終 1099 文件準備——並產出會計師交接包。接受選用的 mode 與 year 參數。",
           "at": "2026-11-02T14:09:45.212Z"
-        },
-        "small-business/skills/tax-season-organizer": {
-          "name_zh": "稅季整理工具",
-          "description_zh": ">",
-          "at": "2026-11-02T14:09:45.212Z",
-          "noProse": true
-        },
-        "small-business/skills/ticket-deflector": {
-          "name_zh": "工單攔截器",
-          "description_zh": ">",
-          "at": "2026-11-02T14:09:45.212Z",
-          "noProse": true
         },
         "small-business/skills/month-heads-up": {
           "name_zh": "月初預警",
@@ -12700,12 +12457,6 @@
           "name_zh": "銷售摘要",
           "description_zh": "顯示暢銷與滯銷商品、識別季節性模式，並產出兩週內容企劃以推動熱銷品並清理滯銷品。接受可選的 30、60 或 90 天回溯窗口。",
           "at": "2026-11-02T15:15:14.084Z"
-        },
-        "small-business/skills/smb-onboard": {
-          "name_zh": "新創企業上線",
-          "description_zh": ">",
-          "at": "2026-11-02T15:15:14.087Z",
-          "noProse": true
         },
         "product-management/skills/competitive-brief": {
           "name_zh": "競爭分析簡報",
@@ -12746,6 +12497,196 @@
           "name_zh": "撰寫規格文件",
           "description_zh": "根據問題陳述或功能構想撰寫功能規格或產品需求文件。適用於將模糊構想或使用者請求轉為結構化文件、以目標與非目標界定功能範圍、定義成功指標與驗收標準，或將大型需求拆解為分階段規格。",
           "at": "2026-11-02T15:15:15.309Z"
+        },
+        "partner-built/zoom-plugin/skills/meeting-sdk/ios": {
+          "name_zh": "iOS",
+          "description_zh": "適用於 iOS 原生應用程式的 Zoom Meeting SDK。支援預設／自訂 UI、PKCE 與 SDK 驗證、ZAK 主機啟動及行動裝置生命週期處理。",
+          "at": "2026-12-22T13:40:27.308Z"
+        },
+        "partner-built/zoom-plugin/skills/meeting-sdk/macos": {
+          "name_zh": "macOS",
+          "description_zh": "適用於 macOS 原生應用程式的 Zoom Meeting SDK。支援預設／自訂 UI、PKCE 與 SDK 驗證、主機啟動／加入流程及桌面會議功能控制器。",
+          "at": "2026-12-22T13:40:27.310Z"
+        },
+        "partner-built/zoom-plugin/skills/meeting-sdk/unreal": {
+          "name_zh": "Unreal",
+          "description_zh": "適用於 Unreal Engine 專案的 Zoom Meeting SDK 封裝整合。支援以 C++ 與 Blueprint 封裝嵌入 Zoom 會議，並涵蓋封裝與 SDK 對應問題。",
+          "at": "2026-12-22T13:40:27.310Z"
+        },
+        "partner-built/zoom-plugin/skills/meeting-sdk/web": {
+          "name_zh": "Web",
+          "description_zh": "適用於 Web 的 Zoom Meeting SDK。提供 Client View（全頁 Zoom UI）與 Component View（可嵌入、Promise 式 API）兩種整合，含 SharedArrayBuffer 設定以支援高畫質影片、多格檢視及虛擬背景。",
+          "at": "2026-12-22T13:40:27.310Z"
+        },
+        "partner-built/zoom-plugin/skills/meeting-sdk/web/client-view": {
+          "name_zh": "Client View",
+          "description_zh": "全頁 Zoom 會議體驗，提供熟悉的 Zoom 介面。使用 ZoomMtg 全域單例與回呼式 API，適合快速整合與最小自訂，UI 與 Zoom Web Client 相同。",
+          "at": "2026-12-22T13:40:27.310Z"
+        },
+        "partner-built/zoom-plugin/skills/meeting-sdk/web/component-view": {
+          "name_zh": "Component View",
+          "description_zh": "可嵌入的 Zoom 會議元件，採用 Promise 式 API，適合 React／Vue／Angular 應用程式與自訂版面配置。使用 ZoomMtgEmbedded 搭配 async／await 模式與可嵌入 UI 容器。",
+          "at": "2026-12-22T13:40:27.310Z"
+        },
+        "partner-built/zoom-plugin/skills/meeting-sdk/windows": {
+          "name_zh": "Windows",
+          "description_zh": "適用於 Windows 桌面應用程式的 C++ 原生 SDK。支援自訂 UI 架構、原始影音資料、無介面機器人及深度會議功能整合，含 SDK 架構模式與 Windows 訊息迴圈處理。",
+          "at": "2026-12-22T13:40:27.310Z"
+        },
+        "partner-built/zoom-plugin/skills/video-sdk/android": {
+          "name_zh": "Android",
+          "description_zh": "適用於 Android 原生應用程式的 Zoom Video SDK。支援完整 UI 控制、階段權杖、原始媒體選項及事件驅動的參與者狀態。",
+          "at": "2026-12-22T13:40:27.310Z"
+        },
+        "partner-built/zoom-plugin/skills/video-sdk/flutter": {
+          "name_zh": "Flutter",
+          "description_zh": "適用於在 Flutter 中建置自訂影片會議應用，含事件驅動架構、會議生命週期與行動平台整合。",
+          "at": "2026-12-22T13:40:32.291Z"
+        },
+        "partner-built/zoom-plugin/skills/video-sdk/ios": {
+          "name_zh": "iOS",
+          "description_zh": "適用於建置 iOS 原生影片會議，支援完整 UI 控制、token 驗證與事件驅動媒體／參與者流程。",
+          "at": "2026-12-22T13:40:32.291Z"
+        },
+        "partner-built/zoom-plugin/skills/video-sdk/macos": {
+          "name_zh": "macOS",
+          "description_zh": "適用於建置 macOS 桌面影片會議，支援原生 UI 控制、token 加入與桌面媒體／裝置工作流。",
+          "at": "2026-12-22T13:40:32.291Z"
+        },
+        "partner-built/zoom-plugin/skills/video-sdk/react-native": {
+          "name_zh": "React Native",
+          "description_zh": "適用於在 React Native 中建置行動影片會議，含事件監聽、輔助 API 與後端 JWT token 流程。",
+          "at": "2026-12-22T13:40:32.291Z"
+        },
+        "partner-built/zoom-plugin/skills/video-sdk/unity": {
+          "name_zh": "Unity",
+          "description_zh": "適用於建置 Unity 影片會議體驗，將 Unity 場景／UI 狀態對應至 Video SDK 事件。",
+          "at": "2026-12-22T13:40:32.291Z"
+        },
+        "partner-built/zoom-plugin/skills/zoom-mcp/whiteboard": {
+          "name_zh": "Whiteboard",
+          "description_zh": "適用於 Zoom 白板 MCP 連接器的驗證、端點、ID 對應與工具流程（如 list_whiteboards、get_a_whiteboard）。",
+          "at": "2026-12-22T13:40:32.291Z"
+        },
+        "small-business/skills/business-pulse": {
+          "name_zh": "企業脈動",
+          "description_zh": "為中小企業主產出跨部門單頁概覽，涵蓋現金、銷售趨勢、管線動態、本週承諾、緊急待辦與今日重點。",
+          "at": "2026-12-22T13:40:32.291Z"
+        },
+        "small-business/skills/canva-creator": {
+          "name_zh": "圖像設計",
+          "description_zh": "依據已核准的內容企劃書端到端執行行銷：建立發文日曆、產生 Canva 社群設計、撰寫貼文與電子郵件文案，並在 HubSpot 排程發布。",
+          "at": "2026-12-22T13:40:32.292Z"
+        },
+        "cowork-plugin-management/skills/cowork-plugin-customizer": {
+          "name_zh": "Cowork 插件客製化工具",
+          "description_zh": "為特定組織的工具與工作流程自訂 Claude Code 外掛。適用於：自訂外掛、設定外掛、配置外掛、調整外掛、自訂外掛連接器、自訂外掛技能、微調外掛、修改外掛設定。",
+          "at": "2026-12-22T13:40:32.466Z"
+        },
+        "cowork-plugin-management/skills/create-cowork-plugin": {
+          "name_zh": "建立 Cowork 插件",
+          "description_zh": "引導使用者在 cowork 會話中從零開始建立新外掛。適用於：建立、構建、開發、搭建骨架或設計外掛。此技能需要 Cowork 模式並可存取輸出資料夾，以交付最終的 .plugin 檔案。",
+          "at": "2026-12-22T13:40:32.466Z"
+        },
+        "data/skills/data-context-extractor": {
+          "name_zh": "資料情境萃取器",
+          "description_zh": "透過從分析師處提取組織內部知識，建立或改進特定公司的資料分析技能。BOOTSTRAP 模式 - 觸發：「建立資料脈絡技能」、「為資料倉儲設定資料分析」、「為 [公司] 產生資料技能」→ 探索 schema、提出關鍵問題、產生含參考檔案的初始技能。ITERATION 模式 - 觸發：「",
+          "at": "2026-12-22T13:40:32.466Z"
+        },
+        "partner-built/brand-voice/skills/brand-voice-enforcement": {
+          "name_zh": "品牌語氣執行",
+          "description_zh": "將品牌準則套用於內容創作。適用於：「寫 Email」、「草擬提案」、「製作簡報」、「寫 LinkedIn 貼文」、「草擬簡報」、「寫 Slack 訊息」、「草擬銷售內容」等需求，以及「符合品牌」、「品牌語調」、「規範語調」、「套用品牌準則",
+          "at": "2026-12-22T13:40:32.466Z"
+        },
+        "partner-built/brand-voice/skills/discover-brand": {
+          "name_zh": "探索品牌",
+          "description_zh": "自主探索跨企業平台（Notion、Confluence、Google Drive、Box、SharePoint、Figma、Gong、Granola、Slack）的品牌素材。適用於：「探索品牌素材」、「搜尋品牌準則」、「稽核品牌內容」、「找到風格指南」、「我們的品牌",
+          "at": "2026-12-22T13:40:32.466Z"
+        },
+        "partner-built/brand-voice/skills/guideline-generation": {
+          "name_zh": "指南生成",
+          "description_zh": "從來源素材產生或建構品牌語調準則。適用於：「產生品牌準則」、「建立風格指南」、「提取品牌語調」、「從通話記錄建立準則」、「整合品牌素材」、「分析銷售通話」、「建立品牌手冊」、「綜合語調風格指南」",
+          "at": "2026-12-22T13:40:32.466Z"
+        },
+        "partner-built/zoom-plugin/skills/meeting-sdk/android": {
+          "name_zh": "Android",
+          "description_zh": "Zoom Meeting SDK 適用於 Android 原生應用程式。用於嵌入 Zoom 會議（預設/自訂 UI）、PKCE + SDK 驗證、加入/啟動流程及 Meeting SDK API 整合。",
+          "at": "2026-12-22T13:40:32.466Z"
+        },
+        "partner-built/zoom-plugin/skills/meeting-sdk/electron": {
+          "name_zh": "Electron",
+          "description_zh": "Zoom Meeting SDK 適用於 Electron 桌面應用程式。用於嵌入 Zoom 會議，含 Node addon 包裝器、JWT 驗證、加入/啟動流程、設定控制器及原始資料整合。",
+          "at": "2026-12-22T13:40:32.466Z"
+        },
+        "small-business/skills/cash-flow-snapshot": {
+          "name_zh": "現金流概覽",
+          "description_zh": "讀取帳務與 PayPal、Square、Stripe 付款資料，產出 30/60/90 天現金流預測、風險標記與 XLSX。",
+          "at": "2026-12-22T13:40:40.164Z"
+        },
+        "small-business/skills/content-strategy": {
+          "name_zh": "內容策略",
+          "description_zh": "分析 PayPal 與 QuickBooks 銷售資料並結合季節性，產出 30 天優先內容企劃：推什麼、跑什麼優惠、暫緩什麼。",
+          "at": "2026-12-22T13:40:40.164Z"
+        },
+        "small-business/skills/contract-review": {
+          "name_zh": "合約審查",
+          "description_zh": "從本機、Email、雲端或 DocuSign 讀取 NDA／MSA／供應商合約，標記非標準條款、說明風險並輸出 DOCX 修改稿。",
+          "at": "2026-12-22T13:40:40.164Z"
+        },
+        "small-business/skills/crm-maintenance": {
+          "name_zh": "CRM 維護",
+          "description_zh": "免手動開啟 HubSpot：從 Email 與行事曆自動建立更新聯絡人與交易，記錄通話備註並標記陳舊資料。",
+          "at": "2026-12-22T13:40:40.164Z"
+        },
+        "small-business/skills/customer-pulse": {
+          "name_zh": "客戶動態",
+          "description_zh": "彙整 PayPal 爭議、HubSpot 回饋、Email 情緒與 Google／Yelp 評論，產出主題報告與本週行動清單。",
+          "at": "2026-12-22T13:40:40.164Z"
+        },
+        "small-business/skills/invoice-chase": {
+          "name_zh": "發票追蹤",
+          "description_zh": "依帳務與 PayPal、Stripe、Airwallex 紀錄草擬逾期催款信，依客戶歷史調整語氣，存為 Email 草稿或經 PayPal 發送。",
+          "at": "2026-12-22T13:40:40.164Z"
+        },
+        "small-business/skills/job-post-builder": {
+          "name_zh": "職缺公告製作",
+          "description_zh": "依徵才簡報一次產出完整聘僱套件：職缺貼文、結構化面試評分表與 offer 信函範本。",
+          "at": "2026-12-22T13:40:40.164Z"
+        },
+        "small-business/skills/lead-triage": {
+          "name_zh": "潛在客戶篩選",
+          "description_zh": "依互動訊號、企業匹配度與急迫性為 HubSpot 潛線評分排序，附談話重點、草擬跟進信並建議約談時段。",
+          "at": "2026-12-22T13:40:40.165Z"
+        },
+        "small-business/skills/margin-analyzer": {
+          "name_zh": "毛利率分析師",
+          "description_zh": "依 PayPal 與 QuickBooks 資料分析單位利潤，對照通膨與成本變動，呈現定價情境資料，僅分析不建議價格。",
+          "at": "2026-12-22T13:41:36.239Z"
+        },
+        "small-business/skills/month-end-prep": {
+          "name_zh": "月結準備",
+          "description_zh": "對帳 MYOB、NetSuite、QuickBooks、Xero、Zoho Books 帳務與 PayPal、Shopify、Square、Stripe 結算，標示異常交易與缺失收據，產出損益說明並匯出月結檔案包。",
+          "at": "2026-12-22T13:41:36.240Z"
+        },
+        "small-business/skills/smb-onboard": {
+          "name_zh": "新創企業上線",
+          "description_zh": "引導小企業主連接前兩項工具並執行示範，訪談產業、規模與三大痛點後永久儲存背景，設定每週追蹤節奏。",
+          "at": "2026-12-22T13:41:36.240Z"
+        },
+        "small-business/skills/smb-router": {
+          "name_zh": "SMB 路由",
+          "description_zh": "小企業外掛入口，聽懂老闆當下需求（無論模糊或具體）後導向最合適的 skill 或斜線指令，並依已存背景推薦下一步。",
+          "at": "2026-12-22T13:41:36.240Z"
+        },
+        "small-business/skills/tax-season-organizer": {
+          "name_zh": "稅季整理工具",
+          "description_zh": "為會計師整理報稅材料（非稅務建議），限美國聯邦稅；支援季度暫估稅與年度 1099-NEC 清單掃描兩種模式。",
+          "at": "2026-12-22T13:41:36.241Z"
+        },
+        "small-business/skills/ticket-deflector": {
+          "name_zh": "工單攔截器",
+          "description_zh": "讀取客戶工單，從 PayPal、Square、Stripe 或 Shopify 查訂單與退款狀態，搭配 CRM 及 Zoho Desk 以老闆語氣起草回覆，經明確核准可執行退款。",
+          "at": "2026-12-22T13:41:36.242Z"
         }
       },
       "failed": {}
@@ -14422,582 +14363,6 @@
     },
     "claude-for-legal": {
       "entries": {
-        "ai-governance-legal/skills/ai-inventory": {
-          "name_zh": "AI 盤點",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:19.468Z",
-          "noProse": true
-        },
-        "ai-governance-legal/skills/aia-generation": {
-          "name_zh": "AIA 生成",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:19.469Z",
-          "noProse": true
-        },
-        "ai-governance-legal/skills/cold-start-interview": {
-          "name_zh": "冷啟動訪談",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:19.469Z",
-          "noProse": true
-        },
-        "ai-governance-legal/skills/customize": {
-          "name_zh": "自訂",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:19.469Z",
-          "noProse": true
-        },
-        "ai-governance-legal/skills/matter-workspace": {
-          "name_zh": "案件工作區",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:19.469Z",
-          "noProse": true
-        },
-        "ai-governance-legal/skills/policy-monitor": {
-          "name_zh": "政策監控",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:19.470Z",
-          "noProse": true
-        },
-        "ai-governance-legal/skills/policy-starter": {
-          "name_zh": "政策起始",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:19.470Z",
-          "noProse": true
-        },
-        "ai-governance-legal/skills/reg-gap-analysis": {
-          "name_zh": "法規缺口分析",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:19.470Z",
-          "noProse": true
-        },
-        "ai-governance-legal/skills/use-case-triage": {
-          "name_zh": "使用案例分流",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:28.828Z",
-          "noProse": true
-        },
-        "ai-governance-legal/skills/vendor-ai-review": {
-          "name_zh": "供應商AI審查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:28.828Z",
-          "noProse": true
-        },
-        "commercial-legal/skills/amendment-history": {
-          "name_zh": "修正紀錄",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:28.828Z",
-          "noProse": true
-        },
-        "commercial-legal/skills/cold-start-interview": {
-          "name_zh": "冷啟動訪談",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:28.828Z",
-          "noProse": true
-        },
-        "commercial-legal/skills/customize": {
-          "name_zh": "客製化",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:28.829Z",
-          "noProse": true
-        },
-        "commercial-legal/skills/escalation-flagger": {
-          "name_zh": "升級標記",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:28.829Z",
-          "noProse": true
-        },
-        "commercial-legal/skills/matter-workspace": {
-          "name_zh": "案件工作區",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:28.829Z",
-          "noProse": true
-        },
-        "commercial-legal/skills/nda-review": {
-          "name_zh": "NDA審查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:25:28.829Z",
-          "noProse": true
-        },
-        "commercial-legal/skills/renewal-tracker": {
-          "name_zh": "續約追蹤器",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:29.391Z",
-          "noProse": true
-        },
-        "commercial-legal/skills/review": {
-          "name_zh": "審查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:29.392Z",
-          "noProse": true
-        },
-        "commercial-legal/skills/review-proposals": {
-          "name_zh": "提案審查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:29.392Z",
-          "noProse": true
-        },
-        "commercial-legal/skills/saas-msa-review": {
-          "name_zh": "SaaS MSA 審查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:29.392Z",
-          "noProse": true
-        },
-        "commercial-legal/skills/stakeholder-summary": {
-          "name_zh": "利害關係人摘要",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:29.393Z",
-          "noProse": true
-        },
-        "commercial-legal/skills/vendor-agreement-review": {
-          "name_zh": "供應商協議檢視",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:29.393Z",
-          "noProse": true
-        },
-        "corporate-legal/skills/ai-tool-handoff": {
-          "name_zh": "AI 工具交接",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:29.393Z",
-          "noProse": true
-        },
-        "corporate-legal/skills/board-minutes": {
-          "name_zh": "董事會會議紀錄",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:29.394Z",
-          "noProse": true
-        },
-        "corporate-legal/skills/matter-workspace": {
-          "name_zh": "案件工作區",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:33.755Z",
-          "noProse": true
-        },
-        "corporate-legal/skills/tabular-review": {
-          "name_zh": "表格審查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:33.755Z",
-          "noProse": true
-        },
-        "corporate-legal/skills/written-consent": {
-          "name_zh": "書面同意",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:33.756Z",
-          "noProse": true
-        },
-        "employment-legal/skills/cold-start-interview": {
-          "name_zh": "冷啟動面試",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:33.757Z",
-          "noProse": true
-        },
-        "employment-legal/skills/customize": {
-          "name_zh": "自訂",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:33.757Z",
-          "noProse": true
-        },
-        "employment-legal/skills/expansion-kickoff": {
-          "name_zh": "擴張啟動會",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:33.757Z",
-          "noProse": true
-        },
-        "employment-legal/skills/expansion-update": {
-          "name_zh": "擴張進度更新",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:33.758Z",
-          "noProse": true
-        },
-        "employment-legal/skills/handbook-updates": {
-          "name_zh": "員工手冊更新",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:33.758Z",
-          "noProse": true
-        },
-        "corporate-legal/skills/closing-checklist": {
-          "name_zh": "Closing Checklist",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:37.603Z",
-          "noProse": true
-        },
-        "corporate-legal/skills/cold-start-interview": {
-          "name_zh": "Cold Start Interview",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:37.605Z",
-          "noProse": true
-        },
-        "corporate-legal/skills/customize": {
-          "name_zh": "Customize",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:37.605Z",
-          "noProse": true
-        },
-        "corporate-legal/skills/deal-team-summary": {
-          "name_zh": "Deal Team Summary",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:37.606Z",
-          "noProse": true
-        },
-        "corporate-legal/skills/diligence-issue-extraction": {
-          "name_zh": "盡職調查問題提取",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:37.606Z",
-          "noProse": true
-        },
-        "corporate-legal/skills/entity-compliance": {
-          "name_zh": "實體合規",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:37.606Z",
-          "noProse": true
-        },
-        "corporate-legal/skills/integration-management": {
-          "name_zh": "整合管理",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:37.607Z",
-          "noProse": true
-        },
-        "corporate-legal/skills/material-contract-schedule": {
-          "name_zh": "重大合約時程",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:37.607Z",
-          "noProse": true
-        },
-        "employment-legal/skills/hiring-review": {
-          "name_zh": "招聘審查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:40.703Z",
-          "noProse": true
-        },
-        "employment-legal/skills/internal-investigation": {
-          "name_zh": "內部調查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:40.705Z",
-          "noProse": true
-        },
-        "employment-legal/skills/international-expansion": {
-          "name_zh": "國際擴張",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:40.706Z",
-          "noProse": true
-        },
-        "employment-legal/skills/investigation-add": {
-          "name_zh": "新增調查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:40.706Z",
-          "noProse": true
-        },
-        "employment-legal/skills/investigation-memo": {
-          "name_zh": "調查備忘錄",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:40.707Z",
-          "noProse": true
-        },
-        "employment-legal/skills/investigation-open": {
-          "name_zh": "開啟調查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:40.708Z",
-          "noProse": true
-        },
-        "employment-legal/skills/investigation-query": {
-          "name_zh": "調查查詢",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:40.708Z",
-          "noProse": true
-        },
-        "employment-legal/skills/investigation-summary": {
-          "name_zh": "調查摘要",
-          "description_zh": ">",
-          "at": "2026-11-02T14:26:40.709Z",
-          "noProse": true
-        },
-        "ip-legal/skills/matter-workspace": {
-          "name_zh": "案件工作區",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:31.513Z",
-          "noProse": true
-        },
-        "ip-legal/skills/oss-review": {
-          "name_zh": "開放原始碼審查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:31.514Z",
-          "noProse": true
-        },
-        "ip-legal/skills/portfolio": {
-          "name_zh": "知識財產組合",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:31.515Z",
-          "noProse": true
-        },
-        "ip-legal/skills/takedown": {
-          "name_zh": "下架處理",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:31.517Z",
-          "noProse": true
-        },
-        "law-student/skills/bar-prep-questions": {
-          "name_zh": "律師證照考試準備題目",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:31.519Z",
-          "noProse": true
-        },
-        "law-student/skills/case-brief": {
-          "name_zh": "案件摘要",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:31.519Z",
-          "noProse": true
-        },
-        "law-student/skills/cold-call-prep": {
-          "name_zh": "隨機提問準備",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:31.520Z",
-          "noProse": true
-        },
-        "law-student/skills/cold-start-interview": {
-          "name_zh": "冷啟動面試",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:31.521Z",
-          "noProse": true
-        },
-        "ip-legal/skills/cease-desist": {
-          "name_zh": "停止侵害",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:45.689Z",
-          "noProse": true
-        },
-        "ip-legal/skills/clearance": {
-          "name_zh": "免責分析",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:45.689Z",
-          "noProse": true
-        },
-        "ip-legal/skills/cold-start-interview": {
-          "name_zh": "冷啟動訪談",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:45.690Z",
-          "noProse": true
-        },
-        "ip-legal/skills/customize": {
-          "name_zh": "自訂設定",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:45.690Z",
-          "noProse": true
-        },
-        "ip-legal/skills/fto-triage": {
-          "name_zh": "FTO 初篩",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:45.691Z",
-          "noProse": true
-        },
-        "ip-legal/skills/infringement-triage": {
-          "name_zh": "侵權初篩",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:45.691Z",
-          "noProse": true
-        },
-        "ip-legal/skills/invention-intake": {
-          "name_zh": "發明受理",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:45.692Z",
-          "noProse": true
-        },
-        "ip-legal/skills/ip-clause-review": {
-          "name_zh": "IP 條款審查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:45.692Z",
-          "noProse": true
-        },
-        "law-student/skills/customize": {
-          "name_zh": "個人化設定",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:50.469Z",
-          "noProse": true
-        },
-        "law-student/skills/exam-forecast": {
-          "name_zh": "考試預測",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:50.470Z",
-          "noProse": true
-        },
-        "law-student/skills/flashcards": {
-          "name_zh": "閃卡",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:50.470Z",
-          "noProse": true
-        },
-        "law-student/skills/irac-practice": {
-          "name_zh": "IRAC 練習",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:50.470Z",
-          "noProse": true
-        },
-        "law-student/skills/legal-writing": {
-          "name_zh": "法律寫作",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:50.470Z",
-          "noProse": true
-        },
-        "law-student/skills/outline-builder": {
-          "name_zh": "大綱建立",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:50.470Z",
-          "noProse": true
-        },
-        "law-student/skills/session": {
-          "name_zh": "會話",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:50.471Z",
-          "noProse": true
-        },
-        "law-student/skills/socratic-drill": {
-          "name_zh": "蘇格拉底式訓練",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:50.471Z",
-          "noProse": true
-        },
-        "law-student/skills/study-plan": {
-          "name_zh": "學習計畫",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:56.152Z",
-          "noProse": true
-        },
-        "legal-builder-hub/skills/auto-updater": {
-          "name_zh": "自動更新器",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:56.152Z",
-          "noProse": true
-        },
-        "legal-builder-hub/skills/cold-start-interview": {
-          "name_zh": "冷啟動面談",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:56.153Z",
-          "noProse": true
-        },
-        "legal-builder-hub/skills/customize": {
-          "name_zh": "自訂",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:56.153Z",
-          "noProse": true
-        },
-        "legal-builder-hub/skills/disable": {
-          "name_zh": "停用",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:56.153Z",
-          "noProse": true
-        },
-        "legal-builder-hub/skills/registry-browser": {
-          "name_zh": "註冊表瀏覽器",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:56.153Z",
-          "noProse": true
-        },
-        "legal-builder-hub/skills/related-skills-surfacer": {
-          "name_zh": "相關技能發現器",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:56.153Z",
-          "noProse": true
-        },
-        "legal-builder-hub/skills/skill-installer": {
-          "name_zh": "技能安裝器",
-          "description_zh": ">",
-          "at": "2026-11-02T14:27:56.153Z",
-          "noProse": true
-        },
-        "employment-legal/skills/leave-tracker": {
-          "name_zh": "休假追蹤",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:40.004Z",
-          "noProse": true
-        },
-        "employment-legal/skills/log-leave": {
-          "name_zh": "記錄休假",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:40.004Z",
-          "noProse": true
-        },
-        "employment-legal/skills/matter-workspace": {
-          "name_zh": "案件工作區",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:40.004Z",
-          "noProse": true
-        },
-        "employment-legal/skills/policy-drafting": {
-          "name_zh": "政策起草",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:40.005Z",
-          "noProse": true
-        },
-        "employment-legal/skills/termination-review": {
-          "name_zh": "解僱審查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:40.005Z",
-          "noProse": true
-        },
-        "employment-legal/skills/wage-hour-qa": {
-          "name_zh": "薪資工時問答",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:40.005Z",
-          "noProse": true
-        },
-        "employment-legal/skills/worker-classification": {
-          "name_zh": "勞工分類",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:40.005Z",
-          "noProse": true
-        },
-        "external_plugins/cocounsel-legal/skills/deep-research": {
-          "name_zh": "深度研究",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:40.006Z",
-          "noProse": true
-        },
-        "legal-builder-hub/skills/skill-manager": {
-          "name_zh": "技能管理員",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:54.100Z",
-          "noProse": true
-        },
-        "legal-builder-hub/skills/skills-qa": {
-          "name_zh": "技能品質保證",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:54.101Z",
-          "noProse": true
-        },
-        "legal-builder-hub/skills/uninstall": {
-          "name_zh": "解除安裝",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:54.101Z",
-          "noProse": true
-        },
-        "legal-clinic/skills/build-guide": {
-          "name_zh": "建置指南",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:54.102Z",
-          "noProse": true
-        },
-        "legal-clinic/skills/client-comms-log": {
-          "name_zh": "客戶溝通記錄",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:54.102Z",
-          "noProse": true
-        },
-        "legal-clinic/skills/client-intake": {
-          "name_zh": "客戶接案",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:54.102Z",
-          "noProse": true
-        },
-        "legal-clinic/skills/client-letter": {
-          "name_zh": "客戶信函",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:54.103Z",
-          "noProse": true
-        },
-        "legal-clinic/skills/cold-start-interview": {
-          "name_zh": "初次訪談",
-          "description_zh": ">",
-          "at": "2026-11-02T14:28:54.103Z",
-          "noProse": true
-        },
         "litigation-legal/skills/demand-draft": {
           "name_zh": "求償狀草稿",
           "description_zh": "根據已完成的案件受理資料，撰寫求償通知函（含特權／FRE 408／豁免／自認檢查清單），輸出 .docx 格式並附上寄出後檢查清單，同時提供開立案件的選項。當使用者要求撰寫求償函或已準備好求償資料時使用。",
@@ -15038,24 +14403,6 @@
           "description_zh": "受理新案件——透過統一問題清單涵蓋識別、利益衝突、來源、風險分流、重大性、外部律師、負責人、訴訟保留及關鍵日期等項目，寫入 matter.md 與 history.md，並在 _log.yaml 追加結構化記錄。當引入新案件至案件組合時使用。",
           "at": "2026-11-02T14:29:02.625Z"
         },
-        "legal-clinic/skills/semester-handoff": {
-          "name_zh": "學期移交",
-          "description_zh": ">",
-          "at": "2026-11-02T14:29:05.393Z",
-          "noProse": true
-        },
-        "legal-clinic/skills/status": {
-          "name_zh": "狀態",
-          "description_zh": ">",
-          "at": "2026-11-02T14:29:05.394Z",
-          "noProse": true
-        },
-        "legal-clinic/skills/supervisor-review-queue": {
-          "name_zh": "主管覆核佇列",
-          "description_zh": ">",
-          "at": "2026-11-02T14:29:05.394Z",
-          "noProse": true
-        },
         "litigation-legal/skills/brief-section-drafter": {
           "name_zh": "訴狀章節撰寫器",
           "description_zh": "依內部格式與訴訟策略撰寫訴狀章節；事實、案例、論點皆須對照策略。於使用者要求撰寫特定章節、事實陳述或初稿時使用。",
@@ -15076,96 +14423,6 @@
           "description_zh": "依角色與立場分支，捕捉風險、環境與內部風格，寫入 CLAUDE.md。全新安裝或需重設實務檔案時使用。",
           "at": "2026-11-02T14:29:05.397Z"
         },
-        "litigation-legal/skills/customize": {
-          "name_zh": "自訂",
-          "description_zh": ">",
-          "at": "2026-11-02T14:29:05.397Z",
-          "noProse": true
-        },
-        "legal-clinic/skills/customize": {
-          "name_zh": "客製化",
-          "description_zh": ">",
-          "at": "2026-11-02T14:30:06.755Z",
-          "noProse": true
-        },
-        "legal-clinic/skills/deadlines": {
-          "name_zh": "截止期限",
-          "description_zh": ">",
-          "at": "2026-11-02T14:30:06.756Z",
-          "noProse": true
-        },
-        "legal-clinic/skills/draft": {
-          "name_zh": "草稿",
-          "description_zh": ">",
-          "at": "2026-11-02T14:30:06.756Z",
-          "noProse": true
-        },
-        "legal-clinic/skills/form-generation": {
-          "name_zh": "表單產生",
-          "description_zh": ">",
-          "at": "2026-11-02T14:30:06.757Z",
-          "noProse": true
-        },
-        "legal-clinic/skills/memo": {
-          "name_zh": "備忘錄",
-          "description_zh": ">",
-          "at": "2026-11-02T14:30:06.757Z",
-          "noProse": true
-        },
-        "legal-clinic/skills/plain-language-letters": {
-          "name_zh": "簡明語言信函",
-          "description_zh": ">",
-          "at": "2026-11-02T14:30:06.757Z",
-          "noProse": true
-        },
-        "legal-clinic/skills/ramp": {
-          "name_zh": "Ramp",
-          "description_zh": ">",
-          "at": "2026-11-02T14:30:06.757Z",
-          "noProse": true
-        },
-        "legal-clinic/skills/research-start": {
-          "name_zh": "研究起始",
-          "description_zh": ">",
-          "at": "2026-11-02T14:30:06.757Z",
-          "noProse": true
-        },
-        "product-legal/skills/customize": {
-          "name_zh": "客製化",
-          "description_zh": ">",
-          "at": "2026-11-02T14:30:39.286Z",
-          "noProse": true
-        },
-        "product-legal/skills/feature-risk-assessment": {
-          "name_zh": "功能風險評估",
-          "description_zh": ">",
-          "at": "2026-11-02T14:30:39.287Z",
-          "noProse": true
-        },
-        "product-legal/skills/is-this-a-problem": {
-          "name_zh": "這是問題嗎",
-          "description_zh": ">",
-          "at": "2026-11-02T14:30:39.287Z",
-          "noProse": true
-        },
-        "product-legal/skills/launch-review": {
-          "name_zh": "發布審查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:30:39.287Z",
-          "noProse": true
-        },
-        "product-legal/skills/marketing-claims-review": {
-          "name_zh": "行銷聲明審查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:30:39.288Z",
-          "noProse": true
-        },
-        "product-legal/skills/matter-workspace": {
-          "name_zh": "事項工作區",
-          "description_zh": ">",
-          "at": "2026-11-02T14:30:39.288Z",
-          "noProse": true
-        },
         "regulatory-legal/skills/cold-start-interview": {
           "name_zh": "冷啟動訪談",
           "description_zh": "冷啟動訪談 — 建立監控清單、索引政策庫，並學習重要性閾值，讓監控系統聚焦重點而非雜訊。用於全新安裝、重新配置 (--redo) 或檢查連接器是否實際回應 (--check-integrations)。",
@@ -15175,66 +14432,6 @@
           "name_zh": "意見稿",
           "description_zh": "檢視開放 NPRM 評論期程、記錄決策、追蹤期限。當 NPRM 評論窗口開放且需掌握期限、決定是否提交，或記錄提交／不提交／豁免決策 (--decide CMT-ID) 時使用。",
           "at": "2026-11-02T14:30:39.288Z"
-        },
-        "privacy-legal/skills/dpa-review": {
-          "name_zh": "DPA 審核",
-          "description_zh": ">",
-          "at": "2026-11-02T14:31:01.928Z",
-          "noProse": true
-        },
-        "privacy-legal/skills/dsar-response": {
-          "name_zh": "DSAR 回應",
-          "description_zh": ">",
-          "at": "2026-11-02T14:31:01.930Z",
-          "noProse": true
-        },
-        "privacy-legal/skills/matter-workspace": {
-          "name_zh": "案件工作區",
-          "description_zh": ">",
-          "at": "2026-11-02T14:31:01.931Z",
-          "noProse": true
-        },
-        "privacy-legal/skills/pia-generation": {
-          "name_zh": "PIA 生成",
-          "description_zh": ">",
-          "at": "2026-11-02T14:31:01.932Z",
-          "noProse": true
-        },
-        "privacy-legal/skills/policy-monitor": {
-          "name_zh": "政策監控",
-          "description_zh": ">",
-          "at": "2026-11-02T14:31:01.932Z",
-          "noProse": true
-        },
-        "privacy-legal/skills/reg-gap-analysis": {
-          "name_zh": "法規差距分析",
-          "description_zh": ">",
-          "at": "2026-11-02T14:31:01.933Z",
-          "noProse": true
-        },
-        "privacy-legal/skills/use-case-triage": {
-          "name_zh": "案例分流",
-          "description_zh": ">",
-          "at": "2026-11-02T14:31:01.934Z",
-          "noProse": true
-        },
-        "product-legal/skills/cold-start-interview": {
-          "name_zh": "冷啟動訪談",
-          "description_zh": ">",
-          "at": "2026-11-02T14:31:01.935Z",
-          "noProse": true
-        },
-        "regulatory-legal/skills/customize": {
-          "name_zh": "自訂",
-          "description_zh": ">",
-          "at": "2026-11-02T14:31:18.966Z",
-          "noProse": true
-        },
-        "regulatory-legal/skills/gap-surfacer": {
-          "name_zh": "差距探查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:31:18.967Z",
-          "noProse": true
         },
         "regulatory-legal/skills/gaps": {
           "name_zh": "差距追蹤",
@@ -15276,18 +14473,6 @@
           "description_zh": "對公司收到的傳票進行分流——分類、分析範圍／負擔／特權、交叉比對組合，並產出異議框架、合規計畫與期限日曆。當使用者表示「收到傳票」、「被傳票告知」或分享傳票、CID、第三方文件請求以供評估時使用。",
           "at": "2026-11-02T15:16:33.667Z"
         },
-        "privacy-legal/skills/cold-start-interview": {
-          "name_zh": "冷啟動訪談",
-          "description_zh": ">",
-          "at": "2026-11-02T15:16:33.670Z",
-          "noProse": true
-        },
-        "privacy-legal/skills/customize": {
-          "name_zh": "客製化",
-          "description_zh": ">",
-          "at": "2026-11-02T15:16:33.673Z",
-          "noProse": true
-        },
         "regulatory-legal/skills/policy-diff": {
           "name_zh": "政策差異分析",
           "description_zh": "將特定監管變更與索引政策庫進行差異比對。當監管規則變動，需確認影響哪些政策及其差距時使用。適用於使用者說「比對這項監管對我們政策的影響」、「哪個政策會受影響」、「差距分析」，或 reg-feed-watcher 移交重要項目時。",
@@ -15302,6 +14487,636 @@
           "name_zh": "監管饋送監控",
           "description_zh": "立即檢查監管饋送，依據物質性閾值篩選並回報自上次檢查以來的新內容。適用於使用者說「檢查饋送」、「有什麼新動態」、「監管更新」，排程代理執行時，或手動貼上監管發展事項進行分類與差異比對時。",
           "at": "2026-11-02T15:41:56.244Z"
+        },
+        "ai-governance-legal/skills/use-case-triage": {
+          "name_zh": "使用案例分流",
+          "description_zh": "將新提議的 AI 用例比對內部登記表，判為核准、有條件或未核准，並列出所需條件與後續步驟。標記需轉介隱私或產品法務的跨外掛事項。",
+          "at": "2026-12-22T13:41:43.747Z"
+        },
+        "ai-governance-legal/skills/vendor-ai-review": {
+          "name_zh": "供應商AI審查",
+          "description_zh": "將供應商 AI 合約、附加條款或 ToS 中的 AI 規定比對內部治理方針，標記資料訓練、責任歸屬、模型變更及 AI 政策一致性風險。",
+          "at": "2026-12-22T13:41:43.748Z"
+        },
+        "commercial-legal/skills/amendment-history": {
+          "name_zh": "修正紀錄",
+          "description_zh": "追蹤合約自原始協議至各次修訂的變化，產出整體變動摘要或特定條款的演進歷程。適用於需比較多版本協議時。",
+          "at": "2026-12-22T13:41:43.748Z"
+        },
+        "commercial-legal/skills/cold-start-interview": {
+          "name_zh": "冷啟動訪談",
+          "description_zh": "執行首次啟動訪談，了解商務合約實務並產出團隊配置。首次使用外掛、設定檔缺失或仍含模板佔位元時自動觸發。",
+          "at": "2026-12-22T13:41:43.748Z"
+        },
+        "commercial-legal/skills/customize": {
+          "name_zh": "客製化",
+          "description_zh": "逐步調整商務合約實務配置的單一項目，無需重跑完整首次訪談。可修改風險態勢、升級聯絡人、操作準則、NDA 分流偏好或案件路徑。",
+          "at": "2026-12-22T13:41:43.749Z"
+        },
+        "commercial-legal/skills/escalation-flagger": {
+          "name_zh": "升級標記",
+          "description_zh": "依升級矩陣將合約問題路由至正確核准者並草擬申請。使用者說「誰要核准這個」或其他技能發現超權限問題時啟用。",
+          "at": "2026-12-22T13:41:43.749Z"
+        },
+        "commercial-legal/skills/matter-workspace": {
+          "name_zh": "案件工作區",
+          "description_zh": "管理案件工作區：新建、列出、切換、關閉或脫離至所務級。多客戶實務者切換案件、存檔或需確認目前案件時使用。",
+          "at": "2026-12-22T13:41:43.749Z"
+        },
+        "commercial-legal/skills/nda-review": {
+          "name_zh": "NDA審查",
+          "description_zh": "將收到的 NDA 快速分級為綠、黃、紅，讓團隊僅在必要時投入法務時間。供業務與 BD 自行篩選，由 /commercial-legal:review 偵測到 NDA 時載入。",
+          "at": "2026-12-22T13:41:43.749Z"
+        },
+        "ai-governance-legal/skills/ai-inventory": {
+          "name_zh": "AI 盤點",
+          "description_zh": "依 EU AI Act 逐系統盤點角色與風險等級，非依公司整體評估。觸發：「AI 盤點」、「新增 AI 系統」、「分類此系統」。",
+          "at": "2026-12-22T13:41:44.211Z"
+        },
+        "ai-governance-legal/skills/aia-generation": {
+          "name_zh": "AIA 生成",
+          "description_zh": "執行結構化 AI 影響評估：需求收集、風險分析、法規分類、政策差異比對與建議，採用所內既有格式。觸發：「評估此 AI 用例」。",
+          "at": "2026-12-22T13:41:44.211Z"
+        },
+        "ai-governance-legal/skills/cold-start-interview": {
+          "name_zh": "冷啟動訪談",
+          "description_zh": "依 AI 政策、參考評估與供應商協議建立治理配置檔；當配置缺失或含佔位符時觸發。觸發：「設定 AI 治理」、「建立配置」。",
+          "at": "2026-12-22T13:41:44.211Z"
+        },
+        "ai-governance-legal/skills/customize": {
+          "name_zh": "自訂",
+          "description_zh": "針對式調整治理配置，無需重跑初始化問答。可改風險定位、升級聯繫人、用例清單、供應商立場、評估格式等。",
+          "at": "2026-12-22T13:41:44.211Z"
+        },
+        "ai-governance-legal/skills/matter-workspace": {
+          "name_zh": "案件工作區",
+          "description_zh": "管理案件工作區（新增、列出、切換、關閉、分離），將各客戶或委託案上下文彼此獨立。觸發：「新建案件」、「切換案件」。",
+          "at": "2026-12-22T13:41:44.211Z"
+        },
+        "ai-governance-legal/skills/policy-monitor": {
+          "name_zh": "政策監控",
+          "description_zh": "每週掃描已存影響評估、分級結果與供應商審查以偵測政策偏離；或針對新用例直接查詢是否需更新。",
+          "at": "2026-12-22T13:41:44.211Z"
+        },
+        "ai-governance-legal/skills/policy-starter": {
+          "name_zh": "政策起始",
+          "description_zh": "依公開範本政策並結合貴所配置，產出 AI 使用政策初稿供律師審閱採納，非最終定稿。觸發：「草擬 AI 政策」。",
+          "at": "2026-12-22T13:41:44.211Z"
+        },
+        "ai-governance-legal/skills/reg-gap-analysis": {
+          "name_zh": "法規缺口分析",
+          "description_zh": "比對新 AI 法規或指引與現有治理現況，列出差距、優先順序及含負責人與期限的補強計畫。觸發：「差距分析」、「合規檢查」。",
+          "at": "2026-12-22T13:41:44.211Z"
+        },
+        "commercial-legal/skills/renewal-tracker": {
+          "name_zh": "續約追蹤器",
+          "description_zh": "從續約登記表顯示即將到期的取消期限，在通知窗口關閉前發出警告。適用於查詢近期續約、是否遺漏取消窗口、加入追蹤或排程執行。",
+          "at": "2026-12-22T13:41:49.016Z"
+        },
+        "commercial-legal/skills/review": {
+          "name_zh": "審查",
+          "description_zh": "依 playbook 審查供應商合約、NDA 或 SaaS 訂閱，從標題判斷類型後導向對應審查技能，整合輸出為一份 memo。適用於要求審查合約、檢查 MSA、NDA 或附上收到的協議時。",
+          "at": "2026-12-22T13:41:49.016Z"
+        },
+        "commercial-legal/skills/review-proposals": {
+          "name_zh": "提案審查",
+          "description_zh": "審查並核准（或拒絕）playbook-monitor agent 的待處理更新建議，將核准變更套用至 practice profile。適用於 playbook 更新建議待審或需逐步處理偏離項變更時。",
+          "at": "2026-12-22T13:41:49.017Z"
+        },
+        "commercial-legal/skills/saas-msa-review": {
+          "name_zh": "SaaS MSA 審查",
+          "description_zh": "審查 SaaS 訂閱協議，重點關注自動續約機制、價格調漲、資料可攜性、SLA 及 subprocessor 條款。偵測到 SaaS 或訂閱協議時由 /commercial-legal:review 載入。",
+          "at": "2026-12-22T13:41:49.017Z"
+        },
+        "commercial-legal/skills/stakeholder-summary": {
+          "name_zh": "利害關係人摘要",
+          "description_zh": "將合約審查轉為業務方能讀懂的兩分鐘摘要，回答「能否簽訂、需注意什麼」，非法律 memo。適用於要求非法律摘要、向採購或業務說明審查結果時。",
+          "at": "2026-12-22T13:41:49.018Z"
+        },
+        "commercial-legal/skills/vendor-agreement-review": {
+          "name_zh": "供應商協議檢視",
+          "description_zh": "依團隊 playbook 審查收到的供應商合約，標註偏離項、評估風險、產出 redline 措辭並導向適當核准者。偵測到 MSA 或服務協議時由 /commercial-legal:review 載入。",
+          "at": "2026-12-22T13:41:49.018Z"
+        },
+        "corporate-legal/skills/ai-tool-handoff": {
+          "name_zh": "AI 工具交接",
+          "description_zh": "偵測 Luminance、Kira 等大量審查工具使用中時，將高量條款提取交接給該工具，並依 trust level 品質檢查輸出。適用於要求批量審查、AI 提取或盡職調查遇大量類別時。",
+          "at": "2026-12-22T13:41:49.018Z"
+        },
+        "corporate-legal/skills/board-minutes": {
+          "name_zh": "董事會會議紀錄",
+          "description_zh": "依慣用格式起草董事會或委員會會議記錄，自動偵測行事曆中即將召開的會議，要求議程與簡報後產出完整草稿，也處理書面同意替代會議。適用於要求起草會議記錄時。",
+          "at": "2026-12-22T13:41:49.018Z"
+        },
+        "corporate-legal/skills/matter-workspace": {
+          "name_zh": "案件工作區",
+          "description_zh": "管理案件工作區，可建立、列出、切換、關閉或脫離目前案件，使各客戶脈絡獨立。當使用者說「新案件」「切換案件」時使用。",
+          "at": "2026-12-22T13:41:54.990Z"
+        },
+        "corporate-legal/skills/tabular-review": {
+          "name_zh": "表格審查",
+          "description_zh": "每份檔案一行、每欄一資料點，各儲存格均註明來源。適用於 M&A 盡調及需輸出表格的批次檢視。當使用者說「表格化檢視」「建立表格」時使用。",
+          "at": "2026-12-22T13:41:54.990Z"
+        },
+        "corporate-legal/skills/written-consent": {
+          "name_zh": "書面同意",
+          "description_zh": "以本所格式起草董事會或委員會全數書面同意書，含先例搜尋。支援多決議、利益衝突標記、州法通知及簽署人追蹤。當使用者說「書面同意」「董事會同意」時使用。",
+          "at": "2026-12-22T13:41:54.990Z"
+        },
+        "employment-legal/skills/cold-start-interview": {
+          "name_zh": "冷啟動面試",
+          "description_zh": "從員工手冊與解僱備忘錄中學習司法轄區分佈與升級規則，讀取種子文件並建立升級表。適用於首次安裝或 CLAUDE.md 仍有 [PLACEHOLDER] 時。",
+          "at": "2026-12-22T13:41:54.990Z"
+        },
+        "employment-legal/skills/customize": {
+          "name_zh": "自訂",
+          "description_zh": "引導式自訂勞動法務實踐檔案，不必重跑初始設定即可調整單一項目，如司法轄區、風險定位、升級聯絡人或審查規則。",
+          "at": "2026-12-22T13:41:54.990Z"
+        },
+        "employment-legal/skills/expansion-kickoff": {
+          "name_zh": "擴張啟動會",
+          "description_zh": "啟動新國家的國際擴張規劃，執行 EOR 與設立實體比較、草擬跨職能問題、標記該國注意事項並建立追蹤表。當使用者提及在某國招募時使用。",
+          "at": "2026-12-22T13:41:54.990Z"
+        },
+        "employment-legal/skills/expansion-update": {
+          "name_zh": "擴張進度更新",
+          "description_zh": "更新進行中的國際擴張專案，重新計算已解除阻塞項目、標記逾期事項並提出下一階段優先級。當有新進展需更新追蹤表時使用。",
+          "at": "2026-12-22T13:41:54.990Z"
+        },
+        "employment-legal/skills/handbook-updates": {
+          "name_zh": "員工手冊更新",
+          "description_zh": "比對員工手冊修訂案與現行版本，標記連帶影響與各州補充規定衝擊。當使用者說「更新手冊」或已有政策待插入時使用。",
+          "at": "2026-12-22T13:41:54.991Z"
+        },
+        "corporate-legal/skills/closing-checklist": {
+          "name_zh": "Closing Checklist",
+          "description_zh": "追蹤交割進度與關鍵路徑，標示目前阻礙事項。自動從盡職調查發現及排程中新增條目，追蹤狀態並指出阻塞點。",
+          "at": "2026-12-22T13:41:58.570Z"
+        },
+        "corporate-legal/skills/cold-start-interview": {
+          "name_zh": "Cold Start Interview",
+          "description_zh": "模組化冷啟動：辨識適用業務領域（M&A、董事會與秘書、上市公司、實體管理），針對各模組提問並寫入插件設定。適用於首次安裝或設定檔含佔位符時。",
+          "at": "2026-12-22T13:41:58.570Z"
+        },
+        "corporate-legal/skills/customize": {
+          "name_zh": "Customize",
+          "description_zh": "逐步調整公司實務設定，無需重跑冷啟動訪談。可修改風險態度、升級連絡人、啟用模組、重要性門檻、揭露時程格式、同意先例或案件工作空間路徑。",
+          "at": "2026-12-22T13:41:58.570Z"
+        },
+        "corporate-legal/skills/deal-team-summary": {
+          "name_zh": "Deal Team Summary",
+          "description_zh": "將盡職調查發現彙整為不同層級簡報——高階摘要給決策層、工作摘要給團隊。適用於向交易團隊或管理層匯報進度時。",
+          "at": "2026-12-22T13:41:58.570Z"
+        },
+        "corporate-legal/skills/diligence-issue-extraction": {
+          "name_zh": "盡職調查問題提取",
+          "description_zh": "讀取 VDR 檔案，依所內分類與重要性門檻擷取問題，以所內備忘錄格式產出調查結果。適用於檢視資料室或 VDR 內容時。",
+          "at": "2026-12-22T13:41:58.570Z"
+        },
+        "corporate-legal/skills/entity-compliance": {
+          "name_zh": "實體合規",
+          "description_zh": "管理實體合規追蹤器：初始化、報告即將到期的申報期限、更新狀態、執行健康審查、匯出 CSV。依實體與轄區計算申報期限，標示 30/60/90 天內到期事項。",
+          "at": "2026-12-22T13:41:58.570Z"
+        },
+        "corporate-legal/skills/integration-management": {
+          "name_zh": "整合管理",
+          "description_zh": "交割後 M&A 整合追蹤器：分階段工作計畫、同意書追蹤、大規模合約讓渡、週報。從現有交易文件初始化，並連結 deal-context.md 與 closing-checklist.yaml。",
+          "at": "2026-12-22T13:41:58.570Z"
+        },
+        "corporate-legal/skills/material-contract-schedule": {
+          "name_zh": "重大合約時程",
+          "description_zh": "依盡職調查結果建立重大合約揭露時程，套用購買協議中「重大合約」定義及該協議時程格式。適用於草擬揭露時程或清單時。",
+          "at": "2026-12-22T13:41:58.570Z"
+        },
+        "employment-legal/skills/hiring-review": {
+          "name_zh": "招聘審查",
+          "description_zh": "審查 offer letter 及所有限制條款，含管轄區域檢查；實質規則依每次招募即時查證，非預設儲存。",
+          "at": "2026-12-22T13:41:58.819Z"
+        },
+        "employment-legal/skills/internal-investigation": {
+          "name_zh": "內部調查",
+          "description_zh": "內部調查共用框架：涵蓋特權日誌、檔案處理、覆蓋追蹤、問答及備忘錄起草，由 /investigation-* 命令載入，非直接呼叫。",
+          "at": "2026-12-22T13:41:58.819Z"
+        },
+        "employment-legal/skills/international-expansion": {
+          "name_zh": "國際擴張",
+          "description_zh": "國際招聘規劃框架：EOR 與設立實體決策、跨部門觸發、外部律師簡報請求及缺口追蹤，由 /expansion-kickoff 載入，非直接呼叫。",
+          "at": "2026-12-22T13:41:58.819Z"
+        },
+        "employment-legal/skills/investigation-add": {
+          "name_zh": "新增調查",
+          "description_zh": "向進行中調查新增檔案、訪談記錄或觀察，依標準批次處理並記錄所有已審核項目以確保覆蓋。",
+          "at": "2026-12-22T13:41:58.820Z"
+        },
+        "employment-legal/skills/investigation-memo": {
+          "name_zh": "調查備忘錄",
+          "description_zh": "從調查日誌起草或更新特權調查備忘錄，適用於需撰寫首稿或新增資料後更新既有草稿。",
+          "at": "2026-12-22T13:41:58.820Z"
+        },
+        "employment-legal/skills/investigation-open": {
+          "name_zh": "開啟調查",
+          "description_zh": "開啟新內部調查案件：執行接收程序、產出資料清單並建立持續性調查日誌。",
+          "at": "2026-12-22T13:41:58.820Z"
+        },
+        "employment-legal/skills/investigation-query": {
+          "name_zh": "調查查詢",
+          "description_zh": "對調查日誌提問——證人陳述、矛盾處、缺口及各事項最強證據，免逐條重讀。",
+          "at": "2026-12-22T13:41:58.820Z"
+        },
+        "employment-legal/skills/investigation-summary": {
+          "name_zh": "調查摘要",
+          "description_zh": "從特權備忘錄起草面向 HR、高層或外部律師的摘要，避免暴露完整特權工作成果。",
+          "at": "2026-12-22T13:41:58.820Z"
+        },
+        "ip-legal/skills/cease-desist": {
+          "name_zh": "停止侵害",
+          "description_zh": "起草或分級停止侵權函（C&D），支援發送模式與接收模式，將收到的 C&D 分級為結構化選項備忘錄並附建議。",
+          "at": "2026-12-22T13:42:08.646Z"
+        },
+        "ip-legal/skills/clearance": {
+          "name_zh": "免責分析",
+          "description_zh": "商標查新初篩，執行 knockout 與近似商標檢核，產出警示清單而非查新意見。適用於新商標提報或完整專業檢索前的混淆可能性初審。從不認定商標可用。",
+          "at": "2026-12-22T13:42:08.646Z"
+        },
+        "ip-legal/skills/cold-start-interview": {
+          "name_zh": "冷啟動訪談",
+          "description_zh": "建立 IP 實務設定檔。適用於首次安裝、以 --redo 重新設定、或 MCP 變更後以 --check-integrations 重新偵測整合。新安裝時唯一應執行的 skill。",
+          "at": "2026-12-22T13:42:08.646Z"
+        },
+        "ip-legal/skills/customize": {
+          "name_zh": "自訂設定",
+          "description_zh": "逐步自訂 IP 實務設定檔，免重跑初始訪談。可調整風險態度、升級聯絡人、資產範圍、品牌保護策略、查新門檻、OSS 審閱規則或專案路徑。",
+          "at": "2026-12-22T13:42:08.647Z"
+        },
+        "ip-legal/skills/fto-triage": {
+          "name_zh": "FTO 初篩",
+          "description_zh": "FTO 初審，對潛在阻擋專利做結構化初檢視而非 FTO 意見。適用於產品或功能上市前阻擋判定、或對最可能專利建立 claim chart 初篩。從不認定可上市。",
+          "at": "2026-12-22T13:42:08.647Z"
+        },
+        "ip-legal/skills/infringement-triage": {
+          "name_zh": "侵權初篩",
+          "description_zh": "跨商標、著作權、專利、營業秘密的侵權分級，列出雙向裁量因素之警示清單而非認定。適用於侵權評估、仿冒處理或追訴決策。",
+          "at": "2026-12-22T13:42:08.647Z"
+        },
+        "ip-legal/skills/invention-intake": {
+          "name_zh": "發明受理",
+          "description_zh": "發明揭露初審：檢視新穎性、非顯然性、§101 適格性、除權時點、可偵測性與策略價值。用於判斷是否進行查新與專利律師審閱、深入調查或不予接受。",
+          "at": "2026-12-22T13:42:08.647Z"
+        },
+        "ip-legal/skills/ip-clause-review": {
+          "name_zh": "IP 條款審查",
+          "description_zh": "審閱協議中的 IP 條款——讓與、所有權、授權、保固、賠償。適用於就業、顧問、SOW、供應商或授權協議中 IP 條件與讓與措辭檢查。",
+          "at": "2026-12-22T13:42:08.647Z"
+        },
+        "ip-legal/skills/matter-workspace": {
+          "name_zh": "案件工作區",
+          "description_zh": "建立、列出、切換、關閉或解除案件工作空間。適用於多客戶實務中隔離各客戶上下文，或技能需辨識當前所屬案件時。",
+          "at": "2026-12-22T13:42:09.538Z"
+        },
+        "ip-legal/skills/oss-review": {
+          "name_zh": "開放原始碼審查",
+          "description_zh": "對相依清單、單一函式庫或對外發布程式做開源授權合規檢查。適用於檢視 manifest、SBOM 或 repo 的 copyleft 義務與授權相容性、確認函式庫可否隨產品出貨、或準備將程式碼開源。",
+          "at": "2026-12-22T13:42:09.538Z"
+        },
+        "ip-legal/skills/portfolio": {
+          "name_zh": "知識財產組合",
+          "description_zh": "追蹤 IP 組合的註冊、更新、維護費及使用聲明。適用於查詢到期資產、新增或更新資產、記錄維護備案、或稽核登記冊的缺漏與逾期。接收檢定與 clearance 工作的交棒。",
+          "at": "2026-12-22T13:42:09.538Z"
+        },
+        "ip-legal/skills/takedown": {
+          "name_zh": "下架處理",
+          "description_zh": "撰寫 DMCA 下架通知、分發收到的通知、或撰寫 §512(g) 反通知。適用於以 §512(c)(3) 主張著作權（含合理使用與偽證門檻）、將收到的通知分發為遵從／反通知／協商／忽略、或撰寫 §512(g)(3) 反通知（含聯邦管轄權同意門檻）。",
+          "at": "2026-12-22T13:42:09.538Z"
+        },
+        "law-student/skills/bar-prep-questions": {
+          "name_zh": "律師證照考試準備題目",
+          "description_zh": "出 MBE 或論文練習題，針對弱項科目與管轄區，追蹤答錯題並回歸模式。適用於使用者說「bar prep」「MBE 題目」「練習論文」或「考考我」。",
+          "at": "2026-12-22T13:42:09.538Z"
+        },
+        "law-student/skills/case-brief": {
+          "name_zh": "案件摘要",
+          "description_zh": "以偏好格式撰寫案例摘要；drill-me 模式下先讓學生口述要旨。適用於使用者要求「摘要某案例」「某案例要旨」「案例摘要」或貼上案例全文。",
+          "at": "2026-12-22T13:42:09.538Z"
+        },
+        "law-student/skills/cold-call-prep": {
+          "name_zh": "隨機提問準備",
+          "description_zh": "預測教授提問並以蘇格拉底法鑽練，標記不熟處以便課前複習。適用於使用者說「準備明天上課」「點名某案例」「某教授可能問什麼」或指向指定閱讀。",
+          "at": "2026-12-22T13:42:09.538Z"
+        },
+        "law-student/skills/cold-start-interview": {
+          "name_zh": "冷啟動面試",
+          "description_zh": "自我介紹與教材收受——課程、管轄區、學習風格（drill-me 或 explain-to-me）、舊大綱、已批改論文、舊試卷、MBE 題組、syllabus、論文。適用於新安裝、使用者說「設定」或「開始」、或 --check-integrations 重新偵測。",
+          "at": "2026-12-22T13:42:09.538Z"
+        },
+        "employment-legal/skills/leave-tracker": {
+          "name_zh": "休假追蹤",
+          "description_zh": "檢視未結休假的期限與必要決策，僅列出需行動項目並說明原因。每週或當法律師需了解即將到來的指定、認證、耗盡期限時使用。",
+          "at": "2026-12-22T13:42:17.176Z"
+        },
+        "employment-legal/skills/log-leave": {
+          "name_zh": "記錄休假",
+          "description_zh": "以最少必要資訊將新休假加入休假紀錄，開始追蹤期限。當員工請假且需從第一天起追蹤指定、認證與耗盡期限時使用。",
+          "at": "2026-12-22T13:42:17.176Z"
+        },
+        "employment-legal/skills/matter-workspace": {
+          "name_zh": "案件工作區",
+          "description_zh": "管理案件工作區：新增、列表、切換、關閉或脫離，確保不同客戶案件的上下文互不干涉。適用於多客戶法律師需切換或管理活躍案件時。",
+          "at": "2026-12-22T13:42:17.176Z"
+        },
+        "employment-legal/skills/policy-drafting": {
+          "name_zh": "政策起草",
+          "description_zh": "起草僱用政策，依各州法律差異附帶補充條款。適用於使用者要求起草、更新某主題政策或指出政策缺口時。",
+          "at": "2026-12-22T13:42:17.176Z"
+        },
+        "employment-legal/skills/termination-review": {
+          "name_zh": "解僱審查",
+          "description_zh": "解僱審查：高風險標記、資遣費與豁免書、依管轄區的最終薪資時程。各區規則與豁免考量期逐次查證而非預存。適用於使用者提及解僱情境時。",
+          "at": "2026-12-22T13:42:17.176Z"
+        },
+        "employment-legal/skills/wage-hour-qa": {
+          "name_zh": "薪資工時問答",
+          "description_zh": "依管轄區回答薪資工時與僱用問題（分類、加班、餐歇、休假、最終薪資），以查證引用適用法條而非憑記憶作答。適用於使用者提問僱用法問題時。",
+          "at": "2026-12-22T13:42:17.176Z"
+        },
+        "employment-legal/skills/worker-classification": {
+          "name_zh": "勞工分類",
+          "description_zh": "依管轄區標準對擬定工作者分類（員工、IC、臨時工、供應商），標記事實與預設安排間的誤分風險。僅供前瞻使用。適用於提及聘請承包商或描述工作者安排時。",
+          "at": "2026-12-22T13:42:17.176Z"
+        },
+        "external_plugins/cocounsel-legal/skills/deep-research": {
+          "name_zh": "深度研究",
+          "description_zh": "當使用者要求法律研究、Westlaw 深入研究、CoCounsel Legal 支援，或需解釋、分析、綜合美國法律時使用。",
+          "at": "2026-12-22T13:42:17.176Z"
+        },
+        "law-student/skills/study-plan": {
+          "name_zh": "學習計畫",
+          "description_zh": "建立或更新長期備考學習計畫，依弱項分配科目權重與每日課表，並依據 study-plan.yaml 中的學習記錄自動調整。適用於「幫我制定學習計畫」「規劃備考」等情境。",
+          "at": "2026-12-22T13:42:17.293Z"
+        },
+        "legal-builder-hub/skills/auto-updater": {
+          "name_zh": "自動更新器",
+          "description_zh": "檢查已安裝社群技能的更新，顯示差異並需明確核准後才套用。適用於「檢查更新」「更新我的技能」，或由 registry-sync agent 觸發。",
+          "at": "2026-12-22T13:42:17.294Z"
+        },
+        "legal-builder-hub/skills/cold-start-interview": {
+          "name_zh": "冷啟動面談",
+          "description_zh": "依練習領域問答推薦並安裝 starter pack 社群法律技能，作為整個生態系的冷啟動。適用於新安裝、使用者說「幫我開始」「該裝什麼」，或增刪 MCP connector 後重跑整合可用性檢查。",
+          "at": "2026-12-22T13:42:17.294Z"
+        },
+        "legal-builder-hub/skills/customize": {
+          "name_zh": "自訂",
+          "description_zh": "引導式調整 Legal Builder Hub 個人設定，無須重跑冷啟動訪談。可調整練習領域、starter pack、監控 registry、更新偏好或 QA 嚴格度。適用於「改我的設定」「加入 registry」等。",
+          "at": "2026-12-22T13:42:17.294Z"
+        },
+        "legal-builder-hub/skills/disable": {
+          "name_zh": "停用",
+          "description_zh": "停用透過 hub 安裝的社群技能，保留檔案不刪除。適用於暫時停用某技能、停止 hooks 觸發但保留設定，或重新啟用已停用的技能。",
+          "at": "2026-12-22T13:42:17.294Z"
+        },
+        "legal-builder-hub/skills/registry-browser": {
+          "name_zh": "註冊表瀏覽器",
+          "description_zh": "在監控的 registry 中搜尋社群法律技能，顯示匹配結果與描述，安裝前可檢視完整 SKILL.md。適用於「瀏覽」「搜尋技能」「幫我找技能」或將新 registry 加入監控清單。",
+          "at": "2026-12-22T13:42:17.294Z"
+        },
+        "legal-builder-hub/skills/related-skills-surfacer": {
+          "name_zh": "相關技能發現器",
+          "description_zh": "依近期其他 plugin 活動推薦社群技能，非侵入式提示社群是否已建置相關工具。適用於「有社群技能處理這個嗎」，或其他 plugin 工作流中自動觸發。",
+          "at": "2026-12-22T13:42:17.294Z"
+        },
+        "legal-builder-hub/skills/skill-installer": {
+          "name_zh": "技能安裝器",
+          "description_zh": "從監控的 registry 安裝社群技能。依序讀取 allowlist、抓取檔案、顯示完整 SKILL.md 原文、執行結構信任檢查與 skills-qa，經明確核准後才寫入檔案。適用於「安裝 [skill]」或提供直接 URL。",
+          "at": "2026-12-22T13:42:17.294Z"
+        },
+        "law-student/skills/customize": {
+          "name_zh": "個人化設定",
+          "description_zh": "引導式自訂學習檔案，可單獨調整課程、學習風格、大綱偏好、律師資格考試科目、基礎教材或練習節奏，無需重跑冷啟動問卷。",
+          "at": "2026-12-22T13:42:19.343Z"
+        },
+        "law-student/skills/exam-forecast": {
+          "name_zh": "考試預測",
+          "description_zh": "分析同一教授以往試題，找出科目權重、常見陷阱、偏好的 hypo 類型、政策與法理比例等規律，預測即將到來的考試重心。",
+          "at": "2026-12-22T13:42:19.343Z"
+        },
+        "law-student/skills/flashcards": {
+          "name_zh": "閃卡",
+          "description_zh": "產生或練習記憶卡，以 black-letter 法則背誦為導向 — Leitner 分級、各科目 markdown 獨立儲存、含自我評量的 drill 模式。",
+          "at": "2026-12-22T13:42:19.343Z"
+        },
+        "law-student/skills/irac-practice": {
+          "name_zh": "IRAC 練習",
+          "description_zh": "為 IRAC 論述評分：結構、問題辨識、法則準確性、分析深度與組織。不改寫你的文章或示範標準答案，追蹤跨 session 的寫作模式。",
+          "at": "2026-12-22T13:42:19.343Z"
+        },
+        "law-student/skills/legal-writing": {
+          "name_zh": "法律寫作",
+          "description_zh": "針對法律寫作草稿（備忘錄、訴訟書、論文、考試論述）提供結構性回饋：組織、分析深度、清晰度與引用格式。絕不改寫你的草稿。",
+          "at": "2026-12-22T13:42:19.343Z"
+        },
+        "law-student/skills/outline-builder": {
+          "name_zh": "大綱建立",
+          "description_zh": "依你的格式，從課堂筆記與 casebook 建立或延伸課程大綱。提供架構，不代筆撰寫。",
+          "at": "2026-12-22T13:42:19.343Z"
+        },
+        "law-student/skills/session": {
+          "name_zh": "會話",
+          "description_zh": "針對特定科目執行 N 題專注練習 — MBE、論述題或記憶卡。追蹤答題表現並更新學習計畫。",
+          "at": "2026-12-22T13:42:19.343Z"
+        },
+        "law-student/skills/socratic-drill": {
+          "name_zh": "蘇格拉底式訓練",
+          "description_zh": "蘇格拉底式 drill — 它提問、你回答、它持續追問。在你真正掌握前絕不給出答案。",
+          "at": "2026-12-22T13:42:19.343Z"
+        },
+        "legal-clinic/skills/customize": {
+          "name_zh": "客製化",
+          "description_zh": "引導式自訂診所檔案，可單項調整管轄權、監督方式、領域模板、學期設定或輸出防護，無需重跑冷啟動問卷。",
+          "at": "2026-12-22T13:42:26.005Z"
+        },
+        "legal-clinic/skills/deadlines": {
+          "name_zh": "截止期限",
+          "description_zh": "追蹤案件期限（新增、跨案彙整、更新、完成、關閉），預設 14/7/3/1 天警示閾值（可調），逾期項目持續標記至處理完畢。",
+          "at": "2026-12-22T13:42:26.006Z"
+        },
+        "legal-clinic/skills/draft": {
+          "name_zh": "草稿",
+          "description_zh": "產出診所文件初稿（庇護申請、答辯、保護令聲請、催告函等），依管轄區調整格式，明確標示需學生分析與律師覆核。",
+          "at": "2026-12-22T13:42:26.006Z"
+        },
+        "legal-clinic/skills/form-generation": {
+          "name_zh": "表單產生",
+          "description_zh": "已棄用，請改用 /draft。功能已併入初稿撰寫技能（含表單填寫），保留此項目作為遷移重導。",
+          "at": "2026-12-22T13:42:26.006Z"
+        },
+        "legal-clinic/skills/memo": {
+          "name_zh": "備忘錄",
+          "description_zh": "以 IRAC 結構建立案件分析綱要（非分析本身）：法則區塊標「待研究」、適用部分為學生分析提示、結論留白。",
+          "at": "2026-12-22T13:42:26.006Z"
+        },
+        "legal-clinic/skills/plain-language-letters": {
+          "name_zh": "簡明語言信函",
+          "description_zh": "已棄用，日常書信請用 /client-letter，實質進度更新請用 /status client。v2 重構時已拆分，保留作為遷移重導。",
+          "at": "2026-12-22T13:42:26.006Z"
+        },
+        "legal-clinic/skills/ramp": {
+          "name_zh": "Ramp",
+          "description_zh": "學生學期入門：診所流程、工具操作、接案前練習。讀取教授上傳的手冊並互動教學，可加 --card 取一頁摘要。",
+          "at": "2026-12-22T13:42:26.006Z"
+        },
+        "legal-clinic/skills/research-start": {
+          "name_zh": "研究起始",
+          "description_zh": "法律議題研究路線圖：應查法條、判例領域、監管框架、Westlaw 搜尋詞。僅為起點與架構，非權威引註，須自行驗證與發展。",
+          "at": "2026-12-22T13:42:26.006Z"
+        },
+        "legal-builder-hub/skills/skill-manager": {
+          "name_zh": "技能管理員",
+          "description_zh": "社群技能停用、重啟與外掛流程參考。預設安全：不碰第一方外掛、移除前確認、記錄所有動作。由 uninstall 和 disable 技能載入。",
+          "at": "2026-12-22T13:42:30.765Z"
+        },
+        "legal-builder-hub/skills/skills-qa": {
+          "name_zh": "技能品質保證",
+          "description_zh": "依 Legal Skill Design Framework 評估技能：13 項參數、3 種法律失敗模式、三級判定（Ready / Some Concern / Material Concerns）。用於安裝社群技能或部署第一方技能前的信任檢查。",
+          "at": "2026-12-22T13:42:30.765Z"
+        },
+        "legal-builder-hub/skills/uninstall": {
+          "name_zh": "解除安裝",
+          "description_zh": "移除透過 hub 安裝的社群技能。刪除檔案前確認、不碰第一方外掛、記錄所有動作。用於完全移除（而非停用）社群技能時。",
+          "at": "2026-12-22T13:42:30.765Z"
+        },
+        "legal-clinic/skills/build-guide": {
+          "name_zh": "建置指南",
+          "description_zh": "協助法律診所主管撰寫專業領域指南，設定學生端技能之收案問題、教學姿勢（assist / guide / teach）、審核門檻與本地規則。用於建立或修訂領域指南、調整教學哲學時。",
+          "at": "2026-12-22T13:42:30.765Z"
+        },
+        "legal-clinic/skills/client-comms-log": {
+          "name_zh": "客戶溝通記錄",
+          "description_zh": "記錄客戶往來（通話、郵件、簡訊、信函、面談、語音信箱），依案逐則追加，含日期、方向、媒介與摘要。與 /client-letter 及 /status client 並用。",
+          "at": "2026-12-22T13:42:30.765Z"
+        },
+        "legal-clinic/skills/client-intake": {
+          "name_zh": "客戶接案",
+          "description_zh": "結構化收案：專業領域模板、跨領域議題辨識、利益衝突標記與分級。產出格式化摘要供學生分析、教授審核。不決定是否收案。用於新案收案或訪談紀錄。",
+          "at": "2026-12-22T13:42:30.765Z"
+        },
+        "legal-clinic/skills/client-letter": {
+          "name_zh": "客戶信函",
+          "description_zh": "從模板產生常規客戶信函：預約確認、文件請求、簡短「已提交」通知。白話文、必要要素、監督轉送。不屬實質法律建議。用於發送常規信函或簡短狀態通知。",
+          "at": "2026-12-22T13:42:30.766Z"
+        },
+        "legal-clinic/skills/cold-start-interview": {
+          "name_zh": "初次訪談",
+          "description_zh": "教授的一次性診所初始化：專業領域、管轄區、監督風格（正式審核 / 可設標誌 / 輕度）、手冊與規則上傳。寫入 CLAUDE.md 供所有技能與學生共用。用於新裝、CLAUDE.md 有佔位符或重設時。",
+          "at": "2026-12-22T13:42:30.766Z"
+        },
+        "product-legal/skills/is-this-a-problem": {
+          "name_zh": "這是問題嗎",
+          "description_zh": "對 Slack 快速提問做出「是不是問題」的即時判斷，比對既有風險校準。適用於「這算問題嗎」「快速確認」「能不能做 X」「需不需要法務審查」等場景。",
+          "at": "2026-12-22T13:42:38.501Z"
+        },
+        "product-legal/skills/launch-review": {
+          "name_zh": "發布審查",
+          "description_zh": "依框架與風險校準進行完整的上線法務審查。適用於「審查這次上線」「能不能上線」「有哪些法務風險」，或需逐項撰寫審查紀錄的 launch tracker 工單或 PRD。",
+          "at": "2026-12-22T13:42:38.501Z"
+        },
+        "product-legal/skills/marketing-claims-review": {
+          "name_zh": "行銷聲明審查",
+          "description_zh": "審查行銷文案中需要佐證、改寫或刪除的宣稱。適用於「審查這份文案」「檢查這些說法」「這樣講行不行」，或貼上 landing page、電子報、廣告、slogan 等內容。",
+          "at": "2026-12-22T13:42:38.501Z"
+        },
+        "product-legal/skills/matter-workspace": {
+          "name_zh": "事項工作區",
+          "description_zh": "管理案件工作區——建立、列出、切換、關閉或解除關聯（事務所層級）。適用於多客戶或多案件環境，避免不同委託案件的情境互相串流。",
+          "at": "2026-12-22T13:42:38.501Z"
+        },
+        "regulatory-legal/skills/customize": {
+          "name_zh": "自訂",
+          "description_zh": "引導式自訂監管實務設定，無須重跑完整初始化問卷。可調整追蹤監管單位、政策庫索引、重大性門檻、缺口處理流程、feed 設定或案件工作區路徑。",
+          "at": "2026-12-22T13:42:38.501Z"
+        },
+        "regulatory-legal/skills/gap-surfacer": {
+          "name_zh": "差距探查",
+          "description_zh": "共用的缺口與意見追蹤框架。追蹤未處理的政策缺口與修補狀態，從 policy-diff 匯入缺口，分派負責人並經 Slack 通知。由 gaps 和 comments 技能執行前載入。",
+          "at": "2026-12-22T13:42:38.501Z"
+        },
+        "privacy-legal/skills/matter-workspace": {
+          "name_zh": "案件工作區",
+          "description_zh": "管理案件工作區（建立、切換、歸檔、脫離），讓多客戶專案情境互不干擾，支援事務所層級操作。",
+          "at": "2026-12-22T13:42:42.464Z"
+        },
+        "privacy-legal/skills/pia-generation": {
+          "name_zh": "PIA 生成",
+          "description_zh": "依事務所格式為新功能、產品或資料處理活動產生 PIA，沿用既有 PIA 結構。",
+          "at": "2026-12-22T13:42:42.464Z"
+        },
+        "privacy-legal/skills/policy-monitor": {
+          "name_zh": "政策監控",
+          "description_zh": "讓隱私政策跟上實務：每週掃描 PIA、DPA 審查與分級結果發現落差，或直接查詢擬新增事項。",
+          "at": "2026-12-22T13:42:42.464Z"
+        },
+        "privacy-legal/skills/reg-gap-analysis": {
+          "name_zh": "法規差距分析",
+          "description_zh": "比對新修或變更法規與現行政策及實務，產出落差清單與含負責人、時程的整改計畫。",
+          "at": "2026-12-22T13:42:42.464Z"
+        },
+        "privacy-legal/skills/use-case-triage": {
+          "name_zh": "案例分流",
+          "description_zh": "快速判斷資料處理活動需 PIA、GDPR 強制 DPIA 或直接推進，揭露政策衝突並導引正確下一步。",
+          "at": "2026-12-22T13:42:42.464Z"
+        },
+        "product-legal/skills/cold-start-interview": {
+          "name_zh": "冷啟動訪談",
+          "description_zh": "連接上線追蹤器、讀取歷史審查、學習風險標尺。新安裝、導入產品法律顧問或設定有佔位符時執行。",
+          "at": "2026-12-22T13:42:42.464Z"
+        },
+        "product-legal/skills/customize": {
+          "name_zh": "客製化",
+          "description_zh": "引導式自訂實務檔案，無需重跑初始訪談即可調整風險標尺、升級聯繫人、審查框架或案件路徑等單一項目。",
+          "at": "2026-12-22T13:42:42.464Z"
+        },
+        "product-legal/skills/feature-risk-assessment": {
+          "name_zh": "功能風險評估",
+          "description_zh": "對單一功能做深入風險分析：可能失誤、發生機率、影響程度與對策。適用於上線審查標記的新議題。",
+          "at": "2026-12-22T13:42:42.464Z"
+        },
+        "legal-clinic/skills/semester-handoff": {
+          "name_zh": "學期移交",
+          "description_zh": "學期末案件交接備忘錄，產出各案件交接文件與群組摘要，讓離職群組順利交接給接任群組。讀取期限、客戶聯絡與案件歷史。適用於結學期或協助畢業／退課學生離任。",
+          "at": "2026-12-22T13:42:51.158Z"
+        },
+        "legal-clinic/skills/status": {
+          "name_zh": "狀態",
+          "description_zh": "依對象產出案件狀態：客戶（白話）、教授（內部）或法庭（正式格式）。同一事實，不同措辭與深度。適用於更新客戶、簡報教授或準備法庭報告。",
+          "at": "2026-12-22T13:42:51.159Z"
+        },
+        "legal-clinic/skills/supervisor-review-queue": {
+          "name_zh": "主管覆核佇列",
+          "description_zh": "教授審核佇列，學生產出在此等待核准後才送客戶或法庭。僅在設定時選「正式審核佇列」時啟用。適用於教授檢視、核准、修改後核准或退回待審項目。",
+          "at": "2026-12-22T13:42:51.159Z"
+        },
+        "litigation-legal/skills/customize": {
+          "name_zh": "自訂",
+          "description_zh": "引導式自訂訴訟業務檔案，無需重跑冷啟動訪談即可調整單一項目。可調整角色、訴訟方、風險校準、內部風格、升級聯絡窗口或案件工作區路徑。適用於使用者要求變更設定時。",
+          "at": "2026-12-22T13:42:51.159Z"
+        },
+        "privacy-legal/skills/cold-start-interview": {
+          "name_zh": "冷啟動訪談",
+          "description_zh": "執行冷啟動訪談，從隱私政策、DPA 模板與參考 PIA 寫入 CLAUDE.md。適用於首次執行、CLAUDE.md 缺失或含佔位符、或要求重跑訪談時。",
+          "at": "2026-12-22T13:42:51.159Z"
+        },
+        "privacy-legal/skills/customize": {
+          "name_zh": "客製化",
+          "description_zh": "引導式自訂隱私業務檔案，無需重跑冷啟動訪談。可調整風險態勢、DPA 操作指引、PIA 內部風格、DSAR 流程或案件工作區路徑。適用於使用者要求變更設定時。",
+          "at": "2026-12-22T13:42:51.159Z"
+        },
+        "privacy-legal/skills/dpa-review": {
+          "name_zh": "DPA 審核",
+          "description_zh": "依 DPA 操作指引審查資料處理協議，自動偵測角色（處理者或控制者）並套用對應指引。適用於要求審查 DPA 或附上資料處理附件時。",
+          "at": "2026-12-22T13:42:51.159Z"
+        },
+        "privacy-legal/skills/dsar-response": {
+          "name_zh": "DSAR 回應",
+          "description_zh": "逐步處理資料主體存取請求（含刪除、攜移、更正），核實身分、逐系統定位資料、評估豁免並草擬回覆函。適用於收到 DSAR 或存取／刪除請求時。",
+          "at": "2026-12-22T13:42:51.159Z"
         }
       },
       "failed": {}
@@ -15378,12 +15193,6 @@
           "description_zh": "建構競爭格局簡報的框架——市場定位、競爭對手深度剖析、比較分析、策略綜述。用於競爭格局、同業比較、市場定位評估或投資簡報等需求。觸發條件包含市場地圖建構指令。",
           "at": "2026-11-02T14:31:29.061Z"
         },
-        "plugins/agent-plugins/market-researcher/skills/comps-analysis": {
-          "name_zh": "可比公司分析",
-          "description_zh": "|",
-          "at": "2026-11-02T14:31:29.061Z",
-          "noProse": true
-        },
         "plugins/agent-plugins/market-researcher/skills/idea-generation": {
           "name_zh": "構想產生",
           "description_zh": "系統性股票篩選與投資構想 sourcing，結合量化篩選、主題研究與模式識別呈現新長空構想。用於尋找構想、執行篩選或主題掃掠，觸發詞包含股票篩選、尋找構想、向我推銷等。",
@@ -15444,12 +15253,6 @@
           "description_zh": "稽核試算表的公式正確性、錯誤與常見疏失。可限定範圍、單一工作表或整個模型（含資產負債平衡、現金對帳、邏輯合理性等財務模型完整性檢查）。觸發語句包含「稽核此工作表」「檢查我的公式」「找出公式錯誤」「試算表 QA」「合理性檢查」「除錯模型」等。",
           "at": "2026-11-02T14:32:29.624Z"
         },
-        "plugins/agent-plugins/pitch-agent/skills/comps-analysis": {
-          "name_zh": "可比公司分析",
-          "description_zh": "|",
-          "at": "2026-11-02T14:32:29.624Z",
-          "noProse": true
-        },
         "plugins/agent-plugins/pitch-agent/skills/dcf-model": {
           "name_zh": "DCF 模型",
           "description_zh": "用於股權估值的真實 DCF（現金流量折現）模型。從 SEC 申報文件和分析師報告中提取財務資料，建立完整的現金流量預測與 WACC 計算，執行敏感性分析，產出附帶執行摘要的專業 Excel 模型。適用於公司估值或內在價值分析需求。",
@@ -15509,12 +15312,6 @@
           "name_zh": "投審會備忘錄",
           "description_zh": "草擬結構化的投審會備忘錄，用於私募股權交易審批。整合盡職調查結果、財務分析與交易條款，形成專業的投審會準備文件。適用於籌備投審會、撰寫交易報告或建立正式建議時。觸發語句包括「撰寫投審會備忘錄」、「投資委員會備忘錄」、「交易報告」、「準備投審會資料」或「建議備忘錄」。",
           "at": "2026-11-02T14:32:35.113Z"
-        },
-        "plugins/agent-plugins/model-builder/skills/comps-analysis": {
-          "name_zh": "可比公司分析",
-          "description_zh": "|",
-          "at": "2026-11-02T14:32:35.871Z",
-          "noProse": true
         },
         "plugins/agent-plugins/model-builder/skills/dcf-model": {
           "name_zh": "DCF 模型",
@@ -15726,12 +15523,6 @@
           "description_zh": "建構競爭情勢簡報的框架——市場定位、競爭對手深度分析、比較分析與策略綜合。用於競爭環境、競爭對手分析、同業比較、市場定位評估、策略檢視或投資備忘錄簡報。觸發語句：X 的競爭對手是誰、將 X 與同業比較、建立市場地圖。",
           "at": "2026-11-02T14:34:03.508Z"
         },
-        "plugins/vertical-plugins/financial-analysis/skills/comps-analysis": {
-          "name_zh": "同業比較分析",
-          "description_zh": "|",
-          "at": "2026-11-02T14:34:03.508Z",
-          "noProse": true
-        },
         "plugins/vertical-plugins/financial-analysis/skills/dcf-model": {
           "name_zh": "DCF 模型",
           "description_zh": "建立真實的 DCF（現金流折現）模型用於股票估值。從 SEC 申報與分析師報告擷取財務資料，建立完整的現金流預測與 WACC 計算，進行靈敏度分析，並輸出專業 Excel 模型與執行摘要。適用場景：需以 DCF 方法為公司估值、要求內在設計價值分析。",
@@ -15892,11 +15683,30 @@
           "description_zh": "準備盡職調查會議——管理層簡報、專家網路電話、客戶參考與顧問會談。產生針對性問題清單、參考基準與需深入探查的紅旗。適用於任何盡職調查會議或電話前。觸發條件含「prep for management meeting」、「diligence call prep」、「expert call questions」、「customer reference questions」或「meeting prep for [c",
           "at": "2026-11-02T14:36:17.671Z"
         },
+        "plugins/agent-plugins/market-researcher/skills/comps-analysis": {
+          "name_zh": "可比公司分析",
+          "description_zh": "以 Excel 建立機構等級同類公司分析，含營運指標、估值倍數與統計基準，適用於 M&A、IPO 定價及投資委員會簡報。",
+          "at": "2026-12-22T13:40:20.145Z"
+        },
+        "plugins/agent-plugins/model-builder/skills/comps-analysis": {
+          "name_zh": "可比公司分析",
+          "description_zh": "以 Excel 建立機構等級同類公司分析，含營運指標、估值倍數與統計基準，適用於 M&A、IPO 定價及投資委員會簡報。",
+          "at": "2026-12-22T13:40:20.147Z"
+        },
+        "plugins/agent-plugins/pitch-agent/skills/comps-analysis": {
+          "name_zh": "可比公司分析",
+          "description_zh": "以 Excel 建立機構等級同類公司分析，含營運指標、估值倍數與統計基準，適用於 M&A、IPO 定價及投資委員會簡報。",
+          "at": "2026-12-22T13:40:20.147Z"
+        },
+        "plugins/vertical-plugins/financial-analysis/skills/comps-analysis": {
+          "name_zh": "同業比較分析",
+          "description_zh": "以 Excel 建立機構等級同類公司分析，含營運指標、估值倍數與統計基準，適用於 M&A、IPO 定價及投資委員會簡報。",
+          "at": "2026-12-22T13:40:20.148Z"
+        },
         "plugins/vertical-plugins/investment-banking/skills/strip-profile": {
           "name_zh": "Strip Profile（資料拆解）",
-          "description_zh": "|",
-          "at": "2026-11-02T15:41:59.729Z",
-          "noProse": true
+          "description_zh": "產出 1–4 頁高資訊密度的投行公司條形簡介，含四象限版面、圖表與表格，適用於投融資簡報、交易文件及客戶簡報。",
+          "at": "2026-12-22T13:40:20.148Z"
         }
       },
       "failed": {}
@@ -16007,12 +15817,6 @@
           "name_zh": "Gepetto 實施計畫",
           "description_zh": "透過研究、利害關係者訪談和多重 LLM 審查，建立詳細分段實施計畫。用於規劃需全面預先分析的功能。",
           "at": "2026-11-02T14:36:07.725Z"
-        },
-        "dist/plugins/humanizer/skills/humanizer": {
-          "name_zh": "Humanizer",
-          "description_zh": "|",
-          "at": "2026-11-02T14:36:07.725Z",
-          "noProse": true
         },
         "dist/plugins/jira/skills/jira": {
           "name_zh": "Jira",
@@ -16184,12 +15988,6 @@
           "description_zh": "以準備、交付、追蹤框架處理職場衝突、績效面談與艱難回饋。適合準備困難對話、解決衝突或進行敏感職場溝通時使用。",
           "at": "2026-11-02T14:37:16.985Z"
         },
-        "skills/humanizer": {
-          "name_zh": "Humanizer",
-          "description_zh": "|",
-          "at": "2026-11-02T14:37:25.909Z",
-          "noProse": true
-        },
         "skills/jira": {
           "name_zh": "Jira",
           "description_zh": "當使用者提到 Jira 問題（如「PROJ-123」）、詢問工單、建立／檢視／更新問題、查看衝刺狀態或管理 Jira 工作流程時使用。觸發關鍵字包含 jira、issue、ticket、sprint、backlog 或問題編號樣式。",
@@ -16334,6 +16132,16 @@
           "name_zh": "指令建立器",
           "description_zh": "建立 Claude Code 斜線指令時使用此技能。當使用者要求「建立指令」、「製作斜線指令」、「新增指令」，或希望將工作流程記錄為可重複使用的指令時適用。對建立結構完善、符合最佳實踐的 Agent 可執行斜線指令至關重要。",
           "at": "2026-11-02T14:38:37.574Z"
+        },
+        "dist/plugins/humanizer/skills/humanizer": {
+          "name_zh": "Humanizer",
+          "description_zh": "移除文字中 AI 生成的痕跡，讓內容讀起來更自然、像人所寫。依據 Wikipedia 的「AI 寫作特徵」指南，偵測並修正誇張隱喻、行銷話術、浮淺 -ing 分析、模糊歸因、em dash 濫用、三段排比、AI 慣用詞、負面排比等模式。",
+          "at": "2026-12-22T13:44:15.435Z"
+        },
+        "skills/humanizer": {
+          "name_zh": "Humanizer",
+          "description_zh": "移除文字中 AI 生成的痕跡，讓內容讀起來更自然、像人所寫。依據 Wikipedia 的「AI 寫作特徵」指南，偵測並修正誇張隱喻、行銷話術、浮淺 -ing 分析、模糊歸因、em dash 濫用、三段排比、AI 慣用詞、負面排比等模式。",
+          "at": "2026-12-22T13:44:15.436Z"
         }
       },
       "failed": {}
@@ -16870,12 +16678,6 @@
           "description_zh": "智能語音轉文字助手，基於 Qwen3-ASR 模型，支援實時語音識別和智能文字改寫。可將錄音轉換為文字，並一鍵改寫成郵件、筆記、社群媒體文案，支援複製、分享和錄音拼接。適用於會議紀錄、語音備忘、內容創作等多種場景。",
           "at": "2026-11-02T14:42:05.674Z"
         },
-        "skills/intelligent-content-system": {
-          "name_zh": "智能內容系統",
-          "description_zh": "|",
-          "at": "2026-11-02T14:42:19.469Z",
-          "noProse": true
-        },
         "skills/legal-assistant-skills-main/contract-review": {
           "name_zh": "合同審查",
           "description_zh": "透過註解標註問題而不修改原文的審查技能。執行三層審查（基礎、商業、法律），撰寫結構化註解（問題類型、風險原因、修改建議），風險等級編碼於審查者姓名中，並生成合同摘要、綜合意見與 Mermaid 業務流程圖（含渲染圖像）。輸出語言必須",
@@ -17040,6 +16842,11 @@
           "name_zh": "微信熱點發布器",
           "description_zh": "智慧採集熱點話題，10分制篩選優質選題，AI 生成爆款內容（標題/封面/標籤/圖片/HTML排版），支援素材上傳和草稿箱發布，一鍵發布到微信公眾號、小紅書、B站等多平台",
           "at": "2026-11-02T15:17:58.386Z"
+        },
+        "skills/intelligent-content-system": {
+          "name_zh": "智能內容系統",
+          "description_zh": "一站式內容採集與熱點追蹤、智能配圖、小紅書圖文生成及微信、X、B站多平台自動發佈，自動編排全流程提升產出效率。",
+          "at": "2026-12-22T13:42:59.246Z"
         }
       },
       "failed": {}
@@ -17701,12 +17508,6 @@
           "description_zh": "HyperFrames 發布影片中場景間縫合的渲染正確性法則——確保轉場在主時間軸上正常合成的前置條件。在組裝主時間軸／index.html、出現白色閃光切割或淡入淡出縫合（特別是暗色影片）、分析轉場透明度凹陷透出原因，或驗證渲染結果時載入。",
           "at": "2026-11-02T14:48:24.336Z"
         },
-        "skills/embedded-captions": {
-          "name_zh": "嵌入式字幕",
-          "description_zh": ">",
-          "at": "2026-11-02T14:48:24.336Z",
-          "noProse": true
-        },
         "skills/faceless-explainer": {
           "name_zh": "無臉解說",
           "description_zh": "將文章、筆記、主題或簡報等文字，轉化為無臉解說影片。畫面不依賴實際場景或 footage，而是為每個場景量身打造視覺內容，包含字型設計、抽象圖形、圖表與資料視覺化。適用於主題說明、概念解析、操作指南與清單類內容。若內容不明確，請改採 /hyperframes。",
@@ -17716,12 +17517,6 @@
           "name_zh": "Figma",
           "description_zh": "將 Figma 內容導入 HyperFrames 組合，含渲染資產、品牌標識、元件與分鏡區塊。框架會以狀態方式被讀取並重建動態效果，支援 REST/CLI、connctor 輔助動畫與 shader 特效。當使用者貼上 figma.com 連結或要求將 Figma 設計、框架、Logo、品牌或動畫嵌入影片時使用。",
           "at": "2026-11-02T14:48:24.337Z"
-        },
-        "skills/general-video": {
-          "name_zh": "一般影片",
-          "description_zh": ">",
-          "at": "2026-11-02T14:48:24.337Z",
-          "noProse": true
         },
         ".agents/skills/captions-overlay": {
           "name_zh": "字幕疊加",
@@ -17763,24 +17558,6 @@
           "description_zh": "將每週更新日誌 .md 轉為成品品牌更新影片（1080 正方形、約 45–60 秒、Annie 配音、動畫品牌背景、模擬 UI 視覺、低調字幕）。使用者提供更新日誌 markdown 並要求每週影片，或提到「更新日誌影片」時使用。字型、背景、詞彙與腳本均隨此技能提供。",
           "at": "2026-11-02T14:48:24.602Z"
         },
-        "skills/hyperframes": {
-          "name_zh": "Hyperframes",
-          "description_zh": ">",
-          "at": "2026-11-02T14:48:30.292Z",
-          "noProse": true
-        },
-        "skills/hyperframes-audio": {
-          "name_zh": "Hyperframes Audio",
-          "description_zh": ">",
-          "at": "2026-11-02T14:48:30.292Z",
-          "noProse": true
-        },
-        "skills/hyperframes-cli": {
-          "name_zh": "Hyperframes Cli",
-          "description_zh": ">",
-          "at": "2026-11-02T14:48:30.293Z",
-          "noProse": true
-        },
         "skills/hyperframes-core": {
           "name_zh": "HyperFrames Core",
           "description_zh": "HyperFrames 的組成合約——建立單一可渲染專案。用於組成結構、`data-*` 時間屬性、`class=\"clip\"`、軌道、子組成、變數、框架自有媒體播放、確定性渲染規則與驗證。撰寫組成 HTML 前請先閱讀。",
@@ -17791,33 +17568,15 @@
           "description_zh": "HyperFrames 影片的非動畫創意方向。用於設計規範（frame.md / design.md）處理、配色、字體、旁白、節拍規劃、音訊反應視覺、組成模式與品牌／風格決策。原子運動模式與場景藍圖請改用 `hyperframes-animation`。",
           "at": "2026-11-02T14:48:30.293Z"
         },
-        "skills/hyperframes-keyframes": {
-          "name_zh": "HyperFrames Keyframes",
-          "description_zh": ">",
-          "at": "2026-11-02T14:48:30.293Z",
-          "noProse": true
-        },
         "skills/hyperframes-registry": {
           "name_zh": "HyperFrames Registry",
           "description_zh": "搜尋、安裝並接入註冊表區塊與元件至 HyperFrames 組成。凡簡報、使用者或分鏡表提到特定外觀、效果、處理或轉場（如 CRT 掃描線、故障、色差、電影顆粒、閃爍掃掠、圖表、程式碼或終端視窗、地圖、紙花爆發等），請優先使用——註冊表內約有 400 個托管項目。",
           "at": "2026-11-02T14:48:30.294Z"
         },
-        "skills/hyperframes-studio": {
-          "name_zh": "Hyperframes Studio",
-          "description_zh": ">",
-          "at": "2026-11-02T14:48:30.512Z",
-          "noProse": true
-        },
         "skills/media-use": {
           "name_zh": "媒體使用",
           "description_zh": "Agent Media OS，HyperFrames 專案中唯一滿足所有媒體需求的技能。從目錄解析 BGM、音效、圖片、圖示、品牌 Logo、語音、調色或 LUT，輸出凍結本機檔案或可直接貼上的程式碼區塊，並產生帳目紀錄（動詞：resolve）；目錄缺少時透過 TTS／音樂／影像模型生成；透過共用音訊引擎產出旁白、轉錄、字幕與背景移除。",
           "at": "2026-11-02T14:48:30.513Z"
-        },
-        "skills/motion-graphics": {
-          "name_zh": "動態圖形",
-          "description_zh": ">",
-          "at": "2026-11-02T14:48:30.513Z",
-          "noProse": true
         },
         "skills/music-to-video": {
           "name_zh": "音樂轉影片",
@@ -17839,12 +17598,6 @@
           "description_zh": "將現有 Remotion（React）組件的來源移植至 HyperFrames HTML。僅在明確要求移植／轉換／遷移 Remotion 來源時使用——單向且僅限 Remotion。僅提及 Remotion、參考性程式碼，或「做出類似我 Remotion 影片的」皆為全新建置（/general-video）。不確定→ /hyperframes。",
           "at": "2026-11-02T14:48:30.514Z"
         },
-        "skills/slideshow": {
-          "name_zh": "投影片",
-          "description_zh": ">",
-          "at": "2026-11-02T14:48:30.514Z",
-          "noProse": true
-        },
         "skills/talking-head-recut": {
           "name_zh": "Talking Head Recut 特效",
           "description_zh": "為訪談、Podcast 影片新增時間軸圖文特效（動態標題、人名條、資料標記、引言、側邊面板、小圖插播），與文字稿同步，支援 16:9/9:16/4:5 畫布，原片不變。",
@@ -17854,6 +17607,51 @@
           "name_zh": "Hyperframes Animation 動畫",
           "description_zh": "HyperFrames 全套動畫知識：原子級動作規則、多階段場景藍圖、場景轉場與運動設計技術，以及七大執行時適配器（預設 GSAP，另有 Lottie、Three.js、Anime.js、CSS keyframes、Web Animations API、TypeGPU）。任何動效任務都適用：挑 2-4 條規則組件化、載入藍圖，或查特定 runtime API。",
           "at": "2026-11-02T15:42:03.994Z"
+        },
+        "skills/slideshow": {
+          "name_zh": "投影片",
+          "description_zh": "建立 HyperFrames 簡報供即時演示，支援逐步顯示、分支熱區及附講者備忘的簡報員模式，由 `hyperframes present` 執行；亦可將現有頁面轉為簡報。適用於需要簡報而非渲染影片的場合。",
+          "at": "2026-12-22T13:44:29.310Z"
+        },
+        "skills/embedded-captions": {
+          "name_zh": "嵌入式字幕",
+          "description_zh": "為單一人物演講影片加入字幕，無需剪輯原始素材。適用於逐字字幕、人物後方電影感字幕、VFX 字幕、「炸／特效／酷炫字幕」，或 35 種風格目錄中的指定樣式。依視覺識別路由，非依後端引擎。預設使用安靜的 anchor 軌道，僅在明確要求時逐字嵌入。",
+          "at": "2026-12-22T13:45:01.891Z"
+        },
+        "skills/general-video": {
+          "name_zh": "一般影片",
+          "description_zh": "無專門流程適用或 BRIEF.md 設定 flow: companion 時，建立或編輯自訂 HyperFrames 合成。適用於多場景作品、品牌預告、混剪、靜態循環、靜態標題卡、素材重剪及自由創作。短且無旁白、以動態為主的作品（含動態標題）改用 motion-graphics。新建立透過 hyperf",
+          "at": "2026-12-22T13:45:01.891Z"
+        },
+        "skills/hyperframes": {
+          "name_zh": "Hyperframes",
+          "description_zh": "建立、編輯、動畫化或輸出任何 HyperFrames 影片前應先閱讀（HTML 轉影片），涵蓋品牌片、說明影片、音樂影片、圖表、地圖、直式短片、標題卡、字幕與疊加。內含輸出規範、工作流程及各類影片的要素。",
+          "at": "2026-12-22T13:45:01.891Z"
+        },
+        "skills/hyperframes-audio": {
+          "name_zh": "Hyperframes Audio",
+          "description_zh": "HyperFrames 合成中已放置音訊需混音時使用：淡入淡出、交疊淡變、軌道增益或音量、音量自動化、閃避、與旁白衝突的背景音樂（旁白開口）、軌道效果（EQ、壓縮、限制器、閘門、飽和、延遲、殘響、合唱、相位器、bitcrush）、軌道音量或任何效果參數的自動化包絡，或一個 subm",
+          "at": "2026-12-22T13:45:01.891Z"
+        },
+        "skills/hyperframes-cli": {
+          "name_zh": "Hyperframes Cli",
+          "description_zh": "HyperFrames CLI：建立骨架、檢查幀、編輯時間軸、預覽、輸出、分享與專案歷程；讀取 JSON 並從失敗中恢復。",
+          "at": "2026-12-22T13:45:01.891Z"
+        },
+        "skills/hyperframes-keyframes": {
+          "name_zh": "HyperFrames Keyframes",
+          "description_zh": "HyperFrames 合成需要推近、拉遠、縮放、重新構圖、Ken Burns 運鏡、鏡頭移動、視覺匹配／甩拍交接，或其他 seek 安全的 2D/3D 關鍵影格時使用；也適用於 GSAP、CSS keyframes、Anime.js、WAAPI、FLIP、路徑、遮罩、SVG 變形／描邊、文字軌跡、3D 深度，或 `hyperframes keyframes` 診斷。不適用於整體場景策略、品牌設計、素材取得、字幕或",
+          "at": "2026-12-22T13:45:01.891Z"
+        },
+        "skills/hyperframes-studio": {
+          "name_zh": "Hyperframes Studio",
+          "description_zh": "在 Studio 與使用者合作 HyperFrames 專案時使用：先判斷訊息是否要求修改（提問、模糊構想或「不改」給回答與計畫，非直接編輯）；新影片依 HyperFrames 品牌片的計畫、分鏡與建置順序；時間軸佈局須讀得清楚（一條字幕軌、一個元素動",
+          "at": "2026-12-22T13:45:01.891Z"
+        },
+        "skills/motion-graphics": {
+          "name_zh": "動態圖形",
+          "description_zh": "建立短小、設計導向的動態平面作品，動態即訊息時使用：動效字體、資料跳動、圖表／資料視覺化亮點、Logo 短閃／品牌標識、下標／提示／社群疊加、動態地圖（高亮區域、連通地點、縮放至特定位置）、動態推文／新聞標題、網頁／UI 動畫（捲動、游標、提示），或將真實影像的幾何",
+          "at": "2026-12-22T13:45:01.892Z"
         }
       },
       "failed": {}
@@ -17970,12 +17768,6 @@
           "description_zh": "用於安全程式碼分析的唯讀探索模式。",
           "at": "2026-11-02T14:49:38.338Z"
         },
-        "packages/coding-agent/test/fixtures/skills/multiline-description": {
-          "name_zh": "多行描述",
-          "description_zh": "|",
-          "at": "2026-11-02T15:18:28.969Z",
-          "noProse": true
-        },
         "packages/coding-agent/test/fixtures/skills/name-mismatch": {
           "name_zh": "名稱不相符",
           "description_zh": "名稱與目錄不相符的技能。",
@@ -18010,6 +17802,11 @@
           "name_zh": "有效技能",
           "description_zh": "用於測試的有效技能。",
           "at": "2026-11-02T15:18:28.984Z"
+        },
+        "packages/coding-agent/test/fixtures/skills/multiline-description": {
+          "name_zh": "多行描述",
+          "description_zh": "這是一個多行描述，內容橫跨多行文字，且應進行正規化處理。",
+          "at": "2026-12-22T13:43:40.656Z"
         }
       },
       "failed": {}
@@ -18321,178 +18118,150 @@
     },
     "dbskill": {
       "entries": {
-        "skills/dbs": {
-          "name_zh": "Dbs",
-          "description_zh": "|",
-          "at": "2026-11-02T14:52:07.416Z",
-          "noProse": true
-        },
-        "skills/dbs-action": {
-          "name_zh": "Dbs Action",
-          "description_zh": "|",
-          "at": "2026-11-02T14:52:07.417Z",
-          "noProse": true
-        },
-        "skills/dbs-agent-migration": {
-          "name_zh": "Dbs Agent Migration",
-          "description_zh": "|",
-          "at": "2026-11-02T14:52:07.417Z",
-          "noProse": true
-        },
-        "skills/dbs-ai-check": {
-          "name_zh": "Dbs Ai Check",
-          "description_zh": "|",
-          "at": "2026-11-02T14:52:07.418Z",
-          "noProse": true
-        },
-        "skills/dbs-benchmark": {
-          "name_zh": "Dbs Benchmark",
-          "description_zh": "|",
-          "at": "2026-11-02T14:52:07.419Z",
-          "noProse": true
-        },
-        "skills/dbs-bridge": {
-          "name_zh": "Dbs Bridge",
-          "description_zh": "|",
-          "at": "2026-11-02T14:52:07.419Z",
-          "noProse": true
-        },
         "skills/dbs-chatroom": {
           "name_zh": "Dbs 聊天室",
           "description_zh": "定向聊天室：依主題推薦或接受使用者指定的專家，模擬多角色對話。先挑選經長期檢驗、可獨立驗證的理論，再選取代表人物。聊天室運作中，後續輸入預設繼續由同一組專家討論；使用者說「結束聊天室」或輸入 /dbs 時退出。觸發方式：/dbs-chatroom、/定向聊天室、「定向聊天室」「結束聊天室」",
           "at": "2026-11-02T14:52:07.419Z"
         },
-        "skills/dbs-chatroom-austrian": {
-          "name_zh": "Dbs 聊天室（奧地利學派）",
-          "description_zh": "|",
-          "at": "2026-11-02T14:52:07.420Z",
-          "noProse": true
-        },
-        "skills/dbs-content": {
-          "name_zh": "Dbs 內容",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:09.001Z",
-          "noProse": true
-        },
         "skills/dbs-content-system": {
           "name_zh": "Dbs 內容系統",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:09.002Z",
-          "noProse": true
+          "description_zh": "把本地文稿、推文、選題、案例和課程稿整理成可持續生長、可重組複用的內容工程。使用者要求結構化內容資產、整理舊素材或建立主題地圖時使用。",
+          "at": "2026-12-22T13:43:48.260Z"
         },
         "skills/dbs-decision": {
           "name_zh": "Dbs 決策",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:09.002Z",
-          "noProse": true
+          "description_zh": "把需要長期跟蹤的業務、關係、健康、職業、學習或投資問題建成本地決策知識工程。使用者要求決策立案、結果回填、狀態畫像或長期復盤時使用。",
+          "at": "2026-12-22T13:43:48.262Z"
         },
         "skills/dbs-deconstruct": {
           "name_zh": "Dbs 解構",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:09.002Z",
-          "noProse": true
+          "description_zh": "用維特根斯坦與奧派經濟學方法拆解模糊的商業概念。使用者要求解釋一個詞、澄清概念邊界或識別概念混用時使用。",
+          "at": "2026-12-22T13:43:48.262Z"
         },
         "skills/dbs-diagnosis": {
           "name_zh": "DBS 診斷",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:09.002Z",
-          "noProse": true
+          "description_zh": "自動識別使用者是在解決具體商業問題，還是希望全面檢查商業模式，並進入對應診斷流程。使用者希望拆解業務、檢查商業模式或消解具體商業困境時使用。",
+          "at": "2026-12-22T13:43:48.262Z"
         },
         "skills/dbs-goal": {
           "name_zh": "DBS 目標設定",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:09.002Z",
-          "noProse": true
+          "description_zh": "動手前把模糊願望整理成可行動、可檢查的交付目標：提取已有約束，只追問影響執行或驗收的資訊，交出目標卡。使用者要明確做成什麼、邊界和驗收標準時使用；不替代概念拆解或研究問題改寫，也不負責執行中糾正目標被偷換。",
+          "at": "2026-12-22T13:43:48.262Z"
         },
         "skills/dbs-good-question": {
           "name_zh": "DBS 優質提問",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:09.002Z",
-          "noProse": true
+          "description_zh": "把模糊提問改寫成 Agent 可推理、可批評、可驗證的問題說明書，並判斷自動化可解程度。使用者要改進問題表述、研究問題或評估 Agent 可解性時使用；任務交付目標已明確時不重複澄清目標。",
+          "at": "2026-12-22T13:43:48.262Z"
         },
         "skills/dbs-hook": {
           "name_zh": "DBS Hook",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:09.002Z",
-          "noProse": true
-        },
-        "skills/dbs-slowisfast": {
-          "name_zh": "Dbs 慢即是快",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:11.696Z",
-          "noProse": true
-        },
-        "skills/dbs-spread": {
-          "name_zh": "Dbs 分散",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:11.696Z",
-          "noProse": true
-        },
-        "skills/dbs-update": {
-          "name_zh": "Dbs 更新",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:11.696Z",
-          "noProse": true
-        },
-        "skills/dbs-wechat-html": {
-          "name_zh": "Dbs 微信 HTML",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:11.697Z",
-          "noProse": true
-        },
-        "skills/dbs-xhs-title": {
-          "name_zh": "Dbs 小紅書標題",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:11.697Z",
-          "noProse": true
+          "description_zh": "【已棄用】舊版相容入口。僅在使用者明確調用 dbs-hook 或要求對照舊版時使用；新任務優先使用 dbs-title-cover-intro。",
+          "at": "2026-12-22T13:43:48.262Z"
         },
         "skills/dbs-knowledge": {
           "name_zh": "Dbs 知識庫",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:15.632Z",
-          "noProse": true
+          "description_zh": "把本地資料夾建成 Agent 可穩定查找、收錄和維護的知識庫，並支援導航、版本判斷、健康檢查及 SOT 分層治理。使用者要求搭建、查詢、更新、整理或瘦身知識庫時使用。",
+          "at": "2026-12-22T13:43:48.262Z"
         },
         "skills/dbs-learning": {
           "name_zh": "Dbs 學習",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:15.634Z",
-          "noProse": true
+          "description_zh": "把課題拆成連續學習文章，並根據使用者反饋調整後續深度、角度和節奏。使用者要求系統學習一個主題、繼續下一篇或按反饋調整課程時使用。",
+          "at": "2026-12-22T13:43:48.940Z"
         },
         "skills/dbs-report": {
           "name_zh": "Dbs 報告",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:15.635Z",
-          "noProse": true
+          "description_zh": "把多次 dbs-save 存檔合併成可交付的 Markdown 報告。使用者要求彙總診斷、整理報告或生成可分享材料時使用。",
+          "at": "2026-12-22T13:43:48.940Z"
         },
         "skills/dbs-resonate": {
           "name_zh": "Dbs 共鳴",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:15.635Z",
-          "noProse": true
+          "description_zh": "診斷已寫成的稿件哪裡未打中目標受眾，結合原句解釋共鳴斷點並提出具體刪改建議。適用於稿件修訂；不負責整體流量與商業價值評估，也不以解釋已發佈內容的傳播機制為主要交付。",
+          "at": "2026-12-22T13:43:48.941Z"
         },
         "skills/dbs-restore": {
           "name_zh": "Dbs 還原",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:15.636Z",
-          "noProse": true
+          "description_zh": "恢復由 dbs-save 保存的最近診斷狀態。使用者要求接著上次、查看此前結論或繼續未完成診斷時使用。",
+          "at": "2026-12-22T13:43:48.941Z"
         },
         "skills/dbs-save": {
           "name_zh": "Dbs 儲存",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:15.637Z",
-          "noProse": true
+          "description_zh": "把當前診斷的關鍵狀態保存到本地，並查看或設置存檔位置。使用者要求保存結論、跨會話續接或修改存檔位置時使用。",
+          "at": "2026-12-22T13:43:48.941Z"
         },
         "skills/dbs-script-flow": {
           "name_zh": "Dbs 腳本流程",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:15.637Z",
-          "noProse": true
+          "description_zh": "檢查短影片逐字稿的段落銜接、資訊密度和口播流暢度，定位觀眾可能划走的位置。使用者要求檢查邏輯延續、文稿順暢度或流失風險時使用。",
+          "at": "2026-12-22T13:43:48.941Z"
         },
         "skills/dbs-skill-cleaner": {
           "name_zh": "Dbs 技能清理工具",
-          "description_zh": "|",
-          "at": "2026-11-02T14:53:15.638Z",
-          "noProse": true
+          "description_zh": "掃描本地 Skill 中的廣告導流、隱蔽商業意圖、任務劫持、可疑外部調用和敏感資料讀取，預設只報告。使用者要求審查、清理或隔離問題 Skill 時使用。",
+          "at": "2026-12-22T13:43:48.941Z"
+        },
+        "skills/dbs-slowisfast": {
+          "name_zh": "Dbs 慢即是快",
+          "description_zh": "識別關鍵環節中的貪快與必要摩擦，尋找能長期積累資產的方法。使用者擔心推進過快、反覆返工或希望設計長期複利路徑時使用。",
+          "at": "2026-12-22T13:43:48.941Z"
+        },
+        "skills/dbs-spread": {
+          "name_zh": "Dbs 分散",
+          "description_zh": "解釋內容為何引發共鳴、情緒或分享，識別傳播機制、有效立場與受眾動機，提煉討論方向。不負責逐句改稿或整體流量、商業價值評估。",
+          "at": "2026-12-22T13:43:59.501Z"
+        },
+        "skills/dbs-update": {
+          "name_zh": "Dbs 更新",
+          "description_zh": "更新官方 dbskill 並保留其他 Skill 與使用者存檔。使用者要求更新、升級、檢查 dbskill 版本，或更新提醒後回覆 1 時使用。",
+          "at": "2026-12-22T13:43:59.501Z"
+        },
+        "skills/dbs-wechat-html": {
+          "name_zh": "Dbs 微信 HTML",
+          "description_zh": "將 Markdown 轉為可貼上微信公眾號後台的 HTML，提供 15 種內建風格。使用者要求產生公眾號 HTML、製作微信版本或排版公眾號文章時使用。",
+          "at": "2026-12-22T13:43:59.501Z"
+        },
+        "skills/dbs-xhs-title": {
+          "name_zh": "Dbs 小紅書標題",
+          "description_zh": "【已棄用】舊版相容入口。僅當使用者明確呼叫 dbs-xhs-title 或要求比對舊版時使用；新任務請優先使用 dbs-title-cover-intro。",
+          "at": "2026-12-22T13:43:59.501Z"
+        },
+        "skills/dbs": {
+          "name_zh": "Dbs",
+          "description_zh": "dontbesilent 商業工具箱的技能調度台，根據當前問題與反饋選擇下一步，在對話中直接執行、澄清、組合或對照嘗試 Skill。使用者不知道從哪裡開始、需要調整處理方式、第一次使用 dbskill、輸入三位編號或查詢隱藏款目錄時使用；僅需推薦或可複製提示詞時按請求交付。",
+          "at": "2026-12-22T13:44:04.996Z"
+        },
+        "skills/dbs-action": {
+          "name_zh": "Dbs Action",
+          "description_zh": "以阿德勒心理學框架診斷執行阻滯。使用者知道該做什麼卻遲遲不做、反覆拖延或行動中斷時使用。",
+          "at": "2026-12-22T13:44:04.996Z"
+        },
+        "skills/dbs-agent-migration": {
+          "name_zh": "Dbs Agent Migration",
+          "description_zh": "審計專案規則檔案、識別真源、統一命名並生成橋接，將專案遷移成多端一致的 Agent 工作台。使用者要求遷移 Claude Code、Codex、Grok、通用 Agents 或整理 AGENTS.md 時使用。",
+          "at": "2026-12-22T13:44:04.996Z"
+        },
+        "skills/dbs-ai-check": {
+          "name_zh": "Dbs Ai Check",
+          "description_zh": "掃描公眾號長文、短影片文稿、推文等文案中的 AI 寫作特徵並輸出檢測報告，預設只診斷不改寫；使用者看完報告說「我想改」後，逐條追問寫法背後的意圖並給出修改方向。使用者要求檢查 AI 味、AI 痕跡或機器化表達時使用。",
+          "at": "2026-12-22T13:44:04.996Z"
+        },
+        "skills/dbs-benchmark": {
+          "name_zh": "Dbs Benchmark",
+          "description_zh": "用五重過濾法尋找值得模仿的對標，並排除主體差異造成的噪音。使用者要求找對標、選擇模仿對象或分析競爭參照時使用。",
+          "at": "2026-12-22T13:44:04.996Z"
+        },
+        "skills/dbs-bridge": {
+          "name_zh": "Dbs Bridge",
+          "description_zh": "將單個 Skill 或 Skill 集合自動橋接到通用 Agents、Claude Code、Codex、WorkBuddy、Grok、Hermes Agent、Kiro、Qwen Code、Cline 等 Agent。使用者要求跨 Agent 安裝、同步、查看、去重或取消 Skill 鏈接時使用。",
+          "at": "2026-12-22T13:44:04.997Z"
+        },
+        "skills/dbs-chatroom-austrian": {
+          "name_zh": "Dbs 聊天室（奧地利學派）",
+          "description_zh": "由哈耶克、米塞斯與 Claude 從奧派經濟學視角展開多角色討論。使用者要求進入奧派聊天室或用奧派分析問題時使用。",
+          "at": "2026-12-22T13:44:04.997Z"
+        },
+        "skills/dbs-content": {
+          "name_zh": "Dbs 內容",
+          "description_zh": "圍繞已確定的選題診斷內容如何組織、論證和表達，形成創作方案。使用者要把選題做成內容時使用；不負責已有稿件的逐句刪改和標題開頭成稿。",
+          "at": "2026-12-22T13:44:04.997Z"
         }
       },
       "failed": {}
@@ -18634,69 +18403,15 @@
     },
     "minimax-ppt-skills": {
       "entries": {
-        "skills/flutter-dev": {
-          "name_zh": "Flutter 開發",
-          "description_zh": "|",
-          "at": "2026-11-02T14:54:21.451Z",
-          "noProse": true
-        },
-        "skills/frontend-dev": {
-          "name_zh": "前端開發",
-          "description_zh": "|",
-          "at": "2026-11-02T14:54:21.452Z",
-          "noProse": true
-        },
-        "skills/fullstack-dev": {
-          "name_zh": "全端開發",
-          "description_zh": "|",
-          "at": "2026-11-02T14:54:21.452Z",
-          "noProse": true
-        },
-        "skills/gif-sticker-maker": {
-          "name_zh": "GIF 貼圖製作",
-          "description_zh": "|",
-          "at": "2026-11-02T14:54:21.452Z",
-          "noProse": true
-        },
-        "skills/ios-application-dev": {
-          "name_zh": "iOS 應用程式開發",
-          "description_zh": "|",
-          "at": "2026-11-02T14:54:21.453Z",
-          "noProse": true
-        },
-        "skills/minimax-docx": {
-          "name_zh": "Minimax Docx",
-          "description_zh": ">",
-          "at": "2026-11-02T14:54:21.453Z",
-          "noProse": true
-        },
         "skills/minimax-multimodal-toolkit": {
           "name_zh": "Minimax 多模態工具包",
           "description_zh": "透過 MiniMax AI 平台使用 mmx 產生文字、圖片、影片、語音與音樂。當使用者想建立媒體內容、與 MiniMax 模型聊天、執行網頁搜尋或從終端機管理 MiniMax API 資源時使用。",
           "at": "2026-11-02T14:54:21.453Z"
         },
-        "skills/minimax-music-gen": {
-          "name_zh": "Minimax 音樂產生",
-          "description_zh": ">",
-          "at": "2026-11-02T14:54:21.453Z",
-          "noProse": true
-        },
-        ".claude/skills/pr-review": {
-          "name_zh": "PR 審查",
-          "description_zh": ">",
-          "at": "2026-11-02T14:54:42.940Z",
-          "noProse": true
-        },
         "plugins/pptx-plugin/skills/color-font-skill": {
           "name_zh": "配色字體技能",
           "description_zh": "為 PPT/設計任務選擇適用於簡報的配色方案與字體搭配。當使用者詢問視覺主題、品牌安全配色或字體建議時使用。觸發條件包括：配色、色板、字體、color palette、font、PPT配色、字體搭配。",
           "at": "2026-11-02T14:54:42.941Z"
-        },
-        "plugins/pptx-plugin/skills/design-style-skill": {
-          "name_zh": "設計風格技能",
-          "description_zh": ">",
-          "at": "2026-11-02T14:54:42.942Z",
-          "noProse": true
         },
         "plugins/pptx-plugin/skills/ppt-editing-skill": {
           "name_zh": "PPT 編輯技能",
@@ -18718,24 +18433,6 @@
           "description_zh": "Android 原生應用程式開發與 UI 設計指南。涵蓋 Material Design 3、Kotlin/Compose 開發、專案設定、無障礙功能與建置疑難排解。進行 Android 原生應用開發前請閱讀本指南。",
           "at": "2026-11-02T14:54:42.943Z"
         },
-        "skills/buddy-sings": {
-          "name_zh": "Buddy 歌唱",
-          "description_zh": ">",
-          "at": "2026-11-02T14:54:42.943Z",
-          "noProse": true
-        },
-        "skills/minimax-music-playlist": {
-          "name_zh": "Minimax 音樂播放清單",
-          "description_zh": ">",
-          "at": "2026-11-02T14:56:41.636Z",
-          "noProse": true
-        },
-        "skills/minimax-pdf": {
-          "name_zh": "Minimax PDF",
-          "description_zh": ">",
-          "at": "2026-11-02T14:56:41.637Z",
-          "noProse": true
-        },
         "skills/minimax-xlsx": {
           "name_zh": "Minimax Xlsx",
           "description_zh": "開啟、建立、讀取、分析、編輯或驗證 Excel/試算表檔案（.xlsx、.xlsm、.csv、.tsv）。當使用者要求建立、建置、修改、分析、讀取、驗證或格式化任何 Excel 試算表、財務模型、樞紐分析表或表格資料檔案時使用。涵蓋：從頭建立新 xlsx、讀取並分析現有檔案、以零格式損失編輯現有 xlsx、公式重新計算",
@@ -18746,22 +18443,80 @@
           "description_zh": "生成、編輯與讀取 PowerPoint 簡報。使用 PptxGenJS 從頭建立（含封面、目錄、內容、分節分隔、摘要簡報），透過 XML 工作流程編輯現有 PPTX，或使用 markitdown 萃取文字。觸發詞：PPT、PPTX、PowerPoint、簡報、投影片、簡報集、投影片集",
           "at": "2026-11-02T14:56:41.639Z"
         },
-        "skills/react-native-dev": {
-          "name_zh": "React Native 開發",
-          "description_zh": "|",
-          "at": "2026-11-02T14:56:41.639Z",
-          "noProse": true
-        },
         "skills/shader-dev": {
           "name_zh": "Shader 開發",
           "description_zh": "GLSL Shader 技術大全：涵蓋光線追跡、SDF 建模、流體模擬、粒子系統、程序生成、燈光與後處理，打造震撼視覺效果。",
           "at": "2026-11-02T14:56:41.640Z"
         },
+        ".claude/skills/pr-review": {
+          "name_zh": "PR 審查",
+          "description_zh": "稽核 MiniMax Skills 倉庫的 pull request。審查 PR、驗證新 skill 提交或檢查既有 skill 合規時使用。先跑驗證腳本做硬性檢查，再依品質指引審查內容。",
+          "at": "2026-12-22T13:43:28.953Z"
+        },
+        "plugins/pptx-plugin/skills/design-style-skill": {
+          "name_zh": "設計風格技能",
+          "description_zh": "為 PPT 簡報選用一致的視覺設計系統，含圓角與間距樣式配方。需要整體風格方向或元件一致性時使用，含 Sharp/Soft/Rounded/Pill 配方、元件對應與混搭建議。",
+          "at": "2026-12-22T13:43:28.954Z"
+        },
+        "skills/buddy-sings": {
+          "name_zh": "Buddy 歌唱",
+          "description_zh": "讓 Claude Code 小夥伴（/buddy）唱一首歌。當使用者要求 buddy、小寵物或夥伴唱歌或演奏音樂時觸發。支援多語觸發，任何語言的等效措辭皆可對應。",
+          "at": "2026-12-22T13:43:28.954Z"
+        },
+        "skills/flutter-dev": {
+          "name_zh": "Flutter 開發",
+          "description_zh": "Flutter 跨平台開發指南，涵蓋 widget 模式、Riverpod/Bloc 狀態管理、GoRouter 導航與效能最佳化。含 const 最佳化、響應式佈局、測試策略與 DevTools 分析。",
+          "at": "2026-12-22T13:43:28.954Z"
+        },
+        "skills/frontend-dev": {
+          "name_zh": "前端開發",
+          "description_zh": "前端開發，結合高品質 UI、電影級動畫、AI 生成媒材與說服性文案，打造視覺吸睛的完整網頁。適用建立 landing page、行銷網站、產品頁、儀表板及生成媒材。",
+          "at": "2026-12-22T13:43:28.954Z"
+        },
+        "skills/fullstack-dev": {
+          "name_zh": "全端開發",
+          "description_zh": "全端後端架構與前後端整合指南。適用建立全端應用、REST API、後端服務、CRUD 與即時應用，及 Express、Next.js、Node.js、Python、Go 後端設計與整合。",
+          "at": "2026-12-22T13:43:28.954Z"
+        },
+        "skills/gif-sticker-maker": {
+          "name_zh": "GIF 貼圖製作",
+          "description_zh": "將照片轉為 4 張帶字幕的動畫 GIF 貼紙。適用建立卡通貼紙、GIF 表情、emoji 包、動畫頭像，或轉為 Funko Pop／Pop Mart 盲盒風格動畫。",
+          "at": "2026-12-22T13:43:28.954Z"
+        },
+        "skills/ios-application-dev": {
+          "name_zh": "iOS 應用程式開發",
+          "description_zh": "iOS 應用開發指南，涵蓋 UIKit、SnapKit 與 SwiftUI。含觸控目標、安全區域、導航模式、Dynamic Type、深色模式、無障礙、collection view 與 UI 元件設計指引。",
+          "at": "2026-12-22T13:43:28.954Z"
+        },
+        "skills/minimax-docx": {
+          "name_zh": "Minimax Docx",
+          "description_zh": "以 OpenXML SDK (.NET) 建立、編輯或格式化 Word 文件，含新建、填寫現有文件、套用模板並做 XSD 驗證三種流程。",
+          "at": "2026-12-22T13:43:29.425Z"
+        },
+        "skills/minimax-music-gen": {
+          "name_zh": "Minimax 音樂產生",
+          "description_zh": "生成音樂、歌曲或音訊，支援作曲、填詞、錄音製作及翻唱，也適用於依情緒場景產生背景音樂。支援多語觸發。",
+          "at": "2026-12-22T13:43:29.425Z"
+        },
+        "skills/minimax-music-playlist": {
+          "name_zh": "Minimax 音樂播放清單",
+          "description_zh": "分析使用者的音樂品味與生成歷史，產出個人化播放清單與推薦。支援多語觸發。",
+          "at": "2026-12-22T13:43:29.425Z"
+        },
+        "skills/minimax-pdf": {
+          "name_zh": "Minimax PDF",
+          "description_zh": "適用於重視視覺品質與設計感的 PDF，支援從零建立專業文件或填寫表單欄位。",
+          "at": "2026-12-22T13:43:29.425Z"
+        },
+        "skills/react-native-dev": {
+          "name_zh": "React Native 開發",
+          "description_zh": "React Native 與 Expo 開發指南，涵蓋元件、動畫、導航、狀態管理、表單、網路、效能、測試及 CI/CD 等主題。",
+          "at": "2026-12-22T13:43:29.425Z"
+        },
         "skills/vision-analysis": {
           "name_zh": "視覺分析",
-          "description_zh": ">",
-          "at": "2026-11-02T14:56:41.640Z",
-          "noProse": true
+          "description_zh": "使用 MiniMax 視覺 MCP 工具分析、描述並擷取圖片資訊，含 OCR 及影像內容解讀。",
+          "at": "2026-12-22T13:43:29.425Z"
         }
       },
       "failed": {}
@@ -18933,12 +18688,6 @@
           "description_zh": "根據內容產生專業投影片簡報圖片。先建立大綱與風格指示，再逐頁產生簡報圖片。當使用者要求「製作簡報」「產生投影片」「PPT」等需求時使用。",
           "at": "2026-11-02T14:57:45.204Z"
         },
-        "skills/baoyu-translate": {
-          "name_zh": "Baoyu 翻譯",
-          "description_zh": ">-",
-          "at": "2026-11-02T14:57:45.205Z",
-          "noProse": true
-        },
         "skills/baoyu-url-to-markdown": {
           "name_zh": "Baoyu URL 轉 Markdown",
           "description_zh": "使用 baoyu-fetch CLI（Chrome CDP 搭配各網站專用適配器）抓取任意網址並轉換為 Markdown。內建 X/Twitter、YouTube 講稿、Hacker News 討論串及通用網頁的適配器。當使用者想將網頁儲存為 Markdown 時使用。",
@@ -18998,6 +18747,11 @@
           "name_zh": "Baoyu 發布至 X",
           "description_zh": "發布內容與文章至 X（Twitter），支援含圖片與影片的普通文章及 X Articles（長篇 Markdown）。在 Codex 環境中，若使用者明確要求使用 Codex Chrome 插件/@chrome，則採用 Chrome Extension 工作流程；否則優先使用 Chrome Computer Use，若不可用且在允許範圍內才回退至真實 Chrome CDP 腳本。",
           "at": "2026-11-02T15:42:21.101Z"
+        },
+        "skills/baoyu-translate": {
+          "name_zh": "Baoyu 翻譯",
+          "description_zh": "當使用者要求翻譯、本地化或校對（含提供 URL 或檔案）時啟用。支援快速、一般、精翻三種模式，並可自訂術語表。",
+          "at": "2026-12-22T13:43:04.909Z"
         }
       },
       "failed": {}
@@ -19194,12 +18948,6 @@
           "description_zh": "運用設計哲學在 .png 與 .pdf 文件中創造精美視覺藝術。當使用者要求建立海報、藝術作品、設計或其他靜態作品時使用。建立原創視覺設計，避免複製現有藝術家作品。",
           "at": "2026-11-02T15:00:15.304Z"
         },
-        "skills/claude-api": {
-          "name_zh": "Claude API",
-          "description_zh": "|-",
-          "at": "2026-11-02T15:00:15.305Z",
-          "noProse": true
-        },
         "skills/doc-coauthoring": {
           "name_zh": "文件共同撰寫",
           "description_zh": "引導使用者透過結構化工作流程共同撰寫文件。當使用者想撰寫文件、提案、技術規格、決策文件等結構化內容時使用。協助有效率地轉移脈絡、透過迭代精煉內容。",
@@ -19269,6 +19017,11 @@
           "name_zh": "Template",
           "description_zh": "替換為技能的描述以及 Claude 應使用的時機。",
           "at": "2026-11-02T15:00:33.693Z"
+        },
+        "skills/claude-api": {
+          "name_zh": "Claude API",
+          "description_zh": "Claude API / Anthropic SDK 參考 — 模型 ID、計費、參數、串流、工具呼叫、MCP、agents、快取、token 計數、模型遷移。觸發：開啟目標檔案前須先閱讀，即使看似一行程式也不得略過；凡提示詞以任何形式提及 Claude/Anthropic（Claude、Anthropic、Fable、Opus、Sonnet、Haiku、`anthropic`、`@anthropic-ai`、`claude-*`、`us.ant）即適用。",
+          "at": "2026-12-22T13:39:38.248Z"
         }
       },
       "failed": {}
@@ -19305,28 +19058,10 @@
           "description_zh": "將 browser-use（Python）瀏覽器自動化腳本遷移至 Browserbase 上的 Stagehand v3（TypeScript）。適用於轉換、移植、重寫或遷移 browser-use Agent 腳本、將 browser-use 功能／API 對應至 Stagehand 操作原語，或將代理式瀏覽器自動化移至具有更高確定性的 Browserbase。觸發詞：browser-use、browser_us。",
           "at": "2026-11-02T15:01:19.410Z"
         },
-        "skills/company-research": {
-          "name_zh": "公司研究",
-          "description_zh": "|",
-          "at": "2026-11-02T15:01:19.410Z",
-          "noProse": true
-        },
-        "skills/competitor-analysis": {
-          "name_zh": "競爭對手分析",
-          "description_zh": "|",
-          "at": "2026-11-02T15:01:19.411Z",
-          "noProse": true
-        },
         "skills/cookie-sync": {
           "name_zh": "Cookie 同步",
           "description_zh": "將本機 Chrome 的 cookie 同步至 Browserbase 的持續性工作階段，讓 browse CLI 能存取需認證的網站。當使用者想以自身身份瀏覽、同步 cookie，或透過 Browserbase 登入網站時使用。",
           "at": "2026-11-02T15:01:31.187Z"
-        },
-        "skills/event-prospecting": {
-          "name_zh": "活動發掘",
-          "description_zh": "|",
-          "at": "2026-11-02T15:01:31.188Z",
-          "noProse": true
         },
         "skills/fetch": {
           "name_zh": "Fetch",
@@ -19357,30 +19092,27 @@
           "name_zh": "WebMCP 產生",
           "description_zh": "從目標 URL 與期望的工具能力建立、編譯與驗證網站特定的 WebMCP init 腳本，適合想為網站撰寫 WebMCP 工具、產出 webmcp.init.js 檔案，或透過 Stagehand 測試 WebMCP 註冊與呼叫時使用。",
           "at": "2026-11-02T15:01:31.193Z"
+        },
+        "skills/company-research": {
+          "name_zh": "公司研究",
+          "description_zh": "用 Browserbase Search API 搜尋目標企業，以 Plan→Research→Synthesize 模式深入研究並評分 ICP 匹配度，產出報告與 CSV。",
+          "at": "2026-12-22T13:39:50.676Z"
+        },
+        "skills/competitor-analysis": {
+          "name_zh": "競爭對手分析",
+          "description_zh": "自動發現競品並從行銷面、外部訊號、公開基準、戰略差異四路深入研究，產出 HTML 報告。",
+          "at": "2026-12-22T13:39:50.677Z"
+        },
+        "skills/event-prospecting": {
+          "name_zh": "活動發掘",
+          "description_zh": "從會議講者頁面提取人物，依 ICP 篩選後深入研究匹配講者，產出含公開連結與一鍵 DM 開場白的 HTML 報告。",
+          "at": "2026-12-22T13:39:50.677Z"
         }
       },
       "failed": {}
     },
     "stitch-skills": {
       "entries": {
-        "plugins/stitch-design/skills/generate-design": {
-          "name_zh": "產生設計",
-          "description_zh": ">-",
-          "at": "2026-11-02T15:01:25.820Z",
-          "noProse": true
-        },
-        "plugins/stitch-design/skills/manage-design-system": {
-          "name_zh": "管理設計系統",
-          "description_zh": ">-",
-          "at": "2026-11-02T15:01:25.821Z",
-          "noProse": true
-        },
-        "plugins/stitch-design/skills/upload-to-stitch": {
-          "name_zh": "上傳到 Stitch",
-          "description_zh": ">-",
-          "at": "2026-11-02T15:01:25.821Z",
-          "noProse": true
-        },
         "plugins/stitch-utilities/skills/design-md": {
           "name_zh": "設計 MD",
           "description_zh": "分析 Stitch 專案，將語意化設計系統合成至 DESIGN.md 檔案",
@@ -19401,18 +19133,6 @@
           "description_zh": "為 Google Stitch 產生語意化 DESIGN.md 檔案，建立高雅、非制式的 UI 標準",
           "at": "2026-11-02T15:01:25.822Z"
         },
-        "plugins/stitch-build/skills/react-components": {
-          "name_zh": "React 元件",
-          "description_zh": ">-",
-          "at": "2026-11-02T15:02:36.024Z",
-          "noProse": true
-        },
-        "plugins/stitch-build/skills/react-native": {
-          "name_zh": "React Native",
-          "description_zh": ">-",
-          "at": "2026-11-02T15:02:36.024Z",
-          "noProse": true
-        },
         "plugins/stitch-build/skills/react-vite-dashboard": {
           "name_zh": "React Vite 後台",
           "description_zh": "將 Stitch 設計轉換為生產環境用的 React + Vite 後台，內建 TanStack Query、從 DESIGN.md 取得無障礙標記，以及 Web3 相容模式（ethers/viem）。",
@@ -19428,35 +19148,51 @@
           "description_zh": "提供整合與建構應用程式的專家指引，使用 shadcn/ui 元件，涵蓋元件搜尋、安裝、自訂與最佳實踐。",
           "at": "2026-11-02T15:02:36.025Z"
         },
+        "plugins/stitch-build/skills/react-components": {
+          "name_zh": "React 元件",
+          "description_zh": "將 Stitch 設計轉換為模組化的 Vite 與 React 元件，或同步更新現有 React 元件以符合最新 Stitch 設計，使用系統層級網路與 AST 驗證。",
+          "at": "2026-12-22T13:39:32.157Z"
+        },
+        "plugins/stitch-build/skills/react-native": {
+          "name_zh": "React Native",
+          "description_zh": "將 Stitch HTML 設計轉換為 React Native 元件，或同步更新現有原生元件以符合最新 Stitch 設計，使用 StyleSheet。",
+          "at": "2026-12-22T13:39:32.158Z"
+        },
         "plugins/stitch-design/skills/code-to-design": {
           "name_zh": "程式碼轉設計",
-          "description_zh": ">-",
-          "at": "2026-11-02T15:02:36.025Z",
-          "noProse": true
+          "description_zh": "將前端程式（Vite、React、Angular、Vue 等）串聯靜態 HTML 提取、設計系統提取與檔案上傳，轉換為 Stitch 設計。使用者意圖將網頁應用或元件移入 Stitch（如「儲存」「遷移」「上傳」）時，**務必**使用此技能。即使簡單「儲存」也須使用，因為它是",
+          "at": "2026-12-22T13:39:32.158Z"
         },
         "plugins/stitch-design/skills/extract-design-md": {
           "name_zh": "擷取設計 Markdown",
-          "description_zh": ">-",
-          "at": "2026-11-02T15:02:36.026Z",
-          "noProse": true
+          "description_zh": "從前端原始程式（React、Vue、Svelte、Angular、純 HTML/CSS 或任何網頁框架）直接提取完整設計系統（DESIGN.md）。分析元件檔案、樣式表、Tailwind 設定、主題定義與設計 token，產生 Stitch 相容的設計系統檔案。當使用者想從現有 逆向推導設計系統時使用此技能。",
+          "at": "2026-12-22T13:39:32.158Z"
         },
         "plugins/stitch-design/skills/extract-static-html": {
           "name_zh": "擷取靜態 HTML",
-          "description_zh": ">-",
-          "at": "2026-11-02T15:02:36.026Z",
-          "noProse": true
+          "description_zh": "透過內嵌 CSS 與圖片，從已建置的網頁應用或 React 元件提取自包含靜態 HTML。需捕捉特定 UI 狀態、分享頁面靜態版本或為 Stitch 上傳準備素材時使用，即使使用者只要求「儲存 HTML」或「模擬畫面」也須使用。",
+          "at": "2026-12-22T13:39:32.158Z"
+        },
+        "plugins/stitch-design/skills/generate-design": {
+          "name_zh": "產生設計",
+          "description_zh": "從文字提示或圖片產生新畫面，以提示與設計系統 token 編輯現有畫面，並使用 Stitch MCP 產生設計變體。包含提示增強流程、設計映射、專業 UI/UX 術語、設計 token 與主題系統功能。",
+          "at": "2026-12-22T13:39:32.158Z"
+        },
+        "plugins/stitch-design/skills/manage-design-system": {
+          "name_zh": "管理設計系統",
+          "description_zh": "使用 MCP 工具管理 Stitch 中的設計系統。包含設計素材擷取、在 Stitch 中建立或更新設計系統，以及將其應用於畫面。",
+          "at": "2026-12-22T13:39:32.158Z"
+        },
+        "plugins/stitch-design/skills/upload-to-stitch": {
+          "name_zh": "上傳到 Stitch",
+          "description_zh": "將本機素材（圖片、樣稿、提取的 HTML、設計 markdown）上傳至 Stitch 專案。需上傳視覺素材、HTML 頁面或設計檔案至 Stitch 時，**務必**使用此技能，尤其當直接呼叫 MCP 工具因 base64 token 限制而失敗或截斷時。",
+          "at": "2026-12-22T13:39:32.158Z"
         }
       },
       "failed": {}
     },
     "claude-obsidian": {
       "entries": {
-        "skills/autoresearch": {
-          "name_zh": "自動研究",
-          "description_zh": ">",
-          "at": "2026-11-02T15:02:31.002Z",
-          "noProse": true
-        },
         "skills/canvas": {
           "name_zh": "畫布",
           "description_zh": "Wiki 的視覺層。將圖片、文字卡片、PDF 和 Wiki 頁面新增至 Obsidian 畫布檔案，並在區域內自動定位。與 /banana 整合進行影像擷取。觸發條件：/canvas、canvas new、canvas add image、canvas add text、canvas add pdf、canvas add note、canvas zone、canvas list、canvas from banana、add to canvas、put this on the canvas、open canvas、create canvas。",
@@ -19477,22 +19213,10 @@
           "description_zh": "撰寫正確的 Obsidian Flavored Markdown：wikilinks、嵌入、callouts、屬性、標籤、高亮、數學語法與 canvas 語法。建立或編輯 wiki 頁面時請參考。觸發條件：撰寫 Obsidian 筆記、Obsidian 語法、wikilink、callout、嵌入、Obsidian Markdown 等。",
           "at": "2026-11-02T15:02:31.006Z"
         },
-        "skills/save": {
-          "name_zh": "Save",
-          "description_zh": ">",
-          "at": "2026-11-02T15:02:31.006Z",
-          "noProse": true
-        },
         "skills/think": {
           "name_zh": "Think",
           "description_zh": "對任何非平凡的問題套用 10 原則思考循環（OBSERVE-OBSERVE-LISTEN-THINK-CONNECT-CONNECT-FEEL-ACCEPT-CREATE-GROW），引導進行外部觀察、元認知、主動聆聽、第一性原理分析、側向連結、系統協調、直覺、智識謙虛、生成輸出與迭代成長。觸發條件：think this through、10-principle 等。",
           "at": "2026-11-02T15:02:31.006Z"
-        },
-        "skills/wiki": {
-          "name_zh": "Wiki",
-          "description_zh": ">",
-          "at": "2026-11-02T15:02:31.006Z",
-          "noProse": true
         },
         "skills/wiki-cli": {
           "name_zh": "Wiki CLI",
@@ -19509,12 +19233,6 @@
           "description_zh": "將來源匯入 Obsidian wiki vault。讀取來源、提取實體與概念、建立或更新 wiki 頁面、交叉引用，並記錄操作。支援檔案、URL 與批次模式。觸發條件：ingest、process this source、add this to the wiki、read and file this、batch ingest 等。",
           "at": "2026-11-02T15:20:36.378Z"
         },
-        "skills/wiki-lint": {
-          "name_zh": "Wiki Lint",
-          "description_zh": ">",
-          "at": "2026-11-02T15:20:36.383Z",
-          "noProse": true
-        },
         "skills/wiki-mode": {
           "name_zh": "Wiki 模式",
           "description_zh": "Compound Vault 的方法論模式。允許 vault 宣告組織風格（LYT/PARA/Zettelkasten/Generic），wiki-ingest、save 與 autoresearch 在歸檔新頁面前會參考。讀取 `.vault-meta/mode.json`；不存在時預設為 `generic`。",
@@ -19529,6 +19247,26 @@
           "name_zh": "Wiki 檢索",
           "description_zh": "Compound Vault 的混合檢索原語。取代 v1.6 靜態讀取順序，採用 contextual-prefix + BM25 + cosine-rerank，基於 Anthropic 2024 年 9 月情境檢索研究。透過腳本選擇加入；由 wiki-query 與 autoresearch 偵測功能。觸發條件：retrieve、hybrid retrieval、BM25、rerank 等。",
           "at": "2026-11-02T15:20:36.389Z"
+        },
+        "skills/autoresearch": {
+          "name_zh": "自動研究",
+          "description_zh": "執行有限範圍、以來源為據的研究流程，產出附引文檔案，可選提出需獨立審閱的正式 vault 合併建議。適用於需存取公開網路的深度研究。",
+          "at": "2026-12-22T13:45:15.785Z"
+        },
+        "skills/save": {
+          "name_zh": "Save",
+          "description_zh": "將使用者指定的回答、決策、洞見或對話摘要，以單一審閱交易存入 Obsidian vault。僅在明確要求保存特定對話內容時使用，不適用於匯入檔案或網址。",
+          "at": "2026-12-22T13:45:15.786Z"
+        },
+        "skills/wiki": {
+          "name_zh": "Wiki",
+          "description_zh": "透過 portable claude-obsidian core 初始化、採用並路由獨立的 Obsidian 知識 vault。用於 vault 設定、架構搭建、工作區選擇、跨專案配置或選取 wiki 子技能。",
+          "at": "2026-12-22T13:45:15.786Z"
+        },
+        "skills/wiki-lint": {
+          "name_zh": "Wiki Lint",
+          "description_zh": "對 Obsidian wiki 執行確定性、唯讀健康檢查。回報圖譜、連結、frontmatter、來源、空白章節及過期索引問題。不進行廣泛推理或修復檔案。",
+          "at": "2026-12-22T13:45:15.786Z"
         }
       },
       "failed": {}
@@ -19665,12 +19403,6 @@
     },
     "systempromptsleaks": {
       "entries": {
-        "Anthropic/Claude Code/bundled-skills/claude-api": {
-          "name_zh": "Claude API",
-          "description_zh": "|-",
-          "at": "2026-11-02T15:06:23.834Z",
-          "noProse": true
-        },
         "Anthropic/Claude Code/bundled-skills/claude-code-docs": {
           "name_zh": "Claude Code 文件",
           "description_zh": "回答關於 Claude Code 功能與設定的問題",
@@ -19680,12 +19412,6 @@
           "name_zh": "程式碼審查",
           "description_zh": "審查當前 diff 的正確性錯誤與重用／簡化／效率清理，依努力級別（低/中/高/超高）輸出發現；可用 --comment 以行內 PR 評論發布，或 --fix 直接套用至工作樹。",
           "at": "2026-11-02T15:06:23.836Z"
-        },
-        "Anthropic/Claude Code/bundled-skills/dataviz": {
-          "name_zh": "資料視覺化",
-          "description_zh": ">",
-          "at": "2026-11-02T15:06:23.836Z",
-          "noProse": true
         },
         "Anthropic/Claude Code/bundled-skills/deep-research": {
           "name_zh": "Deep Research 深層研究",
@@ -19711,6 +19437,16 @@
           "name_zh": "API",
           "description_zh": "所有對 o3/o4-mini 的 API 呼叫在背後注入的系統訊息：```\n你是由 OpenAI 訓練的大型語言模型 ChatGPT。\n知識截止：2024年6月\n```你是一個透過",
           "at": "2026-11-02T15:19:53.391Z"
+        },
+        "Anthropic/Claude Code/bundled-skills/claude-api": {
+          "name_zh": "Claude API",
+          "description_zh": "Claude API、SDK、模型遷移及 `ant` CLI（管理使用者帳號）的參考說明。觸發條件 — 在回答、執行指令或開啟檔案之前務必先讀（已開始處理？立刻讀）；即使「看起來只有一行」也不可略過——凡 prompt 以任何形式提及 Claude/Anthropic（Claude、Anthropic、Fable、Opus、Sonnet、Haiku、`anthropic`、`@anthropic-ai`、`claude-*`）。",
+          "at": "2026-12-22T13:45:22.234Z"
+        },
+        "Anthropic/Claude Code/bundled-skills/dataviz": {
+          "name_zh": "資料視覺化",
+          "description_zh": "只要即將建立任何圖表、曲線、圖形、儀表板或資料視覺化，無論輸出媒介為何——HTML 或 React 產出物、內嵌 SVG、任何函式庫的繪圖程式碼（matplotlib、plotly、d3、Recharts 等）、需渲染並上傳的圖片/PNG，或分享至 Slack 的圖表——都應使用此 skill。在撰寫第一行圖表程式碼、選擇配色、建立統計…之前，務必先閱讀。",
+          "at": "2026-12-22T13:45:22.235Z"
         }
       },
       "failed": {}
@@ -19820,12 +19556,6 @@
           "description_zh": "去除文本中的 AI 生成痕跡。適用於編輯或審閱文本，使其聽起來更自然、更像人類書寫。基於維基百科的 AI 寫作特徵綜合指南，檢測並修復誇大象徵、宣傳性語言、淺顯分析、模糊歸因、破折號過度使用、三段式法則、AI 詞彙、否定式排比與過多連接短語等模式。",
           "at": "2026-11-02T15:04:55.646Z"
         },
-        ".backup/humanizer": {
-          "name_zh": "人性化",
-          "description_zh": "|",
-          "at": "2026-11-02T15:04:55.647Z",
-          "noProse": true
-        },
         ".backup/humanizer-zh": {
           "name_zh": "中文去 AI 化",
           "description_zh": "去除文本中的 AI 生成痕跡。適用於編輯或審閱文本，使其聽起來更自然、更像人類書寫。基於維基百科的 AI 寫作特徵綜合指南，檢測並修復誇大象徵、宣傳性語言、淺顯分析、模糊歸因、破折號過度使用、三段式法則、AI 詞彙、否定式排比與過多連接短語等模式。",
@@ -19850,6 +19580,11 @@
           "name_zh": "優質寫作",
           "description_zh": "復現特定作者中文寫作風格的輕量 Skill。用於從零寫作、改寫、終稿精修、風格審閱和結構保真翻譯。預設先讀風格摘要，不再啟動時通讀完整範文或大型檢測清單。",
           "at": "2026-11-02T15:04:55.653Z"
+        },
+        ".backup/humanizer": {
+          "name_zh": "人性化",
+          "description_zh": "移除文字中的 AI 生成痕跡，適用於編輯與審閱，讓語文讀起來更自然、更像人類書寫。",
+          "at": "2026-12-22T13:40:07.480Z"
         }
       },
       "failed": {}
@@ -19911,12 +19646,6 @@
           "description_zh": "稽核並修復 HTML 無障礙問題，包含 ARIA 標籤、鍵盤導航、焦點管理、色彩對比與表單錯誤。新增互動控制項、表單、對話框或審查 WCAG 合規性時使用。",
           "at": "2026-11-02T15:07:11.818Z"
         },
-        "skills/fixing-metadata": {
-          "name_zh": "修復中繼資料",
-          "description_zh": ">",
-          "at": "2026-11-02T15:07:11.818Z",
-          "noProse": true
-        },
         "skills/fixing-motion-performance": {
           "name_zh": "修正動畫效能",
           "description_zh": "檢查並修正動畫效能問題，包括版面配置閃爍、合成器屬性、捲軸關聯動畫與模糊效果。當動畫卡頓、轉換不順暢，或審查 CSS/JS 動畫效能時使用。",
@@ -19931,6 +19660,11 @@
           "name_zh": "UI Skills 根目錄",
           "description_zh": "進行 UI 相關工作前，透過 ui-skills CLI 選取最精簡有用的 UI Skills 上下文。",
           "at": "2026-11-02T15:07:11.819Z"
+        },
+        "skills/fixing-metadata": {
+          "name_zh": "修復中繼資料",
+          "description_zh": "稽核並修正 HTML 中繼資料，涵蓋頁面標題、meta 描述、正規化 URL、Open Graph、JSON-LD 結構化資料等。適用於新增 SEO 中繼資料、修復社群分享預覽或發布新頁面。",
+          "at": "2026-12-22T13:43:35.880Z"
         }
       },
       "failed": {}
@@ -20158,15 +19892,13 @@
       "entries": {
         "agentspace": {
           "name_zh": "Agent 空間",
-          "description_zh": ">",
-          "at": "2026-11-02T15:20:56.991Z",
-          "noProse": true
+          "description_zh": "即時檢視 AI 代理的產出（日誌、程式、截圖、成品）。一條指令將資料夾轉為即時網址，瀏覽器即可觀看、原處編輯或留言，無需同步或註冊。匿名維持 24 小時，寄信即永久保留。託管於 Cloudflare。Tri",
+          "at": "2026-12-22T13:44:25.439Z"
         },
         "find-skills": {
           "name_zh": "尋找技能",
-          "description_zh": ">",
-          "at": "2026-11-02T15:20:56.993Z",
-          "noProse": true
+          "description_zh": "跨 skills.sh、clawhub.ai、GitHub 一次搜尋、審查並安裝代理技能，各來源以安裝數／stars 呈現前幾名，掃描 SKILL.md 安全風險並標示已安裝項目。適用於「怎麼做 X」或「找 X 的技能」等情境。",
+          "at": "2026-12-22T13:44:25.440Z"
         }
       },
       "failed": {}

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-22T13:02:08.216Z",
+  "lastUpdated": "2026-12-22T13:45:47.886Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -2344,15 +2344,17 @@
       "subTools": [
         {
           "name": "React Components",
-          "description": ">-",
+          "description": "Converts Stitch designs into modular Vite and React components, or syncs/updates existing React components to align with the latest Stitch designs, using system-level networking and AST-based validation.",
           "subpath": "plugins/stitch-build/skills/react-components",
-          "name_zh": "React 元件"
+          "name_zh": "React 元件",
+          "description_zh": "將 Stitch 設計轉換為模組化的 Vite 與 React 元件，或同步更新現有 React 元件以符合最新 Stitch 設計，使用系統層級網路與 AST 驗證。"
         },
         {
           "name": "React Native",
-          "description": ">-",
+          "description": "Convert Stitch HTML designs to React Native components, or syncs/updates existing native components to align with the latest Stitch designs, using StyleSheet.",
           "subpath": "plugins/stitch-build/skills/react-native",
-          "name_zh": "React Native"
+          "name_zh": "React Native",
+          "description_zh": "將 Stitch HTML 設計轉換為 React Native 元件，或同步更新現有原生元件以符合最新 Stitch 設計，使用 StyleSheet。"
         },
         {
           "name": "React Vite Dashboard",
@@ -2377,39 +2379,45 @@
         },
         {
           "name": "Code To Design",
-          "description": ">-",
+          "description": "Convert frontend code (Vite, React, Angular, Vue, etc.) to a Stitch Design by chaining static HTML extraction, design system extraction, and file upload. **ALWAYS** use this skill when the user's intent is to move existing web apps or React/Angular/Vue components into Stitch (e.g., requests to \"save\", \"migrate\", or \"upload\"). You must use this skill even for simple \"save\" operations, as it is the only way to ensure the design system is extracted and assets are properly linked.",
           "subpath": "plugins/stitch-design/skills/code-to-design",
-          "name_zh": "程式碼轉設計"
+          "name_zh": "程式碼轉設計",
+          "description_zh": "將前端程式（Vite、React、Angular、Vue 等）串聯靜態 HTML 提取、設計系統提取與檔案上傳，轉換為 Stitch 設計。使用者意圖將網頁應用或元件移入 Stitch（如「儲存」「遷移」「上傳」）時，**務必**使用此技能。即使簡單「儲存」也須使用，因為它是"
         },
         {
           "name": "Extract Design Md",
-          "description": ">-",
+          "description": "Extract a comprehensive design system (DESIGN.md) directly from frontend source code — React, Vue, Svelte, Angular, plain HTML/CSS, or any web framework. Analyzes component files, stylesheets, Tailwind configs, theme definitions, and design tokens to produce a rich, Stitch-compatible design system document. Use this skill whenever the user wants to reverse-engineer a design system from an existing codebase, audit the visual language of a project, extract design tokens from source files, or…",
           "subpath": "plugins/stitch-design/skills/extract-design-md",
-          "name_zh": "擷取設計 Markdown"
+          "name_zh": "擷取設計 Markdown",
+          "description_zh": "從前端原始程式（React、Vue、Svelte、Angular、純 HTML/CSS 或任何網頁框架）直接提取完整設計系統（DESIGN.md）。分析元件檔案、樣式表、Tailwind 設定、主題定義與設計 token，產生 Stitch 相容的設計系統檔案。當使用者想從現有 逆向推導設計系統時使用此技能。"
         },
         {
           "name": "Extract Static Html",
-          "description": ">-",
+          "description": "Extract self-contained static HTML from a built web application or React components by inlining CSS and images. Use this skill whenever you need to capture a specific UI state, share a static version of a page, or prepare assets for Stitch upload, even if the user just asks to 'save the HTML' or 'mock the view'.",
           "subpath": "plugins/stitch-design/skills/extract-static-html",
-          "name_zh": "擷取靜態 HTML"
+          "name_zh": "擷取靜態 HTML",
+          "description_zh": "透過內嵌 CSS 與圖片，從已建置的網頁應用或 React 元件提取自包含靜態 HTML。需捕捉特定 UI 狀態、分享頁面靜態版本或為 Stitch 上傳準備素材時使用，即使使用者只要求「儲存 HTML」或「模擬畫面」也須使用。"
         },
         {
           "name": "Generate Design",
-          "description": ">-",
+          "description": "Generate new screens from text prompts or images, edit existing screens with prompts and design system tokens, and generate design variants using Stitch MCP. Includes prompt enhancement pipeline, design mappings, professional UI/UX terminology, design tokens and theme system capabilities.",
           "subpath": "plugins/stitch-design/skills/generate-design",
-          "name_zh": "產生設計"
+          "name_zh": "產生設計",
+          "description_zh": "從文字提示或圖片產生新畫面，以提示與設計系統 token 編輯現有畫面，並使用 Stitch MCP 產生設計變體。包含提示增強流程、設計映射、專業 UI/UX 術語、設計 token 與主題系統功能。"
         },
         {
           "name": "Manage Design System",
-          "description": ">-",
+          "description": "Manage design systems in Stitch using MCP tools. Includes retrieval of assets, creating/updating design systems in Stitch, and applying them to screens.",
           "subpath": "plugins/stitch-design/skills/manage-design-system",
-          "name_zh": "管理設計系統"
+          "name_zh": "管理設計系統",
+          "description_zh": "使用 MCP 工具管理 Stitch 中的設計系統。包含設計素材擷取、在 Stitch 中建立或更新設計系統，以及將其應用於畫面。"
         },
         {
           "name": "Upload To Stitch",
-          "description": ">-",
+          "description": "Upload local assets (images, mockups, extracted HTML, design markdown) to a Stitch project. ALWAYS use this skill when you need to upload visual assets, HTML pages, or design docs to Stitch, particularly when direct MCP tool calls fail or truncate due to base64 token limits.",
           "subpath": "plugins/stitch-design/skills/upload-to-stitch",
-          "name_zh": "上傳到 Stitch"
+          "name_zh": "上傳到 Stitch",
+          "description_zh": "將本機素材（圖片、樣稿、提取的 HTML、設計 markdown）上傳至 Stitch 專案。需上傳視覺素材、HTML 頁面或設計檔案至 Stitch 時，**務必**使用此技能，尤其當直接呼叫 MCP 工具因 base64 token 限制而失敗或截斷時。"
         },
         {
           "name": "Design Md",
@@ -11142,9 +11150,10 @@
         },
         {
           "name": "Claude Api",
-          "description": "|-",
+          "description": "Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration. TRIGGER — read BEFORE opening the target file; don't skip because it \"looks like a one-liner\" — whenever: the prompt names Claude/Anthropic in any form (Claude, Anthropic, Fable, Opus, Sonnet, Haiku, `anthropic`, `@anthropic-ai`, `claude-*`, `us.anthropic.*`, `[1m]`); the user asks about an LLM (pricing/model choice/limits/caching) — never answer…",
           "subpath": "skills/claude-api",
-          "name_zh": "Claude API"
+          "name_zh": "Claude API",
+          "description_zh": "Claude API / Anthropic SDK 參考 — 模型 ID、計費、參數、串流、工具呼叫、MCP、agents、快取、token 計數、模型遷移。觸發：開啟目標檔案前須先閱讀，即使看似一行程式也不得略過；凡提示詞以任何形式提及 Claude/Anthropic（Claude、Anthropic、Fable、Opus、Sonnet、Haiku、`anthropic`、`@anthropic-ai`、`claude-*`、`us.ant）即適用。"
         },
         {
           "name": "Doc Coauthoring",
@@ -12030,15 +12039,17 @@
         },
         {
           "name": "Company Research",
-          "description": "|",
+          "description": "Company discovery and deep research skill. Researches a company's product and ICP, discovers target companies to sell to using Browserbase Search API, deeply researches each using a Plan→Research→Synthesize pattern, and scores ICP fit — compiled into a scored research report and CSV. Supports depth modes (quick/deep/deeper) for balancing scale vs intelligence. Use when the user wants to: (1) find companies to sell to, (2) research potential customers, (3) discover companies matching an ICP, (4)…",
           "subpath": "skills/company-research",
-          "name_zh": "公司研究"
+          "name_zh": "公司研究",
+          "description_zh": "用 Browserbase Search API 搜尋目標企業，以 Plan→Research→Synthesize 模式深入研究並評分 ICP 匹配度，產出報告與 CSV。"
         },
         {
           "name": "Competitor Analysis",
-          "description": "|",
+          "description": "Competitor research and intelligence skill. Takes a user's company (with optional seed competitor URLs), auto-discovers additional competitors via Browserbase Search API, deeply researches each using a 4-lane pattern (marketing surface, external signal, public benchmarks, strategic diff vs the user's company), and compiles the results into an HTML report with four views: overview, per-competitor deep dive, side-by-side feature/pricing matrix, and a chronological mentions feed (news, reviews…",
           "subpath": "skills/competitor-analysis",
-          "name_zh": "競爭對手分析"
+          "name_zh": "競爭對手分析",
+          "description_zh": "自動發現競品並從行銷面、外部訊號、公開基準、戰略差異四路深入研究，產出 HTML 報告。"
         },
         {
           "name": "Cookie Sync",
@@ -12049,9 +12060,10 @@
         },
         {
           "name": "Event Prospecting",
-          "description": "|",
+          "description": "Event prospecting skill. Takes a conference / event speakers URL, extracts the people, filters their companies against the user's ICP, then deep-researches only the speakers at ICP-fit companies. Outputs a person-first HTML report where each card answers \"why should the AE talk to this person?\" with all public links and a one-click DM opener. Use when the user wants to: (1) find leads at a specific conference, (2) prep for an event, (3) research event speakers, (4) build a target list from a…",
           "subpath": "skills/event-prospecting",
-          "name_zh": "活動發掘"
+          "name_zh": "活動發掘",
+          "description_zh": "從會議講者頁面提取人物，依 ICP 篩選後深入研究匹配講者，產出含公開連結與一鍵 DM 開場白的 HTML 報告。"
         },
         {
           "name": "Fetch",
@@ -18528,9 +18540,10 @@
         },
         {
           "name": "Caveman",
-          "description": ">",
+          "description": "Terse mode: drop filler, articles and pleasantries, keep technical accuracy, about 75% fewer tokens, and stay in it. Load whenever the user asks for fewer words, shorter answers, less tokens, caveman mode or /caveman.",
           "subpath": "engineering/caveman/skills/caveman",
-          "name_zh": "Caveman"
+          "name_zh": "Caveman",
+          "description_zh": "精簡模式：去除填充詞與客套話，保留技術準確性，token 約減 75%。使用者要求少字、caveman 模式或 /caveman 時載入。"
         },
         {
           "name": "Chaos Engineering",
@@ -18884,15 +18897,17 @@
         },
         {
           "name": "Ship Gate",
-          "description": ">",
+          "description": "Use before deploying or going live ('am I ready to ship', 'can I deploy', 'preflight check'). Scans the codebase with ship_gate_scanner.py across security, database, deploy, AI, dependencies and observability, and blocks on critical items.",
           "subpath": "engineering/skills/ship-gate",
-          "name_zh": "Ship Gate"
+          "name_zh": "Ship Gate",
+          "description_zh": "部署或上線前使用（「能發了嗎」、「預檢」）。以 ship_gate_scanner.py 掃描安全、資料庫、部署、AI、相依性與觀測性，關鍵項目未過則擋下。"
         },
         {
           "name": "Skill Security Auditor",
-          "description": ">",
+          "description": "Use before installing any skill or plugin from an untrusted source, or when asked if a skill is safe. Scans scripts, SKILL.md and dependencies for exfiltration, dangerous calls and prompt injection with skill_security_auditor.py.",
           "subpath": "engineering/skills/skill-security-auditor",
-          "name_zh": "Skill Security Auditor"
+          "name_zh": "Skill Security Auditor",
+          "description_zh": "安裝來路不明的 skill 或 plugin 前使用。以 skill_security_auditor.py 掃描腳本、SKILL.md 與相依性，偵測資料外洩、危險呼叫與 prompt 注入。"
         },
         {
           "name": "Skill Tester",
@@ -19008,39 +19023,45 @@
         },
         {
           "name": "Browserstack",
-          "description": ">-",
+          "description": "Use when running Playwright tests on BrowserStack or across a browser matrix ('browserstack', 'cross-browser', 'test on safari or firefox', 'browser compatibility').",
           "subpath": "engineering-team/playwright-pro/skills/browserstack",
-          "name_zh": "BrowserStack"
+          "name_zh": "BrowserStack",
+          "description_zh": "在 BrowserStack 上執行 Playwright 測試或跨瀏覽器矩陣（「cross-browser」、「Safari 或 Firefox 測試」、「瀏覽器相容性」）時使用。"
         },
         {
           "name": "Coverage",
-          "description": ">-",
+          "description": "Find what is not tested: map untested pages and flows and coverage gaps. Use whenever the user asks what needs tests, about missing tests or test coverage.",
           "subpath": "engineering-team/playwright-pro/skills/coverage",
-          "name_zh": "覆蓋率"
+          "name_zh": "覆蓋率",
+          "description_zh": "找出未被測試的頁面與流程，標示覆蓋率缺口。使用者問「哪些需要測試」、「缺什麼測試」或「測試覆蓋率」時使用。"
         },
         {
           "name": "Fix",
-          "description": ">-",
+          "description": "Diagnose and fix a failing or flaky Playwright test. Use whenever a test fails, passes only sometimes, breaks intermittently or needs fixing.",
           "subpath": "engineering-team/playwright-pro/skills/fix",
-          "name_zh": "修復"
+          "name_zh": "修復",
+          "description_zh": "診斷並修復失敗或不穩定的 Playwright 測試。測試失敗、時過時不過、間歇性出錯或需修復時使用。"
         },
         {
           "name": "Generate",
-          "description": ">-",
+          "description": "Use when asked to write Playwright or e2e tests for a page, component or feature ('write tests', 'add tests for', 'e2e test').",
           "subpath": "engineering-team/playwright-pro/skills/generate",
-          "name_zh": "產生"
+          "name_zh": "產生",
+          "description_zh": "為頁面、元件或功能撰寫 Playwright 或 e2e 測試（「寫測試」、「加 e2e test」）時使用。"
         },
         {
           "name": "Init",
-          "description": ">-",
+          "description": "Set up Playwright in a project. Use when user says \"set up playwright\", \"add e2e tests\", \"configure playwright\", \"testing setup\", \"init playwright\", or \"add test infrastructure\".",
           "subpath": "engineering-team/playwright-pro/skills/init",
-          "name_zh": "Init"
+          "name_zh": "Init",
+          "description_zh": "在專案中設定 Playwright。使用者說「set up playwright」、「加 e2e 測試」、「設定 Playwright」或「建立測試基礎架構」時使用。"
         },
         {
           "name": "Migrate",
-          "description": ">-",
+          "description": "Use when moving tests from Cypress or Selenium to Playwright ('migrate tests', 'convert tests', 'replace selenium').",
           "subpath": "engineering-team/playwright-pro/skills/migrate",
-          "name_zh": "遷移"
+          "name_zh": "遷移",
+          "description_zh": "適用於將測試從 Cypress 或 Selenium 遷移到 Playwright（「遷移測試」、「轉換測試」、「替換 Selenium」）。"
         },
         {
           "name": "Pw",
@@ -19051,21 +19072,24 @@
         },
         {
           "name": "Report",
-          "description": ">-",
+          "description": "Summarize Playwright results. Use whenever the user asks how tests went, for a test report or status.",
           "subpath": "engineering-team/playwright-pro/skills/report",
-          "name_zh": "Report"
+          "name_zh": "Report",
+          "description_zh": "彙整 Playwright 測試結果。當使用者詢問測試狀況、要求報告或狀態時使用。"
         },
         {
           "name": "Review",
-          "description": ">-",
+          "description": "Review Playwright tests for quality. Use when user says \"review tests\", \"check test quality\", \"audit tests\", \"improve tests\", \"test code review\", or \"playwright best practices check\".",
           "subpath": "engineering-team/playwright-pro/skills/review",
-          "name_zh": "審查"
+          "name_zh": "審查",
+          "description_zh": "審查 Playwright 測試品質。適用於「審查測試」、「檢查測試品質」、「稽核測試」、「改善測試」、「測試程式審查」或「Playwright 最佳實踐檢查」。"
         },
         {
           "name": "Testrail",
-          "description": ">-",
+          "description": "Use when syncing Playwright tests with TestRail ('testrail', 'sync test cases', 'push results to testrail', 'import from testrail').",
           "subpath": "engineering-team/playwright-pro/skills/testrail",
-          "name_zh": "Testrail"
+          "name_zh": "Testrail",
+          "description_zh": "同步 Playwright 測試與 TestRail（「TestRail」、「同步測試案例」、「推送結果至 TestRail」、「從 TestRail 匯入」）。"
         },
         {
           "name": "Extract",
@@ -19167,9 +19191,10 @@
         },
         {
           "name": "Epic Design",
-          "description": ">",
+          "description": "Use for any landing page, hero section or scroll-driven web design that should feel cinematic (parallax, scrollytelling, overlapping sections, text reveals, Apple-style animation), before coding. Inspects assets with inspect-assets.py, then builds with 45+ 2.5D techniques, no WebGL.",
           "subpath": "engineering-team/skills/epic-design",
-          "name_zh": "史詩設計"
+          "name_zh": "史詩設計",
+          "description_zh": "適用於電影感著陸頁、主視覺區塊或捲動式網頁設計（視差、滾動敘事、區塊重疊、文字漸現、Apple 風格動畫），寫程式前使用。以 inspect-assets.py 檢查素材，用 45 種以上 2.5D 技巧建置，不用 WebGL。"
         },
         {
           "name": "Gcp Cloud Architect",
@@ -22581,9 +22606,10 @@
         },
         {
           "name": "Humanizer",
-          "description": "|",
+          "description": "去除文本中的 AI 生成痕跡。適用於編輯或審閱文本，使其聽起來更自然、更像人類書寫。 基於維基百科的\"AI 寫作特徵\"綜合指南。檢測並修復以下模式：誇大的象徵意義、 宣傳性語言、以 -ing 結尾的膚淺分析、模糊的歸因、破折號過度使用、三段式法則、 AI 詞彙、否定式排比、過多的連接性短語。",
           "subpath": ".backup/humanizer",
-          "name_zh": "人性化"
+          "name_zh": "人性化",
+          "description_zh": "移除文字中的 AI 生成痕跡，適用於編輯與審閱，讓語文讀起來更自然、更像人類書寫。"
         },
         {
           "name": "Humanizer Zh",
@@ -23171,9 +23197,10 @@
         },
         {
           "name": "Comps Analysis",
-          "description": "|",
+          "description": "Build institutional-grade comparable company analyses with operating metrics, valuation multiples, and statistical benchmarking in Excel/spreadsheet format. **Perfect for:** - Public company valuation (M&A, investment analysis) - Benchmarking performance vs. industry peers - Pricing IPOs or funding rounds - Identifying valuation outliers (over/under-valued) - Supporting investment committee presentations - Creating sector overview reports **Not ideal for:** - Private companies without…",
           "subpath": "plugins/agent-plugins/market-researcher/skills/comps-analysis",
-          "name_zh": "可比公司分析"
+          "name_zh": "可比公司分析",
+          "description_zh": "以 Excel 建立機構等級同類公司分析，含營運指標、估值倍數與統計基準，適用於 M&A、IPO 定價及投資委員會簡報。"
         },
         {
           "name": "Idea Generation",
@@ -23240,9 +23267,10 @@
         },
         {
           "name": "Comps Analysis",
-          "description": "|",
+          "description": "Build institutional-grade comparable company analyses with operating metrics, valuation multiples, and statistical benchmarking in Excel/spreadsheet format. **Perfect for:** - Public company valuation (M&A, investment analysis) - Benchmarking performance vs. industry peers - Pricing IPOs or funding rounds - Identifying valuation outliers (over/under-valued) - Supporting investment committee presentations - Creating sector overview reports **Not ideal for:** - Private companies without…",
           "subpath": "plugins/agent-plugins/model-builder/skills/comps-analysis",
-          "name_zh": "可比公司分析"
+          "name_zh": "可比公司分析",
+          "description_zh": "以 Excel 建立機構等級同類公司分析，含營運指標、估值倍數與統計基準，適用於 M&A、IPO 定價及投資委員會簡報。"
         },
         {
           "name": "Dcf Model",
@@ -23316,9 +23344,10 @@
         },
         {
           "name": "Comps Analysis",
-          "description": "|",
+          "description": "Build institutional-grade comparable company analyses with operating metrics, valuation multiples, and statistical benchmarking in Excel/spreadsheet format. **Perfect for:** - Public company valuation (M&A, investment analysis) - Benchmarking performance vs. industry peers - Pricing IPOs or funding rounds - Identifying valuation outliers (over/under-valued) - Supporting investment committee presentations - Creating sector overview reports **Not ideal for:** - Private companies without…",
           "subpath": "plugins/agent-plugins/pitch-agent/skills/comps-analysis",
-          "name_zh": "可比公司分析"
+          "name_zh": "可比公司分析",
+          "description_zh": "以 Excel 建立機構等級同類公司分析，含營運指標、估值倍數與統計基準，適用於 M&A、IPO 定價及投資委員會簡報。"
         },
         {
           "name": "Dcf Model",
@@ -23595,9 +23624,10 @@
         },
         {
           "name": "Comps Analysis",
-          "description": "|",
+          "description": "Build institutional-grade comparable company analyses with operating metrics, valuation multiples, and statistical benchmarking in Excel/spreadsheet format. **Perfect for:** - Public company valuation (M&A, investment analysis) - Benchmarking performance vs. industry peers - Pricing IPOs or funding rounds - Identifying valuation outliers (over/under-valued) - Supporting investment committee presentations - Creating sector overview reports **Not ideal for:** - Private companies without…",
           "subpath": "plugins/vertical-plugins/financial-analysis/skills/comps-analysis",
-          "name_zh": "同業比較分析"
+          "name_zh": "同業比較分析",
+          "description_zh": "以 Excel 建立機構等級同類公司分析，含營運指標、估值倍數與統計基準，適用於 M&A、IPO 定價及投資委員會簡報。"
         },
         {
           "name": "Dcf Model",
@@ -23748,9 +23778,10 @@
         },
         {
           "name": "Strip Profile",
-          "description": "|",
+          "description": "Creates professional investment banking strip profiles (company profiles) for pitch books, deal materials, and client presentations. Generates 1-4 information-dense slides with quadrant layouts, charts, and tables.",
           "subpath": "plugins/vertical-plugins/investment-banking/skills/strip-profile",
-          "name_zh": "Strip Profile（資料拆解）"
+          "name_zh": "Strip Profile（資料拆解）",
+          "description_zh": "產出 1–4 頁高資訊密度的投行公司條形簡介，含四象限版面、圖表與表格，適用於投融資簡報、交易文件及客戶簡報。"
         },
         {
           "name": "Teaser",
@@ -23988,15 +24019,17 @@
         },
         {
           "name": "Cowork Plugin Customizer",
-          "description": ">",
+          "description": "Customize a Claude Code plugin for a specific organization's tools and workflows. Use when: customize plugin, set up plugin, configure plugin, tailor plugin, adjust plugin settings, customize plugin connectors, customize plugin skill, tweak plugin, modify plugin configuration.",
           "subpath": "cowork-plugin-management/skills/cowork-plugin-customizer",
-          "name_zh": "Cowork 插件客製化工具"
+          "name_zh": "Cowork 插件客製化工具",
+          "description_zh": "為特定組織的工具與工作流程自訂 Claude Code 外掛。適用於：自訂外掛、設定外掛、配置外掛、調整外掛、自訂外掛連接器、自訂外掛技能、微調外掛、修改外掛設定。"
         },
         {
           "name": "Create Cowork Plugin",
-          "description": ">",
+          "description": "Guide users through creating a new plugin from scratch in a cowork session. Use when users want to create a plugin, build a plugin, make a new plugin, develop a plugin, scaffold a plugin, start a plugin from scratch, or design a plugin. This skill requires Cowork mode with access to the outputs directory for delivering the final .plugin file.",
           "subpath": "cowork-plugin-management/skills/create-cowork-plugin",
-          "name_zh": "建立 Cowork 插件"
+          "name_zh": "建立 Cowork 插件",
+          "description_zh": "引導使用者在 cowork 會話中從零開始建立新外掛。適用於：建立、構建、開發、搭建骨架或設計外掛。此技能需要 Cowork 模式並可存取輸出資料夾，以交付最終的 .plugin 檔案。"
         },
         {
           "name": "Customer Escalation",
@@ -24056,9 +24089,10 @@
         },
         {
           "name": "Data Context Extractor",
-          "description": ">",
+          "description": "Generate or improve a company-specific data analysis skill by extracting tribal knowledge from analysts. BOOTSTRAP MODE - Triggers: \"Create a data context skill\", \"Set up data analysis for our warehouse\", \"Help me create a skill for our database\", \"Generate a data skill for [company]\" → Discovers schemas, asks key questions, generates initial skill with reference files ITERATION MODE - Triggers: \"Add context about [domain]\", \"The skill needs more info about [topic]\", \"Update the data skill with…",
           "subpath": "data/skills/data-context-extractor",
-          "name_zh": "資料情境萃取器"
+          "name_zh": "資料情境萃取器",
+          "description_zh": "透過從分析師處提取組織內部知識，建立或改進特定公司的資料分析技能。BOOTSTRAP 模式 - 觸發：「建立資料脈絡技能」、「為資料倉儲設定資料分析」、「為 [公司] 產生資料技能」→ 探索 schema、提出關鍵問題、產生含參考檔案的初始技能。ITERATION 模式 - 觸發：「"
         },
         {
           "name": "Data Visualization",
@@ -24580,21 +24614,24 @@
         },
         {
           "name": "Brand Voice Enforcement",
-          "description": ">",
+          "description": "This skill applies brand guidelines to content creation. It should be used when the user asks to \"write an email\", \"draft a proposal\", \"create a pitch deck\", \"write a LinkedIn post\", \"draft a presentation\", \"write a Slack message\", \"draft sales content\", or any content creation request where brand voice should be applied. Also triggers on \"on-brand\", \"brand voice\", \"enforce voice\", \"apply brand guidelines\", \"brand-aligned content\", \"write in our voice\", \"use our brand tone\", \"make this sound…",
           "subpath": "partner-built/brand-voice/skills/brand-voice-enforcement",
-          "name_zh": "品牌語氣執行"
+          "name_zh": "品牌語氣執行",
+          "description_zh": "將品牌準則套用於內容創作。適用於：「寫 Email」、「草擬提案」、「製作簡報」、「寫 LinkedIn 貼文」、「草擬簡報」、「寫 Slack 訊息」、「草擬銷售內容」等需求，以及「符合品牌」、「品牌語調」、「規範語調」、「套用品牌準則"
         },
         {
           "name": "Discover Brand",
-          "description": ">",
+          "description": "This skill orchestrates autonomous discovery of brand materials across enterprise platforms (Notion, Confluence, Google Drive, Box, SharePoint, Figma, Gong, Granola, Slack). It should be used when the user asks to \"discover brand materials\", \"find brand documents\", \"search for brand guidelines\", \"audit brand content\", \"what brand materials do we have\", \"find our style guide\", \"where are our brand docs\", \"do we have a style guide\", \"discover brand voice\", \"brand content audit\", or \"find brand…",
           "subpath": "partner-built/brand-voice/skills/discover-brand",
-          "name_zh": "探索品牌"
+          "name_zh": "探索品牌",
+          "description_zh": "自主探索跨企業平台（Notion、Confluence、Google Drive、Box、SharePoint、Figma、Gong、Granola、Slack）的品牌素材。適用於：「探索品牌素材」、「搜尋品牌準則」、「稽核品牌內容」、「找到風格指南」、「我們的品牌"
         },
         {
           "name": "Guideline Generation",
-          "description": ">",
+          "description": "This skill generates, creates, or builds brand voice guidelines from source materials. It should be used when the user asks to \"generate brand guidelines\", \"create a style guide\", \"extract brand voice\", \"create guidelines from calls\", \"consolidate brand materials\", \"analyze my sales calls for brand voice\", \"build a brand playbook from documents\", \"synthesize a voice and tone guide\", or uploads brand documents, transcripts, or meeting recordings for brand analysis. Also triggers when the user…",
           "subpath": "partner-built/brand-voice/skills/guideline-generation",
-          "name_zh": "指南生成"
+          "name_zh": "指南生成",
+          "description_zh": "從來源素材產生或建構品牌語調準則。適用於：「產生品牌準則」、「建立風格指南」、「提取品牌語調」、「從通話記錄建立準則」、「整合品牌素材」、「分析銷售通話」、「建立品牌手冊」、「綜合語調風格指南」"
         },
         {
           "name": "Account Research",
@@ -24745,21 +24782,24 @@
         },
         {
           "name": "Android",
-          "description": "|",
+          "description": "Zoom Meeting SDK for Android native apps. Use when embedding Zoom meetings in Android with default/custom UI, PKCE + SDK auth, join/start flows, and Meeting SDK API integration.",
           "subpath": "partner-built/zoom-plugin/skills/meeting-sdk/android",
-          "name_zh": "Android"
+          "name_zh": "Android",
+          "description_zh": "Zoom Meeting SDK 適用於 Android 原生應用程式。用於嵌入 Zoom 會議（預設/自訂 UI）、PKCE + SDK 驗證、加入/啟動流程及 Meeting SDK API 整合。"
         },
         {
           "name": "Electron",
-          "description": "|",
+          "description": "Zoom Meeting SDK for Electron desktop applications. Use when embedding Zoom meetings in an Electron app with the Node addon wrapper, JWT auth, join/start flows, settings controllers, and raw data integration.",
           "subpath": "partner-built/zoom-plugin/skills/meeting-sdk/electron",
-          "name_zh": "Electron"
+          "name_zh": "Electron",
+          "description_zh": "Zoom Meeting SDK 適用於 Electron 桌面應用程式。用於嵌入 Zoom 會議，含 Node addon 包裝器、JWT 驗證、加入/啟動流程、設定控制器及原始資料整合。"
         },
         {
           "name": "Ios",
-          "description": "|",
+          "description": "Zoom Meeting SDK for iOS native apps. Use when embedding Zoom meetings in iOS with default/custom UI, PKCE + SDK auth, host start with ZAK, and mobile lifecycle handling.",
           "subpath": "partner-built/zoom-plugin/skills/meeting-sdk/ios",
-          "name_zh": "iOS"
+          "name_zh": "iOS",
+          "description_zh": "適用於 iOS 原生應用程式的 Zoom Meeting SDK。支援預設／自訂 UI、PKCE 與 SDK 驗證、ZAK 主機啟動及行動裝置生命週期處理。"
         },
         {
           "name": "Linux",
@@ -24770,9 +24810,10 @@
         },
         {
           "name": "Macos",
-          "description": "|",
+          "description": "Zoom Meeting SDK for macOS native apps. Use when embedding Zoom meetings in macOS with default/custom UI, PKCE + SDK auth, host start/join flows, and desktop meeting feature controllers.",
           "subpath": "partner-built/zoom-plugin/skills/meeting-sdk/macos",
-          "name_zh": "macOS"
+          "name_zh": "macOS",
+          "description_zh": "適用於 macOS 原生應用程式的 Zoom Meeting SDK。支援預設／自訂 UI、PKCE 與 SDK 驗證、主機啟動／加入流程及桌面會議功能控制器。"
         },
         {
           "name": "React Native",
@@ -24783,33 +24824,38 @@
         },
         {
           "name": "Unreal",
-          "description": "|",
+          "description": "Zoom Meeting SDK for Unreal Engine wrapper integrations. Use when building Unreal projects that embed Zoom meetings with C++ and Blueprint wrappers, including wrapper-to-SDK mapping concerns.",
           "subpath": "partner-built/zoom-plugin/skills/meeting-sdk/unreal",
-          "name_zh": "Unreal"
+          "name_zh": "Unreal",
+          "description_zh": "適用於 Unreal Engine 專案的 Zoom Meeting SDK 封裝整合。支援以 C++ 與 Blueprint 封裝嵌入 Zoom 會議，並涵蓋封裝與 SDK 對應問題。"
         },
         {
           "name": "Web",
-          "description": "|",
+          "description": "Zoom Meeting SDK for Web - Embed Zoom meeting capabilities into web applications. Two integration options: Client View (full-page, familiar Zoom UI) and Component View (embeddable, Promise-based API). Includes SharedArrayBuffer setup for HD video, gallery view, and virtual backgrounds.",
           "subpath": "partner-built/zoom-plugin/skills/meeting-sdk/web",
-          "name_zh": "Web"
+          "name_zh": "Web",
+          "description_zh": "適用於 Web 的 Zoom Meeting SDK。提供 Client View（全頁 Zoom UI）與 Component View（可嵌入、Promise 式 API）兩種整合，含 SharedArrayBuffer 設定以支援高畫質影片、多格檢視及虛擬背景。"
         },
         {
           "name": "Client View",
-          "description": "|",
+          "description": "Zoom Meeting SDK Web - Client View. Full-page Zoom meeting experience with the familiar Zoom interface. Uses ZoomMtg global singleton with callback-based API. Ideal for quick integration with minimal customization. Provides the same UI as Zoom Web Client.",
           "subpath": "partner-built/zoom-plugin/skills/meeting-sdk/web/client-view",
-          "name_zh": "Client View"
+          "name_zh": "Client View",
+          "description_zh": "全頁 Zoom 會議體驗，提供熟悉的 Zoom 介面。使用 ZoomMtg 全域單例與回呼式 API，適合快速整合與最小自訂，UI 與 Zoom Web Client 相同。"
         },
         {
           "name": "Component View",
-          "description": "|",
+          "description": "Zoom Meeting SDK Web - Component View. Embeddable Zoom meeting components with Promise-based API for flexible integration. Ideal for React/Vue/Angular apps and custom layouts. Uses ZoomMtgEmbedded with async/await patterns and embeddable UI containers.",
           "subpath": "partner-built/zoom-plugin/skills/meeting-sdk/web/component-view",
-          "name_zh": "Component View"
+          "name_zh": "Component View",
+          "description_zh": "可嵌入的 Zoom 會議元件，採用 Promise 式 API，適合 React／Vue／Angular 應用程式與自訂版面配置。使用 ZoomMtgEmbedded 搭配 async／await 模式與可嵌入 UI 容器。"
         },
         {
           "name": "Windows",
-          "description": "|",
+          "description": "Zoom Meeting SDK for Windows - Native C++ SDK for embedding Zoom meetings into Windows desktop applications. Supports custom UI architecture with raw video/audio data, headless bots, and deep integration with meeting features. Includes SDK architecture patterns and Windows message loop handling.",
           "subpath": "partner-built/zoom-plugin/skills/meeting-sdk/windows",
-          "name_zh": "Windows"
+          "name_zh": "Windows",
+          "description_zh": "適用於 Windows 桌面應用程式的 C++ 原生 SDK。支援自訂 UI 架構、原始影音資料、無介面機器人及深度會議功能整合，含 SDK 架構模式與 Windows 訊息迴圈處理。"
         },
         {
           "name": "Oauth",
@@ -24918,21 +24964,24 @@
         },
         {
           "name": "Android",
-          "description": "|",
+          "description": "Zoom Video SDK for Android native apps. Use when building custom Android video experiences with full UI control, session tokens, raw media options, and event-driven participant state.",
           "subpath": "partner-built/zoom-plugin/skills/video-sdk/android",
-          "name_zh": "Android"
+          "name_zh": "Android",
+          "description_zh": "適用於 Android 原生應用程式的 Zoom Video SDK。支援完整 UI 控制、階段權杖、原始媒體選項及事件驅動的參與者狀態。"
         },
         {
           "name": "Flutter",
-          "description": "|",
+          "description": "Zoom Video SDK for Flutter. Use when building custom video session apps in Flutter with flutter_zoom_videosdk, event-driven architecture, session lifecycle handling, and mobile platform integration patterns.",
           "subpath": "partner-built/zoom-plugin/skills/video-sdk/flutter",
-          "name_zh": "Flutter"
+          "name_zh": "Flutter",
+          "description_zh": "適用於在 Flutter 中建置自訂影片會議應用，含事件驅動架構、會議生命週期與行動平台整合。"
         },
         {
           "name": "Ios",
-          "description": "|",
+          "description": "Zoom Video SDK for iOS native apps. Use when building custom iOS video sessions with full UI control, token-based session auth, and event-driven media/participant flows.",
           "subpath": "partner-built/zoom-plugin/skills/video-sdk/ios",
-          "name_zh": "iOS"
+          "name_zh": "iOS",
+          "description_zh": "適用於建置 iOS 原生影片會議，支援完整 UI 控制、token 驗證與事件驅動媒體／參與者流程。"
         },
         {
           "name": "Linux",
@@ -24943,21 +24992,24 @@
         },
         {
           "name": "Macos",
-          "description": "|",
+          "description": "Zoom Video SDK for macOS native desktop apps. Use when building custom macOS video sessions with native UI control, tokenized join, and desktop-oriented media/device workflows.",
           "subpath": "partner-built/zoom-plugin/skills/video-sdk/macos",
-          "name_zh": "macOS"
+          "name_zh": "macOS",
+          "description_zh": "適用於建置 macOS 桌面影片會議，支援原生 UI 控制、token 加入與桌面媒體／裝置工作流。"
         },
         {
           "name": "React Native",
-          "description": "|",
+          "description": "Zoom Video SDK for React Native. Use when building custom mobile video session experiences with @zoom/react-native-videosdk, event listeners, helper-based APIs, and backend JWT token flows.",
           "subpath": "partner-built/zoom-plugin/skills/video-sdk/react-native",
-          "name_zh": "React Native"
+          "name_zh": "React Native",
+          "description_zh": "適用於在 React Native 中建置行動影片會議，含事件監聽、輔助 API 與後端 JWT token 流程。"
         },
         {
           "name": "Unity",
-          "description": "|",
+          "description": "Zoom Video SDK for Unity wrapper integrations. Use when building custom Unity-based video session experiences and mapping Unity scene/UI state to Video SDK events.",
           "subpath": "partner-built/zoom-plugin/skills/video-sdk/unity",
-          "name_zh": "Unity"
+          "name_zh": "Unity",
+          "description_zh": "適用於建置 Unity 影片會議體驗，將 Unity 場景／UI 狀態對應至 Video SDK 事件。"
         },
         {
           "name": "Web",
@@ -25031,9 +25083,10 @@
         },
         {
           "name": "Whiteboard",
-          "description": "|",
+          "description": "Guidance for the bundled Zoom Whiteboard MCP connector. Use for Whiteboard MCP auth, endpoints, ID mapping, and tool workflows such as list_whiteboards and get_a_whiteboard. Prefer this skill when the request is specifically about Whiteboard MCP rather than general Zoom MCP.",
           "subpath": "partner-built/zoom-plugin/skills/zoom-mcp/whiteboard",
-          "name_zh": "Whiteboard"
+          "name_zh": "Whiteboard",
+          "description_zh": "適用於 Zoom 白板 MCP 連接器的驗證、端點、ID 對應與工具流程（如 list_whiteboards、get_a_whiteboard）。"
         },
         {
           "name": "View Pdf",
@@ -25191,9 +25244,10 @@
         },
         {
           "name": "Business Pulse",
-          "description": ">",
+          "description": "Produces a one-page cross-functional business snapshot for SMB owners — cash position (the ledger: MYOB, NetSuite, QuickBooks, Xero, or Zoho Books), sales trend (PayPal/Square/Stripe), pipeline movement (HubSpot), this week's commitments (Calendar), urgent watch-list items (Gmail or M365, Slack), and the single most important thing needing attention today. Proactively tries every available connector and gracefully scopes to whatever is connected — one connector gives a partial pulse; the full…",
           "subpath": "small-business/skills/business-pulse",
-          "name_zh": "企業脈動"
+          "name_zh": "企業脈動",
+          "description_zh": "為中小企業主產出跨部門單頁概覽，涵蓋現金、銷售趨勢、管線動態、本週承諾、緊急待辦與今日重點。"
         },
         {
           "name": "Call List",
@@ -25204,15 +25258,17 @@
         },
         {
           "name": "Canva Creator",
-          "description": ">",
+          "description": "Takes an approved content brief and executes a campaign end-to-end: builds the posting calendar, generates Canva designs for social posts, drafts caption and email copy, and stages social sends in HubSpot. Canva is used for social posts only (Instagram, Facebook, X, LinkedIn) — email content is drafted as plain text and surfaced inline for the owner to send from their own tool. Every step requires explicit owner approval. This is the one-shot campaign executor: a finished brief goes in, a…",
           "subpath": "small-business/skills/canva-creator",
-          "name_zh": "圖像設計"
+          "name_zh": "圖像設計",
+          "description_zh": "依據已核准的內容企劃書端到端執行行銷：建立發文日曆、產生 Canva 社群設計、撰寫貼文與電子郵件文案，並在 HubSpot 排程發布。"
         },
         {
           "name": "Cash Flow Snapshot",
-          "description": ">",
+          "description": "Reads AR/AP, historical cash timing, and known fixed costs from the ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) or from PayPal, Square, or Stripe — or a CSV upload — and produces a 30/60/90-day cash flow forecast with percentage-variance confidence bands and named risk flags. Delivers a chat summary and a downloadable XLSX. Use when the user asks \"forecast my cash flow,\" \"will I make payroll,\" mentions \"runway,\" or says \"cash crunch.\" Falls back to CSV upload when no connector is…",
           "subpath": "small-business/skills/cash-flow-snapshot",
-          "name_zh": "現金流概覽"
+          "name_zh": "現金流概覽",
+          "description_zh": "讀取帳務與 PayPal、Square、Stripe 付款資料，產出 30/60/90 天現金流預測、風險標記與 XLSX。"
         },
         {
           "name": "Close Month",
@@ -25223,15 +25279,17 @@
         },
         {
           "name": "Content Strategy",
-          "description": ">",
+          "description": "Analyzes sales data from PayPal and QuickBooks to find top performers and slow movers, layers in seasonality, and produces a prioritized 30-day content brief: what to push, what offers to run, what to hold. Strategic output only — no calendars or assets. Use when the user asks what to post, wants a content plan, asks what's selling, or what to promote this month.",
           "subpath": "small-business/skills/content-strategy",
-          "name_zh": "內容策略"
+          "name_zh": "內容策略",
+          "description_zh": "分析 PayPal 與 QuickBooks 銷售資料並結合季節性，產出 30 天優先內容企劃：推什麼、跑什麼優惠、暫緩什麼。"
         },
         {
           "name": "Contract Review",
-          "description": ">",
+          "description": "Lightweight NDA, MSA, and vendor contract review for SMBs without legal on staff. Reads contracts from local files, mail attachments (Gmail or M365), a connected file store (Google Drive or M365), or DocuSign envelopes; flags non-standard terms; explains risks in plain English; and outputs a marked-up redline as a separate DOCX. Use when the user says \"review this contract,\" \"what am I signing,\" \"red flags,\" \"flag any concerns,\" \"check the payment terms,\" or uploads/forwards a contract or legal…",
           "subpath": "small-business/skills/contract-review",
-          "name_zh": "合約審查"
+          "name_zh": "合約審查",
+          "description_zh": "從本機、Email、雲端或 DocuSign 讀取 NDA／MSA／供應商合約，標記非標準條款、說明風險並輸出 DOCX 修改稿。"
         },
         {
           "name": "Crm Cleanup",
@@ -25242,15 +25300,17 @@
         },
         {
           "name": "Crm Maintenance",
-          "description": ">",
+          "description": "Keeps HubSpot current without the owner opening it: creates and updates contacts and deals from email and calendar context, logs notes and calls, and flags stale records. The \"stop doing data entry\" skill. Use when the user asks to update the CRM, log a call, clean up HubSpot, or add context to a deal.",
           "subpath": "small-business/skills/crm-maintenance",
-          "name_zh": "CRM 維護"
+          "name_zh": "CRM 維護",
+          "description_zh": "免手動開啟 HubSpot：從 Email 與行事曆自動建立更新聯絡人與交易，記錄通話備註並標記陳舊資料。"
         },
         {
           "name": "Customer Pulse",
-          "description": ">",
+          "description": "Aggregates PayPal disputes, HubSpot feedback and tickets, and email sentiment (plus pasted or exported Google/Yelp reviews) into a themes report with verbatim evidence and a \"do these three things this week\" list. Use when the user asks how customers are feeling, for review analysis, what people are saying, or about disputes.",
           "subpath": "small-business/skills/customer-pulse",
-          "name_zh": "客戶動態"
+          "name_zh": "客戶動態",
+          "description_zh": "彙整 PayPal 爭議、HubSpot 回饋、Email 情緒與 Google／Yelp 評論，產出主題報告與本週行動清單。"
         },
         {
           "name": "Customer Pulse Check",
@@ -25275,27 +25335,31 @@
         },
         {
           "name": "Invoice Chase",
-          "description": ">",
+          "description": "Drafts overdue-invoice reminder emails from the ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) plus PayPal, Stripe, and Airwallex data, matched to each customer's payment history and tone (gentle for good customers, firm for repeat late payers). Sends via PayPal with owner approval; everything else queues as a mail draft, with the Airwallex hosted pay link included where one exists. Use when the user asks \"who owes me money,\" mentions overdue invoices, or wants to follow up on unpaid…",
           "subpath": "small-business/skills/invoice-chase",
-          "name_zh": "發票追蹤"
+          "name_zh": "發票追蹤",
+          "description_zh": "依帳務與 PayPal、Stripe、Airwallex 紀錄草擬逾期催款信，依客戶歷史調整語氣，存為 Email 草稿或經 PayPal 發送。"
         },
         {
           "name": "Job Post Builder",
-          "description": ">",
+          "description": "Builds end-to-end hiring packets — job post, structured interview guide with scoring rubric, and offer letter template — from a hiring brief. Triggers on: \"help me hire\", \"we're hiring for\", \"write a job post\", \"job description\", \"JD\", \"open role\", \"create a job ad\", \"interview questions\", \"scoring rubric\", \"draft an offer letter\", \"send an offer\", \"make a hiring packet\", or any request to recruit for a position. When in doubt, trigger — covers the full hiring workflow from job post through…",
           "subpath": "small-business/skills/job-post-builder",
-          "name_zh": "職缺公告製作"
+          "name_zh": "職缺公告製作",
+          "description_zh": "依徵才簡報一次產出完整聘僱套件：職缺貼文、結構化面試評分表與 offer 信函範本。"
         },
         {
           "name": "Lead Triage",
-          "description": ">",
+          "description": "Scores inbound HubSpot leads by engagement signals, company fit, and urgency markers, ranks the ones worth a call today with talking points, drafts the follow-ups, and proposes calendar times for the owner to book. Use when the owner asks to prioritize, score, or rank leads, asks \"who should I call first,\" or asks about their pipeline. An ask that wants the ranked leads turned into a call list with time blocked on the calendar routes to /call-list, which runs this skill first and then books the…",
           "subpath": "small-business/skills/lead-triage",
-          "name_zh": "潛在客戶篩選"
+          "name_zh": "潛在客戶篩選",
+          "description_zh": "依互動訊號、企業匹配度與急迫性為 HubSpot 潛線評分排序，附談話重點、草擬跟進信並建議約談時段。"
         },
         {
           "name": "Margin Analyzer",
-          "description": ">",
+          "description": "Analyzes unit economics by product or service using PayPal merchant insights and QuickBooks cost data, benchmarks against inflation and cost changes, and shows pricing-scenario data (e.g. \"a 5% increase historically correlates with ~3% volume drop\"). Surfaces analysis only — does not recommend a price. Use when the user asks about raising prices, pricing, margin analysis, what to charge, whether costs are eating into profit, or how a price change might affect their business. Trigger even if the…",
           "subpath": "small-business/skills/margin-analyzer",
-          "name_zh": "毛利率分析師"
+          "name_zh": "毛利率分析師",
+          "description_zh": "依 PayPal 與 QuickBooks 資料分析單位利潤，對照通膨與成本變動，呈現定價情境資料，僅分析不建議價格。"
         },
         {
           "name": "Monday Brief",
@@ -25306,9 +25370,10 @@
         },
         {
           "name": "Month End Prep",
-          "description": ">",
+          "description": "Reconciles the accounting ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) against PayPal, Shopify, Square, and Stripe settlements, flags transactions that need attention, suspicious duplicates, and missing receipts, then writes a plain-English P&L narrative and exports a close packet (xlsx + one-page PDF). This is the first link of the /close-month command; a request to close the month or the books routes there, and the command runs this skill before refreshing the forecast and…",
           "subpath": "small-business/skills/month-end-prep",
-          "name_zh": "月結準備"
+          "name_zh": "月結準備",
+          "description_zh": "對帳 MYOB、NetSuite、QuickBooks、Xero、Zoho Books 帳務與 PayPal、Shopify、Square、Stripe 結算，標示異常交易與缺失收據，產出損益說明並匯出月結檔案包。"
         },
         {
           "name": "Month Heads Up",
@@ -25361,15 +25426,17 @@
         },
         {
           "name": "Smb Onboard",
-          "description": ">",
+          "description": "Claude as the trainer. Walks an SMB owner through connecting their first two tools, runs one recipe to prove immediate value, interviews them about their business (industry, size, top three headaches), stores that context persistently so every other skill benefits, and sets a weekly check-in cadence. Use when the owner is getting started or says any of: \"set me up,\" \"setup,\" \"help me get set up,\" \"get started,\" \"help me get started,\" \"get me started,\" \"what can you do,\" \"I'm new to this,\" or is…",
           "subpath": "small-business/skills/smb-onboard",
-          "name_zh": "新創企業上線"
+          "name_zh": "新創企業上線",
+          "description_zh": "引導小企業主連接前兩項工具並執行示範，訪談產業、規模與三大痛點後永久儲存背景，設定每週追蹤節奏。"
         },
         {
           "name": "Smb Router",
-          "description": ">",
+          "description": "The front door to the Small Business plugin. Listens to what the owner needs right now — vague or specific — and routes them to the best skill or slash command for the moment. Also serves as a guide: explains what's available, suggests what to try next, and adapts recommendations based on stored business context. Trigger whenever the owner asks \"what can you do,\" \"help me with my business,\" \"what should I focus on,\" \"I don't know where to start,\" or any open-ended business request that doesn't…",
           "subpath": "small-business/skills/smb-router",
-          "name_zh": "SMB 路由"
+          "name_zh": "SMB 路由",
+          "description_zh": "小企業外掛入口，聽懂老闆當下需求（無論模糊或具體）後導向最合適的 skill 或斜線指令，並依已存背景推薦下一步。"
         },
         {
           "name": "Tax Prep",
@@ -25380,15 +25447,17 @@
         },
         {
           "name": "Tax Season Organizer",
-          "description": ">",
+          "description": "Prepares tax-season materials for the owner's accountant, not tax advice. US federal tax; a non-US business gets its closed-books packet instead. Two modes: (1) quarterly estimated tax from YTD net income in the ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books); (2) year-end 1099 prep, scanning the ledger, PayPal, and Stripe for contractors paid over USD 600 into a 1099-NEC list with missing W-9 flags. Any tax request routes first to /tax-prep, which confirms the books are closed and…",
           "subpath": "small-business/skills/tax-season-organizer",
-          "name_zh": "稅季整理工具"
+          "name_zh": "稅季整理工具",
+          "description_zh": "為會計師整理報稅材料（非稅務建議），限美國聯邦稅；支援季度暫估稅與年度 1099-NEC 清單掃描兩種模式。"
         },
         {
           "name": "Ticket Deflector",
-          "description": ">",
+          "description": "Reads a forwarded customer email or ticket, pulls order and refund status from a payments connector (PayPal, Square, or Stripe) or Shopify, account history from the CRM, and open tickets from a support desk (Zoho Desk), drafts a tone-matched reply in the owner's writing voice, and can issue a refund through the payments connector with explicit owner approval. With Shopify connected it also runs a proactive order-triage mode that surfaces orders needing attention — unfulfilled past the promised…",
           "subpath": "small-business/skills/ticket-deflector",
-          "name_zh": "工單攔截器"
+          "name_zh": "工單攔截器",
+          "description_zh": "讀取客戶工單，從 PayPal、Square、Stripe 或 Shopify 查訂單與退款狀態，搭配 CRM 及 Zoho Desk 以老闆語氣起草回覆，經明確核准可執行退款。"
         }
       ],
       "useCase": "Knowledge workers can automate repetitive research, documentation, and data synthesis tasks directly within their daily workflow.",
@@ -25453,645 +25522,752 @@
       "subTools": [
         {
           "name": "Ai Inventory",
-          "description": ">",
+          "description": "EU AI Act per-system inventory — track each AI system's role (provider, deployer, importer, distributor, authorized representative, product manufacturer) and risk tier (prohibited, high-risk, limited, minimal, GPAI, GPAI+systemic). Role and tier are assessed per system, not per company. Use when the user says \"ai inventory\", \"add an ai system\", \"what systems do we have\", \"classify this ai system\", \"eu ai act register\", or \"ai system registry\".",
           "subpath": "ai-governance-legal/skills/ai-inventory",
-          "name_zh": "AI 盤點"
+          "name_zh": "AI 盤點",
+          "description_zh": "依 EU AI Act 逐系統盤點角色與風險等級，非依公司整體評估。觸發：「AI 盤點」、「新增 AI 系統」、「分類此系統」。"
         },
         {
           "name": "Aia Generation",
-          "description": ">",
+          "description": "Run an AI impact assessment — structured intake, risk analysis, regulatory classification per regime in scope, policy consistency diff, and recommendation with conditions. Uses the house-style structure learned from the seed impact assessment in `~/.claude/plugins/config/claude-for-legal/ai-governance-legal/CLAUDE.md`. Use when user says \"impact assessment for\", \"assess this AI use case\", \"run an AIA\", \"generate an AIA\", \"we need to document this AI system\", \"AI risk assessment for X\", or…",
           "subpath": "ai-governance-legal/skills/aia-generation",
-          "name_zh": "AIA 生成"
+          "name_zh": "AIA 生成",
+          "description_zh": "執行結構化 AI 影響評估：需求收集、風險分析、法規分類、政策差異比對與建議，採用所內既有格式。觸發：「評估此 AI 用例」。"
         },
         {
           "name": "Cold Start Interview",
-          "description": ">",
+          "description": "Run the cold-start interview — learns your AI governance practice and writes `~/.claude/plugins/config/claude-for-legal/ai-governance-legal/CLAUDE.md` from your AI policy, a reference impact assessment, and key vendor AI agreements. Use when the practice profile is missing or contains `[PLACEHOLDER]` markers, or when user says \"set up ai governance plugin\", \"onboard me\", \"configure ai governance\".",
           "subpath": "ai-governance-legal/skills/cold-start-interview",
-          "name_zh": "冷啟動訪談"
+          "name_zh": "冷啟動訪談",
+          "description_zh": "依 AI 政策、參考評估與供應商協議建立治理配置檔；當配置缺失或含佔位符時觸發。觸發：「設定 AI 治理」、「建立配置」。"
         },
         {
           "name": "Customize",
-          "description": ">",
+          "description": "Guided customization of your AI governance practice profile — change one thing without re-running the whole cold-start interview. Adjust risk posture, escalation contacts, use-case registry entries, vendor AI positions, AI policy commitments, impact-assessment house style, or matter workspace paths. Use when the user says \"change my [thing]\", \"update my profile\", \"edit my config\", \"tune my playbook\", or \"customize\".",
           "subpath": "ai-governance-legal/skills/customize",
-          "name_zh": "自訂"
+          "name_zh": "自訂",
+          "description_zh": "針對式調整治理配置，無需重跑初始化問答。可改風險定位、升級聯繫人、用例清單、供應商立場、評估格式等。"
         },
         {
           "name": "Matter Workspace",
-          "description": ">",
+          "description": "Manage matter workspaces — new, list, switch, close, or detach (practice-level). File-management logic for keeping one client or engagement's context separate from every other. Use when working across multiple clients or matters, when the user says \"new matter\", \"switch matter\", \"list matters\", \"close matter\", or when any substantive skill needs to know which matter it's working in.",
           "subpath": "ai-governance-legal/skills/matter-workspace",
-          "name_zh": "案件工作區"
+          "name_zh": "案件工作區",
+          "description_zh": "管理案件工作區（新增、列出、切換、關閉、分離），將各客戶或委託案上下文彼此獨立。觸發：「新建案件」、「切換案件」。"
         },
         {
           "name": "Policy Monitor",
-          "description": ">",
+          "description": "Keep the AI policy current with practice — weekly sweep of saved AIAs, triage results, and vendor reviews to find policy drift, or direct query for a proposed new AI practice. Use when user says \"policy sweep\", \"does our AI policy cover this\", \"we want to start doing X — does the policy need updating\", \"run the policy monitor\", or on a recurring schedule.",
           "subpath": "ai-governance-legal/skills/policy-monitor",
-          "name_zh": "政策監控"
+          "name_zh": "政策監控",
+          "description_zh": "每週掃描已存影響評估、分級結果與供應商審查以偵測政策偏離；或針對新用例直接查詢是否需更新。"
         },
         {
           "name": "Policy Starter",
-          "description": ">",
+          "description": "Draft a firm AI usage policy from published model policies, adapted to your practice profile — a research-and-synthesis tool whose output is a draft for attorney review and adoption, not a finished policy. Use when user says \"draft an AI policy\", \"we need an AI policy\", \"build an AI usage policy\", \"our firm needs a GenAI policy\", or similar requests to generate a first-cut internal AI policy.",
           "subpath": "ai-governance-legal/skills/policy-starter",
-          "name_zh": "政策起始"
+          "name_zh": "政策起始",
+          "description_zh": "依公開範本政策並結合貴所配置，產出 AI 使用政策初稿供律師審閱採納，非最終定稿。觸發：「草擬 AI 政策」。"
         },
         {
           "name": "Reg Gap Analysis",
-          "description": ">",
+          "description": "Diff a new AI regulation or guidance against your current governance posture — surfaces gaps, priorities, and a remediation plan with owners and deadlines. Use when an AI regulation moves (or you learn about one you missed), or when user says \"new reg just dropped\", \"does [regulation] affect us\", \"gap analysis for EU AI Act\", \"compliance check against [AI law or guidance]\", or pastes regulatory text.",
           "subpath": "ai-governance-legal/skills/reg-gap-analysis",
-          "name_zh": "法規缺口分析"
+          "name_zh": "法規缺口分析",
+          "description_zh": "比對新 AI 法規或指引與現有治理現況，列出差距、優先順序及含負責人與期限的補強計畫。觸發：「差距分析」、「合規檢查」。"
         },
         {
           "name": "Use Case Triage",
-          "description": ">",
+          "description": "Classify a proposed AI use case against your registry — approved, conditional, or not approved — and produce required conditions and next steps. Flags cross-plugin handoffs to privacy or product counsel. Use when user says \"triage this use case\", \"can we use AI for X\", \"is this approved\", \"what do we need to do to use AI for X\".",
           "subpath": "ai-governance-legal/skills/use-case-triage",
-          "name_zh": "使用案例分流"
+          "name_zh": "使用案例分流",
+          "description_zh": "將新提議的 AI 用例比對內部登記表，判為核准、有條件或未核准，並列出所需條件與後續步驟。標記需轉介隱私或產品法務的跨外掛事項。"
         },
         {
           "name": "Vendor Ai Review",
-          "description": ">",
+          "description": "Review vendor AI terms — agreement, addendum, or ToS AI provisions — against your governance positions; flag training-on-data, liability, model changes, and AI policy consistency. Use when user says \"review this AI agreement\", \"check OpenAI terms\", \"what did we agree to with [vendor]\", \"vendor sent an AI addendum\", \"is this AI contract okay\", or attaches vendor AI terms.",
           "subpath": "ai-governance-legal/skills/vendor-ai-review",
-          "name_zh": "供應商AI審查"
+          "name_zh": "供應商AI審查",
+          "description_zh": "將供應商 AI 合約、附加條款或 ToS 中的 AI 規定比對內部治理方針，標記資料訓練、責任歸屬、模型變更及 AI 政策一致性風險。"
         },
         {
           "name": "Amendment History",
-          "description": ">",
+          "description": "Trace how a contract has changed across its base agreement and all amendments — either a summary of all changes over time, or a provision trace for a specific clause. Use when the user says \"what changed in this contract over time\", \"show me the amendment history\", \"where's the latest [clause]\", \"how has [provision] evolved\", or uploads multiple versions of an agreement.",
           "subpath": "commercial-legal/skills/amendment-history",
-          "name_zh": "修正紀錄"
+          "name_zh": "修正紀錄",
+          "description_zh": "追蹤合約自原始協議至各次修訂的變化，產出整體變動摘要或特定條款的演進歷程。適用於需比較多版本協議時。"
         },
         {
           "name": "Cold Start Interview",
-          "description": ">",
+          "description": "Run the cold-start interview to learn your commercial contracts practice and write your team practice profile. Use on first use of the plugin, when `~/.claude/plugins/config/claude-for-legal/commercial-legal/CLAUDE.md` is missing or still contains template placeholders, or when the user says \"set up the plugin\", \"configure commercial contracts\", \"onboard me\", or \"let's get started\". This is the only skill that should run on a fresh install.",
           "subpath": "commercial-legal/skills/cold-start-interview",
-          "name_zh": "冷啟動訪談"
+          "name_zh": "冷啟動訪談",
+          "description_zh": "執行首次啟動訪談，了解商務合約實務並產出團隊配置。首次使用外掛、設定檔缺失或仍含模板佔位元時自動觸發。"
         },
         {
           "name": "Customize",
-          "description": ">",
+          "description": "Guided customization of your commercial contracts practice profile — change one thing without re-running the whole cold-start interview. Adjust risk posture, escalation contacts, playbook positions, NDA triage preferences, house style, review preferences, or matter workspace paths. Use when the user says \"change my [thing]\", \"update my profile\", \"edit my playbook\", \"tune my config\", or \"customize\".",
           "subpath": "commercial-legal/skills/customize",
-          "name_zh": "客製化"
+          "name_zh": "客製化",
+          "description_zh": "逐步調整商務合約實務配置的單一項目，無需重跑完整首次訪談。可修改風險態勢、升級聯絡人、操作準則、NDA 分流偏好或案件路徑。"
         },
         {
           "name": "Escalation Flagger",
-          "description": ">",
+          "description": "Route a contract issue to the right approver per the escalation matrix in `~/.claude/plugins/config/claude-for-legal/commercial-legal/CLAUDE.md`, and draft the ask. Use when the user says \"who needs to approve this\", \"escalate this\", \"does this need GC sign-off\", \"route this for approval\", or when another skill finds an issue that exceeds the reviewer's authority.",
           "subpath": "commercial-legal/skills/escalation-flagger",
-          "name_zh": "升級標記"
+          "name_zh": "升級標記",
+          "description_zh": "依升級矩陣將合約問題路由至正確核准者並草擬申請。使用者說「誰要核准這個」或其他技能發現超權限問題時啟用。"
         },
         {
           "name": "Matter Workspace",
-          "description": ">",
+          "description": "Manage matter workspaces — new, list, switch, close, or detach (practice-level). Use when a multi-client practitioner needs to create a matter, switch the active matter, list matters, archive a matter, or detach to practice-level context, or when another skill needs to know which matter it's working in.",
           "subpath": "commercial-legal/skills/matter-workspace",
-          "name_zh": "案件工作區"
+          "name_zh": "案件工作區",
+          "description_zh": "管理案件工作區：新建、列出、切換、關閉或脫離至所務級。多客戶實務者切換案件、存檔或需確認目前案件時使用。"
         },
         {
           "name": "Nda Review",
-          "description": ">",
+          "description": "Reference: fast triage of inbound NDAs into GREEN / YELLOW / RED so the team only spends lawyer time on the ones that need it. Built for sales and BD to self-serve before pinging legal. Loaded by /commercial-legal:review when an NDA is detected.",
           "subpath": "commercial-legal/skills/nda-review",
-          "name_zh": "NDA審查"
+          "name_zh": "NDA審查",
+          "description_zh": "將收到的 NDA 快速分級為綠、黃、紅，讓團隊僅在必要時投入法務時間。供業務與 BD 自行篩選，由 /commercial-legal:review 偵測到 NDA 時載入。"
         },
         {
           "name": "Renewal Tracker",
-          "description": ">",
+          "description": "Show contracts with cancel-by deadlines coming up and warn before notice windows close, working from a maintained renewal register. Use when the user asks \"what's renewing soon\", \"what renewals are due\", \"did we miss a cancellation window\", \"add this to the renewal tracker\", or on a scheduled basis. Receives handoffs from saas-msa-review.",
           "subpath": "commercial-legal/skills/renewal-tracker",
-          "name_zh": "續約追蹤器"
+          "name_zh": "續約追蹤器",
+          "description_zh": "從續約登記表顯示即將到期的取消期限，在通知窗口關閉前發出警告。適用於查詢近期續約、是否遺漏取消窗口、加入追蹤或排程執行。"
         },
         {
           "name": "Review",
-          "description": ">",
+          "description": "Review a vendor agreement, NDA, or SaaS subscription against your playbook. Identifies the agreement structure from titles, routes to the right review skill (vendor-agreement-review, nda-review, saas-msa-review), and integrates the output into a single memo. Use when the user says \"review this contract\", \"check this MSA\", \"is this NDA okay\", \"look at this SaaS agreement\", or attaches an inbound agreement for review.",
           "subpath": "commercial-legal/skills/review",
-          "name_zh": "審查"
+          "name_zh": "審查",
+          "description_zh": "依 playbook 審查供應商合約、NDA 或 SaaS 訂閱，從標題判斷類型後導向對應審查技能，整合輸出為一份 memo。適用於要求審查合約、檢查 MSA、NDA 或附上收到的協議時。"
         },
         {
           "name": "Review Proposals",
-          "description": ">",
+          "description": "Review and approve (or reject) pending playbook update proposals from the playbook-monitor agent and apply approved changes to the practice profile. Use when the playbook-monitor agent has surfaced proposals, when the user says \"review playbook proposals\", \"what playbook updates are pending\", or wants to step through deviation-driven playbook changes.",
           "subpath": "commercial-legal/skills/review-proposals",
-          "name_zh": "提案審查"
+          "name_zh": "提案審查",
+          "description_zh": "審查並核准（或拒絕）playbook-monitor agent 的待處理更新建議，將核准變更套用至 practice profile。適用於 playbook 更新建議待審或需逐步處理偏離項變更時。"
         },
         {
           "name": "Saas Msa Review",
-          "description": ">",
+          "description": "Reference: review of SaaS subscription agreements with attention to the terms that matter most in subscription deals — auto-renewal mechanics, price escalation, data portability, uptime SLAs, and subprocessor rights. Loaded by /commercial-legal:review when a SaaS or subscription agreement is detected.",
           "subpath": "commercial-legal/skills/saas-msa-review",
-          "name_zh": "SaaS MSA 審查"
+          "name_zh": "SaaS MSA 審查",
+          "description_zh": "審查 SaaS 訂閱協議，重點關注自動續約機制、價格調漲、資料可攜性、SLA 及 subprocessor 條款。偵測到 SaaS 或訂閱協議時由 /commercial-legal:review 載入。"
         },
         {
           "name": "Stakeholder Summary",
-          "description": ">",
+          "description": "Translates a contract review into a summary the business stakeholder will actually read. Not a legal memo — a two-minute answer to \"can I sign this and what do I need to know.\" Use when user says \"summarize for the business\", \"write this up for [stakeholder]\", \"explain this to procurement\", \"non-legal summary\", or when a review is done and needs to go to someone outside legal.",
           "subpath": "commercial-legal/skills/stakeholder-summary",
-          "name_zh": "利害關係人摘要"
+          "name_zh": "利害關係人摘要",
+          "description_zh": "將合約審查轉為業務方能讀懂的兩分鐘摘要，回答「能否簽訂、需注意什麼」，非法律 memo。適用於要求非法律摘要、向採購或業務說明審查結果時。"
         },
         {
           "name": "Vendor Agreement Review",
-          "description": ">",
+          "description": "Reference: review of an inbound vendor agreement against the team playbook in `~/.claude/plugins/config/claude-for-legal/commercial-legal/CLAUDE.md`. Flags deviations, assesses risk, generates specific redline language, and routes to the right approver. Loaded by /commercial-legal:review when a vendor MSA, services agreement, or similar is detected.",
           "subpath": "commercial-legal/skills/vendor-agreement-review",
-          "name_zh": "供應商協議檢視"
+          "name_zh": "供應商協議檢視",
+          "description_zh": "依團隊 playbook 審查收到的供應商合約，標註偏離項、評估風險、產出 redline 措辭並導向適當核准者。偵測到 MSA 或服務協議時由 /commercial-legal:review 載入。"
         },
         {
           "name": "Ai Tool Handoff",
-          "description": ">",
+          "description": "Detects when Luminance, Kira, or a similar bulk-review tool is in use, hands off the high-volume clause extraction to it, and QAs its output per the trust level in `~/.claude/plugins/config/claude-for-legal/corporate-legal/CLAUDE.md`. Use when user says \"send to Luminance\", \"bulk review\", \"AI extraction\", or when diligence-issue-extraction hits a high-volume category.",
           "subpath": "corporate-legal/skills/ai-tool-handoff",
-          "name_zh": "AI 工具交接"
+          "name_zh": "AI 工具交接",
+          "description_zh": "偵測 Luminance、Kira 等大量審查工具使用中時，將高量條款提取交接給該工具，並依 trust level 品質檢查輸出。適用於要求批量審查、AI 提取或盡職調查遇大量類別時。"
         },
         {
           "name": "Board Minutes",
-          "description": ">",
+          "description": "Drafts board or committee meeting minutes in your house format. Auto-detects upcoming board and committee meetings from your calendar, asks for the agenda and any slides or pre-read materials, and produces a complete draft in the format learned from your seed minutes. Also handles written consents in lieu of meetings. Trigger: \"board minutes\", \"draft minutes\", \"upcoming board meeting\", \"committee minutes\", \"written consent\", or calendar detection of an upcoming board or committee event.",
           "subpath": "corporate-legal/skills/board-minutes",
-          "name_zh": "董事會會議紀錄"
+          "name_zh": "董事會會議紀錄",
+          "description_zh": "依慣用格式起草董事會或委員會會議記錄，自動偵測行事曆中即將召開的會議，要求議程與簡報後產出完整草稿，也處理書面同意替代會議。適用於要求起草會議記錄時。"
         },
         {
           "name": "Closing Checklist",
-          "description": ">",
+          "description": "What's blocking close — maintain the closing checklist with status, critical path, and days to close. Self-updating: ingests new items from diligence findings and schedule builds, tracks status, surfaces what's blocking. Use when user says \"closing checklist\", \"what's left to close\", \"checklist status\", \"add to the checklist\", or on a scheduled status pull.",
           "subpath": "corporate-legal/skills/closing-checklist",
-          "name_zh": "Closing Checklist"
+          "name_zh": "Closing Checklist",
+          "description_zh": "追蹤交割進度與關鍵路徑，標示目前阻礙事項。自動從盡職調查發現及排程中新增條目，追蹤狀態並指出阻塞點。"
         },
         {
           "name": "Cold Start Interview",
-          "description": ">",
+          "description": "House cold-start interview (request list + prior memo), or --new-deal for deal-specific context. Modular: identifies which practice areas apply (M&A, Board & Secretary, Public Company, Entity Management), then asks targeted questions for each active module and writes only the relevant sections to the plugin config. Use on fresh install, when CLAUDE.md still has [PLACEHOLDER] markers, when starting a new deal, or to re-check integrations or refresh a module.",
           "subpath": "corporate-legal/skills/cold-start-interview",
-          "name_zh": "Cold Start Interview"
+          "name_zh": "Cold Start Interview",
+          "description_zh": "模組化冷啟動：辨識適用業務領域（M&A、董事會與秘書、上市公司、實體管理），針對各模組提問並寫入插件設定。適用於首次安裝或設定檔含佔位符時。"
         },
         {
           "name": "Customize",
-          "description": ">",
+          "description": "Guided customization of your corporate practice profile — change one thing without re-running the whole cold-start interview. Adjust risk posture, escalation contacts, active modules (M&A / Board / Public Company / Entity Management), materiality thresholds, disclosure schedule format, consent precedents, or matter workspace paths. Use when the user says \"change my [thing]\", \"update my profile\", \"edit my config\", or \"customize\".",
           "subpath": "corporate-legal/skills/customize",
-          "name_zh": "Customize"
+          "name_zh": "Customize",
+          "description_zh": "逐步調整公司實務設定，無需重跑冷啟動訪談。可修改風險態度、升級連絡人、啟用模組、重要性門檻、揭露時程格式、同意先例或案件工作空間路徑。"
         },
         {
           "name": "Deal Team Summary",
-          "description": ">",
+          "description": "Aggregate diligence findings into a deal team briefing at the right altitude for the audience — exec summary for leadership, working summary for the team. Use when user says \"brief the deal team\", \"what's the state of diligence\", \"summarize findings for [audience]\", \"deal update\", or on the briefing cadence.",
           "subpath": "corporate-legal/skills/deal-team-summary",
-          "name_zh": "Deal Team Summary"
+          "name_zh": "Deal Team Summary",
+          "description_zh": "將盡職調查發現彙整為不同層級簡報——高階摘要給決策層、工作摘要給團隊。適用於向交易團隊或管理層匯報進度時。"
         },
         {
           "name": "Diligence Issue Extraction",
-          "description": ">",
+          "description": "Read VDR documents and extract issues per house categories and materiality thresholds, producing findings in house memo format. Use when user says \"review the data room\", \"extract issues from [folder]\", \"diligence review\", \"what's in the VDR\", or points at VDR documents.",
           "subpath": "corporate-legal/skills/diligence-issue-extraction",
-          "name_zh": "盡職調查問題提取"
+          "name_zh": "盡職調查問題提取",
+          "description_zh": "讀取 VDR 檔案，依所內分類與重要性門檻擷取問題，以所內備忘錄格式產出調查結果。適用於檢視資料室或 VDR 內容時。"
         },
         {
           "name": "Entity Compliance",
-          "description": ">",
+          "description": "Entity compliance tracker — initialize, report upcoming deadlines, update status, run health audit, export to CSV. Maintains a compliance-tracker.yaml built from the entity table, calculates filing deadlines by entity and jurisdiction, and surfaces what's due in the next 30/60/90 days. Use when user says \"entity compliance\", \"filing deadlines\", \"annual reports due\", \"entity tracker\", \"what filings are due\", \"entity health\", or \"good standing\".",
           "subpath": "corporate-legal/skills/entity-compliance",
-          "name_zh": "實體合規"
+          "name_zh": "實體合規",
+          "description_zh": "管理實體合規追蹤器：初始化、報告即將到期的申報期限、更新狀態、執行健康審查、匯出 CSV。依實體與轄區計算申報期限，標示 30/60/90 天內到期事項。"
         },
         {
           "name": "Integration Management",
-          "description": ">",
+          "description": "Post-closing M&A integration tracker — phased workplan, consent tracking, contract assignment at scale, weekly status reports. Initializes from whatever deal artifacts are available (purchase agreement, deal summary, closing checklist) and connects to deal-context.md and closing-checklist.yaml from the M&A cold-start. Use when user says \"integration\", \"post-close\", \"post-closing\", \"consents outstanding\", \"contract assignment\", \"integration status\", or \"what's left on the deal\".",
           "subpath": "corporate-legal/skills/integration-management",
-          "name_zh": "整合管理"
+          "name_zh": "整合管理",
+          "description_zh": "交割後 M&A 整合追蹤器：分階段工作計畫、同意書追蹤、大規模合約讓渡、週報。從現有交易文件初始化，並連結 deal-context.md 與 closing-checklist.yaml。"
         },
         {
           "name": "Material Contract Schedule",
-          "description": ">",
+          "description": "Build the material contracts disclosure schedule from diligence findings, applying the purchase agreement's Material Contract definition and formatting per the agreement's schedule format. Use when user says \"build the contracts schedule\", \"disclosure schedule\", \"schedule 3.X\", \"material contracts list\", or when drafting disclosure schedules.",
           "subpath": "corporate-legal/skills/material-contract-schedule",
-          "name_zh": "重大合約時程"
+          "name_zh": "重大合約時程",
+          "description_zh": "依盡職調查結果建立重大合約揭露時程，套用購買協議中「重大合約」定義及該協議時程格式。適用於草擬揭露時程或清單時。"
         },
         {
           "name": "Matter Workspace",
-          "description": ">",
+          "description": "Manage matter workspaces — create, list, switch, close, or detach the active matter so multi-client practitioners keep one client's context separate from every other. Read by any substantive skill that needs to know what matter it's working in. Use when user says \"new matter\", \"switch matter\", \"list matters\", \"close matter\", or wants to work at practice-level only.",
           "subpath": "corporate-legal/skills/matter-workspace",
-          "name_zh": "案件工作區"
+          "name_zh": "案件工作區",
+          "description_zh": "管理案件工作區，可建立、列出、切換、關閉或脫離目前案件，使各客戶脈絡獨立。當使用者說「新案件」「切換案件」時使用。"
         },
         {
           "name": "Tabular Review",
-          "description": ">",
+          "description": "Tabular review — one row per document, one column per data point, every cell cited to source. Built for M&A diligence (\"review these 200 target contracts for change-of-control, assignment, and MAC clauses\") but works for any batch review that needs a spreadsheet out the other end. Use when user says \"tabular review\", \"review grid\", \"build a grid\", \"extract these fields from these contracts\", \"review these documents for X, Y, Z\", \"give me a spreadsheet of\", \"batch review\", or points at a folder…",
           "subpath": "corporate-legal/skills/tabular-review",
-          "name_zh": "表格審查"
+          "name_zh": "表格審查",
+          "description_zh": "每份檔案一行、每欄一資料點，各儲存格均註明來源。適用於 M&A 盡調及需輸出表格的批次檢視。當使用者說「表格化檢視」「建立表格」時使用。"
         },
         {
           "name": "Written Consent",
-          "description": ">",
+          "description": "Draft a unanimous written consent of the board or a committee in house format, with precedent search from the consents repository. Handles multi-resolution consents, director conflict flags, state-law notice requirements, and signatory tracking, with a built-in scope warning for major one-off actions. Use when user says \"written consent\", \"unanimous consent\", \"board consent\", \"consent in lieu\", \"UWC\", or describes an action needing board approval without a meeting.",
           "subpath": "corporate-legal/skills/written-consent",
-          "name_zh": "書面同意"
+          "name_zh": "書面同意",
+          "description_zh": "以本所格式起草董事會或委員會全數書面同意書，含先例搜尋。支援多決議、利益衝突標記、州法通知及簽署人追蹤。當使用者說「書面同意」「董事會同意」時使用。"
         },
         {
           "name": "Cold Start Interview",
-          "description": ">",
+          "description": "Cold-start setup — learns your jurisdictional footprint and escalation rules from your handbook and termination memos. Asks which states and countries have employees, reads seed documents, and builds a jurisdiction-aware escalation table. Use on fresh install, when CLAUDE.md still has [PLACEHOLDER] markers, or when re-running with --redo or --check-integrations.",
           "subpath": "employment-legal/skills/cold-start-interview",
-          "name_zh": "冷啟動面試"
+          "name_zh": "冷啟動面試",
+          "description_zh": "從員工手冊與解僱備忘錄中學習司法轄區分佈與升級規則，讀取種子文件並建立升級表。適用於首次安裝或 CLAUDE.md 仍有 [PLACEHOLDER] 時。"
         },
         {
           "name": "Customize",
-          "description": ">",
+          "description": "Guided customization of your employment practice profile — change one thing without re-running the whole cold-start interview. Adjust jurisdictional footprint, risk posture, escalation contacts, hiring review rules, termination review rules, handbook positions, investigation preferences, or matter workspace paths. Use when the user says \"change my [thing]\", \"add a jurisdiction\", \"update my profile\", \"edit my config\", or \"customize\".",
           "subpath": "employment-legal/skills/customize",
-          "name_zh": "自訂"
+          "name_zh": "自訂",
+          "description_zh": "引導式自訂勞動法務實踐檔案，不必重跑初始設定即可調整單一項目，如司法轄區、風險定位、升級聯絡人或審查規則。"
         },
         {
           "name": "Expansion Kickoff",
-          "description": ">",
+          "description": "Kick off international expansion planning for a new country — gathers intake, runs EOR vs. entity framing, drafts cross-functional questions, surfaces country-specific flags, and creates a persistent tracker. Use when someone says \"we're hiring in [country]\", \"expansion to [country]\", or \"first hire in [country]\".",
           "subpath": "employment-legal/skills/expansion-kickoff",
-          "name_zh": "擴張啟動會"
+          "name_zh": "擴張啟動會",
+          "description_zh": "啟動新國家的國際擴張規劃，執行 EOR 與設立實體比較、草擬跨職能問題、標記該國注意事項並建立追蹤表。當使用者提及在某國招募時使用。"
         },
         {
           "name": "Expansion Update",
-          "description": ">",
+          "description": "Update the status of an in-progress international expansion project — recalculates what is now unblocked, flags anything overdue, and surfaces the next priorities. Use when work has happened since the last session and the expansion tracker needs to reflect the current state.",
           "subpath": "employment-legal/skills/expansion-update",
-          "name_zh": "擴張進度更新"
+          "name_zh": "擴張進度更新",
+          "description_zh": "更新進行中的國際擴張專案，重新計算已解除阻塞項目、標記逾期事項並提出下一階段優先級。當有新進展需更新追蹤表時使用。"
         },
         {
           "name": "Handbook Updates",
-          "description": ">",
+          "description": "Diff a proposed handbook change against the current version, flag ripple effects and state supplement impacts. Use when user says \"update the handbook\", \"add this to the handbook\", \"handbook change\", or has a policy ready for insertion.",
           "subpath": "employment-legal/skills/handbook-updates",
-          "name_zh": "員工手冊更新"
+          "name_zh": "員工手冊更新",
+          "description_zh": "比對員工手冊修訂案與現行版本，標記連帶影響與各州補充規定衝擊。當使用者說「更新手冊」或已有政策待插入時使用。"
         },
         {
           "name": "Hiring Review",
-          "description": ">",
+          "description": "Review an offer letter and any restrictive covenants — jurisdiction check included. Substantive rules (covenant enforceability, pay-transparency, salary-history limits, exemption criteria) are researched per hire, not stored. Use when the user says \"review this offer\", \"can we use a non-compete here\", \"check this offer letter\", \"hiring in [state]\", or attaches an offer.",
           "subpath": "employment-legal/skills/hiring-review",
-          "name_zh": "招聘審查"
+          "name_zh": "招聘審查",
+          "description_zh": "審查 offer letter 及所有限制條款，含管轄區域檢查；實質規則依每次招募即時查證，非預設儲存。"
         },
         {
           "name": "Internal Investigation",
-          "description": ">",
+          "description": "Reference: shared framework for managing internal investigations from intake through final memo — privileged investigation log, document processing with needle-finding, source coverage tracking, Q&A against the log, memo drafting, and audience summaries. Loaded by /investigation-open, /investigation-add, /investigation-query, /investigation-memo, and /investigation-summary; not invoked directly.",
           "subpath": "employment-legal/skills/internal-investigation",
-          "name_zh": "內部調查"
+          "name_zh": "內部調查",
+          "description_zh": "內部調查共用框架：涵蓋特權日誌、檔案處理、覆蓋追蹤、問答及備忘錄起草，由 /investigation-* 命令載入，非直接呼叫。"
         },
         {
           "name": "International Expansion",
-          "description": ">",
+          "description": "Reference: implementation-planning framework for international hiring — EOR vs. entity decision framing, cross-functional triggers for tax/finance/HR, structured outside-counsel briefing requests, and a persistent gap tracker. Loaded by /expansion-kickoff and /expansion-update; not invoked directly.",
           "subpath": "employment-legal/skills/international-expansion",
-          "name_zh": "國際擴張"
+          "name_zh": "國際擴張",
+          "description_zh": "國際招聘規劃框架：EOR 與設立實體決策、跨部門觸發、外部律師簡報請求及缺口追蹤，由 /expansion-kickoff 載入，非直接呼叫。"
         },
         {
           "name": "Investigation Add",
-          "description": ">",
+          "description": "Add data to an open investigation — documents, interview notes, or observations. Processes batches against the documented pull criteria, surfaces significant items, and logs everything reviewed for coverage verification. Use when new evidence, interview notes, or document productions come in for an open investigation.",
           "subpath": "employment-legal/skills/investigation-add",
-          "name_zh": "新增調查"
+          "name_zh": "新增調查",
+          "description_zh": "向進行中調查新增檔案、訪談記錄或觀察，依標準批次處理並記錄所有已審核項目以確保覆蓋。"
         },
         {
           "name": "Investigation Memo",
-          "description": ">",
+          "description": "Draft or update the privileged investigation memo from the investigation log. Use when an investigation is far enough along to write the first memo cut, or when new data has been added and the existing draft needs updating.",
           "subpath": "employment-legal/skills/investigation-memo",
-          "name_zh": "調查備忘錄"
+          "name_zh": "調查備忘錄",
+          "description_zh": "從調查日誌起草或更新特權調查備忘錄，適用於需撰寫首稿或新增資料後更新既有草稿。"
         },
         {
           "name": "Investigation Open",
-          "description": ">",
+          "description": "Open a new internal investigation matter — runs intake, generates the sources checklist, and creates the persistent investigation log. Use when a complaint or allegation comes in and the attorney needs to stand up a privileged investigation workspace.",
           "subpath": "employment-legal/skills/investigation-open",
-          "name_zh": "開啟調查"
+          "name_zh": "開啟調查",
+          "description_zh": "開啟新內部調查案件：執行接收程序、產出資料清單並建立持續性調查日誌。"
         },
         {
           "name": "Investigation Query",
-          "description": ">",
+          "description": "Ask questions against an open investigation log — what witnesses said, where accounts conflict, what gaps exist, what the strongest evidence is on each issue. Use when the attorney needs to query the investigation record without re-reading every entry.",
           "subpath": "employment-legal/skills/investigation-query",
-          "name_zh": "調查查詢"
+          "name_zh": "調查查詢",
+          "description_zh": "對調查日誌提問——證人陳述、矛盾處、缺口及各事項最強證據，免逐條重讀。"
         },
         {
           "name": "Investigation Summary",
-          "description": ">",
+          "description": "Draft an audience-specific summary from the privileged investigation memo — HR, leadership, or outside counsel versions. Use when an investigation memo needs to be communicated to an audience that should not see the full privileged work product.",
           "subpath": "employment-legal/skills/investigation-summary",
-          "name_zh": "調查摘要"
+          "name_zh": "調查摘要",
+          "description_zh": "從特權備忘錄起草面向 HR、高層或外部律師的摘要，避免暴露完整特權工作成果。"
         },
         {
           "name": "Leave Tracker",
-          "description": ">",
+          "description": "Check open leaves for deadline alerts and required decisions. Surfaces only the leaves that require an action and explains why — not a status board. Use weekly, or whenever the attorney needs to know which leaves have upcoming designation, certification, or exhaustion deadlines.",
           "subpath": "employment-legal/skills/leave-tracker",
-          "name_zh": "休假追蹤"
+          "name_zh": "休假追蹤",
+          "description_zh": "檢視未結休假的期限與必要決策，僅列出需行動項目並說明原因。每週或當法律師需了解即將到來的指定、認證、耗盡期限時使用。"
         },
         {
           "name": "Log Leave",
-          "description": ">",
+          "description": "Add a new leave to the leave register with the minimum information needed to start tracking deadlines. Use when an employee goes on leave and you want the tracker to watch designation, certification, and exhaustion clocks from day one.",
           "subpath": "employment-legal/skills/log-leave",
-          "name_zh": "記錄休假"
+          "name_zh": "記錄休假",
+          "description_zh": "以最少必要資訊將新休假加入休假紀錄，開始追蹤期限。當員工請假且需從第一天起追蹤指定、認證與耗盡期限時使用。"
         },
         {
           "name": "Matter Workspace",
-          "description": ">",
+          "description": "Manage matter workspaces — new, list, switch, close, or detach (practice- level). Creates, lists, switches, closes, and detaches the active matter so context from one client engagement never leaks into another. Use when a multi-client practitioner says \"new matter\", \"switch matter\", \"list my matters\", \"close this matter\", or needs to manage which matter is active.",
           "subpath": "employment-legal/skills/matter-workspace",
-          "name_zh": "案件工作區"
+          "name_zh": "案件工作區",
+          "description_zh": "管理案件工作區：新增、列表、切換、關閉或脫離，確保不同客戶案件的上下文互不干涉。適用於多客戶法律師需切換或管理活躍案件時。"
         },
         {
           "name": "Policy Drafting",
-          "description": ">",
+          "description": "Draft an employment policy with state supplements where law differs across the jurisdictional footprint. Use when the user says \"draft a [topic] policy\", \"we need a policy on\", \"update our [topic] policy\", or names a policy gap.",
           "subpath": "employment-legal/skills/policy-drafting",
-          "name_zh": "政策起草"
+          "name_zh": "政策起草",
+          "description_zh": "起草僱用政策，依各州法律差異附帶補充條款。適用於使用者要求起草、更新某主題政策或指出政策缺口時。"
         },
         {
           "name": "Termination Review",
-          "description": ">",
+          "description": "Termination review — high-risk flag detection, severance + release, and final pay timing by jurisdiction. Jurisdiction-specific rules and release consideration periods are researched per review, not stored. Use when the user says \"reviewing a termination\", \"can we fire this person\", \"term review\", or describes a termination scenario.",
           "subpath": "employment-legal/skills/termination-review",
-          "name_zh": "解僱審查"
+          "name_zh": "解僱審查",
+          "description_zh": "解僱審查：高風險標記、資遣費與豁免書、依管轄區的最終薪資時程。各區規則與豁免考量期逐次查證而非預存。適用於使用者提及解僱情境時。"
         },
         {
           "name": "Wage Hour Qa",
-          "description": ">",
+          "description": "Jurisdiction-aware wage/hour and employment Q&A — classification, overtime, meal/rest breaks, leave, final pay — answered for the specific state/country with the controlling rule researched and cited rather than stated from memory. Use when the user asks any employment law question, or says \"what's the rule in [state]\", \"is this exempt\", \"do we have to pay overtime for\", or \"can we classify this as\".",
           "subpath": "employment-legal/skills/wage-hour-qa",
-          "name_zh": "薪資工時問答"
+          "name_zh": "薪資工時問答",
+          "description_zh": "依管轄區回答薪資工時與僱用問題（分類、加班、餐歇、休假、最終薪資），以查證引用適用法條而非憑記憶作答。適用於使用者提問僱用法問題時。"
         },
         {
           "name": "Worker Classification",
-          "description": ">",
+          "description": "Classify a proposed worker engagement — employee, IC, temp, or vendor — by running the applicable jurisdiction tests and flagging misclassification gaps between the intended arrangement and what the facts actually support. Prospective use only. Use when someone says \"we want to bring on a contractor\", \"is this a vendor or a temp\", \"how should we classify this person\", or describes a proposed working arrangement.",
           "subpath": "employment-legal/skills/worker-classification",
-          "name_zh": "勞工分類"
+          "name_zh": "勞工分類",
+          "description_zh": "依管轄區標準對擬定工作者分類（員工、IC、臨時工、供應商），標記事實與預設安排間的誤分風險。僅供前瞻使用。適用於提及聘請承包商或描述工作者安排時。"
         },
         {
           "name": "Deep Research",
-          "description": ">",
+          "description": "Use this skill whenever a user specifically requests legal research or Westlaw Deep Research, asks for CoCounsel Legal or cocounsel legal support, or asks a question that requires explaining, analyzing, or synthesizing U.S. law.",
           "subpath": "external_plugins/cocounsel-legal/skills/deep-research",
-          "name_zh": "深度研究"
+          "name_zh": "深度研究",
+          "description_zh": "當使用者要求法律研究、Westlaw 深入研究、CoCounsel Legal 支援，或需解釋、分析、綜合美國法律時使用。"
         },
         {
           "name": "Cease Desist",
-          "description": ">",
+          "description": "Draft a cease-and-desist letter (send mode) or triage one you received (receive mode). Use when asserting your rights against an infringer with a demand letter calibrated to your enforcement posture, or when an incoming C&D needs triage into a structured options memo with a recommendation.",
           "subpath": "ip-legal/skills/cease-desist",
-          "name_zh": "停止侵害"
+          "name_zh": "停止侵害",
+          "description_zh": "起草或分級停止侵權函（C&D），支援發送模式與接收模式，將收到的 C&D 分級為結構化選項備忘錄並附建議。"
         },
         {
           "name": "Clearance",
-          "description": ">",
+          "description": "Trademark clearance first pass — knockout + similar-marks check producing a flag list, not a clearance opinion. Use when a new mark is proposed, when asked whether a mark is available or to run a knockout search, or when assessing likelihood-of-confusion factors before a full professional search. This skill never concludes a mark is clear.",
           "subpath": "ip-legal/skills/clearance",
-          "name_zh": "免責分析"
+          "name_zh": "免責分析",
+          "description_zh": "商標查新初篩，執行 knockout 與近似商標檢核，產出警示清單而非查新意見。適用於新商標提報或完整專業檢索前的混淆可能性初審。從不認定商標可用。"
         },
         {
           "name": "Cold Start Interview",
-          "description": ">",
+          "description": "Run the cold-start interview to learn your IP practice and write your practice profile. Use on first install when the practice profile is missing or still contains placeholders, when re-onboarding with --redo, or when re-probing integrations with --check-integrations after connecting or disconnecting an MCP. This is the ONLY skill that should run on a fresh install.",
           "subpath": "ip-legal/skills/cold-start-interview",
-          "name_zh": "冷啟動訪談"
+          "name_zh": "冷啟動訪談",
+          "description_zh": "建立 IP 實務設定檔。適用於首次安裝、以 --redo 重新設定、或 MCP 變更後以 --check-integrations 重新偵測整合。新安裝時唯一應執行的 skill。"
         },
         {
           "name": "Customize",
-          "description": ">",
+          "description": "Guided customization of your IP practice profile — change one thing without re-running the whole cold-start interview. Adjust risk posture, escalation contacts, portfolio scope, brand protection strategy, enforcement posture, clearance thresholds, OSS review rules, or matter workspace paths. Use when the user says \"change my [thing]\", \"update my profile\", \"edit my config\", or \"customize\".",
           "subpath": "ip-legal/skills/customize",
-          "name_zh": "自訂設定"
+          "name_zh": "自訂設定",
+          "description_zh": "逐步自訂 IP 實務設定檔，免重跑初始訪談。可調整風險態度、升級聯絡人、資產範圍、品牌保護策略、查新門檻、OSS 審閱規則或專案路徑。"
         },
         {
           "name": "Fto Triage",
-          "description": ">",
+          "description": "Freedom-to-operate triage — a structured first look at potentially blocking patents, not an FTO opinion. Use when a product, process, or feature is being evaluated for blocking patents, when asked whether anything stops a launch, or to build a claim-chart first pass against the most plausible patents before patent counsel review. This skill never concludes a product is clear to launch.",
           "subpath": "ip-legal/skills/fto-triage",
-          "name_zh": "FTO 初篩"
+          "name_zh": "FTO 初篩",
+          "description_zh": "FTO 初審，對潛在阻擋專利做結構化初檢視而非 FTO 意見。適用於產品或功能上市前阻擋判定、或對最可能專利建立 claim chart 初篩。從不認定可上市。"
         },
         {
           "name": "Infringement Triage",
-          "description": ">",
+          "description": "Infringement triage across trademark, copyright, patent, and trade secret — a flag list with the factors cutting each way, not a finding. Use when assessing whether someone is infringing your IP or whether you might be infringing theirs, when a knockoff or copycat surfaces, or when deciding whether a matter is worth pursuing and how.",
           "subpath": "ip-legal/skills/infringement-triage",
-          "name_zh": "侵權初篩"
+          "name_zh": "侵權初篩",
+          "description_zh": "跨商標、著作權、專利、營業秘密的侵權分級，列出雙向裁量因素之警示清單而非認定。適用於侵權評估、仿冒處理或追訴決策。"
         },
         {
           "name": "Invention Intake",
-          "description": ">",
+          "description": "Invention disclosure first-pass screen — novelty, obviousness, §101 eligibility, bar dates, detectability, and strategic value. Use when an invention disclosure comes in and needs triage on whether to pursue a prior-art search and patent counsel review, investigate further, or decline.",
           "subpath": "ip-legal/skills/invention-intake",
-          "name_zh": "發明受理"
+          "name_zh": "發明受理",
+          "description_zh": "發明揭露初審：檢視新穎性、非顯然性、§101 適格性、除權時點、可偵測性與策略價值。用於判斷是否進行查新與專利律師審閱、深入調查或不予接受。"
         },
         {
           "name": "Ip Clause Review",
-          "description": ">",
+          "description": "Review the IP clauses in an agreement — assignment, ownership, license grants, warranties, indemnities. Use when reviewing IP terms in employment, consulting, SOW, vendor, or licensing agreements, when asked to check the assignment language or license scope, or when an agreement with IP provisions is pasted or attached.",
           "subpath": "ip-legal/skills/ip-clause-review",
-          "name_zh": "IP 條款審查"
+          "name_zh": "IP 條款審查",
+          "description_zh": "審閱協議中的 IP 條款——讓與、所有權、授權、保固、賠償。適用於就業、顧問、SOW、供應商或授權協議中 IP 條件與讓與措辭檢查。"
         },
         {
           "name": "Matter Workspace",
-          "description": ">",
+          "description": "Manage matter workspaces — create, list, switch, close, or detach the active matter. Use in multi-client private practice to keep one client's context separate from another, or when a substantive skill needs to know which matter it's working in.",
           "subpath": "ip-legal/skills/matter-workspace",
-          "name_zh": "案件工作區"
+          "name_zh": "案件工作區",
+          "description_zh": "建立、列出、切換、關閉或解除案件工作空間。適用於多客戶實務中隔離各客戶上下文，或技能需辨識當前所屬案件時。"
         },
         {
           "name": "Oss Review",
-          "description": ">",
+          "description": "Open source license compliance check for a dependency list, a single library, or outbound code. Use when reviewing a manifest, SBOM, or repo for copyleft obligations and license compatibility, when asked whether a library can ship, or when preparing code to be open-sourced.",
           "subpath": "ip-legal/skills/oss-review",
-          "name_zh": "開放原始碼審查"
+          "name_zh": "開放原始碼審查",
+          "description_zh": "對相依清單、單一函式庫或對外發布程式做開源授權合規檢查。適用於檢視 manifest、SBOM 或 repo 的 copyleft 義務與授權相容性、確認函式庫可否隨產品出貨、或準備將程式碼開源。"
         },
         {
           "name": "Portfolio",
-          "description": ">",
+          "description": "Track the IP portfolio — registrations, renewals, maintenance fees, and use declarations. Use when checking what's renewing, adding or updating an asset, recording a maintenance filing, or auditing the register for gaps, lapses, and use-in-commerce questions. Receives handoffs from prosecution and clearance work.",
           "subpath": "ip-legal/skills/portfolio",
-          "name_zh": "知識財產組合"
+          "name_zh": "知識財產組合",
+          "description_zh": "追蹤 IP 組合的註冊、更新、維護費及使用聲明。適用於查詢到期資產、新增或更新資產、記錄維護備案、或稽核登記冊的缺漏與逾期。接收檢定與 clearance 工作的交棒。"
         },
         {
           "name": "Takedown",
-          "description": ">",
+          "description": "Draft a DMCA takedown notice, triage one you received, or draft a §512(g) counter-notice. Use when asserting copyright through a §512(c)(3) takedown with the fair-use and perjury gates, when an incoming takedown needs triage into comply / counter / engage / ignore options, or when drafting a §512(g)(3) counter-notice with the consent-to-federal-jurisdiction gate.",
           "subpath": "ip-legal/skills/takedown",
-          "name_zh": "下架處理"
+          "name_zh": "下架處理",
+          "description_zh": "撰寫 DMCA 下架通知、分發收到的通知、或撰寫 §512(g) 反通知。適用於以 §512(c)(3) 主張著作權（含合理使用與偽證門檻）、將收到的通知分發為遵從／反通知／協商／忽略、或撰寫 §512(g)(3) 反通知（含聯邦管轄權同意門檻）。"
         },
         {
           "name": "Bar Prep Questions",
-          "description": ">",
+          "description": "Bar prep questions — MBE or essay, targeted at your weak subjects and bar jurisdiction. Tracks misses and comes back to patterns. Use when the user says \"bar prep\", \"MBE questions\", \"practice essay\", or \"test me for the bar\".",
           "subpath": "law-student/skills/bar-prep-questions",
-          "name_zh": "律師證照考試準備題目"
+          "name_zh": "律師證照考試準備題目",
+          "description_zh": "出 MBE 或論文練習題，針對弱項科目與管轄區，追蹤答錯題並回歸模式。適用於使用者說「bar prep」「MBE 題目」「練習論文」或「考考我」。"
         },
         {
           "name": "Case Brief",
-          "description": ">",
+          "description": "Brief a case in your preferred format. In drill-me mode, makes the student state the holding first. Use when the user says \"brief [case]\", \"what's the holding in\", \"case brief\", or pastes a case.",
           "subpath": "law-student/skills/case-brief",
-          "name_zh": "案件摘要"
+          "name_zh": "案件摘要",
+          "description_zh": "以偏好格式撰寫案例摘要；drill-me 模式下先讓學生口述要旨。適用於使用者要求「摘要某案例」「某案例要旨」「案例摘要」或貼上案例全文。"
         },
         {
           "name": "Cold Call Prep",
-          "description": ">",
+          "description": "Prep for a cold-call — predict the professor's likely questions and drill them Socratically, flagging where you're shaky so you know what to re-read before class. Use when the user says \"prep for class tomorrow\", \"cold call [case]\", \"what might [professor] ask on\", or points at assigned reading.",
           "subpath": "law-student/skills/cold-call-prep",
-          "name_zh": "隨機提問準備"
+          "name_zh": "隨機提問準備",
+          "description_zh": "預測教授提問並以蘇格拉底法鑽練，標記不熟處以便課前複習。適用於使用者說「準備明天上課」「點名某案例」「某教授可能問什麼」或指向指定閱讀。"
         },
         {
           "name": "Cold Start Interview",
-          "description": ">",
+          "description": "About-you interview and materials intake — classes, bar jurisdiction, learning style (drill-me vs explain-to-me), past outlines, graded essays, old exams, MBE sets, syllabi, papers. Use on a fresh install, when the user says \"set up\" or \"get started\", or with --check-integrations to re-probe connectors.",
           "subpath": "law-student/skills/cold-start-interview",
-          "name_zh": "冷啟動面試"
+          "name_zh": "冷啟動面試",
+          "description_zh": "自我介紹與教材收受——課程、管轄區、學習風格（drill-me 或 explain-to-me）、舊大綱、已批改論文、舊試卷、MBE 題組、syllabus、論文。適用於新安裝、使用者說「設定」或「開始」、或 --check-integrations 重新偵測。"
         },
         {
           "name": "Customize",
-          "description": ">",
+          "description": "Guided customization of your law-student study profile — change one thing without re-running the whole cold-start interview. Adjust current classes, learning style, outline preferences, bar prep subjects, seed materials, or study session cadence. Use when the user says \"change my [thing]\", \"add a class\", \"update my profile\", \"new semester\", or \"customize\".",
           "subpath": "law-student/skills/customize",
-          "name_zh": "個人化設定"
+          "name_zh": "個人化設定",
+          "description_zh": "引導式自訂學習檔案，可單獨調整課程、學習風格、大綱偏好、律師資格考試科目、基礎教材或練習節奏，無需重跑冷啟動問卷。"
         },
         {
           "name": "Exam Forecast",
-          "description": ">",
+          "description": "Analyze past exams from the same professor to surface patterns — subject weighting, recurring issue-spot traps, favored hypo types, policy-vs-doctrine mix — and forecast likely emphases for the upcoming exam. Use when the user says \"what's on the exam\", \"analyze past exams\", \"predict the exam\", or shares past exams.",
           "subpath": "law-student/skills/exam-forecast",
-          "name_zh": "考試預測"
+          "name_zh": "考試預測",
+          "description_zh": "分析同一教授以往試題，找出科目權重、常見陷阱、偏好的 hypo 類型、政策與法理比例等規律，預測即將到來的考試重心。"
         },
         {
           "name": "Flashcards",
-          "description": ">",
+          "description": "Generate or drill flashcards for black-letter memorization — Leitner-style buckets, per-subject markdown storage, drill mode with self-assessment. Use when the user says \"drill flashcards\", \"make flashcards from\", \"quiz me on cards\", or wants to memorize rules.",
           "subpath": "law-student/skills/flashcards",
-          "name_zh": "閃卡"
+          "name_zh": "閃卡",
+          "description_zh": "產生或練習記憶卡，以 black-letter 法則背誦為導向 — Leitner 分級、各科目 markdown 獨立儲存、含自我評量的 drill 模式。"
         },
         {
           "name": "Irac Practice",
-          "description": ">",
+          "description": "Grade an IRAC essay for structure, issue-spotting, rule accuracy, analysis depth, and organization. Does NOT rewrite the essay or show a model answer; tracks patterns across sessions. Use when the user says \"grade my IRAC\", \"check my essay\", or \"I wrote this, give me feedback\".",
           "subpath": "law-student/skills/irac-practice",
-          "name_zh": "IRAC 練習"
+          "name_zh": "IRAC 練習",
+          "description_zh": "為 IRAC 論述評分：結構、問題辨識、法則準確性、分析深度與組織。不改寫你的文章或示範標準答案，追蹤跨 session 的寫作模式。"
         },
         {
           "name": "Legal Writing",
-          "description": ">",
+          "description": "Structural feedback on a legal writing draft (memo, brief, paper, exam essay) — organization, analysis depth, clarity, citation form. NEVER rewrites the draft. Use when the user says \"feedback on my memo\", \"read my draft\", or \"critique my brief\".",
           "subpath": "law-student/skills/legal-writing",
-          "name_zh": "法律寫作"
+          "name_zh": "法律寫作",
+          "description_zh": "針對法律寫作草稿（備忘錄、訴訟書、論文、考試論述）提供結構性回饋：組織、分析深度、清晰度與引用格式。絕不改寫你的草稿。"
         },
         {
           "name": "Outline Builder",
-          "description": ">",
+          "description": "Build or extend a course outline in your format, from class notes and casebook. Scaffolds — it does not write the outline for you. Use when the user says \"outline [subject]\", \"add to my outline\", \"build an outline from\", or points at class materials.",
           "subpath": "law-student/skills/outline-builder",
-          "name_zh": "大綱建立"
+          "name_zh": "大綱建立",
+          "description_zh": "依你的格式，從課堂筆記與 casebook 建立或延伸課程大綱。提供架構，不代筆撰寫。"
         },
         {
           "name": "Session",
-          "description": ">",
+          "description": "Run a focused N-question study session on a subject — MBE, essay, or flashcards. Tracks performance and updates the study plan. Use when the user says \"run me 10 questions on [subject]\", \"do a session on [subject]\", \"let's do 5 cards on [subject]\", or wants to drill a fixed number of questions and have the plan adapt.",
           "subpath": "law-student/skills/session",
-          "name_zh": "會話"
+          "name_zh": "會話",
+          "description_zh": "針對特定科目執行 N 題專注練習 — MBE、論述題或記憶卡。追蹤答題表現並更新學習計畫。"
         },
         {
           "name": "Socratic Drill",
-          "description": ">",
+          "description": "Socratic drilling — it asks, you answer, it pushes back. Does NOT give you the answer until you've earned it. Use when the user says \"drill me on\", \"quiz me\", \"socratic\", \"test me on [subject]\", or wants to study actively.",
           "subpath": "law-student/skills/socratic-drill",
-          "name_zh": "蘇格拉底式訓練"
+          "name_zh": "蘇格拉底式訓練",
+          "description_zh": "蘇格拉底式 drill — 它提問、你回答、它持續追問。在你真正掌握前絕不給出答案。"
         },
         {
           "name": "Study Plan",
-          "description": ">",
+          "description": "Build or update a long-term bar prep (or exam prep) study plan — phases, subjects weighted by weakness, daily session schedule, adaptive to session history in study-plan.yaml. Use when the user says \"build a study plan\", \"plan my bar prep\", \"schedule my studying\", or \"how should I study for [X]\".",
           "subpath": "law-student/skills/study-plan",
-          "name_zh": "學習計畫"
+          "name_zh": "學習計畫",
+          "description_zh": "建立或更新長期備考學習計畫，依弱項分配科目權重與每日課表，並依據 study-plan.yaml 中的學習記錄自動調整。適用於「幫我制定學習計畫」「規劃備考」等情境。"
         },
         {
           "name": "Auto Updater",
-          "description": ">",
+          "description": "Check installed community skills for updates. Shows a diff and requires explicit approval before applying. Use when the user says \"check for updates\", \"update my skills\", \"anything new for my installed skills\", or when invoked from the registry-sync agent.",
           "subpath": "legal-builder-hub/skills/auto-updater",
-          "name_zh": "自動更新器"
+          "name_zh": "自動更新器",
+          "description_zh": "檢查已安裝社群技能的更新，顯示差異並需明確核准後才套用。適用於「檢查更新」「更新我的技能」，或由 registry-sync agent 觸發。"
         },
         {
           "name": "Cold Start Interview",
-          "description": ">",
+          "description": "Practice-profile interview that recommends and installs a starter pack of community legal skills. This IS the cold start for the whole ecosystem — it asks what kind of lawyer you are and recommends what to install first. Use on fresh install, when the user says \"get me started\" or \"what should I install\", or to re-run the integration-availability check after adding or removing an MCP connector.",
           "subpath": "legal-builder-hub/skills/cold-start-interview",
-          "name_zh": "冷啟動面談"
+          "name_zh": "冷啟動面談",
+          "description_zh": "依練習領域問答推薦並安裝 starter pack 社群法律技能，作為整個生態系的冷啟動。適用於新安裝、使用者說「幫我開始」「該裝什麼」，或增刪 MCP connector 後重跑整合可用性檢查。"
         },
         {
           "name": "Customize",
-          "description": ">",
+          "description": "Guided customization of your Legal Builder Hub profile — change one thing without re-running the whole cold-start interview. Adjust practice profile, installed starter pack, watched registries, update preferences, or QA strictness. Use when the user says \"change my [thing]\", \"add a registry\", \"update my profile\", \"edit my config\", or \"customize\".",
           "subpath": "legal-builder-hub/skills/customize",
-          "name_zh": "自訂"
+          "name_zh": "自訂",
+          "description_zh": "引導式調整 Legal Builder Hub 個人設定，無須重跑冷啟動訪談。可調整練習領域、starter pack、監控 registry、更新偏好或 QA 嚴格度。適用於「改我的設定」「加入 registry」等。"
         },
         {
           "name": "Disable",
-          "description": ">",
+          "description": "Disable a community skill installed through the hub without removing its files. Use when the user wants to temporarily quiet a community skill (\"disable [skill]\"), stop its hooks from firing while keeping its config, or re-enable a previously disabled skill.",
           "subpath": "legal-builder-hub/skills/disable",
-          "name_zh": "停用"
+          "name_zh": "停用",
+          "description_zh": "停用透過 hub 安裝的社群技能，保留檔案不刪除。適用於暫時停用某技能、停止 hooks 觸發但保留設定，或重新啟用已停用的技能。"
         },
         {
           "name": "Registry Browser",
-          "description": ">",
+          "description": "Search watched registries for community legal skills, showing matches with descriptions and offering to show the full SKILL.md before install. Use when the user says \"browse\", \"search skills\", \"find a skill for\", \"what's out there for\", or wants to add a new registry to the watchlist.",
           "subpath": "legal-builder-hub/skills/registry-browser",
-          "name_zh": "註冊表瀏覽器"
+          "name_zh": "註冊表瀏覽器",
+          "description_zh": "在監控的 registry 中搜尋社群法律技能，顯示匹配結果與描述，安裝前可檢視完整 SKILL.md。適用於「瀏覽」「搜尋技能」「幫我找技能」或將新 registry 加入監控清單。"
         },
         {
           "name": "Related Skills Surfacer",
-          "description": ">",
+          "description": "Suggest community skills based on recent activity in other plugins. Checks whether the community has built something relevant to a task and mentions it once, non-intrusively. Use when the user says \"is there a community skill for this\", \"what else is out there\", or asks for skill recommendations; also runs passively as part of other plugins' workflows.",
           "subpath": "legal-builder-hub/skills/related-skills-surfacer",
-          "name_zh": "相關技能發現器"
+          "name_zh": "相關技能發現器",
+          "description_zh": "依近期其他 plugin 活動推薦社群技能，非侵入式提示社群是否已建置相關工具。適用於「有社群技能處理這個嗎」，或其他 plugin 工作流中自動觸發。"
         },
         {
           "name": "Skill Installer",
-          "description": ">",
+          "description": "Install a community skill from a watched registry. Reads the allowlist first, fetches, shows the RAW SKILL.md (not just a summary), runs structural trust checks, runs skills-qa, and only writes files after explicit user approval. Use when the user says \"install [skill]\", picks install from browse, or provides a direct skill URL.",
           "subpath": "legal-builder-hub/skills/skill-installer",
-          "name_zh": "技能安裝器"
+          "name_zh": "技能安裝器",
+          "description_zh": "從監控的 registry 安裝社群技能。依序讀取 allowlist、抓取檔案、顯示完整 SKILL.md 原文、執行結構信任檢查與 skills-qa，經明確核准後才寫入檔案。適用於「安裝 [skill]」或提供直接 URL。"
         },
         {
           "name": "Skill Manager",
-          "description": ">",
+          "description": "Reference: detailed uninstall, disable, and re-enable workflows for community skills installed via the legal builder hub. Safe by default — refuses to touch first-party plugin skills, confirms before removing files, and logs every action. Loaded by the /legal-builder-hub:uninstall and /legal-builder-hub:disable skills.",
           "subpath": "legal-builder-hub/skills/skill-manager",
-          "name_zh": "技能管理員"
+          "name_zh": "技能管理員",
+          "description_zh": "社群技能停用、重啟與外掛流程參考。預設安全：不碰第一方外掛、移除前確認、記錄所有動作。由 uninstall 和 disable 技能載入。"
         },
         {
           "name": "Skills Qa",
-          "description": ">",
+          "description": "Evaluate a skill against the Legal Skill Design Framework — thirteen design parameters (including trust-surface, freshness, schema validation, and conflict detection), three legal failure modes, and a three-band verdict (Ready / Some Concern / Material Concerns). Use when deciding whether to trust a community skill before installing it, before deploying a first-party skill to your team, or whenever the user asks \"should I trust this?\" or \"is this skill well-designed?\". Runs automatically as…",
           "subpath": "legal-builder-hub/skills/skills-qa",
-          "name_zh": "技能品質保證"
+          "name_zh": "技能品質保證",
+          "description_zh": "依 Legal Skill Design Framework 評估技能：13 項參數、3 種法律失敗模式、三級判定（Ready / Some Concern / Material Concerns）。用於安裝社群技能或部署第一方技能前的信任檢查。"
         },
         {
           "name": "Uninstall",
-          "description": ">",
+          "description": "Uninstall a community skill that was installed via the hub. Confirms before deleting files, refuses to touch first-party plugin skills, and logs every action. Use when the user wants to fully remove a community skill (\"uninstall [skill]\", \"remove this skill\") rather than just disable it.",
           "subpath": "legal-builder-hub/skills/uninstall",
-          "name_zh": "解除安裝"
+          "name_zh": "解除安裝",
+          "description_zh": "移除透過 hub 安裝的社群技能。刪除檔案前確認、不碰第一方外掛、記錄所有動作。用於完全移除（而非停用）社群技能時。"
         },
         {
           "name": "Build Guide",
-          "description": ">",
+          "description": "Help a clinic supervisor author a practice-area guide that configures how student-facing skills behave — intake questions, pedagogy posture (assist / guide / teach), review gates, cross-plugin checks, and local rules. Use when a supervising attorney wants to build or revise a per-practice-area guide, tune how the clinic skills behave for their clinic type, or set their teaching philosophy as plugin configuration.",
           "subpath": "legal-clinic/skills/build-guide",
-          "name_zh": "建置指南"
+          "name_zh": "建置指南",
+          "description_zh": "協助法律診所主管撰寫專業領域指南，設定學生端技能之收案問題、教學姿勢（assist / guide / teach）、審核門檻與本地規則。用於建立或修訂領域指南、調整教學哲學時。"
         },
         {
           "name": "Client Comms Log",
-          "description": ">",
+          "description": "Log a client communication — call, email, text, letter, in-person, voicemail. Append-only per-case record with dated entries, direction, medium, summary, action items. Works alongside /client-letter and /status client. Use when logging a call or client email, reviewing a communication log, or asking \"what did we tell [client] last time\".",
           "subpath": "legal-clinic/skills/client-comms-log",
-          "name_zh": "客戶溝通記錄"
+          "name_zh": "客戶溝通記錄",
+          "description_zh": "記錄客戶往來（通話、郵件、簡訊、信函、面談、語音信箱），依案逐則追加，含日期、方向、媒介與摘要。與 /client-letter 及 /status client 並用。"
         },
         {
           "name": "Client Intake",
-          "description": ">",
+          "description": "Structured intake — practice-area templates, cross-area issue spotting, conflict flags, and triage classification. Produces a formatted case summary the student analyzes and the professor reviews. Does NOT decide case acceptance. Use when starting a new client intake, running an intake interview, or writing up a new client's situation.",
           "subpath": "legal-clinic/skills/client-intake",
-          "name_zh": "客戶接案"
+          "name_zh": "客戶接案",
+          "description_zh": "結構化收案：專業領域模板、跨領域議題辨識、利益衝突標記與分級。產出格式化摘要供學生分析、教授審核。不決定是否收案。用於新案收案或訪談紀錄。"
         },
         {
           "name": "Client Letter",
-          "description": ">",
+          "description": "Routine client correspondence from templates — appointment confirmations, document requests, brief \"we filed it\" updates. Plain language, required elements, supervision routing. NOT substantive advice. Use when a student needs to send routine correspondence, an appointment confirmation, a document request letter, or a brief status note to a client.",
           "subpath": "legal-clinic/skills/client-letter",
-          "name_zh": "客戶信函"
+          "name_zh": "客戶信函",
+          "description_zh": "從模板產生常規客戶信函：預約確認、文件請求、簡短「已提交」通知。白話文、必要要素、監督轉送。不屬實質法律建議。用於發送常規信函或簡短狀態通知。"
         },
         {
           "name": "Cold Start Interview",
-          "description": ">",
+          "description": "Professor's one-time clinic setup — practice areas, jurisdiction, supervision style (formal review queue / configurable flags / lighter-touch), and handbook/rules upload. Writes CLAUDE.md so every other skill and every student who runs /ramp reads from the same clinic context. Use on fresh install, when CLAUDE.md has placeholders, when re-doing setup with --redo, or when re-checking integrations with --check-integrations.",
           "subpath": "legal-clinic/skills/cold-start-interview",
-          "name_zh": "初次訪談"
+          "name_zh": "初次訪談",
+          "description_zh": "教授的一次性診所初始化：專業領域、管轄區、監督風格（正式審核 / 可設標誌 / 輕度）、手冊與規則上傳。寫入 CLAUDE.md 供所有技能與學生共用。用於新裝、CLAUDE.md 有佔位符或重設時。"
         },
         {
           "name": "Customize",
-          "description": ">",
+          "description": "Guided customization of your legal clinic profile — change one thing without re-running the whole cold-start interview. Adjust clinic profile, jurisdiction, supervision style, practice-area templates, semester configuration, or output safeguards. Use when the user says \"change my [thing]\", \"new semester\", \"add a practice area\", \"update my config\", or \"customize\".",
           "subpath": "legal-clinic/skills/customize",
-          "name_zh": "客製化"
+          "name_zh": "客製化",
+          "description_zh": "引導式自訂診所檔案，可單項調整管轄權、監督方式、領域模板、學期設定或輸出防護，無需重跑冷啟動問卷。"
         },
         {
           "name": "Deadlines",
-          "description": ">",
+          "description": "Track case deadlines — add, cross-case rollup report, update, complete, close. Warns at configurable thresholds (default 14/7/3/1 days); overdue items stay flagged until resolved. The operational record for a clinic workload. Use when a student or supervisor needs to add a deadline, ask what's due this week, get a deadline report, or update a case deadline.",
           "subpath": "legal-clinic/skills/deadlines",
-          "name_zh": "截止期限"
+          "name_zh": "截止期限",
+          "description_zh": "追蹤案件期限（新增、跨案彙整、更新、完成、關閉），預設 14/7/3/1 天警示閾值（可調），逾期項目持續標記至處理完畢。"
         },
         {
           "name": "Draft",
-          "description": ">",
+          "description": "First draft of a common clinic document — practice-area templates (asylum applications, eviction answers, protective order petitions, demand letters), jurisdiction-aware formatting, explicitly a starting point requiring student analysis and attorney review. Use when a student needs a first draft of a motion, letter, petition, declaration, or other clinic document.",
           "subpath": "legal-clinic/skills/draft",
-          "name_zh": "草稿"
+          "name_zh": "草稿",
+          "description_zh": "產出診所文件初稿（庇護申請、答辯、保護令聲請、催告函等），依管轄區調整格式，明確標示需學生分析與律師覆核。"
         },
         {
           "name": "Form Generation",
-          "description": ">",
+          "description": "Reference: DEPRECATED — use `/draft` instead. This skill has been folded into the draft skill, which handles practice-area document generation including form population. Kept as a redirect for migration.",
           "subpath": "legal-clinic/skills/form-generation",
-          "name_zh": "表單產生"
+          "name_zh": "表單產生",
+          "description_zh": "已棄用，請改用 /draft。功能已併入初稿撰寫技能（含表單填寫），保留此項目作為遷移重導。"
         },
         {
           "name": "Memo",
-          "description": ">",
+          "description": "IRAC-scaffolded case analysis memo with research gaps flagged — the scaffold, not the analysis. Rule blocks are RESEARCH NEEDED, Application is STUDENT ANALYSIS prompts, Conclusion is blank. Use when a student needs to scaffold a case analysis memo, write up their analysis, or build an IRAC memo for a case.",
           "subpath": "legal-clinic/skills/memo",
-          "name_zh": "備忘錄"
+          "name_zh": "備忘錄",
+          "description_zh": "以 IRAC 結構建立案件分析綱要（非分析本身）：法則區塊標「待研究」、適用部分為學生分析提示、結論留白。"
         },
         {
           "name": "Plain Language Letters",
-          "description": ">",
+          "description": "Reference: DEPRECATED — use `/client-letter` for routine correspondence or `/status client` for substantive updates. Split into two more focused skills during the v2 rebuild. Kept as a redirect for migration.",
           "subpath": "legal-clinic/skills/plain-language-letters",
-          "name_zh": "簡明語言信函"
+          "name_zh": "簡明語言信函",
+          "description_zh": "已棄用，日常書信請用 /client-letter，實質進度更新請用 /status client。v2 重構時已拆分，保留作為遷移重導。"
         },
         {
           "name": "Ramp",
-          "description": ">",
+          "description": "Student semester onboarding — clinic procedures, tool walkthrough, practice exercises before real cases. Reads the handbook the professor uploaded at setup and teaches it interactively. Use when a new clinic student says \"onboard me\", \"I'm new to the clinic\", \"getting started\", or at the start of each semester; pass --card for the one-page reference.",
           "subpath": "legal-clinic/skills/ramp",
-          "name_zh": "Ramp"
+          "name_zh": "Ramp",
+          "description_zh": "學生學期入門：診所流程、工具操作、接案前練習。讀取教授上傳的手冊並互動教學，可加 --card 取一頁摘要。"
         },
         {
           "name": "Research Start",
-          "description": ">",
+          "description": "Research roadmap for a legal issue — statutes to check, case law areas to investigate, regulatory frameworks, Westlaw search terms. Leads and frameworks, NOT authoritative citations; students verify and develop everything. Use when a student asks where to start researching, wants a research roadmap for an issue, or needs gaps identified in existing research.",
           "subpath": "legal-clinic/skills/research-start",
-          "name_zh": "研究起始"
+          "name_zh": "研究起始",
+          "description_zh": "法律議題研究路線圖：應查法條、判例領域、監管框架、Westlaw 搜尋詞。僅為起點與架構，非權威引註，須自行驗證與發展。"
         },
         {
           "name": "Semester Handoff",
-          "description": ">",
+          "description": "End-of-semester case handoff memos — the mirror of /ramp. Produces per-case transition memos and a cohort summary so the departing cohort hands work to the incoming cohort cleanly. Reads deadlines, client-comms, and case history. Use when the professor or departing students need to wrap up the semester, build transition memos, or offboard a graduating/withdrawing student.",
           "subpath": "legal-clinic/skills/semester-handoff",
-          "name_zh": "學期移交"
+          "name_zh": "學期移交",
+          "description_zh": "學期末案件交接備忘錄，產出各案件交接文件與群組摘要，讓離職群組順利交接給接任群組。讀取期限、客戶聯絡與案件歷史。適用於結學期或協助畢業／退課學生離任。"
         },
         {
           "name": "Status",
-          "description": ">",
+          "description": "Case status summary by audience — client-facing (plain language), internal (for the professor), or court-ready (formal caption format per local rules). Same facts, different framing and depth. Use when a student needs to update the client, brief the professor, or prepare a court status report.",
           "subpath": "legal-clinic/skills/status",
-          "name_zh": "狀態"
+          "name_zh": "狀態",
+          "description_zh": "依對象產出案件狀態：客戶（白話）、教授（內部）或法庭（正式格式）。同一事實，不同措辭與深度。適用於更新客戶、簡報教授或準備法庭報告。"
         },
         {
           "name": "Supervisor Review Queue",
-          "description": ">",
+          "description": "Professor's review queue — student output waits here for professor approval before going to clients or courts. Only active if \"formal review queue\" supervision style was chosen at setup; otherwise dormant. Use when the professor wants to see what's waiting for review, approve, edit-then-approve, or return an item.",
           "subpath": "legal-clinic/skills/supervisor-review-queue",
-          "name_zh": "主管覆核佇列"
+          "name_zh": "主管覆核佇列",
+          "description_zh": "教授審核佇列，學生產出在此等待核准後才送客戶或法庭。僅在設定時選「正式審核佇列」時啟用。適用於教授檢視、核准、修改後核准或退回待審項目。"
         },
         {
           "name": "Brief Section Drafter",
@@ -26123,9 +26299,10 @@
         },
         {
           "name": "Customize",
-          "description": ">",
+          "description": "Guided customization of your litigation practice profile — change one thing without re-running the whole cold-start interview. Adjust practice role, side (plaintiff / defense / mixed), risk calibration, landscape, house style, escalation contacts, severity vocabulary, or matter workspace paths. Use when the user says \"change my [thing]\", \"update my profile\", \"edit my config\", or \"customize\".",
           "subpath": "litigation-legal/skills/customize",
-          "name_zh": "自訂"
+          "name_zh": "自訂",
+          "description_zh": "引導式自訂訴訟業務檔案，無需重跑冷啟動訪談即可調整單一項目。可調整角色、訴訟方、風險校準、內部風格、升級聯絡窗口或案件工作區路徑。適用於使用者要求變更設定時。"
         },
         {
           "name": "Demand Draft",
@@ -26227,99 +26404,115 @@
         },
         {
           "name": "Cold Start Interview",
-          "description": ">",
+          "description": "Run the cold-start interview — learns your privacy practice and writes CLAUDE.md from your policy, DPA template, and a reference PIA. Use on first run, when CLAUDE.md is missing or has placeholders, or when the user says \"set up the privacy plugin\", \"onboard me\", \"configure privacy\", or wants to re-run the interview or re-check integrations.",
           "subpath": "privacy-legal/skills/cold-start-interview",
-          "name_zh": "冷啟動訪談"
+          "name_zh": "冷啟動訪談",
+          "description_zh": "執行冷啟動訪談，從隱私政策、DPA 模板與參考 PIA 寫入 CLAUDE.md。適用於首次執行、CLAUDE.md 缺失或含佔位符、或要求重跑訪談時。"
         },
         {
           "name": "Customize",
-          "description": ">",
+          "description": "Guided customization of your privacy practice profile — change one thing without re-running the whole cold-start interview. Adjust risk posture, escalation contacts, DPA playbook, privacy policy commitments, PIA house style, DSAR process, or matter workspace paths. Use when the user says \"change my [thing]\", \"update my profile\", \"edit my playbook\", or \"customize\".",
           "subpath": "privacy-legal/skills/customize",
-          "name_zh": "客製化"
+          "name_zh": "客製化",
+          "description_zh": "引導式自訂隱私業務檔案，無需重跑冷啟動訪談。可調整風險態勢、DPA 操作指引、PIA 內部風格、DSAR 流程或案件工作區路徑。適用於使用者要求變更設定時。"
         },
         {
           "name": "Dpa Review",
-          "description": ">",
+          "description": "Review a Data Processing Agreement against your DPA playbook — auto-detects whether you're processor or controller and applies the right half of the playbook. Use when the user says \"review this DPA\", \"check this data processing addendum\", \"customer sent their DPA\", \"is this DPA okay\", or attaches a DPA.",
           "subpath": "privacy-legal/skills/dpa-review",
-          "name_zh": "DPA 審核"
+          "name_zh": "DPA 審核",
+          "description_zh": "依 DPA 操作指引審查資料處理協議，自動偵測角色（處理者或控制者）並套用對應指引。適用於要求審查 DPA 或附上資料處理附件時。"
         },
         {
           "name": "Dsar Response",
-          "description": ">",
+          "description": "Walk through a Data Subject Access Request (or deletion, portability, correction request) and draft the response — verify identity, locate data system-by-system, assess exemptions, draft the acknowledgment and substantive response letters. Use when a DSAR comes in, the user pastes an access/deletion/portability/correction request, or says \"DSAR came in\", \"access request\", \"right to be forgotten\", or \"someone wants their data\".",
           "subpath": "privacy-legal/skills/dsar-response",
-          "name_zh": "DSAR 回應"
+          "name_zh": "DSAR 回應",
+          "description_zh": "逐步處理資料主體存取請求（含刪除、攜移、更正），核實身分、逐系統定位資料、評估豁免並草擬回覆函。適用於收到 DSAR 或存取／刪除請求時。"
         },
         {
           "name": "Matter Workspace",
-          "description": ">",
+          "description": "Manage matter workspaces — create, list, switch, close, or detach (practice-level). Keeps one client or engagement's context separate from every other for multi-client practitioners. Use when the user wants to open a new matter, switch matters, list matters, close/archive a matter, or work at practice-level only.",
           "subpath": "privacy-legal/skills/matter-workspace",
-          "name_zh": "案件工作區"
+          "name_zh": "案件工作區",
+          "description_zh": "管理案件工作區（建立、切換、歸檔、脫離），讓多客戶專案情境互不干擾，支援事務所層級操作。"
         },
         {
           "name": "Pia Generation",
-          "description": ">",
+          "description": "Generate a Privacy Impact Assessment in house format for a new feature, product, or processing activity, using the structure learned from your seed PIA. Use when the user says \"write a PIA\", \"privacy impact assessment for\", \"do we need a PIA for this\", \"privacy review this feature\", or describes a new data processing activity.",
           "subpath": "privacy-legal/skills/pia-generation",
-          "name_zh": "PIA 生成"
+          "name_zh": "PIA 生成",
+          "description_zh": "依事務所格式為新功能、產品或資料處理活動產生 PIA，沿用既有 PIA 結構。"
         },
         {
           "name": "Policy Monitor",
-          "description": ">",
+          "description": "Keep the privacy policy current with practice. Two modes: weekly sweep of saved PIAs, DPA reviews, and triage results to find policy drift; or direct query for a proposed new practice. Use when the user asks \"does our policy cover this\", \"we want to start doing X — does the policy need updating\", \"run the policy monitor\", \"policy sweep\", or wants to find where the privacy policy no longer matches what the team actually does.",
           "subpath": "privacy-legal/skills/policy-monitor",
-          "name_zh": "政策監控"
+          "name_zh": "政策監控",
+          "description_zh": "讓隱私政策跟上實務：每週掃描 PIA、DPA 審查與分級結果發現落差，或直接查詢擬新增事項。"
         },
         {
           "name": "Reg Gap Analysis",
-          "description": ">",
+          "description": "Diff a new or changed regulation against current privacy policy and practice — outputs a gap list and a remediation plan with owners and dates. Use when a new reg drops, the user asks \"does [regulation] affect us\", \"gap analysis for [state privacy law]\", \"compliance check against [reg]\", or pastes regulatory text.",
           "subpath": "privacy-legal/skills/reg-gap-analysis",
-          "name_zh": "法規差距分析"
+          "name_zh": "法規差距分析",
+          "description_zh": "比對新修或變更法規與現行政策及實務，產出落差清單與含負責人、時程的整改計畫。"
         },
         {
           "name": "Use Case Triage",
-          "description": ">",
+          "description": "Quickly determine whether a processing activity needs a PIA, a mandatory GDPR DPIA, or can proceed — surfaces privacy policy conflicts and routes to the right next step. Use when the user asks \"does this need a PIA\", \"triage this feature\", \"privacy check on X\", \"is this okay from a privacy perspective\", or describes a new data processing activity, product feature, or vendor relationship.",
           "subpath": "privacy-legal/skills/use-case-triage",
-          "name_zh": "案例分流"
+          "name_zh": "案例分流",
+          "description_zh": "快速判斷資料處理活動需 PIA、GDPR 強制 DPIA 或直接推進，揭露政策衝突並導引正確下一步。"
         },
         {
           "name": "Cold Start Interview",
-          "description": ">",
+          "description": "Cold-start interview — connects to your launch tracker, reads past reviews, learns your risk calibration. Use on fresh install, when onboarding product counsel, or when the plugin config has placeholders. Run with --redo to re-interview, or --check-integrations to re-probe connectors only.",
           "subpath": "product-legal/skills/cold-start-interview",
-          "name_zh": "冷啟動訪談"
+          "name_zh": "冷啟動訪談",
+          "description_zh": "連接上線追蹤器、讀取歷史審查、學習風險標尺。新安裝、導入產品法律顧問或設定有佔位符時執行。"
         },
         {
           "name": "Customize",
-          "description": ">",
+          "description": "Guided customization of your product counsel practice profile — change one thing without re-running the whole cold-start interview. Adjust risk calibration, escalation contacts, launch review framework, marketing claims posture, or matter workspace paths. Use when the user says \"change my [thing]\", \"update my profile\", \"edit my framework\", \"retune my calibration\", or \"customize\".",
           "subpath": "product-legal/skills/customize",
-          "name_zh": "客製化"
+          "name_zh": "客製化",
+          "description_zh": "引導式自訂實務檔案，無需重跑初始訪談即可調整風險標尺、升級聯繫人、審查框架或案件路徑等單一項目。"
         },
         {
           "name": "Feature Risk Assessment",
-          "description": ">",
+          "description": "Deeper risk assessment for a single feature or product area when the launch review found something that needs more than a line item. Structured analysis: what could go wrong, how likely, how bad, what mitigates it. Use when user says \"deep dive on this risk\", \"risk assessment for [feature]\", \"what could go wrong with\", or when launch-review flags a novel issue.",
           "subpath": "product-legal/skills/feature-risk-assessment",
-          "name_zh": "功能風險評估"
+          "name_zh": "功能風險評估",
+          "description_zh": "對單一功能做深入風險分析：可能失誤、發生機率、影響程度與對策。適用於上線審查標記的新議題。"
         },
         {
           "name": "Is This A Problem",
-          "description": ">",
+          "description": "Fast \"is this a problem?\" answer for the quick Slack question — pattern-matches against your calibration. Use when the user says \"is this a problem\", \"quick question\", \"can we do X\", \"do I need legal review for\", \"sanity check\", or pastes a PM's question that needs a same-minute fine / needs a look / hold call.",
           "subpath": "product-legal/skills/is-this-a-problem",
-          "name_zh": "這是問題嗎"
+          "name_zh": "這是問題嗎",
+          "description_zh": "對 Slack 快速提問做出「是不是問題」的即時判斷，比對既有風險校準。適用於「這算問題嗎」「快速確認」「能不能做 X」「需不需要法務審查」等場景。"
         },
         {
           "name": "Launch Review",
-          "description": ">",
+          "description": "Full launch review against your framework and risk calibration. Use when the user says \"review this launch\", \"legal review for [feature]\", \"can we ship this\", \"what are the legal issues with [product]\", or references a launch tracker ticket or PRD that needs a category-by-category review memo.",
           "subpath": "product-legal/skills/launch-review",
-          "name_zh": "發布審查"
+          "name_zh": "發布審查",
+          "description_zh": "依框架與風險校準進行完整的上線法務審查。適用於「審查這次上線」「能不能上線」「有哪些法務風險」，或需逐項撰寫審查紀錄的 launch tracker 工單或 PRD。"
         },
         {
           "name": "Marketing Claims Review",
-          "description": ">",
+          "description": "Review marketing copy for claims that need substantiation, reframing, or cutting. Use when the user says \"review this marketing copy\", \"check these claims\", \"can we say this\", \"is this puffery or a problem\", or pastes marketing content (landing pages, emails, ads, taglines).",
           "subpath": "product-legal/skills/marketing-claims-review",
-          "name_zh": "行銷聲明審查"
+          "name_zh": "行銷聲明審查",
+          "description_zh": "審查行銷文案中需要佐證、改寫或刪除的宣稱。適用於「審查這份文案」「檢查這些說法」「這樣講行不行」，或貼上 landing page、電子報、廣告、slogan 等內容。"
         },
         {
           "name": "Matter Workspace",
-          "description": ">",
+          "description": "Manage matter workspaces — new, list, switch, close, or detach (practice-level). Use when working across multiple clients or matters in private practice and you need to create, list, switch, close, or detach the active matter so context from one engagement doesn't leak into another.",
           "subpath": "product-legal/skills/matter-workspace",
-          "name_zh": "事項工作區"
+          "name_zh": "事項工作區",
+          "description_zh": "管理案件工作區——建立、列出、切換、關閉或解除關聯（事務所層級）。適用於多客戶或多案件環境，避免不同委託案件的情境互相串流。"
         },
         {
           "name": "Cold Start Interview",
@@ -26337,15 +26530,17 @@
         },
         {
           "name": "Customize",
-          "description": ">",
+          "description": "Guided customization of your regulatory practice profile — change one thing without re-running the whole cold-start interview. Adjust watched regulators, policy library index, materiality threshold, gap response process, feed configuration, or matter workspace paths. Use when the user says \"change my [thing]\", \"add a regulator\", \"update my watchlist\", \"edit my threshold\", or \"customize\".",
           "subpath": "regulatory-legal/skills/customize",
-          "name_zh": "自訂"
+          "name_zh": "自訂",
+          "description_zh": "引導式自訂監管實務設定，無須重跑完整初始化問卷。可調整追蹤監管單位、政策庫索引、重大性門檻、缺口處理流程、feed 設定或案件工作區路徑。"
         },
         {
           "name": "Gap Surfacer",
-          "description": ">",
+          "description": "Reference: shared gap- and comment-tracker framework backing /regulatory-legal:gaps and /regulatory-legal:comments. Tracks open policy gaps with remediation status, ingests gaps from policy-diff, surfaces what's open and aging, routes to owners, and notifies gap owners via Slack with per-send confirmation. Loaded by the gaps and comments skills before doing substantive work.",
           "subpath": "regulatory-legal/skills/gap-surfacer",
-          "name_zh": "差距探查"
+          "name_zh": "差距探查",
+          "description_zh": "共用的缺口與意見追蹤框架。追蹤未處理的政策缺口與修補狀態，從 policy-diff 匯入缺口，分派負責人並經 Slack 通知。由 gaps 和 comments 技能執行前載入。"
         },
         {
           "name": "Gaps",
@@ -27013,9 +27208,10 @@
         },
         {
           "name": "Intelligent Content System",
-          "description": "|",
+          "description": "內容創作者與運營專員在需要採集網頁、追蹤熱點或進行多平台分發時，使用此技能可一鍵完成從內容獲取、智能配圖、小紅書圖文生成到微信、小紅書、X、B站等多平台自動發佈的全流程，輕鬆實現內容產出與分發效率翻倍。 智能內容創作與發佈全流程系統。根據用戶需求自動識別場景， 編排調用網頁採集、智能配圖、小紅書圖文生成、熱點內容創作、多平台發佈等技能， 實現從內容獲取到發佈的一站式自動化。",
           "subpath": "skills/intelligent-content-system",
-          "name_zh": "智能內容系統"
+          "name_zh": "智能內容系統",
+          "description_zh": "一站式內容採集與熱點追蹤、智能配圖、小紅書圖文生成及微信、X、B站多平台自動發佈，自動編排全流程提升產出效率。"
         },
         {
           "name": "Contract Review",
@@ -28014,9 +28210,10 @@
         },
         {
           "name": "Baoyu Translate",
-          "description": ">-",
+          "description": "This skill should be used when the user asks to \"translate\", \"翻譯\", \"精翻\", \"translate article\", \"translate to Chinese\", \"translate to English\", \"改成中文\", \"改成英文\", \"convert to Chinese\", \"localize\", \"本地化\", \"refined translation\", \"精細翻譯\", \"proofread translation\", \"快速翻譯\", \"快翻\", \"這篇文章翻譯一下\", or provides a URL/file with translation intent. Supports three modes (quick/normal/refined) with custom glossary support.",
           "subpath": "skills/baoyu-translate",
-          "name_zh": "Baoyu 翻譯"
+          "name_zh": "Baoyu 翻譯",
+          "description_zh": "當使用者要求翻譯、本地化或校對（含提供 URL 或檔案）時啟用。支援快速、一般、精翻三種模式，並可自訂術語表。"
         },
         {
           "name": "Baoyu Url To Markdown",
@@ -28604,9 +28801,10 @@
         },
         {
           "name": "Achieving Cmmc Level 2 Compliance",
-          "description": ">-",
+          "description": "Prepare a defense-contractor environment for CMMC Level 2 certification: scope CUI and FCI, implement the 110 NIST SP 800-171 Rev 2 security requirements across 14 families, compute the SPRS score with the DoD Assessment Methodology, manage a compliant POA&M, and ready the organization for a C3PAO assessment. Use when an organization handles Controlled Unclassified Information (CUI) under a DoD contract, when a contract carries DFARS clause 252.204-7012/7019/7020/7021, when preparing for or…",
           "subpath": "skills/achieving-cmmc-level-2-compliance",
-          "name_zh": "達成 CMMC 第 2 階層合規"
+          "name_zh": "達成 CMMC 第 2 階層合規",
+          "description_zh": "為國防承攬商環境準備 CMMC Level 2 認證：界定 CUI 與 FCI 範圍、落實 14 個家族的 110 項 NIST SP 800-171 Rev 2 安全要求、以 DoD 評估方法計算 SPRS 分數、管理合規 POA&M，並備妥 C3PAO 評估。適用於處理 DoD 合約下 CUI 之組織…"
         },
         {
           "name": "Acquiring Disk Image With Dd And Dcfldd",
@@ -28771,9 +28969,10 @@
         },
         {
           "name": "Analyzing Ios App Security With Objection",
-          "description": ">-",
+          "description": "Runtime iOS app security testing with Objection (Frida): inspect keychain and filesystem data, explore app internals at runtime, and validate/bypass client-side protections during authorized mobile assessments.",
           "subpath": "skills/analyzing-ios-app-security-with-objection",
-          "name_zh": "使用 Objection 分析 iOS 應用程式安全"
+          "name_zh": "使用 Objection 分析 iOS 應用程式安全",
+          "description_zh": "以 Objection（Frida）進行 iOS 應用程式執行階段安全測試：檢視 keychain 與檔案系統資料、探索應用程式內部運作，並在建制核准之行動裝置評估中驗證或繞過端側防護機制。"
         },
         {
           "name": "Analyzing Kubernetes Audit Logs",
@@ -29197,9 +29396,10 @@
         },
         {
           "name": "Auditing Foundry Smart Contract Security",
-          "description": ">-",
+          "description": "Pre-deployment security audit of Solidity smart contracts in a Foundry project. Combines static analysis (Slither, Aderyn), symbolic execution (Mythril), and property-based testing (forge fuzz + invariant tests with handlers) to catch reentrancy, access-control, oracle/price manipulation, and arithmetic bugs BEFORE deploying to an EVM chain. Also enforces key hygiene (no plaintext private keys, encrypted cast keystore) and a secure deploy workflow. Use when writing, reviewing, testing, or…",
           "subpath": "skills/auditing-foundry-smart-contract-security",
-          "name_zh": "稽核 Foundry 智慧合約安全性"
+          "name_zh": "稽核 Foundry 智慧合約安全性",
+          "description_zh": "於部署前稽核 Foundry 專案中 Solidity 智慧合約：結合靜態分析（Slither、Aderyn）、符號執行（Mythril）與性質驅動測試（forge fuzz + invariant tests with handlers），在部署至 EVM 鏈前攔截重入、存取控制、oracle/價格操縱及算術缺陷。並強制金鑰衛生規範（禁止明文私鑰…"
         },
         {
           "name": "Auditing Gcp Iam Permissions",
@@ -29581,9 +29781,10 @@
         },
         {
           "name": "Conducting Cyber Risk Assessment With Nist 800 30",
-          "description": ">-",
+          "description": "Conduct a defensible cybersecurity risk assessment using the NIST SP 800-30 Rev 1 methodology: prepare scope and a risk model, identify threat sources and threat events, identify vulnerabilities and predisposing conditions, determine likelihood and impact, compute risk, and communicate results as a prioritized risk register. Use when an organization needs an actual risk *assessment* (not a maturity score), when a control framework (CSF, ISO 27001, RMF, SOC 2, PCI) requires a documented risk…",
           "subpath": "skills/conducting-cyber-risk-assessment-with-nist-800-30",
-          "name_zh": "執行 NIST SP 800-30 網路風險評估"
+          "name_zh": "執行 NIST SP 800-30 網路風險評估",
+          "description_zh": "依 NIST SP 800-30 Rev 1 方法執行可辯護的資安風險評估：建立範圍與風險模型、辨識威脅來源與事件、辨識弱點與誘發條件、判定發生機率與影響、計算風險值，並以優先排序之風險登記表呈現。適用於需正式風險評估（而非成熟度評級）之組織…"
         },
         {
           "name": "Conducting Domain Persistence With Dcsync",
@@ -29888,9 +30089,10 @@
         },
         {
           "name": "Deploying Cloud Deception With Decoy Resources",
-          "description": ">-",
+          "description": "Deploy cloud-native deception across AWS, Azure, and GCP using decoy (honey) resources whose only purpose is to generate a high-fidelity alert the instant an attacker touches them: canary IAM access keys, permission-less decoy users/roles/service principals, honey object-storage buckets, and decoy secrets in Secrets Manager / Key Vault / Secret Manager. Wires detection through CloudTrail + EventBridge, Azure Sentinel honeytoken watchlists + Defender, and GCP Cloud Audit Logs, so any use of a…",
           "subpath": "skills/deploying-cloud-deception-with-decoy-resources",
-          "name_zh": "使用誘餌資源部署雲端欺騙"
+          "name_zh": "使用誘餌資源部署雲端欺騙",
+          "description_zh": "跨 AWS、Azure、GCP 部署雲端原生欺騙：使用誘餌資源在攻擊者觸碰時立即觸發高保真警報，包含 canary IAM 存取金鑰、無權限誘餌使用者/角色/service principal、蜜罐物件儲存桶、以及 Secrets Manager / Key Vault / Secret Manager 中的誘餌密鑰。偵測透過 CloudTrail + EventBr…"
         },
         {
           "name": "Deploying Cloudflare Access For Zero Trust",
@@ -29957,9 +30159,10 @@
         },
         {
           "name": "Designing Adversary Engagement With Mitre Engage",
-          "description": ">-",
+          "description": "Plan, run, and measure an adversary engagement operation using the MITRE Engage framework so that deployed deception is driven by strategy instead of deployed ad hoc. Covers the Engage Matrix (Prepare, Expose, Affect, Elicit, Understand), the 10-Step Operational Process, mapping engagement Activities to the ATT&CK techniques they expose, and defining measurable Goals and Operational Objectives. Use when a team has honeypots, honeytokens, or canary tokens but no coordinating strategy, when…",
           "subpath": "skills/designing-adversary-engagement-with-mitre-engage",
-          "name_zh": "使用 MITRE Engage 設計敵對參與"
+          "name_zh": "使用 MITRE Engage 設計敵對參與",
+          "description_zh": "以 MITRE Engage 框架規劃、執行並衡量敵手互動作業，使欺騙部署由策略驅動而非臨時為之。涵蓋 Engage Matrix（Prepare、Expose、Affect、Elicit、Understand）、10 步驟作業流程、將互動 Activity 對應至所暴露之 ATT&CK 技法，並定義可衡量的目標與作戰目標…"
         },
         {
           "name": "Detecting Ai Model Prompt Injection Attacks",
@@ -30677,9 +30880,10 @@
         },
         {
           "name": "Executing Nist Rmf Authorization To Operate",
-          "description": ">-",
+          "description": "Drive a federal system through the NIST Risk Management Framework (SP 800-37 Rev 2) to an Authorization to Operate (ATO): Prepare, Categorize (FIPS 199), Select a control baseline (FIPS 200 / SP 800-53 Rev 5), Implement, Assess (SP 800-53A), Authorize, and Monitor continuously. Use when a system needs an ATO or a renewal, when working a FISMA/FedRAMP authorization package, when building or reviewing an SSP, SAR, or POA&M, when categorizing a system as Low/Moderate/High impact, when selecting or…",
           "subpath": "skills/executing-nist-rmf-authorization-to-operate",
-          "name_zh": "執行NIST RMF營運授權"
+          "name_zh": "執行NIST RMF營運授權",
+          "description_zh": "引導聯邦系統依 NIST Risk Management Framework（SP 800-37 Rev 2）完成 ATO：準備、分類（FIPS 199）、選取控制基準（FIPS 200 / SP 800-53 Rev 5）、實施、評估（SP 800-53A）、授權及持續監控。適用於需取得或更新 ATO、處理 FISMA/FedRAMP 授權案、或建置與審閱…"
         },
         {
           "name": "Executing Phishing Simulation Campaign",
@@ -31803,9 +32007,10 @@
         },
         {
           "name": "Implementing Hipaa Security Rule Safeguards",
-          "description": ">-",
+          "description": "Implement the HIPAA Security Rule (45 CFR Part 164 Subpart C) to protect electronic protected health information (ePHI): conduct the required risk analysis, deploy the administrative, physical, and technical safeguards, handle required vs addressable implementation specifications, execute Business Associate Agreements, and stand up breach-notification readiness. Use when an organization is a HIPAA covered entity or business associate, when protecting ePHI, when preparing for an OCR audit or…",
           "subpath": "skills/implementing-hipaa-security-rule-safeguards",
-          "name_zh": "實施 HIPAA 安全規則保障措施"
+          "name_zh": "實施 HIPAA 安全規則保障措施",
+          "description_zh": "實施 HIPAA 資安規則（45 CFR Part 164 Subpart C）以保護 ePHI：執行必要風險分析、部署管理性／實體性／技術性防護措施、處理必要與可調整之實施規範、簽訂 Business Associate Agreement、建立洩漏通知應變機制。適用於 HIPAA 相關組織…"
         },
         {
           "name": "Implementing Honeypot For Ransomware Detection",
@@ -32530,10 +32735,10 @@
         },
         {
           "name": "Managing Third Party Vendor Risk",
-          "description": ">-",
+          "description": "Build and run a third-party/vendor risk management (TPRM) program aligned to NIST SP 800-161 C-SCRM: inventory and tier vendors, issue SIG/CAIQ questionnaires, review SOC 2/ISO 27001 evidence, set contractual right-to-audit clauses, monitor vendors continuously, and offboard securely. Use when assessing a new vendor, standing up a vendor-risk program, tiering a portfolio, reviewing a SOC 2/CAIQ, or writing security terms into a contract.",
           "subpath": "skills/managing-third-party-vendor-risk",
           "name_zh": "管理第三方供應商風險",
-          "description_zh": "第三方供應商風險管理。"
+          "description_zh": "建置並執行符合 NIST SP 800-161 C-SCRM 的第三方／供應商風險管理（TPRM）方案：盤點並分級供應商、發放 SIG/CAIQ 問卷、審查 SOC 2/ISO 27001 證據、設定合約稽核權條款、持續監控供應商及安全退場。適用於評估新供應商、建立風險方案、分級組合、審查 SOC 2/CAIQ。"
         },
         {
           "name": "Mapping Attack Paths With Bloodhound Ce",
@@ -36673,9 +36878,10 @@
       "subTools": [
         {
           "name": "Pr Review",
-          "description": ">",
+          "description": "Review pull requests for the MiniMax Skills repository. Use when reviewing PRs, validating new skill submissions, or checking existing skills for compliance. Run the validation script first for hard checks, then apply quality guidelines for content review. Triggers: PR review, pull request, validate skill, check skill.",
           "subpath": ".claude/skills/pr-review",
-          "name_zh": "PR 審查"
+          "name_zh": "PR 審查",
+          "description_zh": "稽核 MiniMax Skills 倉庫的 pull request。審查 PR、驗證新 skill 提交或檢查既有 skill 合規時使用。先跑驗證腳本做硬性檢查，再依品質指引審查內容。"
         },
         {
           "name": "Color Font Skill",
@@ -36686,9 +36892,10 @@
         },
         {
           "name": "Design Style Skill",
-          "description": ">",
+          "description": "Select a consistent visual design system for PPT slides using radius/spacing style recipes. Use when users ask for overall style direction or component styling consistency. Includes Sharp/Soft/Rounded/Pill recipes, component mappings, typography/spacing rules, and mixing guidance. Triggers: 風格, style, radius, spacing, 圓角, 間距, PPT風格, 視覺風格, design style, component style.",
           "subpath": "plugins/pptx-plugin/skills/design-style-skill",
-          "name_zh": "設計風格技能"
+          "name_zh": "設計風格技能",
+          "description_zh": "為 PPT 簡報選用一致的視覺設計系統，含圓角與間距樣式配方。需要整體風格方向或元件一致性時使用，含 Sharp/Soft/Rounded/Pill 配方、元件對應與混搭建議。"
         },
         {
           "name": "Ppt Editing Skill",
@@ -36720,45 +36927,52 @@
         },
         {
           "name": "Buddy Sings",
-          "description": ">",
+          "description": "Use when user wants their Claude Code pet (/buddy) to sing a song. Triggers on any request that combines the concept of their Claude Code buddy, pet, or companion with singing or music. Supports multilingual triggers — match equivalent phrases in any language.",
           "subpath": "skills/buddy-sings",
-          "name_zh": "Buddy 歌唱"
+          "name_zh": "Buddy 歌唱",
+          "description_zh": "讓 Claude Code 小夥伴（/buddy）唱一首歌。當使用者要求 buddy、小寵物或夥伴唱歌或演奏音樂時觸發。支援多語觸發，任何語言的等效措辭皆可對應。"
         },
         {
           "name": "Flutter Dev",
-          "description": "|",
+          "description": "Flutter cross-platform development guide covering widget patterns, Riverpod/Bloc state management, GoRouter navigation, performance optimization, and platform-specific implementations. Includes const optimization, responsive layouts, testing strategies, and DevTools profiling. Use when: building Flutter apps, implementing state management (Riverpod/Bloc), setting up GoRouter navigation, creating custom widgets, optimizing performance, writing widget tests, cross-platform development.",
           "subpath": "skills/flutter-dev",
-          "name_zh": "Flutter 開發"
+          "name_zh": "Flutter 開發",
+          "description_zh": "Flutter 跨平台開發指南，涵蓋 widget 模式、Riverpod/Bloc 狀態管理、GoRouter 導航與效能最佳化。含 const 最佳化、響應式佈局、測試策略與 DevTools 分析。"
         },
         {
           "name": "Frontend Dev",
-          "description": "|",
+          "description": "Full-stack frontend development combining premium UI design, cinematic animations, AI-generated media assets, persuasive copywriting, and visual art. Builds complete, visually striking web pages with real media, advanced motion, and compelling copy. Use when: building landing pages, marketing sites, product pages, dashboards, generating media assets (image/video/audio/music), writing conversion copy, creating generative art, or implementing cinematic scroll animations.",
           "subpath": "skills/frontend-dev",
-          "name_zh": "前端開發"
+          "name_zh": "前端開發",
+          "description_zh": "前端開發，結合高品質 UI、電影級動畫、AI 生成媒材與說服性文案，打造視覺吸睛的完整網頁。適用建立 landing page、行銷網站、產品頁、儀表板及生成媒材。"
         },
         {
           "name": "Fullstack Dev",
-          "description": "|",
+          "description": "Full-stack backend architecture and frontend-backend integration guide. TRIGGER when: building a full-stack app, creating REST API with frontend, scaffolding backend service, building todo app, building CRUD app, building real-time app, building chat app, Express + React, Next.js API, Node.js backend, Python backend, Go backend, designing service layers, implementing error handling, managing config/auth, setting up API clients, implementing auth flows, handling file uploads, adding real-time…",
           "subpath": "skills/fullstack-dev",
-          "name_zh": "全端開發"
+          "name_zh": "全端開發",
+          "description_zh": "全端後端架構與前後端整合指南。適用建立全端應用、REST API、後端服務、CRUD 與即時應用，及 Express、Next.js、Node.js、Python、Go 後端設計與整合。"
         },
         {
           "name": "Gif Sticker Maker",
-          "description": "|",
+          "description": "Convert photos (people, pets, objects, logos) into 4 animated GIF stickers with captions. Use when: user wants to create cartoon stickers, GIF expressions, emoji packs, animated avatars, or convert photos to Funko Pop / Pop Mart blind box style animations. Triggers: sticker, GIF, cartoon, emoji, expression pack, avatar animation.",
           "subpath": "skills/gif-sticker-maker",
-          "name_zh": "GIF 貼圖製作"
+          "name_zh": "GIF 貼圖製作",
+          "description_zh": "將照片轉為 4 張帶字幕的動畫 GIF 貼紙。適用建立卡通貼紙、GIF 表情、emoji 包、動畫頭像，或轉為 Funko Pop／Pop Mart 盲盒風格動畫。"
         },
         {
           "name": "Ios Application Dev",
-          "description": "|",
+          "description": "iOS application development guide covering UIKit, SnapKit, and SwiftUI. Includes touch targets, safe areas, navigation patterns, Dynamic Type, Dark Mode, accessibility, collection views, common UI components, and SwiftUI design guidelines. For detailed references on specific topics, see the reference files. Use when: developing iOS apps, implementing UI, reviewing iOS code, working with UIKit/SnapKit/SwiftUI layouts, building iPhone interfaces, Swift mobile development, Apple HIG compliance…",
           "subpath": "skills/ios-application-dev",
-          "name_zh": "iOS 應用程式開發"
+          "name_zh": "iOS 應用程式開發",
+          "description_zh": "iOS 應用開發指南，涵蓋 UIKit、SnapKit 與 SwiftUI。含觸控目標、安全區域、導航模式、Dynamic Type、深色模式、無障礙、collection view 與 UI 元件設計指引。"
         },
         {
           "name": "Minimax Docx",
-          "description": ">",
+          "description": "Professional DOCX document creation, editing, and formatting using OpenXML SDK (.NET). Three pipelines: (A) create new documents from scratch, (B) fill/edit content in existing documents, (C) apply template formatting with XSD validation gate-check. MUST use this skill whenever the user wants to produce, modify, or format a Word document — including when they say \"write a report\", \"draft a proposal\", \"make a contract\", \"fill in this form\", \"reformat to match this template\", or any task whose…",
           "subpath": "skills/minimax-docx",
-          "name_zh": "Minimax Docx"
+          "name_zh": "Minimax Docx",
+          "description_zh": "以 OpenXML SDK (.NET) 建立、編輯或格式化 Word 文件，含新建、填寫現有文件、套用模板並做 XSD 驗證三種流程。"
         },
         {
           "name": "Minimax Multimodal Toolkit",
@@ -36769,21 +36983,24 @@
         },
         {
           "name": "Minimax Music Gen",
-          "description": ">",
+          "description": "Use when user wants to generate music, songs, or audio tracks. Triggers on any request involving music creation, song writing, lyrics generation, audio production, or covers. Also triggers when user provides lyrics and wants them turned into a song, or describes a mood/scene and wants background music. Supports multilingual triggers — match equivalent phrases in any language. Do NOT use for music playback of existing files, music theory questions, or music recommendation without generation.",
           "subpath": "skills/minimax-music-gen",
-          "name_zh": "Minimax 音樂產生"
+          "name_zh": "Minimax 音樂產生",
+          "description_zh": "生成音樂、歌曲或音訊，支援作曲、填詞、錄音製作及翻唱，也適用於依情緒場景產生背景音樂。支援多語觸發。"
         },
         {
           "name": "Minimax Music Playlist",
-          "description": ">",
+          "description": "Generate personalized music playlists by analyzing the user's music taste and generation feedback history. Triggers on any request involving playlist generation, music taste profiling, or personalized music recommendations. Supports multilingual triggers — match equivalent phrases in any language.",
           "subpath": "skills/minimax-music-playlist",
-          "name_zh": "Minimax 音樂播放清單"
+          "name_zh": "Minimax 音樂播放清單",
+          "description_zh": "分析使用者的音樂品味與生成歷史，產出個人化播放清單與推薦。支援多語觸發。"
         },
         {
           "name": "Minimax Pdf",
-          "description": ">",
+          "description": "Use this skill when visual quality and design identity matter for a PDF. CREATE (generate from scratch): \"make a PDF\", \"generate a report\", \"write a proposal\", \"create a resume\", \"beautiful PDF\", \"professional document\", \"cover page\", \"polished PDF\", \"client-ready document\". FILL (complete form fields): \"fill in the form\", \"fill out this PDF\", \"complete the form fields\", \"write values into PDF\", \"what fields does this PDF have\". REFORMAT (apply design to an existing doc): \"reformat this…",
           "subpath": "skills/minimax-pdf",
-          "name_zh": "Minimax PDF"
+          "name_zh": "Minimax PDF",
+          "description_zh": "適用於重視視覺品質與設計感的 PDF，支援從零建立專業文件或填寫表單欄位。"
         },
         {
           "name": "Minimax Xlsx",
@@ -36801,9 +37018,10 @@
         },
         {
           "name": "React Native Dev",
-          "description": "|",
+          "description": "React Native and Expo development guide covering components, styling, animations, navigation, state management, forms, networking, performance optimization, testing, native capabilities, and engineering (project structure, deployment, SDK upgrades, CI/CD). Use when: building React Native or Expo apps, implementing animations or native UI, managing state, fetching data, writing tests, optimizing performance, deploying to App Store/Play Store, setting up CI/CD, upgrading Expo SDK, or configuring…",
           "subpath": "skills/react-native-dev",
-          "name_zh": "React Native 開發"
+          "name_zh": "React Native 開發",
+          "description_zh": "React Native 與 Expo 開發指南，涵蓋元件、動畫、導航、狀態管理、表單、網路、效能、測試及 CI/CD 等主題。"
         },
         {
           "name": "Shader Dev",
@@ -36814,9 +37032,10 @@
         },
         {
           "name": "Vision Analysis",
-          "description": ">",
+          "description": "Analyze, describe, and extract information from images using the MiniMax vision MCP tool. Use when: user shares an image file path or URL (any message containing .jpg, .jpeg, .png, .gif, .webp, .bmp, or .svg file extension) or uses any of these words/phrases near an image: \"analyze\", \"analyse\", \"describe\", \"explain\", \"understand\", \"look at\", \"review\", \"extract text\", \"OCR\", \"what is in\", \"what's in\", \"read this image\", \"see this image\", \"tell me about\", \"explain this\", \"interpret this\", in…",
           "subpath": "skills/vision-analysis",
-          "name_zh": "視覺分析"
+          "name_zh": "視覺分析",
+          "description_zh": "使用 MiniMax 視覺 MCP 工具分析、描述並擷取圖片資訊，含 OCR 及影像內容解讀。"
         }
       ],
       "useCase": "Integrating pre-built reasoning or tool-use modules into a custom MiniMax-based agent workflow.",
@@ -37270,9 +37489,10 @@
         },
         {
           "name": "Fixing Metadata",
-          "description": ">",
+          "description": "Audit and fix HTML metadata including page titles, meta descriptions, canonical URLs, Open Graph tags, Twitter cards, favicons, JSON-LD structured data, and robots directives. Use when adding SEO metadata, fixing social share previews, reviewing Open Graph tags, setting up canonical URLs, or shipping new pages that need correct meta tags.",
           "subpath": "skills/fixing-metadata",
-          "name_zh": "修復中繼資料"
+          "name_zh": "修復中繼資料",
+          "description_zh": "稽核並修正 HTML 中繼資料，涵蓋頁面標題、meta 描述、正規化 URL、Open Graph、JSON-LD 結構化資料等。適用於新增 SEO 中繼資料、修復社群分享預覽或發布新頁面。"
         },
         {
           "name": "Fixing Motion Performance",
@@ -38099,9 +38319,10 @@
         },
         {
           "name": "Multiline Description",
-          "description": "|",
+          "description": "This is a multiline description. It spans multiple lines. And should be normalized.",
           "subpath": "packages/coding-agent/test/fixtures/skills/multiline-description",
-          "name_zh": "多行描述"
+          "name_zh": "多行描述",
+          "description_zh": "這是一個多行描述，內容橫跨多行文字，且應進行正規化處理。"
         },
         {
           "name": "Name Mismatch",
@@ -38309,39 +38530,45 @@
       "subTools": [
         {
           "name": "Dbs",
-          "description": "|",
+          "description": "dontbesilent 商業工具箱的技能調度台，根據當前問題和反饋選擇下一步，在對話中直接執行、澄清、組合或對照嘗試 Skill。用戶不知道從哪裡開始、需要調整處理方法、第一次使用 dbskill、輸入三位編號或查詢隱藏款目錄時使用；僅需推薦或可複製提示詞時按請求交付。",
           "subpath": "skills/dbs",
-          "name_zh": "Dbs"
+          "name_zh": "Dbs",
+          "description_zh": "dontbesilent 商業工具箱的技能調度台，根據當前問題與反饋選擇下一步，在對話中直接執行、澄清、組合或對照嘗試 Skill。使用者不知道從哪裡開始、需要調整處理方式、第一次使用 dbskill、輸入三位編號或查詢隱藏款目錄時使用；僅需推薦或可複製提示詞時按請求交付。"
         },
         {
           "name": "Dbs Action",
-          "description": "|",
+          "description": "用阿德勒心理學框架診斷執行阻滯。用戶知道該做什麼卻遲遲不做、反覆拖延或行動中斷時使用。",
           "subpath": "skills/dbs-action",
-          "name_zh": "Dbs Action"
+          "name_zh": "Dbs Action",
+          "description_zh": "以阿德勒心理學框架診斷執行阻滯。使用者知道該做什麼卻遲遲不做、反覆拖延或行動中斷時使用。"
         },
         {
           "name": "Dbs Agent Migration",
-          "description": "|",
+          "description": "審計項目規則文件、識別真源、統一命名並生成橋接，把項目遷移成多端一致的 Agent 工作台。用戶要求遷移 Claude Code、Codex、Grok、通用 Agents 或整理 AGENTS.md 時使用。",
           "subpath": "skills/dbs-agent-migration",
-          "name_zh": "Dbs Agent Migration"
+          "name_zh": "Dbs Agent Migration",
+          "description_zh": "審計專案規則檔案、識別真源、統一命名並生成橋接，將專案遷移成多端一致的 Agent 工作台。使用者要求遷移 Claude Code、Codex、Grok、通用 Agents 或整理 AGENTS.md 時使用。"
         },
         {
           "name": "Dbs Ai Check",
-          "description": "|",
+          "description": "掃描公眾號長文、短視頻文稿、推文等文案中的 AI 寫作特徵並輸出檢測報告，默認只診斷不改寫；用戶看完報告說「我想改」後，逐條追問寫法背後的意圖並給出修改方向。用戶要求檢查 AI 味、AI 痕跡或機器化表達時使用。",
           "subpath": "skills/dbs-ai-check",
-          "name_zh": "Dbs Ai Check"
+          "name_zh": "Dbs Ai Check",
+          "description_zh": "掃描公眾號長文、短影片文稿、推文等文案中的 AI 寫作特徵並輸出檢測報告，預設只診斷不改寫；使用者看完報告說「我想改」後，逐條追問寫法背後的意圖並給出修改方向。使用者要求檢查 AI 味、AI 痕跡或機器化表達時使用。"
         },
         {
           "name": "Dbs Benchmark",
-          "description": "|",
+          "description": "用五重過濾法尋找值得模仿的對標，並排除主體差異造成的噪音。用戶要求找對標、選擇模仿對象或分析競爭參照時使用。",
           "subpath": "skills/dbs-benchmark",
-          "name_zh": "Dbs Benchmark"
+          "name_zh": "Dbs Benchmark",
+          "description_zh": "用五重過濾法尋找值得模仿的對標，並排除主體差異造成的噪音。使用者要求找對標、選擇模仿對象或分析競爭參照時使用。"
         },
         {
           "name": "Dbs Bridge",
-          "description": "|",
+          "description": "將單個 Skill 或 Skill 集合自動橋接到通用 Agents、Claude Code、Codex、WorkBuddy、Grok、Hermes Agent、Kiro、Qwen Code、Cline 等 Agent。用戶要求跨 Agent 安裝、同步、查看、去重或取消 Skill 鏈接時使用。",
           "subpath": "skills/dbs-bridge",
-          "name_zh": "Dbs Bridge"
+          "name_zh": "Dbs Bridge",
+          "description_zh": "將單個 Skill 或 Skill 集合自動橋接到通用 Agents、Claude Code、Codex、WorkBuddy、Grok、Hermes Agent、Kiro、Qwen Code、Cline 等 Agent。使用者要求跨 Agent 安裝、同步、查看、去重或取消 Skill 鏈接時使用。"
         },
         {
           "name": "Dbs Chatroom",
@@ -38352,135 +38579,157 @@
         },
         {
           "name": "Dbs Chatroom Austrian",
-          "description": "|",
+          "description": "由哈耶克、米塞斯與 Claude 從奧派經濟學視角展開多角色討論。用戶要求進入奧派聊天室或用奧派分析問題時使用。",
           "subpath": "skills/dbs-chatroom-austrian",
-          "name_zh": "Dbs 聊天室（奧地利學派）"
+          "name_zh": "Dbs 聊天室（奧地利學派）",
+          "description_zh": "由哈耶克、米塞斯與 Claude 從奧派經濟學視角展開多角色討論。使用者要求進入奧派聊天室或用奧派分析問題時使用。"
         },
         {
           "name": "Dbs Content",
-          "description": "|",
+          "description": "圍繞已經確定的選題診斷內容怎麼組織、論證和表達，形成創作方案。用戶要把選題做成內容時使用；不負責已有稿件的逐句刪改和標題開頭成稿。",
           "subpath": "skills/dbs-content",
-          "name_zh": "Dbs 內容"
+          "name_zh": "Dbs 內容",
+          "description_zh": "圍繞已確定的選題診斷內容如何組織、論證和表達，形成創作方案。使用者要把選題做成內容時使用；不負責已有稿件的逐句刪改和標題開頭成稿。"
         },
         {
           "name": "Dbs Content System",
-          "description": "|",
+          "description": "把本地文稿、推文、選題、案例和課程稿整理成可持續生長、可重組複用的內容工程。用戶要求結構化內容資產、整理舊素材或建立主題地圖時使用。",
           "subpath": "skills/dbs-content-system",
-          "name_zh": "Dbs 內容系統"
+          "name_zh": "Dbs 內容系統",
+          "description_zh": "把本地文稿、推文、選題、案例和課程稿整理成可持續生長、可重組複用的內容工程。使用者要求結構化內容資產、整理舊素材或建立主題地圖時使用。"
         },
         {
           "name": "Dbs Decision",
-          "description": "|",
+          "description": "把需要長期跟蹤的業務、關係、健康、職業、學習或投資問題建成本地決策知識工程。用戶要求決策立案、結果回填、狀態畫像或長期復盤時使用。",
           "subpath": "skills/dbs-decision",
-          "name_zh": "Dbs 決策"
+          "name_zh": "Dbs 決策",
+          "description_zh": "把需要長期跟蹤的業務、關係、健康、職業、學習或投資問題建成本地決策知識工程。使用者要求決策立案、結果回填、狀態畫像或長期復盤時使用。"
         },
         {
           "name": "Dbs Deconstruct",
-          "description": "|",
+          "description": "用維特根斯坦與奧派經濟學方法拆解模糊的商業概念。用戶要求解釋一個詞、澄清概念邊界或識別概念混用時使用。",
           "subpath": "skills/dbs-deconstruct",
-          "name_zh": "Dbs 解構"
+          "name_zh": "Dbs 解構",
+          "description_zh": "用維特根斯坦與奧派經濟學方法拆解模糊的商業概念。使用者要求解釋一個詞、澄清概念邊界或識別概念混用時使用。"
         },
         {
           "name": "Dbs Diagnosis",
-          "description": "|",
+          "description": "自動識別用戶是在解決具體商業問題，還是希望全面檢查商業模式，並進入對應診斷流程。用戶希望拆解業務、檢查商業模式或消解具體商業困境時使用。",
           "subpath": "skills/dbs-diagnosis",
-          "name_zh": "DBS 診斷"
+          "name_zh": "DBS 診斷",
+          "description_zh": "自動識別使用者是在解決具體商業問題，還是希望全面檢查商業模式，並進入對應診斷流程。使用者希望拆解業務、檢查商業模式或消解具體商業困境時使用。"
         },
         {
           "name": "Dbs Goal",
-          "description": "|",
+          "description": "動手前把模糊願望整理成可行動、可檢查的交付目標：提取已有約束，只追問影響執行或驗收的信息，交出目標卡。用戶要明確做成什麼、邊界和驗收標準時使用；不替代概念拆解或研究問題改寫，也不負責執行中糾正目標被偷換。",
           "subpath": "skills/dbs-goal",
-          "name_zh": "DBS 目標設定"
+          "name_zh": "DBS 目標設定",
+          "description_zh": "動手前把模糊願望整理成可行動、可檢查的交付目標：提取已有約束，只追問影響執行或驗收的資訊，交出目標卡。使用者要明確做成什麼、邊界和驗收標準時使用；不替代概念拆解或研究問題改寫，也不負責執行中糾正目標被偷換。"
         },
         {
           "name": "Dbs Good Question",
-          "description": "|",
+          "description": "把模糊提問改寫成 Agent 可推理、可批評、可驗證的問題說明書，並判斷自動化可解程度。用戶要改進問題表述、研究問題或評估 Agent 可解性時使用；任務交付目標已明確時不重複澄清目標。",
           "subpath": "skills/dbs-good-question",
-          "name_zh": "DBS 優質提問"
+          "name_zh": "DBS 優質提問",
+          "description_zh": "把模糊提問改寫成 Agent 可推理、可批評、可驗證的問題說明書，並判斷自動化可解程度。使用者要改進問題表述、研究問題或評估 Agent 可解性時使用；任務交付目標已明確時不重複澄清目標。"
         },
         {
           "name": "Dbs Hook",
-          "description": "|",
+          "description": "【deprecated】舊版兼容入口。僅在用戶明確調用 dbs-hook 或要求對照舊版時使用；新任務優先使用 dbs-title-cover-intro。",
           "subpath": "skills/dbs-hook",
-          "name_zh": "DBS Hook"
+          "name_zh": "DBS Hook",
+          "description_zh": "【已棄用】舊版相容入口。僅在使用者明確調用 dbs-hook 或要求對照舊版時使用；新任務優先使用 dbs-title-cover-intro。"
         },
         {
           "name": "Dbs Knowledge",
-          "description": "|",
+          "description": "把本地文件夾建成 Agent 可穩定查找、收錄和維護的知識庫，並支持導航、版本判斷、健康檢查及 SOT 分層治理。用戶要求搭建、查詢、更新、整理或瘦身知識庫時使用。",
           "subpath": "skills/dbs-knowledge",
-          "name_zh": "Dbs 知識庫"
+          "name_zh": "Dbs 知識庫",
+          "description_zh": "把本地資料夾建成 Agent 可穩定查找、收錄和維護的知識庫，並支援導航、版本判斷、健康檢查及 SOT 分層治理。使用者要求搭建、查詢、更新、整理或瘦身知識庫時使用。"
         },
         {
           "name": "Dbs Learning",
-          "description": "|",
+          "description": "把課題拆成連續學習文章，並根據用戶反饋調整後續深度、角度和節奏。用戶要求系統學習一個主題、繼續下一篇或按反饋調整課程時使用。",
           "subpath": "skills/dbs-learning",
-          "name_zh": "Dbs 學習"
+          "name_zh": "Dbs 學習",
+          "description_zh": "把課題拆成連續學習文章，並根據使用者反饋調整後續深度、角度和節奏。使用者要求系統學習一個主題、繼續下一篇或按反饋調整課程時使用。"
         },
         {
           "name": "Dbs Report",
-          "description": "|",
+          "description": "把多次 dbs-save 存檔合併成可交付的 Markdown 報告。用戶要求彙總診斷、整理報告或生成可分享材料時使用。",
           "subpath": "skills/dbs-report",
-          "name_zh": "Dbs 報告"
+          "name_zh": "Dbs 報告",
+          "description_zh": "把多次 dbs-save 存檔合併成可交付的 Markdown 報告。使用者要求彙總診斷、整理報告或生成可分享材料時使用。"
         },
         {
           "name": "Dbs Resonate",
-          "description": "|",
+          "description": "診斷已經寫成的稿件哪裡沒有打中目標受眾，結合原句解釋共鳴斷點並提出具體刪改建議。適用於稿件修訂；不負責整體流量與商業價值評估，也不以解釋已發佈內容的傳播機制為主要交付。",
           "subpath": "skills/dbs-resonate",
-          "name_zh": "Dbs 共鳴"
+          "name_zh": "Dbs 共鳴",
+          "description_zh": "診斷已寫成的稿件哪裡未打中目標受眾，結合原句解釋共鳴斷點並提出具體刪改建議。適用於稿件修訂；不負責整體流量與商業價值評估，也不以解釋已發佈內容的傳播機制為主要交付。"
         },
         {
           "name": "Dbs Restore",
-          "description": "|",
+          "description": "恢復由 dbs-save 保存的最近診斷狀態。用戶要求接著上次、查看此前結論或繼續未完成診斷時使用。",
           "subpath": "skills/dbs-restore",
-          "name_zh": "Dbs 還原"
+          "name_zh": "Dbs 還原",
+          "description_zh": "恢復由 dbs-save 保存的最近診斷狀態。使用者要求接著上次、查看此前結論或繼續未完成診斷時使用。"
         },
         {
           "name": "Dbs Save",
-          "description": "|",
+          "description": "把當前診斷的關鍵狀態保存到本地，並查看或設置存檔位置。用戶要求保存結論、跨會話續接或修改存檔位置時使用。",
           "subpath": "skills/dbs-save",
-          "name_zh": "Dbs 儲存"
+          "name_zh": "Dbs 儲存",
+          "description_zh": "把當前診斷的關鍵狀態保存到本地，並查看或設置存檔位置。使用者要求保存結論、跨會話續接或修改存檔位置時使用。"
         },
         {
           "name": "Dbs Script Flow",
-          "description": "|",
+          "description": "檢查短視頻逐字稿的段落銜接、信息密度和口播流暢度，定位觀眾可能划走的位置。用戶要求檢查邏輯延續、文稿順暢度或流失風險時使用。",
           "subpath": "skills/dbs-script-flow",
-          "name_zh": "Dbs 腳本流程"
+          "name_zh": "Dbs 腳本流程",
+          "description_zh": "檢查短影片逐字稿的段落銜接、資訊密度和口播流暢度，定位觀眾可能划走的位置。使用者要求檢查邏輯延續、文稿順暢度或流失風險時使用。"
         },
         {
           "name": "Dbs Skill Cleaner",
-          "description": "|",
+          "description": "掃描本地 Skill 中的廣告導流、隱蔽商業意圖、任務劫持、可疑外部調用和敏感數據讀取，默認只報告。用戶要求審查、清理或隔離問題 Skill 時使用。",
           "subpath": "skills/dbs-skill-cleaner",
-          "name_zh": "Dbs 技能清理工具"
+          "name_zh": "Dbs 技能清理工具",
+          "description_zh": "掃描本地 Skill 中的廣告導流、隱蔽商業意圖、任務劫持、可疑外部調用和敏感資料讀取，預設只報告。使用者要求審查、清理或隔離問題 Skill 時使用。"
         },
         {
           "name": "Dbs Slowisfast",
-          "description": "|",
+          "description": "識別關鍵環節中的貪快與必要摩擦，尋找能長期積累資產的方法。用戶擔心推進過快、反覆返工或希望設計長期複利路徑時使用。",
           "subpath": "skills/dbs-slowisfast",
-          "name_zh": "Dbs 慢即是快"
+          "name_zh": "Dbs 慢即是快",
+          "description_zh": "識別關鍵環節中的貪快與必要摩擦，尋找能長期積累資產的方法。使用者擔心推進過快、反覆返工或希望設計長期複利路徑時使用。"
         },
         {
           "name": "Dbs Spread",
-          "description": "|",
+          "description": "解釋一段已有內容為什麼引發共鳴、情緒或分享，識別傳播機制、有效立場和受眾動機，並提煉討論方向。適用於傳播機制解讀；不負責整篇逐句改稿或整體流量和商業價值評估。",
           "subpath": "skills/dbs-spread",
-          "name_zh": "Dbs 分散"
+          "name_zh": "Dbs 分散",
+          "description_zh": "解釋內容為何引發共鳴、情緒或分享，識別傳播機制、有效立場與受眾動機，提煉討論方向。不負責逐句改稿或整體流量、商業價值評估。"
         },
         {
           "name": "Dbs Update",
-          "description": "|",
+          "description": "更新官方 dbskill，並保留其他 Skill 與用戶存檔。用戶要求更新、升級、檢查 dbskill 版本，或在更新提醒後回覆 1 時使用。",
           "subpath": "skills/dbs-update",
-          "name_zh": "Dbs 更新"
+          "name_zh": "Dbs 更新",
+          "description_zh": "更新官方 dbskill 並保留其他 Skill 與使用者存檔。使用者要求更新、升級、檢查 dbskill 版本，或更新提醒後回覆 1 時使用。"
         },
         {
           "name": "Dbs Wechat Html",
-          "description": "|",
+          "description": "把 Markdown 轉成可粘貼到微信公眾號後台的 HTML，並提供 15 種內置風格。用戶要求生成公眾號 HTML、製作微信版本或排版公眾號文章時使用。",
           "subpath": "skills/dbs-wechat-html",
-          "name_zh": "Dbs 微信 HTML"
+          "name_zh": "Dbs 微信 HTML",
+          "description_zh": "將 Markdown 轉為可貼上微信公眾號後台的 HTML，提供 15 種內建風格。使用者要求產生公眾號 HTML、製作微信版本或排版公眾號文章時使用。"
         },
         {
           "name": "Dbs Xhs Title",
-          "description": "|",
+          "description": "【deprecated】舊版兼容入口。僅在用戶明確調用 dbs-xhs-title 或要求對照舊版時使用；新任務優先使用 dbs-title-cover-intro。",
           "subpath": "skills/dbs-xhs-title",
-          "name_zh": "Dbs 小紅書標題"
+          "name_zh": "Dbs 小紅書標題",
+          "description_zh": "【已棄用】舊版相容入口。僅當使用者明確呼叫 dbs-xhs-title 或要求比對舊版時使用；新任務請優先使用 dbs-title-cover-intro。"
         }
       ],
       "useCase": "Use this tool to perform structured commercial diagnostics and strategic assessments for startups or enterprises.",
@@ -38908,9 +39157,10 @@
         },
         {
           "name": "Humanizer",
-          "description": "|",
+          "description": "Remove signs of AI-generated writing from text. Use when editing or reviewing text to make it sound more natural and human-written. Based on Wikipedia's comprehensive \"Signs of AI writing\" guide. Detects and fixes patterns including: inflated symbolism, promotional language, superficial -ing analyses, vague attributions, em dash overuse, rule of three, AI vocabulary words, negative parallelisms, and excessive conjunctive phrases. Credits: Original skill by @blader -…",
           "subpath": "dist/plugins/humanizer/skills/humanizer",
-          "name_zh": "Humanizer"
+          "name_zh": "Humanizer",
+          "description_zh": "移除文字中 AI 生成的痕跡，讓內容讀起來更自然、像人所寫。依據 Wikipedia 的「AI 寫作特徵」指南，偵測並修正誇張隱喻、行銷話術、浮淺 -ing 分析、模糊歸因、em dash 濫用、三段排比、AI 慣用詞、負面排比等模式。"
         },
         {
           "name": "Jira",
@@ -39208,9 +39458,10 @@
         },
         {
           "name": "Humanizer",
-          "description": "|",
+          "description": "Remove signs of AI-generated writing from text. Use when editing or reviewing text to make it sound more natural and human-written. Based on Wikipedia's comprehensive \"Signs of AI writing\" guide. Detects and fixes patterns including: inflated symbolism, promotional language, superficial -ing analyses, vague attributions, em dash overuse, rule of three, AI vocabulary words, negative parallelisms, and excessive conjunctive phrases. Credits: Original skill by @blader -…",
           "subpath": "skills/humanizer",
-          "name_zh": "Humanizer"
+          "name_zh": "Humanizer",
+          "description_zh": "移除文字中 AI 生成的痕跡，讓內容讀起來更自然、像人所寫。依據 Wikipedia 的「AI 寫作特徵」指南，偵測並修正誇張隱喻、行銷話術、浮淺 -ing 分析、模糊歸因、em dash 濫用、三段排比、AI 慣用詞、負面排比等模式。"
         },
         {
           "name": "Jira",
@@ -39700,15 +39951,17 @@
       "subTools": [
         {
           "name": "Agentspace",
-          "description": ">",
+          "description": "See what your AI agent is doing, from anywhere. The agent keeps writing — logs, code, generated outputs, screenshots, artifacts. One command turns the folder into a live URL you (or a teammate) open in any browser to watch files evolve, edit in place, or comment — no sync, no zip, no account. Workspaces stay live 24 hours anonymously; one email claim keeps them permanent. Hosted on Cloudflare. Triggers on \"show me what the agent is doing\", \"open the agent's folder\", \"share this folder\", \"give…",
           "subpath": "agentspace",
-          "name_zh": "Agent 空間"
+          "name_zh": "Agent 空間",
+          "description_zh": "即時檢視 AI 代理的產出（日誌、程式、截圖、成品）。一條指令將資料夾轉為即時網址，瀏覽器即可觀看、原處編輯或留言，無需同步或註冊。匿名維持 24 小時，寄信即永久保留。託管於 Cloudflare。Tri"
         },
         {
           "name": "Find Skills",
-          "description": ">",
+          "description": "Discover, vet, and install agent skills by searching ACROSS every major registry at once — skills.sh, clawhub.ai, and GitHub — presenting each board on its own native metric (installs / stars) with the top entry per board, security-scanning the top candidates' real SKILL.md for risky patterns, and flagging what's already installed. Use when the user asks \"how do I do X\", \"find a skill for X\", \"is there a skill that…\", \"what skill should I install for…\", or wants to extend the agent with a…",
           "subpath": "find-skills",
-          "name_zh": "尋找技能"
+          "name_zh": "尋找技能",
+          "description_zh": "跨 skills.sh、clawhub.ai、GitHub 一次搜尋、審查並安裝代理技能，各來源以安裝數／stars 呈現前幾名，掃描 SKILL.md 安全風險並標示已安裝項目。適用於「怎麼做 X」或「找 X 的技能」等情境。"
         }
       ],
       "useCase": "Enabling an AI agent to perform specialized tasks like code generation or data analysis by loading specific skill modules.",
@@ -40852,9 +41105,10 @@
         },
         {
           "name": "Embedded Captions",
-          "description": ">",
+          "description": "Add captions or subtitles to an existing single-subject talking-head video without editing the footage. Use for plain verbatim captions, cinematic captions embedded behind the subject, VFX captions, “炸/特效/酷炫字幕,” or a named identity from the 35-style catalog. Route by visual identity, not by backend engine. The quiet `anchor` rail is the default; embed every word only when the user explicitly wants a fully cinematic treatment. The workflow runs locally end to end, including transcription and…",
           "subpath": "skills/embedded-captions",
-          "name_zh": "嵌入式字幕"
+          "name_zh": "嵌入式字幕",
+          "description_zh": "為單一人物演講影片加入字幕，無需剪輯原始素材。適用於逐字字幕、人物後方電影感字幕、VFX 字幕、「炸／特效／酷炫字幕」，或 35 種風格目錄中的指定樣式。依視覺識別路由，非依後端引擎。預設使用安靜的 anchor 軌道，僅在明確要求時逐字嵌入。"
         },
         {
           "name": "Faceless Explainer",
@@ -40872,15 +41126,17 @@
         },
         {
           "name": "General Video",
-          "description": ">",
+          "description": "Author or edit a custom HyperFrames composition when no specialized workflow fits, or when BRIEF.md sets flow: companion. Use for longer or multi-scene pieces, brand and sizzle reels, montages, static loops, static title cards, footage remixes, and freeform builds. Use motion-graphics instead for a short unnarrated motion-first unit, including an animated title. Route fresh creation through hyperframes before using this skill.",
           "subpath": "skills/general-video",
-          "name_zh": "一般影片"
+          "name_zh": "一般影片",
+          "description_zh": "無專門流程適用或 BRIEF.md 設定 flow: companion 時，建立或編輯自訂 HyperFrames 合成。適用於多場景作品、品牌預告、混剪、靜態循環、靜態標題卡、素材重剪及自由創作。短且無旁白、以動態為主的作品（含動態標題）改用 motion-graphics。新建立透過 hyperf"
         },
         {
           "name": "Hyperframes",
-          "description": ">",
+          "description": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.",
           "subpath": "skills/hyperframes",
-          "name_zh": "Hyperframes"
+          "name_zh": "Hyperframes",
+          "description_zh": "建立、編輯、動畫化或輸出任何 HyperFrames 影片前應先閱讀（HTML 轉影片），涵蓋品牌片、說明影片、音樂影片、圖表、地圖、直式短片、標題卡、字幕與疊加。內含輸出規範、工作流程及各類影片的要素。"
         },
         {
           "name": "Hyperframes Animation",
@@ -40891,15 +41147,17 @@
         },
         {
           "name": "Hyperframes Audio",
-          "description": ">",
+          "description": "Use when audio already placed in a HyperFrames composition needs to be mixed: fade-in/fade-out, crossfade, track gain or volume, volume automation, ducking, a music bed that fights a voiceover (voiceover carve), effects on a track (EQ, compressor, limiter, gate, saturation, delay, reverb, chorus, phaser, bitcrush), automation envelopes drawn on a track's volume or any effect parameter, or one submix bus carrying a chain, a fader and an automation clock for several tracks at once…",
           "subpath": "skills/hyperframes-audio",
-          "name_zh": "Hyperframes Audio"
+          "name_zh": "Hyperframes Audio",
+          "description_zh": "HyperFrames 合成中已放置音訊需混音時使用：淡入淡出、交疊淡變、軌道增益或音量、音量自動化、閃避、與旁白衝突的背景音樂（旁白開口）、軌道效果（EQ、壓縮、限制器、閘門、飽和、延遲、殘響、合唱、相位器、bitcrush）、軌道音量或任何效果參數的自動化包絡，或一個 subm"
         },
         {
           "name": "Hyperframes Cli",
-          "description": ">",
+          "description": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.",
           "subpath": "skills/hyperframes-cli",
-          "name_zh": "Hyperframes Cli"
+          "name_zh": "Hyperframes Cli",
+          "description_zh": "HyperFrames CLI：建立骨架、檢查幀、編輯時間軸、預覽、輸出、分享與專案歷程；讀取 JSON 並從失敗中恢復。"
         },
         {
           "name": "Hyperframes Core",
@@ -40917,9 +41175,10 @@
         },
         {
           "name": "Hyperframes Keyframes",
-          "description": ">",
+          "description": "Use when a HyperFrames composition needs a punch-in, punch-out, zoom, reframe, Ken Burns treatment, camera move, visual match/whip handoff, or other seek-safe 2D/3D keyframes; also for GSAP, CSS keyframes, Anime.js, WAAPI, FLIP, paths, masks, SVG morph/draw, text trails, 3D depth, or `hyperframes keyframes` diagnostics. Don't use for broad scene strategy, brand design, media sourcing, captions, or general video planning.",
           "subpath": "skills/hyperframes-keyframes",
-          "name_zh": "HyperFrames Keyframes"
+          "name_zh": "HyperFrames Keyframes",
+          "description_zh": "HyperFrames 合成需要推近、拉遠、縮放、重新構圖、Ken Burns 運鏡、鏡頭移動、視覺匹配／甩拍交接，或其他 seek 安全的 2D/3D 關鍵影格時使用；也適用於 GSAP、CSS keyframes、Anime.js、WAAPI、FLIP、路徑、遮罩、SVG 變形／描邊、文字軌跡、3D 深度，或 `hyperframes keyframes` 診斷。不適用於整體場景策略、品牌設計、素材取得、字幕或"
         },
         {
           "name": "Hyperframes Registry",
@@ -40930,9 +41189,10 @@
         },
         {
           "name": "Hyperframes Studio",
-          "description": ">",
+          "description": "Use when working with a person on a HyperFrames project in Studio: first, whether their message asks for a change at all (questions, loose ideas and \"don't change anything\" get an answer and a plan, not an edit); for a new film, the plan, storyboard and build order that the HyperFrames launch films follow; and how the timeline should be laid out so it reads well (one caption track, one element kind per track, every scene a sub-composition) and where captions and key content may sit (safe…",
           "subpath": "skills/hyperframes-studio",
-          "name_zh": "Hyperframes Studio"
+          "name_zh": "Hyperframes Studio",
+          "description_zh": "在 Studio 與使用者合作 HyperFrames 專案時使用：先判斷訊息是否要求修改（提問、模糊構想或「不改」給回答與計畫，非直接編輯）；新影片依 HyperFrames 品牌片的計畫、分鏡與建置順序；時間軸佈局須讀得清楚（一條字幕軌、一個元素動"
         },
         {
           "name": "Media Use",
@@ -40943,9 +41203,10 @@
         },
         {
           "name": "Motion Graphics",
-          "description": ">",
+          "description": "Use when creating a short, design-led motion graphic where motion is the message — kinetic typography, stat count-up, chart/data-viz hit, logo sting / brand lockup, lower-third / callout / social overlay, animated map (highlight regions, connect places, zoom to a location), animated tweet / news-article / headline, webpage / UI animation (scroll, cursor, callouts), or fusing a real image's geometry into a chart. Usually under 10s (up to ~30s), no narration or live-action subject; renders to MP4…",
           "subpath": "skills/motion-graphics",
-          "name_zh": "動態圖形"
+          "name_zh": "動態圖形",
+          "description_zh": "建立短小、設計導向的動態平面作品，動態即訊息時使用：動效字體、資料跳動、圖表／資料視覺化亮點、Logo 短閃／品牌標識、下標／提示／社群疊加、動態地圖（高亮區域、連通地點、縮放至特定位置）、動態推文／新聞標題、網頁／UI 動畫（捲動、游標、提示），或將真實影像的幾何"
         },
         {
           "name": "Music To Video",
@@ -40977,9 +41238,10 @@
         },
         {
           "name": "Slideshow",
-          "description": ">",
+          "description": "Build a HyperFrames slideshow to present live - slides, fragment reveals, branching hotspots and presenter mode with speaker notes, served by `hyperframes present` - or turn an existing page into one. Use when the person wants a deck or presentation rather than a rendered video.",
           "subpath": "skills/slideshow",
-          "name_zh": "投影片"
+          "name_zh": "投影片",
+          "description_zh": "建立 HyperFrames 簡報供即時演示，支援逐步顯示、分支熱區及附講者備忘的簡報員模式，由 `hyperframes present` 執行；亦可將現有頁面轉為簡報。適用於需要簡報而非渲染影片的場合。"
         },
         {
           "name": "Talking Head Recut",
@@ -43152,9 +43414,10 @@
       "subTools": [
         {
           "name": "Autoresearch",
-          "description": ">",
+          "description": "Run a bounded, source-grounded research loop, draft a cited dossier, and optionally propose a separately reviewed canonical vault merge. Use when the user wants autonomous or deep research that may access the public web. Triggers: /autoresearch, autoresearch, research this topic, deep dive into, investigate, find everything about, research and file, go research, build a wiki on.",
           "subpath": "skills/autoresearch",
-          "name_zh": "自動研究"
+          "name_zh": "自動研究",
+          "description_zh": "執行有限範圍、以來源為據的研究流程，產出附引文檔案，可選提出需獨立審閱的正式 vault 合併建議。適用於需存取公開網路的深度研究。"
         },
         {
           "name": "Canvas",
@@ -43186,9 +43449,10 @@
         },
         {
           "name": "Save",
-          "description": ">",
+          "description": "Save a user-selected answer, decision, insight, or session summary into an Obsidian vault as one reviewed transaction. Use only when the user explicitly asks to preserve specific conversation content, not when they supply a file or URL to ingest. Triggers: /save, save this, save that answer, file this conversation, save this analysis, keep this insight, preserve this chat result.",
           "subpath": "skills/save",
-          "name_zh": "Save"
+          "name_zh": "Save",
+          "description_zh": "將使用者指定的回答、決策、洞見或對話摘要，以單一審閱交易存入 Obsidian vault。僅在明確要求保存特定對話內容時使用，不適用於匯入檔案或網址。"
         },
         {
           "name": "Think",
@@ -43199,9 +43463,10 @@
         },
         {
           "name": "Wiki",
-          "description": ">",
+          "description": "Initialize, adopt, and route work for a separate Obsidian knowledge vault through the portable claude-obsidian core. Use for vault setup, scaffolding, workspace selection, cross-project configuration, or choosing the correct wiki sub-skill. Triggers: /wiki, set up wiki, scaffold vault, create knowledge base, adopt this vault, Obsidian vault, second brain setup, persistent wiki.",
           "subpath": "skills/wiki",
-          "name_zh": "Wiki"
+          "name_zh": "Wiki",
+          "description_zh": "透過 portable claude-obsidian core 初始化、採用並路由獨立的 Obsidian 知識 vault。用於 vault 設定、架構搭建、工作區選擇、跨專案配置或選取 wiki 子技能。"
         },
         {
           "name": "Wiki Cli",
@@ -43226,9 +43491,10 @@
         },
         {
           "name": "Wiki Lint",
-          "description": ">",
+          "description": "Run a deterministic, read-only health check on an Obsidian wiki. Use for lint, vault health check, audit wiki health, find orphans, find dead links, frontmatter audit, provenance audit, or wiki audit. Reports graph, link, frontmatter, provenance-ledger, empty-section, and stale-index findings; it does not reason broadly or repair files.",
           "subpath": "skills/wiki-lint",
-          "name_zh": "Wiki Lint"
+          "name_zh": "Wiki Lint",
+          "description_zh": "對 Obsidian wiki 執行確定性、唯讀健康檢查。回報圖譜、連結、frontmatter、來源、空白章節及過期索引問題。不進行廣泛推理或修復檔案。"
         },
         {
           "name": "Wiki Mode",
@@ -44114,9 +44380,10 @@
       "subTools": [
         {
           "name": "Claude Api",
-          "description": "|-",
+          "description": "Reference for the Claude API, SDKs, model migration and the `ant` CLI, which manages the user's account. TRIGGER — read FIRST, before you answer, run a command or open a file (already started? read it now); don't skip because it \"looks like a one-liner\" — whenever: the prompt names Claude/Anthropic in any form (Claude, Anthropic, Fable, Opus, Sonnet, Haiku, `anthropic`, `@anthropic-ai`, `claude-*`, `us.anthropic.*`, `[1m]`, `agent_01…`); the user asks about an LLM (pricing/model…",
           "subpath": "Anthropic/Claude Code/bundled-skills/claude-api",
-          "name_zh": "Claude API"
+          "name_zh": "Claude API",
+          "description_zh": "Claude API、SDK、模型遷移及 `ant` CLI（管理使用者帳號）的參考說明。觸發條件 — 在回答、執行指令或開啟檔案之前務必先讀（已開始處理？立刻讀）；即使「看起來只有一行」也不可略過——凡 prompt 以任何形式提及 Claude/Anthropic（Claude、Anthropic、Fable、Opus、Sonnet、Haiku、`anthropic`、`@anthropic-ai`、`claude-*`）。"
         },
         {
           "name": "Claude Code Docs",
@@ -44134,9 +44401,10 @@
         },
         {
           "name": "Dataviz",
-          "description": ">",
+          "description": "Use this skill whenever you are about to create ANY chart, graph, plot, dashboard, or data visualization, in ANY output medium — an HTML or React artifact, inline SVG, plotting code in any library (matplotlib, plotly, d3, Recharts, …), an image/PNG you will render and upload, or a chart shared into Slack. Read it BEFORE writing the first line of chart code, choosing chart colors, building a stat tile / meter / KPI row, or laying out a dashboard. When the destination is a first-party document…",
           "subpath": "Anthropic/Claude Code/bundled-skills/dataviz",
-          "name_zh": "資料視覺化"
+          "name_zh": "資料視覺化",
+          "description_zh": "只要即將建立任何圖表、曲線、圖形、儀表板或資料視覺化，無論輸出媒介為何——HTML 或 React 產出物、內嵌 SVG、任何函式庫的繪圖程式碼（matplotlib、plotly、d3、Recharts 等）、需渲染並上傳的圖片/PNG，或分享至 Slack 的圖表——都應使用此 skill。在撰寫第一行圖表程式碼、選擇配色、建立統計…之前，務必先閱讀。"
         },
         {
           "name": "Deep Research",

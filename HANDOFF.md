@@ -368,6 +368,41 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-22 子工具描述只剩 YAML block 指示符（269 筆修復＋前置資料解析器收斂）
+
+**需求**：`registry/tools.json` 有 269 筆 `subTools[].description` 只剩 `>`（177）、`|`（63）、`>-`（27）、`|-`（2），分布在 20 個集合
+（claude-for-legal 126、knowledge-work-plugins 38、dbskill 28、minimax-ppt-skills 14、claude-skills 13…）。子功能覆蓋率通道（`core/subtool-index.js`）
+對這些項目只剩名稱可比對；它們也全都沒有 `description_zh`。
+
+**RCA**：SKILL.md 前置資料用 YAML block scalar（`description: >` 換行接縮排內文），舊解析只取同一行 → 只存到指示符。
+`git log -S` 追到 2026-07-19～07-25 的入庫批次。`scripts/scan-monorepo.js` 已於 2026-10-19 修過（88b2acc），但**舊資料從未回填**，且：
+- `scripts/scan-tool.js` 的 README／SKILL.md 後備仍是同款單行 regex `description:\s*(.+)`（無 `^` 錨點，還會誤抓巢狀 key）；
+- 2026-10-19 版本沒有測試、不處理 CRLF 開頭，結束分隔用 `indexOf('---', 3)`，會切在描述內文的 "---"；
+- 翻譯快取 `registry/subtool-zh-state.json` 把其中 268 筆標成 `noProse`（原文 `>` 被判「無可譯內容」）→ `translate-subtools.js` **永遠跳過**；
+  另 1 筆（anthropic-cybersecurity-skills「Managing Third Party Vendor Risk」）的 `description_zh` 是模型憑名稱猜的「第三方供應商風險管理。」。
+
+**CAPA**：
+- 新增 `core/front-matter.js`（純函式、無 `node:` import，瀏覽器端管線可載入）：`splitFrontMatter()`（CRLF 正規化、結束線須獨立成行）、
+  `parseFrontMatterDescription()`（`>`／`>-`／`|`／`|-`、縮排數字、行尾註解、folded 空行＝換行、多行 plain／未閉合引號續行、只認頂層 key）。
+  `scan-monorepo.js` 與 `scan-tool.js` 共用它（前者 re-export，舊 import 路徑不變）。新相對路徑 `../core/` 在原始碼樹與 dist 樹都成立（陷阱 #26），
+  `browser-module-graph.js` 會自動帶上。
+- `tests/front-matter.test.js` 12 筆。
+- 資料回填：以 `gh api` 重抓 269 個 SKILL.md。249 筆在原路徑；2 筆改名搬家（system_prompts_leaks `Claude Code/bundled-skills` → `claude-code/skills`）；
+  **18 筆上游已刪除**，從 git 歷史最後一版取回（claude-skills playwright-pro init／review、knowledge-work-plugins small-business 3 筆、
+  ui-skills fixing-metadata、dbskill 6 筆、hyperframes 6 筆）——這 18 個子工具在上游已不存在，是否下架另議。
+  描述：完整取值、空白收斂成單行、超過 500 字在詞界截斷；32 筆中文原文（dbskill 等）經 `toTraditional()` 轉繁（沿用該集合既有慣例）。經 `saveRegistry()` 寫入，只動 `description`。
+- `description_zh`：清掉快取中這 269 筆的陳舊項目，逐集合跑 `translate-subtools.js --tool=<id>`（**不加 `--apply`**：該旗標會用 `writeFileSync` 重寫整個集合，
+  且不經 `saveRegistry()`），269／269 成功、0 筆照抄原文；再以 `saveRegistry()` 只寫這 269 筆的 `description_zh`（含替換上述 1 筆猜測譯文），`name_zh` 保留原值。
+  快取比對備份：恰好 269 個 key 變動。
+
+**驗證**：剩餘 bare 指示符 0 筆。`npm test` 633／631 pass／0 fail／2 skip；`node cli.js validate` 0 errors（12 warnings 皆為無關工具的觸發詞不足）；
+`check-mece` 通過；`check-traditional --full`（6 個變動檔）通過。
+**benchmark 配對 A/B**（同程式碼、同評測集 v1.7.1，`--registry=` 只換資料層；A＝HEAD 的 tools.json）：
+- 嚴格 Hit@1／Hit@5：L2 13.5／18.6 → **13.8／19.0**、agent 51.4／67.2 → **51.8／67.5**、fusion 52.1／61.4 → **52.4／61.4**；含近義 fusion 53.7／63.7 → 54.0／64.0。
+- monorepo 題組：agent 26.7／45.0 → **28.3／46.7**、fusion 30.0／61.7 → 31.7／**60.0**（Hit@5 −1 題）、L2 31.7／45.0 → 33.3／46.7。
+- 未中文化集合 40 題：fusion Hit@1 27.5 → 30.0，但 Hit@3 50.0 → **47.5**（−1 題；financial-services、generative-media-skills 各 −1，knowledge-work-plugins ＋1）。空集誠實率 16/16 不變。
+- 開工時另跑的 v1.7.0 基準已被並行 session 的評測集升版作廢，不採用。
+
 ### 2026-12-22 評測集 e05 由空集題改期望（eval-queries v1.7.0 → v1.7.1）
 
 **需求**：修正 e05「把一個 node.js 服務部署到 kubernetes 叢集上」的空集誤判（agent high-confidence、fusion adopt-with-warning）。
