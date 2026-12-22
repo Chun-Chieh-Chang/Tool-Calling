@@ -133,13 +133,34 @@ export function buildSubToolIndex(tools) {
   }
 
   // 查詢 token 與其 IDF² 總和（分母）
+  // prev：中文 bigram → 查詢中「緊接在它前面」的 bigram 集合（同一段連續中文、相鄰位置）。
+  // 用途見 coverageOf 的 minHits 註解。
   const prepareQuery = (query) => {
     const tokens = subToolTokenize(query);
     const norm = tokens.reduce((s, t) => s + (idf.get(t) || 1) ** 2, 0);
-    return { tokens, norm };
+    const kept = new Set(tokens);
+    const prev = new Map();
+    for (const run of String(query || '').toLowerCase().match(/[\u4e00-\u9fff]+/g) || []) {
+      for (let i = 1; i < run.length - 1; i++) {
+        const a = run.slice(i - 1, i + 1);
+        const b = run.slice(i, i + 2);
+        if (!kept.has(a) || !kept.has(b)) continue;
+        if (!prev.has(b)) prev.set(b, new Set());
+        prev.get(b).add(a);
+      }
+    }
+    return { tokens, norm, prev };
   };
 
-  const coverageOf = (toolId, tokens, qNorm, minHits = 1) => {
+  // minHits 計的是「獨立證據」數，不是命中 token 數（2026-12-22，評測 c28）：
+  // 中文滑動 bigram 會把一個複合詞拆成多個互相重疊的 token——「音樂播放」＝音樂／樂播／播放。
+  // 原本逐 token 計數，一個詞就湊滿 minHits=2：「用 Rust 寫的音樂播放程式」只因 minimax 集合有
+  // 「Music Playlist（音樂播放清單）」就拿到有效覆蓋率 0.48 → agent 判 high-confidence。
+  // 傳入 prev 時：命中的 bigram 若其查詢中的前一個相鄰 bigram 也命中，視為同一串，不另計。
+  // 只影響 hits 門檻，覆蓋率數值（dot / qNorm）不變；未傳 prev 時行為與舊版相同。
+  // agent 引擎只把 prev 版用於**信心度**，排序仍用舊版——單一複合詞是需求的全部時
+  // （m14「開發遊戲引擎相關的功能」）它仍是正確的第一名，只是不足以宣稱高信心。
+  const coverageOf = (toolId, tokens, qNorm, minHits = 1, prev = null) => {
     const entry = byTool.get(toolId);
     if (!entry || !qNorm) return 0;
     let best = 0;
@@ -149,7 +170,8 @@ export function buildSubToolIndex(tools) {
       for (const t of tokens) {
         if (bag.has(t)) {
           dot += (idf.get(t) || 1) ** 2;
-          hits++;
+          const before = prev?.get(t);
+          if (!before || ![...before].some((p) => bag.has(p))) hits++;
         }
       }
       if (hits < minHits) continue;

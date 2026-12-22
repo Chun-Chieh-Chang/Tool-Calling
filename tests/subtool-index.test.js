@@ -138,3 +138,41 @@ test('agentRetrieve：整合 subtool-index 後可正確召回子功能對應的�
   assert.equal(res.topK[0]?.id, 'collection-pack');
   assert.ok(res.topK[0].confidence >= 0.35, `期望高置信度，實得 ${res.topK[0].confidence}`);
 });
+
+// ── 2026-12-22 評測 c28：一個複合詞拆出的重疊 bigram 不應湊滿 minHits ──────────────
+// 「音樂播放程式」與子功能「音樂播放清單」共用 音樂／樂播／播放 三個 bigram，
+// 舊版逐 token 計數 → 3 hits ≥ minHits=2 → 有效覆蓋率 0.48 → agent 判 high-confidence。
+const playlistTools = () => ([
+  {
+    id: 'plain-tool', name: 'Plain Tool', category: '開發工具', language: 'other', status: 'active',
+    triggers: ['plain'], capabilities: ['終端機多工'], description: 'terminal helper',
+    description_zh: '終端機多工管理', useCase: '終端機', install: { method: 'git' },
+  },
+  {
+    id: 'media-collection', name: 'Media Collection', category: '開發工具', language: 'other', status: 'active',
+    triggers: ['media skills'], capabilities: [], description: 'media skills', description_zh: '媒體技能集合',
+    useCase: '媒體', install: { method: 'git' },
+    subTools: [{ name: 'music-playlist', description: 'playlist', description_zh: '產生音樂播放清單' }],
+  },
+]);
+
+test('subtool-index：傳入 prev 時，相鄰重疊 bigram 併成一個證據計 hits', () => {
+  const idx = buildSubToolIndex(playlistTools());
+  const q = idx.prepareQuery('用 Rust 寫的音樂播放程式，要很輕量那種');
+  assert.ok(idx.coverageOf('media-collection', q.tokens, q.norm, 2) > 0, '舊計數（無 prev）：3 個重疊 bigram 仍算 3 hits');
+  assert.equal(idx.coverageOf('media-collection', q.tokens, q.norm, 2, q.prev), 0, '併串後只有 1 個證據，不足 minHits=2');
+});
+
+test('subtool-index：不相鄰的兩個詞仍算兩個證據', () => {
+  const tools = playlistTools();
+  tools[1].subTools[0].description_zh = '音樂資料整理與程式化輸出';
+  const idx = buildSubToolIndex(tools);
+  const q = idx.prepareQuery('音樂播放程式');
+  // 命中 音樂、程式（中間的 樂播／播放／放程 未命中）→ 兩串
+  assert.ok(idx.coverageOf('media-collection', q.tokens, q.norm, 2, q.prev) > 0);
+});
+
+test('agent：單一複合詞撐起的子功能覆蓋率只參與排序，不宣稱 high-confidence', () => {
+  const r = agentRetrieve(playlistTools(), '用 Rust 寫的音樂播放程式，要很輕量那種', { topK: 3, wiki: null });
+  assert.notEqual(r.decision, 'high-confidence', `實際：${r.decision}（top1=${r.topK[0]?.id}）`);
+});

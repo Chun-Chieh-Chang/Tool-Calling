@@ -318,7 +318,7 @@ function negativePenalty(q, tool, idf) {
   return Math.min(0.15, (sim - 0.25) * 0.5);
 }
 
-function fuse(q, tool, idf, weights = DIM_WEIGHTS, v0 = null, v5 = null, boostIds = null, subCov = 0) {
+function fuse(q, tool, idf, weights = DIM_WEIGHTS, v0 = null, v5 = null, boostIds = null, subCov = 0, subCovConf = subCov) {
   const s1 = scoreV1Identity(q, tool, idf);
   const s2 = scoreV2Capability(q, tool, idf);
   const s3 = scoreV3Scenario(q, tool, idf);
@@ -330,6 +330,15 @@ function fuse(q, tool, idf, weights = DIM_WEIGHTS, v0 = null, v5 = null, boostId
 
   const dims = Object.keys(per);
   const bestDim = Math.max(...dims.map((k) => per[k]));
+  // 信心度（決策用）與排序分開：子功能通道的覆蓋率若只靠「一個複合詞」的重疊 bigram 撐起
+  // （subCovConf < subCov，見 core/subtool-index.js coverageOf 的 minHits 註解），
+  // 它仍是最佳猜測、照常參與排序，但不足以宣稱 high-confidence（2026-12-22，評測 c28）。
+  // 上限取「剛好低於 high-confidence 門檻」而非歸零：單一複合詞的命中仍是可信線索（low-confidence），
+  // 歸零會讓 m14 這類正解在第一名卻被判 no-match。
+  const singlePhraseCap = Math.min(subCov, BEST_DIM_THRESHOLD - 0.001);
+  const confidence = subCovConf < subCov
+    ? Math.max(...dims.map((k) => (k === 'V2' ? Math.max(s2.value, subCovConf, singlePhraseCap) : per[k])))
+    : bestDim;
   // V5 權重若權重表沒給（例如外部傳入的舊版 intentWeights）就用預設值
   const w5 = weights.V5 ?? V5_WEIGHT;
   const base = per.V1 * weights.V1 + per.V2 * weights.V2 + per.V3 * weights.V3 + per.V4 * weights.V4
@@ -350,7 +359,7 @@ function fuse(q, tool, idf, weights = DIM_WEIGHTS, v0 = null, v5 = null, boostId
   const archetypeBoost = boostIds && boostIds.has(tool.id) ? ARCHETYPE_BOOST : 0;
   if (archetypeBoost > 0) weighted += archetypeBoost;
   const topDimKey = dims.reduce((a, b) => (per[a] >= per[b] ? a : b));
-  return { per, bestDim, weighted, topDimKey, trigHit: s1.trigHit, negPenalty, archetypeBoost };
+  return { per, bestDim, confidence, weighted, topDimKey, trigHit: s1.trigHit, negPenalty, archetypeBoost };
 }
 
 function reasons(q, tool, fuseResult, matchedIntent = '') {
@@ -408,12 +417,18 @@ export function agentRetrieve(tools, query, { topK = 5, intentWeights, vectors =
     const wv = wikiMap ? wikiMap.get(tool.id) : null;
     const v5 = wikiMap ? (wv?.V5 ?? 0) : null;
     let subCov = 0;
+    let subCovConf = 0;
     if (subIdx && subQuery && subQuery.norm > 0 && subIdx.hasSubTools(tool.id)) {
       const minHits = subQuery.tokens.length >= 2 ? 2 : 1;
+      // 排序：逐 token 計 hits（舊行為）；信心度：相鄰重疊 bigram 併成一個證據再計 hits
       const rawCov = subIdx.coverageOf(tool.id, subQuery.tokens, subQuery.norm, minHits);
       subCov = Math.max(0, rawCov - dedicatedBaseline);
+      if (subCov > 0) {
+        const rawConf = subIdx.coverageOf(tool.id, subQuery.tokens, subQuery.norm, minHits, subQuery.prev);
+        subCovConf = Math.max(0, rawConf - dedicatedBaseline);
+      }
     }
-    return { tool, ...fuse(q, tool, idf, w, v0, v5, boostIds, subCov), matchedIntent: wv?.intent || '' };
+    return { tool, ...fuse(q, tool, idf, w, v0, v5, boostIds, subCov, subCovConf), matchedIntent: wv?.intent || '' };
   }).filter((x) => x.bestDim > 0);
 
   // 按 weighted 分數排序（意圖權重已反映在 w 中；V0 啟用時已納入 weighted）
@@ -425,7 +440,7 @@ export function agentRetrieve(tools, query, { topK = 5, intentWeights, vectors =
     perDimension: x.per,
     topDim: x.topDimKey,
     score: Number(x.weighted.toFixed(4)),
-    confidence: Number(x.bestDim.toFixed(4)),
+    confidence: Number(x.confidence.toFixed(4)),
     triggerHit: x.trigHit,
     reasons: reasons(q, x.tool, x),
   }));

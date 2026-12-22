@@ -368,6 +368,63 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-22 agent 子功能通道：單一複合詞不得撐起 high-confidence（c28 空集題轉正）
+
+**需求**：c28 改走 L1.5 修正後仍判錯——agent 對「用 Rust 寫的音樂播放程式，要很輕量那種」給 high-confidence，top1 minimax-ppt-skills（V2 0.48）。
+
+**RCA**：V2 0.48 **不是** capabilities／description（與查詢零重疊），而是 `fuse()` 以子功能覆蓋率 `subCov` 取代 V2。
+命中的子功能是 **「Minimax Music Playlist」**（產生音樂播放清單的 skill，不是播放器）。「音樂播放**程式**」與「音樂播放**清單**」共用
+音樂／樂播／播放三個 bigram（全查詢 IDF 最高的三個），覆蓋率 0.68，扣專用工具基準 0.20（youtube-skills）後 0.48 ≥ 0.35。
+本該擋這種情形的 `minHits = 2`（集合至少命中 2 個查詢詞）是**逐 token 計數**：中文滑動 bigram 把一個複合詞拆成互相重疊的 token，
+一個詞就湊滿 2 hits。
+
+**CAPA**：
+- `core/subtool-index.js`：`prepareQuery` 多回傳 `prev`（每個中文 bigram 在查詢中緊鄰的前一個 bigram）；`coverageOf(…, prev)` 傳入時，
+  前一個相鄰 bigram 也命中者視為同一串、不另計 hits。覆蓋率數值不變；不傳 `prev` 時行為與舊版相同。
+- `core/agent-retrieval.js`：**排序仍用舊計數**，只有**信心度**改用併串計數。
+  第一版直接把併串套到排序，m14「開發遊戲引擎相關的功能」與 b17「天文觀測資料…」的正解（整個需求就是一個複合詞）掉出前 5，
+  monorepo Hit@1 −2 題 → 改為拆開：單一複合詞仍是最佳猜測、照常排序，但不足以宣稱高信心。
+  第二版把該情形的信心度歸零，m14／b17 正解在第一名卻被判 no-match → 再改為**上限取門檻下緣**（0.349，low-confidence）。
+
+**量測**（agent 引擎逐題比對 HEAD）：排序**完全不變**；決策只變 2 題——c28 high → low（正確）、m14 high → low（正解仍第一，代價）。
+benchmark：agent 51.6%／67.4%、fusion 52.3%／61.6%、L2 13.5%／18.7%，各型與 monorepo 四象限全部不變；
+**空集誠實率 15/17 → 16/17**（剩 e05 kubernetes 部署）。
+
+**測試**：`tests/subtool-index.test.js` 新增 3 筆（併串計數、不相鄰兩詞仍算兩證據、agent 不判 high-confidence；最後一筆已確認在舊程式碼上會失敗）。
+`npm test` 620／618 pass／0 fail／2 skip。
+
+**順帶發現（未處理）**：
+- 全庫 **269 個 subTool 的 `description`／`description_zh` 是單一字元 `>`**（例：stitch-skills/React Components、minimax-ppt-skills/Minimax Music Playlist）——
+  SKILL.md 的 YAML 區塊字串（`description: >`）入庫時沒被解析，子功能通道對這些 subTool 只剩名稱可比。
+- `subtool-index` 與 `tokenize` 對**全庫沒出現過的查詢 token** 用 IDF 1（最低權重）而非最高；c28 的跨詞 bigram「放程」因此幾乎不進分母。
+  改成最高權重會壓低所有中文查詢的覆蓋率（跨詞 bigram 多半沒出現過），需先量測，未動。
+
+### 2026-12-22 L1.5 不再採計語言／平台單字 trigger（c28「Rust」誤命中）
+
+**需求**：c28「用 Rust 寫的音樂播放程式，要很輕量那種」被 trigger `rust` 以 L1.5 精確命中判給 herdr（終端多工器）。
+
+**RCA**：L1.5 命中會**提前 return**、跳過整條 L2／L3。查詢裡的語言／作業系統名稱幾乎都是**限制條件**而非工具身分，
+全庫有 60+ 支可推薦工具帶 `rust`／`python`／`typescript`／`linux` 這類單字 trigger，任何「用 X 寫的…」查詢都可能被其中一支短路。
+改資料（刪 trigger）治標，新工具入庫會再帶進來，故改引擎。
+
+**CAPA**（`core/search-engine.js`）：新增 `L15_CONSTRAINT_TRIGGERS`（python、typescript、javascript、rust、java、golang、kotlin、swift、ruby、
+linux、macos、windows、android），單字 trigger 屬此集合時不走 L1.5；L2 仍用它召回，語言限制由 `extractQueryContext().targetLang` 在重排層處理。
+**例外**：該詞是工具 id／name 的完整詞（python、linux、total-typescript-skills、awesome-python）時照常命中——語言就是這類工具的身分；
+整詞比對，`javascript-algorithms` 不會讓 `java` 豁免。多詞 trigger（如 `rust terminal multiplexer`）不受影響。
+
+**測試**：新增 `tests/l15-constraint-trigger.test.js`（7 筆）。`tests/l15-word-boundary.test.js` 第一筆原以 `java ⊂ javascript` 為例，
+該組現在會因新規則通過、測不到詞邊界，改用同型的 `postgres ⊂ postgresql`。
+
+**量測**（`search()` 逐題比對 HEAD）：10 題 top 結果改變，命中狀態變動 3 題——
+b01 改善（未進前 5 → 第 5）；c168 維持第 1（身分豁免保住；若只豁免「id 完全等於語言名」會掉出前 5）；
+**c173 退步**（openai-agents-js 第 2 → 前 5 外：它只靠 `typescript` 單字 trigger 浮上來，現在 L1.5 只剩 total-typescript-skills 一支命中而短路）。
+benchmark：L2 Hit@1 13.5%（不變）／Hit@3 19.0% → 18.7%；agent 51.6%／67.4% 不變；fusion 52.3%／61.6% 不變、MRR 0.578 → 0.579。
+`npm test` 617／615 pass／0 fail／2 skip。
+
+🔴 **c28 空集題仍判錯，原因不是 Rust**：`search()` 已不再回 herdr，但 agent 引擎對此題給 high-confidence——
+top1 是 minimax-ppt-skills，V2（capabilities＋description）0.48 ≥ 0.35 閾值。該工具 `capabilities` 為空、描述與查詢的 tokenize 結果**零重疊**，
+前一節「c28 是 Rust 觸發 high-confidence」的判讀不完整。→ 已同日查明並修正，見「agent 子功能通道：單一複合詞不得撐起 high-confidence」一節（V2 來自子功能覆蓋率）。
+
 ### 2026-12-22 補齊 nvdriver 描述與觸發詞
 
 **需求**：nvdriver 的 `description` 是上游空值帶來的「No description provided.」（`description_zh`「未提供說明。」），觸發詞只有 `nvdriver`（validate 警告）。
