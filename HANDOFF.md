@@ -368,6 +368,53 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-22 批量加入 5 個網址：全數已在庫，改為逐筆查證並修正詮釋資料（工具數維持 860）
+
+**需求**：批量加入 `erkamyaman/rust-anything`、`colbymchenry/codegraph`、`tashfeenahmed/freellmapi`、
+`storytold/pdfcraft`、`wrong-nebula/sculta`，並檢查是否需要拆解。
+
+**盤點結論**：5 筆**全部已在庫**（codegraph 07-21、freellmapi 09-12、pdfcraft 10-13 W41、rust-anything 11-28 W47、
+sculta 12-13 UI），未新增。**拆解判定：5 支全不拆**——
+`pdfcraft` 的 `crates/*`（約 40 個）與 `sculta` 的 `crates/sculta-*` 是同一應用的內部模組；`codegraph` 的
+`.claude/skills/{add-lang,agent-eval}` 是 repo 自身的開發用 skill、`site/ui/telemetry-*` 是周邊；`freellmapi` 的
+`cli/client/desktop/server/shared` 是同一產品的各端；`rust-anything` 的 `skills/` 與 `plugin/skills/` 是同一支 skill 的兩份封裝、
+`demo/` 是範例 fixtures。
+
+**RCA（既有資料錯誤，依 GitHub API／README 查證）**：
+- `rust-anything`：分類「AI 框架」違反 `categories.json` 定義（LLM SDK／模型／推理框架）——它是驗證 Rust 移植的 CLI → **開發工具**；
+  install `none` → `cargo install rust-anything`。
+- `sculta`：「AI 代理」→ **3D工程繪圖**（B-rep CAD 引擎；與 cadcraft／machine-skill 一致，亦為 `classification-rescan.json` D7-T3 提議）。
+- `codegraph`：language 誤為 `c`（實為 TypeScript）；install 改 `npm i -g @colbymchenry/codegraph`；描述補上「以 MCP 接入多家編碼代理」。
+- `freellmapi`：描述數字過期（34／635 → 87 家／1,313 端點）；**install 指令錯誤**（image 應為 `ghcr.io/tashfeenahmed/freellmapi`、
+  埠 3001，舊值 `ghcr.io/freellmapi/freellmapi`、3000 皆不存在）→ 改 clone ＋ `cp .env.example .env` ＋ `docker compose up -d`
+  （compose 需 `.env`）；英文欄 useCase／advantages／negativeConstraints 原為中文 → 改英文、中文移入 `_zh`；補 `negativeConstraints_zh`。
+- `pdfcraft`：描述 "written by scratch" → "from scratch"（上游已修）；install `none` → Releases 下載（v0.23.2 有全平台安裝包）。
+
+**連動**：`npm run categories:sync` 更新 `docs/CATEGORY-SYSTEM.md` 分類計數；AGENTS.md Top 5（AI 代理 168、AI 框架 99）。
+
+**驗證**：`npm test` 610／608 pass／0 fail／2 skip；`node cli.js validate` 0 errors；`check-mece` 通過；`check-doc-stats` 860 一致。
+
+### 2026-12-22 解說與搜尋結果顯示授權與維護狀態
+
+**需求**：上一節的授權與維護資訊只出現在規劃候選裡；`explain_tool` 與搜尋結果也要顯示。
+
+- `core/adaptability.js` 新增 `summarizeRepo(tool)`：短標籤（SPDX，判定不出時用「授權待確認」／「無授權檔」）、義務說明、
+  維護狀態，以及 `caution`（無授權檔、GPL／AGPL、已封存、長期未更新——只是提醒，不代表不能用）。無 `repoMeta` 回 null，不編造。
+  四個顯示點共用這一個函式，文字一致。
+- 解說（`core/explain.js`）：「適用與限制」加 `boundaries.repo` 與兩行文字（`formatRepoLines`），CLI `explain`／MCP `explain_tool`／
+  Web 解說對話框同源。順帶修正：**競品比較會列出 deprecated 工具**（只按分類與星數排序，沒過濾狀態；高星的停用工具會排在前面），
+  改為與檢索入口相同的過濾。
+- 搜尋結果：CLI 每筆加一行；MCP `formatToolForAgent` 加 `repo`（`search_tools` 各模式皆經過此函式）；Web 工具卡加標籤，
+  需提醒的用警示色，滑過顯示義務全文。
+- 🔴 Web 伺服器模式的陷阱：`/api/search` 只回精簡欄位（無 `repoMeta`），直接用會讓卡片與解說全部顯示「尚無倉庫資料」。
+  前端改以 id 回查已載入的工具庫（`resolveFullTool`）；靜態版的 `dist/registry/tools.json` 本來就帶 `repoMeta`（844 筆）。
+
+**驗證**：新增 `tests/repo-display.test.js` 7 項（含真實工具庫：解說競品不含停用工具）；`npm test` 610／608 pass／0 fail／2 skip；
+`build-web` 成功；瀏覽器實測伺服器模式搜尋 100 張卡都有標籤、解說對話框顯示授權與維護，console 零錯誤。
+
+**同時進行的另一項工作**：本輪期間另一個工作階段在同一工作區做了「批量加入 5 個網址」（見上一節），改寫了 `registry/tools.json`
+的 5 支工具，`AGENTS.md`、`docs/CATEGORY-SYSTEM.md` 的分類數也隨之重算。那些檔案屬於該項工作，不在本節的改動範圍內。
+
 ### 2026-12-22 可改造候選標記（`core/adaptability.js`）
 
 **需求**：依先前裁決（四類改造都算、agent 執行時判斷、候選內加標記不另列）實作「修訂後可用」的候選標記。

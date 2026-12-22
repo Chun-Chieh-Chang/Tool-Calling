@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-22T11:21:06.804Z",
+  "lastUpdated": "2026-12-22T11:48:42.417Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -28438,9 +28438,9 @@
       "id": "codegraph",
       "name": "Codegraph",
       "url": "https://github.com/colbymchenry/codegraph",
-      "description": "Local code knowledge graph for AI coding agents, syncing automatically with changes.",
+      "description": "Pre-indexed local code knowledge graph that auto-syncs on code changes and is wired into coding agents (Claude Code, Codex, Gemini CLI, Cursor, OpenCode, Antigravity, Kiro, Copilot, Hermes) as an MCP server — fewer tokens and tool calls, 100% local.",
       "category": "知識管理",
-      "language": "c",
+      "language": "typescript",
       "triggers": [
         "codegraph",
         "knowledge graph",
@@ -28448,8 +28448,8 @@
         "codebase context"
       ],
       "install": {
-        "method": "git-clone",
-        "command": "git clone https://github.com/colbymchenry/codegraph.git",
+        "method": "npm",
+        "command": "npm i -g @colbymchenry/codegraph",
         "repoUrl": "https://github.com/colbymchenry/codegraph"
       },
       "capabilities": [
@@ -28473,7 +28473,7 @@
         "Requires significant initial indexing time for very large repositories."
       ],
       "stars": 80814,
-      "description_zh": "用於 AI 編碼代理的本地程式知識圖譜，自動隨變更同步。",
+      "description_zh": "預先索引的本地程式碼知識圖譜，隨程式碼變更自動同步，並以 MCP 伺服器接入 Claude Code、Codex、Gemini CLI、Cursor、OpenCode、Antigravity、Kiro、Copilot、Hermes 等編碼代理——減少 token 與工具呼叫次數，100% 本地執行。",
       "useCase_zh": "使 AI 編碼助手能在本地理解大型程式庫，避免過多的 token 使用。",
       "advantages_zh": "100% 本地執行確保資料隱私與安全。自動同步減少手動維護開銷。優化以減少 token 消耗與工具呼叫次數。",
       "negativeConstraints_zh": [
@@ -68137,7 +68137,7 @@
       "id": "freellmapi",
       "name": "FreeLLMAPI",
       "url": "https://github.com/tashfeenahmed/freellmapi",
-      "description": "Self-hosted router that aggregates free tiers from 34 LLM providers and 635 model endpoints behind a single OpenAI-compatible /v1 API, with smart model routing, automatic failover, encrypted key storage and per-key usage tracking.",
+      "description": "Self-hosted router that aggregates free tiers from 87 LLM providers and 1,313 model endpoints (plus any custom OpenAI-compatible endpoint) behind one OpenAI-compatible /v1 API, with smart routing, automatic failover, encrypted key storage and per-key usage tracking. Personal experimentation only.",
       "category": "API 整合",
       "language": "typescript",
       "triggers": [
@@ -68167,32 +68167,41 @@
       ],
       "install": {
         "method": "docker",
-        "command": "docker run -p 3000:3000 ghcr.io/freellmapi/freellmapi",
+        "command": "git clone https://github.com/tashfeenahmed/freellmapi.git && cd freellmapi && cp .env.example .env && docker compose up -d",
         "repoUrl": "https://github.com/tashfeenahmed/freellmapi"
       },
-      "useCase": "當需要把數十家免費 LLM 供應商整合成單一 /v1 端點、並以智慧路由與自動容錯維持可用性時使用。",
+      "useCase": "A developer points an app's OpenAI-compatible client (or Claude Code / Codex) at a self-hosted FreeLLMAPI server, which transparently routes requests across many providers' free tiers with automatic failover.",
       "advantages": [
-        "聚合 34 家供應商、635 個模型端點於單一 OpenAI 相容端點",
-        "內建智慧路由、速率限制自動容錯與每把金鑰用量追蹤",
-        "金鑰加密儲存，Docker 一鍵自架，資料自控"
+        "Aggregates 87 providers and 1,313 model endpoints behind a single OpenAI-compatible endpoint",
+        "Built-in smart routing, automatic failover on rate limits, and per-key usage tracking",
+        "Encrypted key storage; self-hosted via Docker or desktop app, so data stays under your control"
       ],
       "negativeConstraints": [
-        "官方定位為個人實驗用途，不適合生產或商業服務",
-        "實際可用額度受各上游免費方案限制，非穩定保證",
-        "需自行管理多家供應商金鑰，維運成本不可忽略"
+        "Officially for personal experimentation only; not suitable for production or commercial services",
+        "Usable quota depends on each upstream provider's free tier and is not guaranteed",
+        "You must obtain and manage keys for many providers yourself, which adds operational overhead"
       ],
       "status": "active",
       "addedAt": "2026-09-12T05:23:23.915Z",
       "stars": 68007,
-      "description_zh": "自架路由器，將 34 個 LLM 提供者與 635 個模型端點的免費方案聚合為單一 OpenAI 相容的 /v1 API，具備智慧模型路由、自動故障切換、加密金鑰儲存與依金鑰用量追蹤功能。",
-      "advantages_zh": "聚合 34 家供應商、635 個模型端點於單一 OpenAI 相容端點，內建智慧路由、速率限制自動容錯與每把金鑰用量追蹤，金鑰加密儲存，Docker 一鍵自架，資料自控",
-      "useCase_zh": "開發者將應用程式中 OpenAI 相容的客戶端指向本地自託管的伺服器，該伺服器會透明地在多家供應商的免費額度間路由請求。",
+      "description_zh": "自架路由器，將 87 家 LLM 供應商、1,313 個模型端點的免費方案（另可加入任何自訂 OpenAI 相容端點）聚合為單一 OpenAI 相容 /v1 API，具備智慧路由、自動容錯切換、加密金鑰儲存與每把金鑰用量追蹤；官方定位僅供個人實驗。",
+      "advantages_zh": [
+        "聚合 87 家供應商、1,313 個模型端點於單一 OpenAI 相容端點",
+        "內建智慧路由、速率限制自動容錯與每把金鑰用量追蹤",
+        "金鑰加密儲存，可用 Docker 或桌面版自架，資料自控"
+      ],
+      "useCase_zh": "開發者把應用程式的 OpenAI 相容客戶端（或 Claude Code／Codex）指向自架的 FreeLLMAPI 伺服器，由它在多家供應商的免費額度間透明路由並自動容錯。",
       "repoMeta": {
         "license": "MIT",
         "pushedAt": "2026-12-22T08:53:47Z",
         "archived": false,
         "checkedAt": "2026-12-22T11:06:13.006Z"
-      }
+      },
+      "negativeConstraints_zh": [
+        "官方定位為個人實驗用途，不適合生產或商業服務",
+        "實際可用額度受各上游免費方案限制，非穩定保證",
+        "需自行申請並管理多家供應商金鑰，維運成本不可忽略"
+      ]
     },
     {
       "id": "free-books",
@@ -72360,7 +72369,7 @@
       "id": "pdfcraft",
       "name": "pdfcraft",
       "url": "https://github.com/storytold/pdfcraft",
-      "description": "PdfCraft: An open-source PDF reader and editor written by scratch in pure Rust",
+      "description": "PdfCraft: An open-source PDF reader and editor written from scratch in pure Rust",
       "category": "文件生產力",
       "language": "rust",
       "triggers": [
@@ -72372,7 +72381,8 @@
         "pdf-processing"
       ],
       "install": {
-        "method": "none",
+        "method": "download",
+        "command": "https://github.com/storytold/pdfcraft/releases",
         "repoUrl": "https://github.com/storytold/pdfcraft"
       },
       "capabilities": [
@@ -76182,7 +76192,7 @@
       "name": "rust-anything",
       "url": "https://github.com/erkamyaman/rust-anything",
       "description": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin and PowerShell.",
-      "category": "AI 框架",
+      "category": "開發工具",
       "language": "rust",
       "triggers": [
         "rust-anything",
@@ -76193,7 +76203,8 @@
         "codex"
       ],
       "install": {
-        "method": "none",
+        "method": "cargo",
+        "command": "cargo install rust-anything",
         "repoUrl": "https://github.com/erkamyaman/rust-anything"
       },
       "capabilities": [
@@ -78942,7 +78953,7 @@
       "name": "Sculta",
       "url": "https://github.com/wrong-nebula/sculta",
       "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
-      "category": "AI 代理",
+      "category": "3D工程繪圖",
       "language": "rust",
       "triggers": [
         "sculta",
