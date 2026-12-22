@@ -70,6 +70,7 @@ agent 無從判斷哪一步可信。現在每步保留並新增：
 | `candidates[].whenNotToUse` | 每個候選的第一條禁用場景，供快速淘汰 |
 | `needsDecomposition`／`suggestedSubSteps` | 該步含列舉（、／與／和）→ 建議子步驟；**只建議不自動切**（「參與」等詞會被誤切） |
 | `constraintHits` | 首選工具禁用場景裡的專有名詞（Vue、Windows…）出現在任務中 → 核對 |
+| `needsAdaptation`／`candidates[].adaptation` | 該步非現成可用時，每個候選附可改造性（`core/adaptability.js`）：授權分類與義務、維護狀態、允許的改造方式、要 agent 回答的問題。系統只判定**前提**（能否合法改、誰維護），改哪裡與成本由 agent 判斷 |
 
 整份另有 `decomposedBy`（agent／heuristic）、`crossStepIssues`（同一工具被多步選為首選）、
 `agentChecklist`（依上述訊號產生的待辦）。agent 可用 `steps` 陣列（MCP）、`--steps="a|b"`（CLI）

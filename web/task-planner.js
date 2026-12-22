@@ -43,6 +43,14 @@ export function stepStatus(step) {
   return { key: 'ok', label: '可採用' };
 }
 
+/** 可改造性的顯示文字與色調（文字本身即傳達結論，顏色只是輔助）。 */
+export function adaptationInfo(a) {
+  if (!a) return null;
+  if (a.verdict === 'adaptable') return { label: '授權允許改造', tone: 'ok' };
+  if (a.verdict === 'reference-only') return { label: '僅可參考思路', tone: 'low' };
+  return { label: '授權待確認', tone: 'low' };
+}
+
 async function requestPlan(task, steps) {
   const res = await fetch('/api/chain', {
     method: 'POST',
@@ -164,16 +172,37 @@ function renderStep(step, onApplySubSteps) {
   if (cands.length) {
     const details = el('details', 'tp-details');
     if (status.key !== 'ok') details.open = true;
-    details.append(el('summary', null, `候選工具（${cands.length}）`));
+    details.append(el('summary', null, step.needsAdaptation
+      ? `候選工具（${cands.length}）· 非現成可用，附可改造性`
+      : `候選工具（${cands.length}）`));
     const ul = el('ul', 'tp-cands');
     cands.forEach((c) => {
       const li = el('li');
       const conf = typeof c.confidence === 'number' ? ` · ${Math.round(c.confidence * 100)}%` : '';
       li.append(el('strong', null, c.name), el('span', 'tp-muted', ` ${c.id}${conf}`));
+      const a = c.adaptation;
+      if (a) {
+        const info = adaptationInfo(a);
+        li.append(el('span', `tp-chip tp-chip--${info.tone} tp-adapt-chip`, info.label));
+      }
       if (c.whenNotToUse) li.append(el('div', 'tp-cand-not', `不適用：${c.whenNotToUse}`));
+      if (a) {
+        li.append(el('div', 'tp-cand-not', `授權：${a.license.obligation}`));
+        li.append(el('div', 'tp-cand-not', `維護：${a.maintenance.label}`));
+      }
       ul.append(li);
     });
     details.append(ul);
+    // 改造前要回答的問題對同一步的可改造候選都一樣，只列一次
+    const adaptable = cands.find((c) => c.adaptation && c.adaptation.verdict === 'adaptable');
+    if (adaptable) {
+      const q = el('div', 'tp-adapt-questions');
+      q.append(el('div', 'tp-split-label', '採用前要先回答（授權只是前提）：'));
+      const ol = el('ol', 'tp-checklist-list');
+      adaptable.adaptation.questions.forEach((t) => ol.append(el('li', null, t)));
+      q.append(ol);
+      details.append(q);
+    }
     card.append(details);
   }
 

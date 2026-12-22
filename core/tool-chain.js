@@ -22,6 +22,7 @@
 
 import { retrieve } from './retrieval-fusion.js';
 import { planToolChain } from './search-engine.js';
+import { assessAdaptability } from './adaptability.js';
 
 /**
  * 低信心門檻：融合引擎整體 confidence 低於此值，視為「這一步工具庫可能沒有好答案」。
@@ -109,12 +110,18 @@ export function findConstraintHits(tool, taskText) {
  *
  * 每步新增：confidence／decision／fallbackHint／lowConfidence／registryGap／
  * candidates（含 whenNotToUse 供快速淘汰）／needsDecomposition／suggestedSubSteps／
- * constraintHits。整份新增：decomposedBy／crossStepIssues／agentChecklist。
+ * constraintHits／needsAdaptation（＋候選的 adaptation）。
+ * 整份新增：decomposedBy／crossStepIssues／agentChecklist。
+ *
+ * 可改造候選（2026-12-22）：一步「不能直接採用」（缺口、低信心或禁用場景衝突）時，
+ * 該步每個候選附 adaptation（授權能否改、維護狀態、允許的改造方式、要 agent 回答的問題）。
+ * 能直接採用的步驟不附——那裡不需要改造，附了只是噪音。
  *
  * @param {object} plan - planToolChain 的回傳值
  * @param {object[]} tools
  * @param {Map<string, object>} retrievals - 步驟文字 → retrieve() 結果
- * @param {{decomposedBy: 'agent'|'heuristic'}} meta
+ * @param {{decomposedBy: 'agent'|'heuristic', now?: number}} meta
+ *   now：維護狀態的基準時間（測試注入；預設現在）
  */
 export function annotatePlan(plan, tools, retrievals, meta = {}) {
   const byId = new Map(tools.map((t) => [t.id, t]));
@@ -129,14 +136,18 @@ export function annotatePlan(plan, tools, retrievals, meta = {}) {
     const lowConfidence = registryGap || (typeof confidence === 'number' && confidence < LOW_CONFIDENCE);
     const ids = [s.recommendedTool && s.recommendedTool.id, ...(s.alternatives || []).map((a) => a.id)].filter(Boolean);
     const confById = new Map((r ? r.results : []).map((x) => [x.id, x.confidence]));
+    const constraintHits = findConstraintHits(byId.get(s.recommendedTool && s.recommendedTool.id), taskText);
+    const needsAdaptation = lowConfidence || constraintHits.length > 0;
     const candidates = ids.map((id) => {
       const t = byId.get(id) || {};
-      return {
+      const c = {
         id,
         name: t.name || id,
         confidence: typeof confById.get(id) === 'number' ? Number(confById.get(id).toFixed(3)) : null,
         whenNotToUse: negativesOf(t)[0] || null,
       };
+      if (needsAdaptation) c.adaptation = assessAdaptability(t, { now: meta.now });
+      return c;
     });
     // agent 已拆過的步驟不再建議拆（尊重 agent 的判斷，避免來回拉鋸）
     const sub = meta.decomposedBy === 'agent' ? null : suggestSubSteps(s.action);
@@ -150,7 +161,8 @@ export function annotatePlan(plan, tools, retrievals, meta = {}) {
       candidates,
       needsDecomposition: Boolean(sub),
       suggestedSubSteps: sub,
-      constraintHits: findConstraintHits(byId.get(s.recommendedTool && s.recommendedTool.id), taskText),
+      constraintHits,
+      needsAdaptation,
     };
   });
 
@@ -194,7 +206,13 @@ function buildChecklist(steps, crossStepIssues) {
   }
   const gaps = steps.filter((s) => s.registryGap).map((s) => s.stepIndex);
   if (gaps.length) {
-    list.push(`步驟 ${gaps.join('、')} 工具庫無可靠對應：先補上技術棧／動作／對象重寫描述再查一次；仍無則改用該領域的一般套件或官方 SDK，不要硬套候選`);
+    list.push(`步驟 ${gaps.join('、')} 工具庫無可靠對應：先補上技術棧／動作／對象重寫描述再查一次；仍無則改用該領域的一般套件或官方 SDK。候選不要原樣硬套`);
+  }
+  const adaptSteps = steps
+    .filter((s) => s.needsAdaptation && s.candidates.some((c) => c.adaptation && c.adaptation.verdict === 'adaptable'))
+    .map((s) => s.stepIndex);
+  if (adaptSteps.length) {
+    list.push(`步驟 ${adaptSteps.join("、")} 有授權允許改造的候選：授權只是前提，不代表改了就能用；若要採用，先選定改造方式（設定擴充／組合補缺／參考實作／fork 改碼），寫明缺口、改動規模與授權義務；成本不低於一般套件就不要改`);
   }
   const low = steps.filter((s) => s.lowConfidence && !s.registryGap).map((s) => s.stepIndex);
   if (low.length) {

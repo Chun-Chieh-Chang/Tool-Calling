@@ -524,6 +524,8 @@ server.tool(
               needsDecomposition: Boolean(s.needsDecomposition),
               suggestedSubSteps: s.suggestedSubSteps || null,
               constraintHits: s.constraintHits || [],
+              // 該步不能直接採用時為 true，此時 candidates[].adaptation 附可改造性評估
+              needsAdaptation: Boolean(s.needsAdaptation),
               // 雙軌：每個開發步驟配對驗證設計（向後相容，舊消費端忽略即可）
               verify: s.verify || null,
             })),

@@ -73,6 +73,11 @@ node "$TOOL_CALLING_HOME/cli.js" verify-environment <id>  # 沙盒環境預檢
      淘汰，再從剩下的選；首選命中率約 6 成，正確答案常在前 3 名。
    - `crossStepIssues`：同一工具被多步選為首選 → 確認它真的涵蓋，否則改採備選。
    - `constraintHits`：首選工具的禁用場景與任務內容可能衝突 → 核對後再決定。
+   - `needsAdaptation`（該步非現成可用）：每個候選附 `adaptation`——`verdict` 為
+     `adaptable`（授權允許修改——只是前提，**不代表改了就能用**）／`reference-only`（無授權檔，只能參考思路，不可複製程式碼）／
+     `check-license`（授權需人工確認）；另附授權義務（GPL／AGPL 會要求開源）與維護狀態（封存、長期未更新）。
+     要採用可改造候選，先回答 `adaptation.questions`：缺口在邊緣還是違反核心設計、選哪種改造方式
+     （設定擴充／組合補缺／參考實作／fork 改碼）與改動規模、成本是否低於一般套件——不低就不要改。
    對最後選定的工具用 `explain_tool` / `cli.js explain` 向使用者講清楚
    「是什麼、為什麼選它、何時不要用」，而不是直接丟原始欄位。
 4. **彈性協同執行**：工具可作為 npm/pip 相依、獨立 CLI、Docker 或 MCP 服務運作；

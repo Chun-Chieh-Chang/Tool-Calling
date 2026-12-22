@@ -2791,5 +2791,16 @@ button {
 @media (max-width: 600px) {
   .tp-card { padding: 16px; }
   .tp-step-head { flex-wrap: wrap; }
+  .tp-step-titles { flex-basis: calc(100% - 36px); }
+  .tp-step-head > .tp-chip { margin-left: 36px; }
   .tp-verify, .tp-notice-cmds { grid-template-columns: 1fr; }
+}
+/* 可改造候選（2026-12-22）：候選名稱旁的判定標籤與「採用前要回答」清單 */
+.tp-adapt-chip { margin-left: 8px; vertical-align: 1px; }
+.tp-adapt-questions {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
 }

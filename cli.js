@@ -991,9 +991,15 @@ async function cmdPlan(taskDescription, opts = {}) {
         : (s.lowConfidence ? `${c.yellow}⚠ 信心偏低，請比對候選${c.reset}` : `${c.green}可採用${c.reset}`);
       console.log(`    📶 信心度: ${pct}%（${s.decision}）— ${flag}`);
     }
-    if (s.lowConfidence && Array.isArray(s.candidates)) {
+    if (s.needsAdaptation && Array.isArray(s.candidates)) {
+      console.log(`    ${c.yellow}🔧 非現成可用，候選可改造性:${c.reset}`);
       s.candidates.forEach((cand) => {
-        if (cand.whenNotToUse) console.log(`       ${c.dim}${cand.name}：不適用於 ${cand.whenNotToUse}${c.reset}`);
+        const a = cand.adaptation;
+        const tag = !a ? '' : a.verdict === 'adaptable' ? `${c.green}授權允許改造${c.reset}`
+          : a.verdict === 'reference-only' ? `${c.yellow}僅可參考思路${c.reset}` : `${c.yellow}授權待確認${c.reset}`;
+        console.log(`       • ${cand.name} (${cand.id}) ${tag}`);
+        if (cand.whenNotToUse) console.log(`         ${c.dim}不適用：${cand.whenNotToUse}${c.reset}`);
+        if (a) console.log(`         ${c.dim}授權：${a.license.obligation}｜維護：${a.maintenance.label}${c.reset}`);
       });
     }
     if (s.needsDecomposition) {
