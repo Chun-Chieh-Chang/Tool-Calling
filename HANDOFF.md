@@ -368,6 +368,26 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-22 子功能索引 SKILL.md 正文導言：量測後捨棄（未提交任何程式碼）
+
+**需求**：e05 的 Helm Chart Builder 浮不上來，根因之一是只索引 front-matter description（「Use for any Helm chart to create, review or harden…」不提 Kubernetes），
+正文首段才寫「turns ad-hoc Kubernetes manifests into…charts」。試做：subTool 新增 `lede` 欄位（正文第一段散文，跳過標題／引言標語／清單／表格／程式碼區塊，
+與描述重複則不收），併入 `core/subtool-index.js` 的子功能文件。
+
+**資料**：51 個集合逐一 shallow clone 補齊，4,480 個 subTool 中 3,762 個取得導言（上游缺檔 247、autogpt 與 shiji-kb clone 失敗）。
+⚠️ 陷阱：以 `core.symlinks=false` clone 時，symlink 會檢出成「內容是相對路徑」的小文字檔——claude-skills 的 `.gemini/skills/*` 436 筆整個子目錄都是這種檔案，
+需先解析才讀得到 SKILL.md（未處理時 claude-skills 只有 393/796 有導言，處理後 728/796）。
+
+**量測**（同一份含導言的 registry，HEAD 程式碼 vs 加入導言索引）：agent Hit@1 161 → 160、Hit@3 210 → 210、空集誠實 16/16 不變；`search()` 不變。
+c05 的正解 reverse-skill 由第 1 掉到第 2（anthropic-cybersecurity-skills 升為 high-confidence），m04 掉出前 5，m19 名次不變但升為 high-confidence。
+**e05 完全沒動**：claude-skills 原始覆蓋率 0.265、扣專用工具基準 0.183 後僅 0.082。
+
+**RCA（為何無效）**：導言是英文、查詢以繁中為主。e05 只有 `kubernetes` 一詞對得上，「部署」「叢集」對不上——subTool 通道的中文命中全靠 `description_zh`。
+導言要有用，必須連同翻譯（約 3,760 次 Agnes API 呼叫，走 `translate-subtools.js` 同一套快取）。在那之前加英文導言只增加 7,600 行資料、淨效果為負。
+
+**CAPA**：程式碼、回填腳本、`lede` 資料全部捨棄，HEAD 不變。之後若要重試：(1) 先決定是否投入導言翻譯；(2) 回填腳本需處理上述 symlink 文字檔；
+(3) 以同快照逐題比對量測，關注 c05／m04 這類「集合多一句英文就搶走專用正解」的退步。
+
 ### 2026-12-22 c46／c188／c197 檢索未命中：依 README 修正 4 支工具資料（引擎扣分原型量測後捨棄）
 
 **需求**：改善三題的檢索命中（期望 hyperframes、hkuds-vibe-trading、comfyui）。
