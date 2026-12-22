@@ -477,6 +477,21 @@ function getActiveTools(registryTools) {
 // 足以破同分、又只可能重排「近等價 trigger」（保證範圍見 search() 內 L1.5 註解）。
 const L15_IDENTITY_BOOST = 0.017;
 
+// L1.5 不採計的「語言／平台」單字 trigger（2026-12-22，評測 c28）。
+// 查詢裡的程式語言或作業系統名稱幾乎都是**限制條件**（「用 Rust 寫的…」「Linux 上的…」），
+// 不是工具身分；但 L1.5 命中會提前 return、跳過整條 L2／L3 → 實測「用 Rust 寫的音樂播放程式」
+// 被 trigger `rust` 直接判給 herdr（終端多工器），真正的需求完全沒被比對。
+// 語言限制已由 extractQueryContext().targetLang 在重排層處理，L2 仍會用這些詞召回。
+// 例外：該詞是工具 id／name 的**完整詞**時照常命中（python、linux、total-typescript-skills、
+// awesome-python）——語言本身就是這類工具的身分（c168「TypeScript 型別技巧手冊」）。
+// 用整詞比對而非子字串：javascript-algorithms 不能讓 `java` 豁免。
+const L15_CONSTRAINT_TRIGGERS = new Set([
+  'python', 'typescript', 'javascript', 'rust', 'java', 'golang', 'kotlin', 'swift', 'ruby',
+  'linux', 'macos', 'windows', 'android',
+]);
+const identityHasWord = (tool, word) =>
+  [tool.id, tool.name].some((v) => normalize(v || '').split(/[^a-z0-9]+/).includes(word));
+
 /**
  * 建立 / 回傳 trigger IDF 表（每份工具庫各建置一次，之後快取）。
  *
@@ -1322,6 +1337,7 @@ export function search(registryTools, query, options = {}) {
       for (const trig of (tool.triggers || [])) {
         const tNorm = getTriggerNorm(trig);
         if (tNorm.length < 4) continue;           // 太短的 trigger 不參與精確命中
+        if (L15_CONSTRAINT_TRIGGERS.has(tNorm) && !identityHasWord(tool, tNorm)) continue; // 語言／平台是限制條件，不是身分
         if (!l15TriggerAligned(tNorm, qNorm, qWords)) continue;  // 查詢必須整段包含 trigger 且對齊詞邊界
         const discrim = triggerDiscriminativeScore(trig, idf);
         if (discrim <= 0) continue;               // 停用 trigger 不計

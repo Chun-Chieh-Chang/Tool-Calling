@@ -36,14 +36,17 @@ const mk = (id, triggers) => ({
 const l15Ids = (tools, query) =>
   search(tools, query, { topK: 5 }).filter((r) => r.matchLevel === 'L1.5-trigger-exact').map((r) => r.tool.id);
 
-test('L1.5：trigger 是長詞的片段時不應命中（java ⊂ javascript）', () => {
+// 2026-12-22：原本以 java ⊂ javascript 為例，但語言名 trigger 已整批不參與 L1.5
+// （見 l15-constraint-trigger.test.js），那組例子會「因別的規則」通過、測不到詞邊界。
+// 改用同型的 postgres ⊂ postgresql（檔頭列出的另一個實測偽命中）。
+test('L1.5：trigger 是長詞的片段時不應命中（postgres ⊂ postgresql）', () => {
   const tools = [
-    mk('stirling-pdf', ['java']),
-    mk('js-helper', ['javascript']),
+    mk('pg-lite', ['postgres']),
+    mk('pgsql-helper', ['postgresql']),
   ];
-  const hits = l15Ids(tools, '抓一個用 JavaScript 動態產生內容的網頁');
-  assert.ok(!hits.includes('stirling-pdf'), `'java' 不該命中 'javascript'，實際命中：${hits.join(', ')}`);
-  assert.ok(hits.includes('js-helper'), `'javascript' 應該命中，實際命中：${hits.join(', ')}`);
+  const hits = l15Ids(tools, '把 PostgreSQL 的慢查詢找出來');
+  assert.ok(!hits.includes('pg-lite'), `'postgres' 不該命中 'postgresql'，實際命中：${hits.join(', ')}`);
+  assert.ok(hits.includes('pgsql-helper'), `'postgresql' 應該命中，實際命中：${hits.join(', ')}`);
 });
 
 test('L1.5：wasp 不該命中 owasp', () => {
