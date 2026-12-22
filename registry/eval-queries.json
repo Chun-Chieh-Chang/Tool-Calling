@@ -1,5 +1,5 @@
 {
-  "version": "1.6.1",
+  "version": "1.7.0",
   "created": "2026-09-14",
   "description": "工具選用評測集。查詢刻意避開工具名與 trigger 詞，以衡量真正的匹配能力。expected 為可接受答案集合，任一命中即算對。empty-set 類型用於衡量引擎是否誠實回報「無對應工具」。",
   "methodology": {
@@ -64,7 +64,7 @@
       ]
     },
     "collectionTranslationBaseline": {
-      "version": "1.6.1",
+      "version": "1.7.0",
       "capturedAt": "2026-11-02T13:16:37.413Z",
       "note": "尺子建立當下（擴大翻譯套用前）的集合中文化狀態。四象限分組用它當分組依據；擴大翻譯後 registry 現況會全部變成「已中文化」，若不凍結就無法做配對 A/B。重新定基準時請同步更新此快照與評測集版本。",
       "partition": {
@@ -81,9 +81,10 @@
         "skill": false
       },
       "reviewedAt": "2026-12-22",
-      "reviewNote": "v1.6.1 只改 c46／c188／c197（皆非 monorepo 題），monorepo 題目與目標集合未變，故分組值刻意沿用 2026-11-02 的凍結值、只更新版本標籤。若以 --live-partition 重凍，擴大翻譯後全為「已中文化」，A/B 基準端會消失。"
+      "reviewNote": "v1.6.1 只改 c46／c188／c197（皆非 monorepo 題），monorepo 題目與目標集合未變，故分組值刻意沿用 2026-11-02 的凍結值、只更新版本標籤。若以 --live-partition 重凍，擴大翻譯後全為「已中文化」，A/B 基準端會消失。；v1.7.0 未動 monorepo 題的目標集合（b37 只移除一個 alsoAcceptable），分組值沿用，僅更新版本標籤"
     },
-    "expected_replacement_2026_12_22": "v1.6.1：c46／c188／c197 的原期望工具倉庫已刪除（404）並於 2026-12-22 改為 deprecated，題目本身仍有效，故改期望而非刪題。新期望一律依 README 查證「滿足查詢全部限制」（同 expected_widening 判準），駁回理由記在各題 note。改動前基線（v1.6.0，327 題）：fusion Hit@1 53.0%／Hit@3 61.8%；agent Hit@1 52.4%／Hit@3 67.2%。三題改動影響 direct 與 semantic 兩型，與 v1.6.0 以前的基線比較時相差最多 3 題。"
+    "expected_replacement_2026_12_22": "v1.6.1：c46／c188／c197 的原期望工具倉庫已刪除（404）並於 2026-12-22 改為 deprecated，題目本身仍有效，故改期望而非刪題。新期望一律依 README 查證「滿足查詢全部限制」（同 expected_widening 判準），駁回理由記在各題 note。改動前基線（v1.6.0，327 題）：fusion Hit@1 53.0%／Hit@3 61.8%；agent Hit@1 52.4%／Hit@3 67.2%。三題改動影響 direct 與 semantic 兩型，與 v1.6.0 以前的基線比較時相差最多 3 題。",
+    "scope_rule_2026_12_22": "v1.7.0：依 docs/CLASSIFICATION.md「收錄範圍」規則，30 個純 GUI 終端使用者 App 標為 deprecated。其中 7 題（c08 freetube、c27 musicfree、c28 fastpotify、c63 polybar-themes、c141 moviebox-tui、c214 dopamine、c215 spotifast）的唯一期望落在範圍外，逐題確認庫內沒有在範圍內又滿足查詢的工具後改為 empty-set（保留原 id 與 category，原期望記在 note），不刪題：這類需求的正確行為就是誠實回報「無對應工具」。b37 的 alsoAcceptable 移除 openstock。題型分佈改變（direct −2、semantic −2、constrained −3、empty-set +7），與 v1.6.1 以前的整體與分型基線不可直接比較。改動前基線（v1.6.1 題目、deprecated 已套用）：fusion Hit@1 51.1%／Hit@3 60.3%；agent 50.5%／65.9%；空集誠實率 9/10。"
   },
   "cases": [
     {
@@ -155,10 +156,9 @@
     {
       "id": "c08",
       "query": "有沒有看影片不會被廣告追蹤的播放器，我要裝在電腦上",
-      "expected": [
-        "freetube"
-      ],
-      "type": "constrained"
+      "expected": [],
+      "type": "empty-set",
+      "note": "v1.7.0（2026-12-22）：原期望 freetube（constrained）依「收錄範圍」規則標為 deprecated（純 GUI／消費端，agent 不可呼叫、不服務開發流程），庫內無在範圍內的替代者 → 改為空集題"
     },
     {
       "id": "c09",
@@ -326,18 +326,16 @@
     {
       "id": "c27",
       "query": "手機上可以自己裝外掛又沒廣告的音樂播放器",
-      "expected": [
-        "musicfree"
-      ],
-      "type": "constrained"
+      "expected": [],
+      "type": "empty-set",
+      "note": "v1.7.0（2026-12-22）：原期望 musicfree（constrained）依「收錄範圍」規則標為 deprecated（純 GUI／消費端，agent 不可呼叫、不服務開發流程），庫內無在範圍內的替代者 → 改為空集題"
     },
     {
       "id": "c28",
       "query": "用 Rust 寫的音樂播放程式，要很輕量那種",
-      "expected": [
-        "fastpotify"
-      ],
-      "type": "constrained"
+      "expected": [],
+      "type": "empty-set",
+      "note": "v1.7.0（2026-12-22）：原期望 fastpotify（constrained）依「收錄範圍」規則標為 deprecated（純 GUI／消費端，agent 不可呼叫、不服務開發流程），庫內無在範圍內的替代者 → 改為空集題"
     },
     {
       "id": "c29",
@@ -697,11 +695,10 @@
     {
       "id": "c63",
       "query": "為 Linux 桌面環境的 polybar 狀態列尋找豐富的顏色與風格主題",
-      "expected": [
-        "polybar-themes"
-      ],
-      "type": "direct",
-      "category": "開發工具"
+      "expected": [],
+      "type": "empty-set",
+      "category": "開發工具",
+      "note": "v1.7.0（2026-12-22）：原期望 polybar-themes（direct）依「收錄範圍」規則標為 deprecated（純 GUI／消費端，agent 不可呼叫、不服務開發流程），庫內無在範圍內的替代者 → 改為空集題"
     },
     {
       "id": "c64",
@@ -1399,11 +1396,10 @@
     {
       "id": "c141",
       "query": "在沒有圖形介面的伺服器上，用命令列看電影和追劇",
-      "expected": [
-        "moviebox-tui"
-      ],
-      "type": "semantic",
-      "category": "影片"
+      "expected": [],
+      "type": "empty-set",
+      "category": "影片",
+      "note": "v1.7.0（2026-12-22）：原期望 moviebox-tui（semantic）依「收錄範圍」規則標為 deprecated（純 GUI／消費端，agent 不可呼叫、不服務開發流程），庫內無在範圍內的替代者 → 改為空集題"
     },
     {
       "id": "c142",
@@ -2140,22 +2136,18 @@
     {
       "id": "c214",
       "query": "讓手機重開後不用連電腦就能繼續裝自訂功能，不用重複操作",
-      "expected": [
-        "dopamine"
-      ],
-      "type": "semantic",
+      "expected": [],
+      "type": "empty-set",
       "category": "安全性",
-      "note": "v1.3.0 新增（安全性）"
+      "note": "v1.3.0 新增（安全性）；v1.7.0（2026-12-22）：原期望 dopamine（semantic）依「收錄範圍」規則標為 deprecated（純 GUI／消費端，agent 不可呼叫、不服務開發流程），庫內無在範圍內的替代者 → 改為空集題"
     },
     {
       "id": "c215",
       "query": "要一個輕量跨平台應用，能本機播放串流音樂並支援多裝置同步控制",
-      "expected": [
-        "spotifast"
-      ],
-      "type": "direct",
+      "expected": [],
+      "type": "empty-set",
       "category": "音訊",
-      "note": "v1.3.0 新增（音訊）"
+      "note": "v1.3.0 新增（音訊）；v1.7.0（2026-12-22）：原期望 spotifast（direct）依「收錄範圍」規則標為 deprecated（純 GUI／消費端，agent 不可呼叫、不服務開發流程），庫內無在範圍內的替代者 → 改為空集題"
     },
     {
       "id": "c216",
@@ -3311,12 +3303,11 @@
       "type": "monorepo",
       "alsoAcceptable": [
         "skill",
-        "tradingagents",
-        "openstock"
+        "tradingagents"
       ],
       "subpath": "skills/stock-analysis/stock-analysis",
       "collection": "skill",
-      "note": "集合工具內的具體子功能（2026-11-02 新增，量化「擴大翻譯其餘 3,235 筆 subTool」的效益；本批集合在擴大翻譯前尚未有中文描述）",
+      "note": "集合工具內的具體子功能（2026-11-02 新增，量化「擴大翻譯其餘 3,235 筆 subTool」的效益；本批集合在擴大翻譯前尚未有中文描述）；v1.7.0（2026-12-22）：alsoAcceptable 移除 openstock（依收錄範圍規則 deprecated）",
       "alsoAcceptableReason": "同一需求的另一個合理承接者"
     },
     {

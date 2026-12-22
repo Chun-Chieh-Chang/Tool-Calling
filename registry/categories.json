@@ -114,16 +114,16 @@
     },
     {
       "name": "影片",
-      "definition": "影片編輯、影片串流、影片客戶端",
+      "definition": "影片編輯、轉檔與處理、影片生產管線（純消費端客戶端／播放器不收錄）",
       "color": "#f43f5e",
-      "examples": ["freetube", "youtube-skills"],
+      "examples": ["remotion", "youtube-skills"],
       "keywords": ["video (edit|editor|generation|pipeline|production)|ffmpeg|subtitle (generation|editing)|\\bmanim\\b"]
     },
     {
       "name": "音訊",
-      "definition": "TTS/STT、音訊處理、音樂播放",
+      "definition": "TTS/STT、音訊處理（純消費端音樂播放器不收錄）",
       "color": "#84cc16",
-      "examples": ["musicfree"],
+      "examples": ["whisper"],
       "keywords": ["\\btts\\b|\\bstt\\b|text[- ]to[- ]speech|speech[- ]to[- ]text|voice (cloning|synthesis)|audio (processing|transcription)|transcrib"]
     },
     {

@@ -259,7 +259,7 @@ export const RULES = [
   },
   {
     id: 'R7',
-    step: '決策樹 §2-15 ／ §3 邊界「影片客戶端」',
+    step: '決策樹 §2-15 ／ §3 邊界「影片客戶端」（收錄範圍外，deprecated 條目仍需分類）',
     desc: '影片客戶端／串流播放 → 影片',
     tier: 1,
     required: '影片',
@@ -273,7 +273,7 @@ export const RULES = [
   },
   {
     id: 'R8',
-    step: '決策樹 §2-16 ／ §3 邊界「音樂播放器」',
+    step: '決策樹 §2-16 ／ §3 邊界「音樂播放器」（收錄範圍外，deprecated 條目仍需分類）',
     desc: '音樂播放器 → 音訊',
     tier: 1,
     required: '音訊',

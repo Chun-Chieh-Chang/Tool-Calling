@@ -1,6 +1,6 @@
 # CLASSIFICATION.md — 工具分類決策樹（單一真理來源）
 
-> **版本**：v1.1（2026-09-12 制定，同日下午修訂）
+> **版本**：v1.2（2026-09-12 制定；2026-12-22 新增「收錄範圍」）
 > **適用範圍**：`registry/tools.json` 所有工具的分類判定
 > **強制性**：所有新增／重新分類工具 MUST 依本文件決策樹歸類
 
@@ -17,6 +17,29 @@
 | **Schema 未同步** | `tool.schema.json` 只列 9 個分類（含違反 MECE 的「其他」），語言只列 8 種、安裝方式只列 7 種 | 實際資料有 18 分類 / 23 語言 / 17 安裝方式，形同無約束 |
 
 本文件即為修正後的權威定義。
+
+---
+
+## 收錄範圍（先於分類判定）
+
+> 2026-12-22 制定。本庫定位是「Agent 規劃後取用的工具箱」（README／`docs/USAGE-GUIDE.md`），
+> 收不收一個工具先看這一節，再進決策樹分類；不要比照過去收過的同類條目決定。
+
+**收錄條件（二擇一即收）：**
+
+1. **Agent 可呼叫**：有文件記載、非互動的介面能執行工具的**核心功能**——CLI 子命令、函式庫／套件 API、HTTP／RPC API、MCP server、Skill。
+2. **服務開發或測試流程**：開發者工具、建置／除錯／測試用的環境或執行期（例：讓 Windows 跑 Xcode 與 iOS Simulator 的 wsm）。
+
+**不算數的介面：**
+
+- GUI 的啟動旗標（開檔、`--minimized`、`--safe-mode`）、診斷旗標（`--dump`、`--list`）、只負責安裝／移除本體的 CLI。
+- 核心功能本身就是人在操作的體驗（看影片、聽音樂、玩遊戲），即使有 TUI 或啟動遊戲的 CLI，agent 呼叫它也完成不了有用的任務。
+
+**不符者**：純 GUI 的終端使用者 App（影音客戶端、播放器、桌面殼層、檔案總管、輸入法、越獄工具、遊戲模擬器等）→ `status: "deprecated"`（只改 `status`，經 `saveRegistry()` 寫入；`getRecommendableTools()` 會排除）。分類欄位照舊保留以維持 MECE。
+
+**本節不處理**：非開發類的閱讀資源（生活指南、職缺清單等）另案判斷，不適用本條。
+
+**判定方式**：以 GitHub README 為準（`gh api repos/<owner>/<repo>/readme -H "Accept: application/vnd.github.raw"`），描述欄位只當線索；首批 50 筆的逐筆裁決見 HANDOFF §三「2026-12-22 收錄範圍規則首批套用」。
 
 ---
 
@@ -40,8 +63,8 @@
 | 12 | `API 整合` | API 網關、整合工具、**可直接調用的 API 端點目錄／聚合器** | public-apis, gpt4free, freellmapi |
 | 13 | `數據分析` | Pandas/Polars、資料框架、產品分析 | posthog |
 | 14 | `多媒體生成` | AI 圖像／影片**生成** | stable-diffusion-webui |
-| 15 | `影片` | 影片編輯、影片**串流**、影片客戶端 | freetube, youtube-skills |
-| 16 | `音訊` | TTS/STT、音訊處理、音樂播放 | musicfree |
+| 15 | `影片` | 影片編輯、轉檔與處理、影片生產管線（純消費端客戶端／播放器不收錄） | remotion, youtube-skills |
+| 16 | `音訊` | TTS/STT、音訊處理（純消費端音樂播放器不收錄） | whisper |
 | 17 | `文件生產力` | 簡報／PPT、Office、PDF | ppt-master, markitdown |
 | 18 | `測試與自動化` | 測試框架、CI/CD、自動化腳本 | playwright |
 
@@ -149,8 +172,8 @@
 | 本地 LLM 推理引擎歸哪？ | `AI 框架` | web-llm、airllm、freetoken、ds4 — 核心價值是「運行模型」 |
 | AI code review 工具歸哪？ | `開發工具` | pr-agent、open-code-review — 決策樹第 6 條明列 code review |
 | 編碼 Agent（會自己寫程式）歸哪？ | `AI 代理` | freebuff、kilocode — 是成品 agent 而非流程輔助 |
-| 影片「客戶端／串流」歸哪？ | `影片` | freetube — `影片` 定義含串流與客戶端 |
-| 音樂播放器歸哪？ | `音訊` | musicfree — 無獨立「媒體播放」分類，音訊最接近 |
+| 影片客戶端／串流播放器收不收？ | 不收錄（`deprecated`） | 依「收錄範圍」：純 GUI 消費端客戶端 agent 呼叫不到、也不服務開發流程（freetube、moviebox-tui，2026-12-22）。已標 deprecated 的條目保留 `影片` 分類以維持 MECE；有 CLI／MCP 的影片工具照常收錄（filmcraft、opencut） |
+| 音樂播放器收不收？ | 不收錄（`deprecated`） | 依「收錄範圍」（musicfree、fastpotify，2026-12-22）。已標 deprecated 的條目保留 `音訊` 分類以維持 MECE |
 | **領域主題**的 curated 清單歸哪？ | `學習資源` | 2026-09-12 修訂 §2-2：**主題不改變「清單」的性質**。清單的價值是「閱讀」，故一律歸 `學習資源`（the-book-of-secret-knowledge、awesome-notebooklm-workflows）；主題僅保留為 trigger 標籤供檢索命中。唯二例外即上兩列：條目是可直接呼叫的 API 端點 → `API 整合`；條目是可掛載執行的 agent/skill 包 → `AI 代理`。 |
 | **領域專屬** skill 包歸哪？ | 該領域 | 2026-09-12 修訂 §2-4：`anthropic-cybersecurity-skills` → `安全性`、`scientific-agent-skills` → `研究`、`ui-ux-pro-max-skill` → `UI/UX設計`、`minimax-ppt-skills` → `文件生產力`。判定依據**只看名稱欄位**（id/name），僅 description 提及領域詞不算。 |
 | **通用型** skill・plugin 集合歸哪？ | `AI 代理` | `openai-codex-skills`、`anthropic-claude-skills`、`vercel-agent-skills` — 跨領域、可掛載使用。 |

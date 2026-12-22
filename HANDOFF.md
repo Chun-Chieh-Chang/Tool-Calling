@@ -368,6 +368,97 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-22 收錄範圍規則首批套用：50 筆候選逐筆查 README，30 支純 GUI App 改 deprecated（評測集 v1.6.1 → v1.7.0）
+
+**需求**：使用者裁定收錄規則——**Agent 可呼叫（CLI／函式庫／API／MCP／Skill）或服務開發／測試流程，二擇一即收**；
+純 GUI 的終端使用者 App 不符，標 `deprecated`。範圍限 GUI App；非開發類閱讀資源（生活指南、職缺清單）**不在本批**。
+
+**規則落地**：`docs/CLASSIFICATION.md` 新增「收錄範圍（先於分類判定）」一節（v1.1 → v1.2），寫明收錄條件、**不算數的介面**
+（GUI 啟動旗標、診斷旗標、只裝／移除本體的 CLI；核心功能本身是人在操作的體驗，如看片、聽歌、玩遊戲），以及判定以 README 為準。
+之後的批次照這節判，不再比照前例。
+
+**RCA**：候選清單（關鍵字掃描＋描述人工判讀）把「描述只寫 GUI 特色」誤當「只有 GUI」。逐筆讀 README 後，37 筆「明確不符」中
+**13 筆其實有 CLI 或 MCP**（storytold 的 *craft 五件套都有 `*-cli mcp --headless`、misterdownloadmanager 有 CLI／本機 API／aria2 RPC／MCP、
+compositor 與 argus 有 MCP、tailremote 有 CLI ＋ SKILL.md 等）。**CAPA**：規則要求以 README 判定，描述只當線索。
+
+| 工具 | 裁決 | 依據（README） |
+|---|---|---|
+| wand-enhancer | deprecated | WeMod Wand 桌面 App 的 UX 擴充 |
+| frame | deprecated | FFmpeg 的 GUI 外殼；agent 直接用 ffmpeg 即可 |
+| openmouse | deprecated | 遊戲滑鼠的瀏覽器控制面板（WebHID），無程式介面 |
+| moviebox-tui | deprecated | 串流看片 TUI，核心是人在看 |
+| dopamine | deprecated | iOS 越獄 App |
+| omarchy | deprecated | Linux 發行版（桌面美化取向） |
+| fastpotify／spotifast | deprecated | Spotify 桌面播放器（同一 repo 兩個名稱）；「命令列控制」只是播放控制 |
+| freetube | deprecated | YouTube 桌面客戶端 |
+| musicfree | deprecated | 外掛式音樂播放器 |
+| esearch | deprecated | 截圖＋OCR 桌面工具，無 CLI／API |
+| qingjian | deprecated | 拼音輸入法 |
+| droiddeck | deprecated | Android 上的 SteamOS 體驗（遊戲） |
+| diplay | deprecated | 車機 CarPlay 接收端 |
+| playgta5 | deprecated | 從 playgta5.com 抓下的網頁遊戲原始碼存檔，非工具 |
+| lichii | deprecated | Switch 2 模擬器（遊戲）；`eden-cli` 是遊戲啟動器 |
+| hghub | deprecated | 影片站第三方客戶端 |
+| gestaltx／gestaltx-huami131 | deprecated | iOS MobileGestalt 編輯 App |
+| apkstart | deprecated | Windows 上雙擊執行 APK 的 App（藏起模擬器視窗，非開發測試取向） |
+| wireless-device-battery-monitor | deprecated | 工作列電量顯示；`--list`／`--dump` 屬診斷旗標 |
+| idroid | deprecated | 在 Android App 內跑 iOS |
+| arke | deprecated | Windows 檔案總管 |
+| vodka | deprecated | Xbox 相容層與遊戲啟動器；CLI 只是啟動遊戲 |
+| winrust | deprecated | Windows 殼層替代；CLI 只負責安裝／移除外掛（同日稍早修正的 install 欄位保留） |
+| ladybird | deprecated | 終端使用者瀏覽器（alpha），README 無 headless／嵌入介面 |
+| openstock | deprecated | 股票追蹤 Web App，API 路由只服務自身前端 |
+| digup | deprecated | 本機語意搜尋，只有快捷鍵叫出的搜尋面板，無 CLI |
+| plexo | deprecated | 原描述為空；README：多網路合併下載的桌面 App，無 CLI |
+| polybar-themes | deprecated | Linux 狀態列主題集；agent 呼叫不到、也不服務開發流程（判斷題，見下） |
+| openlogi | 保留 | CLI ＋ JSON automation API（DPI、SmartShift 等） |
+| compositor | 保留 | 設定開啟「Allow MCP control」後供 MCP 用戶端操作 |
+| photocraft／filmcraft／pdfcraft／vectorcraft／effectcraft | 保留 | 各有 `*-cli`（數百個引擎命令）與 `mcp --headless` |
+| removemacai | 保留 | App 與 `removemacai` CLI 為同一程式 |
+| misterdownloadmanager | 保留 | headless CLI、本機 API、aria2 RPC、MCP server |
+| cleanyourtv | 保留 | 設計成交給編碼助理執行的提示詞＋Python 工具 |
+| argus | 保留 | 本機 MCP 唯讀查詢行程、效能、歷史 |
+| tailremote | 保留 | `tailremote` CLI ＋ SKILL.md，自述「Agent-friendly」 |
+| go-stock | 保留 | 本機 `127.0.0.1:32168` 提供 REST 與 MCP Streamable HTTP |
+| fincept-terminal | 保留 | 內建 MCP server，附 `fincept_mcp_stdio.py` 給 Claude Desktop 等 stdio 用戶端 |
+| osiris | 保留 | `/api/oi` REST ＋ `/api/mcp` MCP server |
+| nvdriver | 保留 | 原描述為空；README：Rust 寫的 NVIDIA Linux 核心驅動，非 GUI App，支撐 CUDA／PyTorch（規則的不符類別不涵蓋） |
+| reims-go | 保留 | `reims-go doctor`、CLI 建立 VM；macOS VM 亦服務 Xcode 開發 |
+| wsm | 保留 | 在 Windows 跑 Xcode 與 iOS Simulator，服務開發測試 |
+| opencut | 保留 | README 列 MCP server 與 headless 模式 |
+| dsh-desktop-bruc3van | 保留（判斷題） | 桌面端之外含 Docker 部署的管理服務端，提供模型／遠端 MCP 代理與 Skill 分發，屬 agent 基礎設施而非純 GUI |
+
+**判斷題（請使用者覆核）**：polybar-themes 是設定檔集合而非 App，依規則兩條都不符故 deprecated；dsh-desktop 的服務端是否算
+「agent 可呼叫」有爭議；ladybird 若視為瀏覽器引擎開發標的可改回 active；argus／compositor 等「GUI 為主、附 MCP」的工具依字面規則保留。
+
+**分類定義**：`registry/categories.json` 的 `影片` 由「影片編輯、影片串流、影片客戶端」改為「影片編輯、轉檔與處理、影片生產管線
+（純消費端客戶端／播放器不收錄）」，`音訊` 由「TTS/STT、音訊處理、音樂播放」改為「TTS/STT、音訊處理（純消費端音樂播放器不收錄）」；
+examples 由 freetube／musicfree 換成 remotion／whisper。`npm run categories:sync` 更新 `docs/CATEGORY-SYSTEM.md`；
+`docs/CLASSIFICATION.md` §一表格與 §三兩列邊界案例（影片客戶端、音樂播放器）改為「不收錄，deprecated 條目保留原分類以維持 MECE」。
+`core/classification-rules.js` R7／R8 保留（deprecated 條目仍需分類），只在 step 說明加註。
+
+**評測集 v1.6.1 → v1.7.0**：7 題的唯一期望落在範圍外，且庫內沒有在範圍內又滿足查詢的工具 → **改為空集題**（保留 id 與 category，
+原期望寫入 note）：c08 freetube、c27 musicfree、c28 fastpotify、c63 polybar-themes、c141 moviebox-tui、c214 dopamine、c215 spotifast。
+不比照 c46 的「改期望」，因為那三題的需求仍在範圍內；這 7 題的正確行為就是回報「無對應工具」。b37 的 alsoAcceptable 移除 openstock。
+c40 go-stock、c138 opencut、c242 fincept-terminal 的期望工具保留，未動。`collectionTranslationBaseline` 只更新版本標籤（monorepo 題目標集合未變）。
+
+| 量測 | 引擎 | Hit@1 | Hit@3 | 空集誠實率 |
+|---|---|---|---|---|
+| v1.6.1 題目、deprecated 前（上一節） | fusion | 53.0% | 61.8% | — |
+| v1.6.1 題目、deprecated 後 | fusion／agent | 51.1%／50.5% | 60.3%／65.9% | 9/10 |
+| v1.7.0（310 可命中＋17 空集） | fusion／agent | 52.3%／51.6% | 61.6%／67.4% | 15/17 |
+
+⚠️ 題型分佈改變（direct −2、semantic −2、constrained −3、empty-set +7），與 v1.6.1 以前的整體與分型基線不可直接比較。
+新空集題只有 **c28 判錯**：查詢裡的「Rust」以 L1.5 trigger 精確命中 herdr（61%）→ high-confidence，是語言限制單獨觸發高信心的真實檢索缺口。
+
+**工具數**：總數維持 864（README／AGENTS.md 計總數，不變）；可推薦 848 → 818（deprecated 16 → 46）。
+
+**驗證**：`npm test` 610／608 pass／0 fail／2 skip；`node cli.js validate` 0 errors（13 warnings 為既有的觸發詞不足）；
+`check-mece` 通過；`check-doc-stats` 864 一致；`check-traditional --full`（CLASSIFICATION／CATEGORY-SYSTEM／categories.json／eval-queries.json）無簡體。
+
+**本批未處理（另案）**：非開發類閱讀資源（howtolivebetter、chinatextbook、awesome-remote-job 等）；sheeridverify 待另看；
+nvdriver 仍是「No description provided.」，需補描述與觸發詞。
+
 ### 2026-12-22 批量加入 8 個網址：新增 4 支、修正 2 支、查證 1 支無須改、不收錄 1 支（工具數 860 → 864）
 
 **需求**：批量加入 `mksglu/context-mode`、`shanraisshan/claude-code-best-practice`、`cursor/plugins`、`openai/plugins`、

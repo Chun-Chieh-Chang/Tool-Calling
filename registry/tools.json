@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-22T12:30:06.656Z",
+  "lastUpdated": "2026-12-22T12:37:57.802Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -21685,7 +21685,7 @@
         "wand-pro"
       ],
       "addedAt": "2026-07-19T11:16:11.142Z",
-      "status": "active",
+      "status": "deprecated",
       "useCase": "A WeMod power user wants to improve the Wand desktop client's interface and workflow.",
       "advantages": [
         "Provides an enhanced user experience compared to the default Wand client.",
@@ -43624,7 +43624,7 @@
         "linux"
       ],
       "addedAt": "2026-07-26T13:09:29.473Z",
-      "status": "active",
+      "status": "deprecated",
       "useCase": "提供 FFmpeg 的圖形化介面（GUI），讓非指令行使用者也能進行影片轉檔、剪輯與參數設定",
       "advantages": [
         "圖形化操作，無需記憶 FFmpeg 指令參數",
@@ -45309,7 +45309,7 @@
         "desktop-environment"
       ],
       "addedAt": "2026-07-27T04:49:13.728Z",
-      "status": "active",
+      "status": "deprecated",
       "useCase": "Polybar 狀態列主題大全，適合 Linux 桌面環境的客製化美化",
       "advantages": [
         "數百種主題風格",
@@ -53250,7 +53250,7 @@
         "browser-engine"
       ],
       "addedAt": "2026-08-09T08:10:58.982Z",
-      "status": "active",
+      "status": "deprecated",
       "useCase": "Developers and researchers who need a lightweight, transparent browser engine for testing web standards or building custom browsing experiences.",
       "advantages": [
         "Built entirely from scratch in Rust, offering memory safety and high performance",
@@ -54236,7 +54236,7 @@
       ],
       "stars": 3648,
       "addedAt": "2026-08-10T03:53:59.933Z",
-      "status": "active",
+      "status": "deprecated",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W32",
@@ -54368,7 +54368,7 @@
       ],
       "stars": 3050,
       "addedAt": "2026-08-10T03:53:59.933Z",
-      "status": "active",
+      "status": "deprecated",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W32",
@@ -55031,7 +55031,7 @@
       },
       "capabilities": [],
       "addedAt": "2026-08-10T12:53:03.622Z",
-      "status": "active",
+      "status": "deprecated",
       "useCase": "Users who want to install Cydia or Sileo and run custom tweaks on iOS 15+ without needing to reconnect to a computer after every reboot.",
       "negativeConstraints": [
         "Not suitable for users who require a fully untethered jailbreak with zero re-jailbreaking after reboots",
@@ -64563,7 +64563,7 @@
         "Not recommended for production environments requiring strict stability over new features."
       ],
       "addedAt": "2026-08-30T13:44:52.447Z",
-      "status": "active",
+      "status": "deprecated",
       "description_zh": "現代化且具風格導向的 Linux 發行版，專注於美感與易用性。",
       "useCase_zh": "適合追求視覺美感、即開即用的 Linux 環境，有效節省設定時間的開發者。",
       "advantages_zh": "開箱即用，預先配置現代化桌面環境與主題；具有明確設計主張，精簡使用者體驗；定期更新安全修補程式與最新軟體",
@@ -66304,7 +66304,7 @@
         "Cannot officially change the playback order of Spotify playlists; switching to local arrangement occurs automatically when dragging."
       ],
       "addedAt": "2026-09-02T11:10:24.308Z",
-      "status": "active",
+      "status": "deprecated",
       "description_zh": "Spotify 原生且快速。一款輕量級 Rust 應用程式，適用於完整音樂庫、本地播放，以及支援 Linux、macOS 和 Windows 的 Spotify Connect。",
       "useCase_zh": "適用於 音訊 領域之相關任務需求：Spotify，原生且快速。一個輕量的 Rust 應用程式，供您的整個資料庫在本地使用。",
       "advantages_zh": [
@@ -68483,7 +68483,7 @@
         "不支援 Google 帳號同步、留言互動等登入後功能",
         "無法下載影片離線觀看（非下載工具）"
       ],
-      "status": "active",
+      "status": "deprecated",
       "addedAt": "2026-09-12T05:23:23.915Z",
       "stars": 22774,
       "description_zh": "以隱私為主的開源桌面 YouTube 客戶端 — 無廣告、無需 Google 帳戶，具備本地訂閱、播放清單、SponsorBlock，可選配 Tor/SOCKS5 代理。",
@@ -68741,7 +68741,7 @@
         "使用第三方音源須自行確認來源合法性與著作權合規",
         "插件品質參差，穩定性取決於所選插件"
       ],
-      "status": "active",
+      "status": "deprecated",
       "addedAt": "2026-09-12T05:23:23.915Z",
       "stars": 30203,
       "description_zh": "基於外掛程式、可自訂且無廣告的免費音樂播放器，適用於 Android 與桌上型電腦。音樂來源由社群外掛提供，因此播放器本身不內建任何內容。",
@@ -68863,7 +68863,7 @@
         "Migrating Flatpak installations during the name change from Fastpotify to Spotifast may require manual intervention to preserve settings"
       ],
       "addedAt": "2026-09-18T12:51:15.823Z",
-      "status": "active",
+      "status": "deprecated",
       "description_zh": "原生且快速的 Spotify 體驗。單一輕量 Rust 應用程式，提供完整音樂庫管理、本機播放與 Spotify Connect，支援 Linux、macOS 與 Windows。",
       "useCase_zh": "Spotify，原生且快速。單一輕量級 Rust 應用程式，為你整個音樂庫提供本地播放與 Spotify Connect，於 Linux、macOS 和 Windows 上執行。",
       "advantages_zh": "單一輕量 Rust 應用程式即可同時支援本地播放與 Spotify Connect, 跨 Linux、macOS 與 Windows 三大平台, 無需依賴原生 Spotify 客戶端",
@@ -69411,7 +69411,7 @@
         "AGPL-3.0 license requires releasing source code if modified and deployed as a service"
       ],
       "addedAt": "2026-09-20T05:04:11.144Z",
-      "status": "active",
+      "status": "deprecated",
       "description_zh": "OpenStock 是昂貴市場平台的開源替代方案。追蹤即時價格、設定個人化警示，並探索詳細公司洞察 — 公開建構，為每個人，永遠免費。",
       "useCase_zh": "OpenStock 是昂貴市場平台的開源替代方案。追蹤即時價格、設定個人化警示，並探索詳細公司洞察 — 公開建構，為每個人，永遠免費",
       "stars": 22598,
@@ -70445,7 +70445,7 @@
         "Large installation size due to bundled ONNX runtime, AI models, and FFmpeg, which may be excessive for lightweight utility needs."
       ],
       "addedAt": "2026-09-25T01:07:02.031Z",
-      "status": "active",
+      "status": "deprecated",
       "useCase_zh": "跨平台使用者在切換 Windows、Linux 與 macOS 環境時，透過全域快捷鍵擷取特定螢幕區域，執行離線 OCR 並立即搜尋或翻譯擷取的文字，無需開啟瀏覽器。",
       "advantages_zh": [
         "使用基於 PaddleOCR 的模型進行離線 OCR，在地端辨識文字而無需將資料傳送至外部伺服器。",
@@ -72225,7 +72225,7 @@
       ],
       "stars": 8510,
       "addedAt": "2026-10-13T11:38:05.310Z",
-      "status": "active",
+      "status": "deprecated",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W41",
@@ -72410,7 +72410,7 @@
         "Software rendering used for desktop compositing limits performance in non-game environments"
       ],
       "addedAt": "2026-10-13T11:44:48.487Z",
-      "status": "active",
+      "status": "deprecated",
       "stars": 25517,
       "useCase_zh": "在 Adreno 730 以上 GPU 的 Android 行動裝置上，遊戲玩家使用它透過 Steam 與 Proton 玩 Windows 遊戲，並安裝 Linux 應用與瀏覽 GOG 等其他遊戲商店。",
       "advantages_zh": [
@@ -73103,7 +73103,7 @@
       ],
       "stars": 14867,
       "addedAt": "2026-10-13T13:13:23.557Z",
-      "status": "active",
+      "status": "deprecated",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W41",
@@ -73604,7 +73604,7 @@
       ],
       "stars": 7125,
       "addedAt": "2026-10-19T07:21:38.547Z",
-      "status": "active",
+      "status": "deprecated",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W42",
@@ -73792,7 +73792,7 @@
       ],
       "stars": 6332,
       "addedAt": "2026-10-19T07:21:38.547Z",
-      "status": "active",
+      "status": "deprecated",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W42",
@@ -73854,7 +73854,7 @@
       ],
       "stars": 1860,
       "addedAt": "2026-10-19T07:21:38.547Z",
-      "status": "active",
+      "status": "deprecated",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W42",
@@ -75898,7 +75898,7 @@
       ],
       "stars": 11008,
       "addedAt": "2026-11-14T13:20:47.404Z",
-      "status": "active",
+      "status": "deprecated",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W45",
@@ -75962,7 +75962,7 @@
       ],
       "stars": 15208,
       "addedAt": "2026-11-14T13:20:47.404Z",
-      "status": "active",
+      "status": "deprecated",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W45",
@@ -76223,7 +76223,7 @@
       ],
       "stars": 10094,
       "addedAt": "2026-11-14T13:20:47.404Z",
-      "status": "active",
+      "status": "deprecated",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W45",
@@ -76475,7 +76475,7 @@
         "Heavy resource consumption due to bundled QEMU emulator and Android system image, requiring significant RAM and storage for performance."
       ],
       "addedAt": "2026-11-14T13:22:23.846Z",
-      "status": "active",
+      "status": "deprecated",
       "stars": 13419,
       "useCase_zh": "Windows 使用者希望在本地執行特定的 Android APK 檔案，無需使用手機或複雜的雲端服務，透過雙擊 APK 檔案即可安裝並生成原生桌面捷徑。",
       "advantages_zh": [
@@ -76588,7 +76588,7 @@
       ],
       "stars": 10094,
       "addedAt": "2026-11-28T08:38:26.006Z",
-      "status": "active",
+      "status": "deprecated",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W47",
@@ -78954,7 +78954,7 @@
       ],
       "stars": 8176,
       "addedAt": "2026-12-13T10:32:49.227Z",
-      "status": "active",
+      "status": "deprecated",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W49",
@@ -79474,7 +79474,7 @@
         "Cannot run encrypted App Store apps; only unencrypted .ipa files can be installed"
       ],
       "addedAt": "2026-12-13T10:37:18.927Z",
-      "status": "active",
+      "status": "deprecated",
       "stars": 18501,
       "useCase_zh": "開發者希望在 Android 裝置上測試或執行未經修改的 iOS 應用程式，不需 root 權限或 CPU 模擬，僅需安裝一個 APK 即可在 arm64 上原生運行 iOS 核心。",
       "advantages_zh": [
@@ -79534,7 +79534,7 @@
         "AGPL-3.0 License: Users modifying or distributing the software must adhere to the copyleft terms of the AGPL-3.0 license."
       ],
       "addedAt": "2026-12-13T10:37:25.141Z",
-      "status": "active",
+      "status": "deprecated",
       "stars": 23589,
       "useCase_zh": "一位 Windows 使用者在管理包含超過 10 萬個檔案的資料夾或離線網路分享路徑時，需要瀏覽、排序並執行大量檔案操作，且不希望遇到 UI 凍結或延遲。",
       "advantages_zh": [
@@ -79591,7 +79591,7 @@
         "AMD and Intel graphics support is experimental or unverified, with potential missing objects on GPUs lacking mesh shaders."
       ],
       "addedAt": "2026-12-13T10:37:30.586Z",
-      "status": "active",
+      "status": "deprecated",
       "stars": 17605,
       "useCase_zh": "在 Windows x64 系統上的 PC 玩家，使用這個獨立的相容層在 NVIDIA RTX 硬體上執行特定的 Xbox Series 遊戲，並透過調整 DLSS 或 FSR 等圖形設定來優化畫面效能與 VRAM 穩定度。",
       "advantages_zh": [
@@ -79780,7 +79780,7 @@
         "Not suitable for headless servers, CI/CD automation pipelines, or non-GUI CLI workflows."
       ],
       "addedAt": "2026-12-18T11:03:47.875Z",
-      "status": "active",
+      "status": "deprecated",
       "stars": 8096,
       "useCase_zh": "Windows 進階使用者與開發者以輕量級純 Rust 原生套件取代預設的 Windows Explorer 介面、工作列、檔案管理員、搜尋與工作管理員，透過單一可還原安裝檔一鍵部署。",
       "description_zh": "以 Rust 打造的 Windows Shell 替代方案：整合工作列、檔案管理員、NTFS 即時搜尋、工作管理員與磁碟清理，單一安裝檔部署。",
