@@ -55,6 +55,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 // 抽出的同時保留既有行為（停用詞、bigram、IDF 公式完全不變）。
 import { tokenize, bagOf, buildIdentityIdf, weightedSim } from './tokenize.js';
 import { normalizeQuery } from './query-normalize.js';
+import { getRecommendableTools } from './search-engine.js';
 import { getSubToolIndex } from './subtool-index.js';
 
 // 身分欄位的「完整 trigger 命中」：query 內的某 trigger 整段出現 → 強信號
@@ -379,6 +380,8 @@ export function agentRetrieve(tools, query, { topK = 5, intentWeights, vectors =
   // 靜默檢索失敗。冪等（對已繁體是 no-op），所以多層入口重複套用不會累積副作用。
   // 量測與設計理由見 core/query-normalize.js。
   query = normalizeQuery(query);
+  // 排除 deprecated／archived（MCP 等呼叫端會直接呼叫本函式並傳完整工具庫）
+  tools = getRecommendableTools(tools);
   const q = extractQuery(query);
   const idf = buildIdentityIdf(tools);
   const w = withV5(intentWeights, v5Weight);

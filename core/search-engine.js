@@ -431,6 +431,34 @@ const triggerIdfCacheByTools = new WeakMap(); // tools[] → { map, max }
 // 以 registry 陣列身分記憶化後，過濾結果的陣列身分穩定 → IDF 只算一次。
 const activeToolsCache = new WeakMap(); // registryTools → tools[]
 
+// ── 不可推薦狀態（黑名單）────────────────────────────────────────────────
+// 2026-12-22：融合引擎（retrieve）與 agent 引擎（agentRetrieve）原本不過濾 status，
+// 呼叫端（CLI search、MCP search_tools、plan、/api/search）又都傳完整工具庫——
+// deprecated／archived 工具照樣被推薦（實測：DMCA 下架的 larp 仍是首選）。
+// 用黑名單而非白名單：真實工具庫每筆都有 status，兩者結果相同；但引擎單元測試的
+// 合成工具常不帶 status，白名單會把它們整批濾掉、讓測試失去意義。
+const NON_RECOMMENDABLE_STATUSES = new Set(['deprecated', 'archived']);
+const recommendableToolsCache = new WeakMap(); // tools[] → tools[]
+
+/**
+ * 排除 deprecated／archived 後的工具集，陣列身分記憶化（重複呼叫回傳同一陣列）。
+ * 冪等：對已過濾的陣列再呼叫，結果內容不變。
+ *
+ * @param {object[]} tools
+ * @returns {object[]}
+ */
+export function getRecommendableTools(tools) {
+  if (!Array.isArray(tools)) return [];
+  let cached = recommendableToolsCache.get(tools);
+  if (!cached) {
+    cached = tools.filter((t) => !NON_RECOMMENDABLE_STATUSES.has(t && t.status));
+    // 已無可排除者就沿用原陣列身分，下游以陣列身分為鍵的快取不受影響
+    if (cached.length === tools.length) cached = tools;
+    recommendableToolsCache.set(tools, cached);
+  }
+  return cached;
+}
+
 /**
  * 取得可檢索的工具集（status 過濾），陣列身分穩定（供 IDF 快取當鍵）。
  * @param {object[]} registryTools

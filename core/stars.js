@@ -57,6 +57,38 @@ export async function fetchRepoStars(repoUrl, { fetchImpl } = {}) {
 }
 
 /**
+ * 從 GitHub `/repos/{owner}/{repo}` 回應萃取「可改造性」判斷所需的倉庫事實（純函式）。
+ *
+ * 為什麼（2026-12-22）：要把「修訂後可用」的工具列為可改造候選，至少得知道
+ * 能不能合法改（授權）、還有沒有人維護（最後推送、是否封存）。registry 原本完全沒有
+ * 這三項；sync-daemon 每週本來就打同一支 API，只是只取了星數。
+ *
+ * - license：SPDX 識別碼（如 MIT、Apache-2.0）。GitHub 認不出授權時回 `NOASSERTION`，
+ *   原樣保留（＝有授權檔但無法自動判定，需人工看）；完全沒有授權檔為 null
+ *   （＝預設保留所有權利，不能當作可自由修改）。
+ * - pushedAt：最後一次推送時間（ISO 8601），作為維護活躍度的代理指標。
+ * - archived：是否已封存（唯讀，不會再更新）。
+ *
+ * @param {object} data GitHub API 回應 JSON
+ * @param {string} checkedAt 本次查詢時間（ISO 8601）
+ * @returns {{license: string|null, pushedAt: string|null, archived: boolean, checkedAt: string}|null}
+ *   回應不像 repo 物件時回 null（不寫入半套資料）
+ */
+export function extractRepoMeta(data, checkedAt) {
+  if (!data || typeof data !== 'object' || typeof data.full_name !== 'string') return null;
+  const spdx = data.license && typeof data.license.spdx_id === 'string' ? data.license.spdx_id : null;
+  const pushed = typeof data.pushed_at === 'string' && !Number.isNaN(Date.parse(data.pushed_at))
+    ? data.pushed_at
+    : null;
+  return {
+    license: spdx,
+    pushedAt: pushed,
+    archived: data.archived === true,
+    checkedAt,
+  };
+}
+
+/**
  * 把星數同時寫進工具物件與快照物件（純函式，不做任何 I/O）。
  *
  * 快照檔是混合形狀：既有 `snapshots[]`（週次歷史），也有扁平的 `owner/repo → stars`

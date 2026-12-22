@@ -368,6 +368,58 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-22 15 支已刪除／DMCA 下架工具改 deprecated ＋ 修正主檢索不過濾 deprecated 的既有 bug
+
+**需求**：把 `repoMeta` 補抓時查出的 404（12 支）與 DMCA 451（4 支）中仍為 active 的 15 支改為 deprecated。
+
+**執行**：依 tokentab 慣例只改 `status`（經 `saveRegistry`）：ai-animation-video-generator、eigenflux-arena、
+remove-ai-flavor-writing-skill、agent-vibe-trading-personal、free-llm-api-resources、open-higgsfield-ai、x4g、opengym、
+dlss5-swapper、awesome-vibecoding-guide、vibe-coding-cn、victory、xcl、victory-nvidia、larp。上游封存的 11 支**未動**（仍可用，例如 beautifulsoup4）。
+
+🔴 **RCA：改 status 原本不會生效**。實測改完後以名稱查詢，融合引擎與工具鏈規劃**仍推薦**這些工具（larp 仍是首選）。
+只有 L2 的 `search()` 會過濾 status；`retrieve()`／`agentRetrieve()` 不過濾，而生產呼叫端（CLI search、MCP `search_tools`、
+`plan`、`/api/search`、`/api/chain`）都傳完整工具庫——只有各模組的除錯 CLI 入口與評測腳本自己有過濾，所以評測從未曝光此 bug。
+先前就已 deprecated 的 kimi-k3 也一直在外洩。
+
+**CAPA**：`core/search-engine.js` 新增 `getRecommendableTools()`（**黑名單**排除 deprecated／archived，陣列身分記憶化，
+無可排除者沿用原陣列），在 `retrieve()` 與 `agentRetrieve()` 兩個入口套用，一次涵蓋所有呼叫端。
+用黑名單不用白名單：真實工具庫每筆都有 status，兩者結果相同；初版用白名單時 6 個引擎單元測試失敗——
+合成工具不帶 status 被整批濾掉。新增 `tests/recommendable-filter.test.js`（含「以真實工具庫逐一用名稱查詢每支已停用工具，任何路徑不得推薦」）。
+
+**量測**（`eval-benchmark` 327 題，確定性；以 scratchpad 的 HEAD 副本對照，未用 stash）：
+- 程式碼過濾修正對評測**零影響**（評測腳本本來就過濾 status）。
+- status 變更本身：fusion Hit@1 53.3% → 53.0%（−1 題）、Hit@3 62.1% → 61.8%；agent Hit@1 52.7% → 52.4%。
+
+⚠️ **評測集待裁決**：c46、c188、c197 的 `expected` 是剛停用的工具（ai-animation-video-generator、agent-vibe-trading-personal、
+open-higgsfield-ai），現在必然判錯。需人工決定改新答案（c188 候選 backtrader／finrobot／tradingagents；c197 首選 openmontage）
+或轉為空集題（c46 現回 no-match）。**未擅自修改尺子**。
+
+**驗證**：`npm test` 596／594 pass／0 fail／2 skip；`validate` 0 錯誤；外洩檢查（融合／agent／L2／規劃 × 14 個查詢）0 外洩。
+
+### 2026-12-22 補抓倉庫事實 `repoMeta`（授權／最後推送／封存）——「可改造候選」的前提資料
+
+**需求**：使用者希望「修訂後可用、具潛力」的工具也能列入候選。經五顧問審查，裁決（全採預設）：
+四類改造（參考實作／設定擴充／fork 改碼／組合補缺）都算、agent 執行時判斷、候選內加標記不另列名單、
+**先補抓授權與更新時間**——因為 registry 原本完全沒有授權、最後推送、封存三項，「能不能合法改、還有沒有人維護」答不出來。
+
+**改動**：`core/stars.js` 新純函式 `extractRepoMeta()`；`scripts/sync-daemon.js` 從**同一支** `/repos` 回應
+（原本只取星數）順帶寫入 `tool.repoMeta = { license, pushedAt, archived, checkedAt }`，零額外 API 呼叫，
+每週 `sync-stars.yml` 會自動刷新。`license`：SPDX；`NOASSERTION`＝有授權檔但無法自動判定（需人工看）；
+`null`＝無授權檔（預設保留所有權利，**不可當作可自由修改**）。
+
+**補抓結果（844／860）**：授權 MIT 414、Apache-2.0 165、NOASSERTION 93、無授權檔 85、GPL-3.0 28、AGPL-3.0 27、其他 32；
+最後推送 ≤90 天 681、91–365 天 128、>1 年 35。
+
+🔴 **資料品質發現（未處理，待裁決）**：
+- 上游已**封存**但 registry 仍 active：11 支（autogen、notebooklm-skill-PleasePrompto、polaris-react、beautifulsoup4、
+  deepseek-reasonix、celld、mediacrawler、grok-bot-0-18-reconstructed、portwatch-vi、context-meter-pane、forma）。
+- 未取得的 16 支全數查證為非暫時失敗：**404 已刪除 12 支**、**DMCA 下架（HTTP 451）4 支**（VIctory、xcl、VIctory-NVIDIA、larp——
+  larp 仍在 W51 漲星榜前十）。其中 15 支 status 仍為 active（僅 kimi-k3-code-free-desktop-ai 已 deprecated）。
+  依既有慣例（tokentab 案）404 應改 deprecated；DMCA 下架者不應再被推薦。
+
+**驗證**：`tests/repo-meta.test.js` 4 項；`validate` 0 錯誤；`npm test` 592／590 pass／0 fail／2 skip。
+副作用：同次同步也刷新了星數與 `star-snapshots.json`（daemon 本職）。**未做**：候選標記「可改造」的邏輯本身（下一步）。
+
 ### 2026-12-22 Web 前端「任務規劃」分頁：顯示 Agent 協作訊號
 
 **需求**：讓 Web 前端顯示工具鏈協作訊號。

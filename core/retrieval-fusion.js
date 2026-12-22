@@ -15,7 +15,7 @@
  * 本模組不修改任何資料，只回傳融合結果。
  */
 
-import { search } from './search-engine.js';
+import { search, getRecommendableTools } from './search-engine.js';
 import { agentRetrieve } from './agent-retrieval.js';
 import { extractIntent, weightsForIntent } from './query-intent.js';
 import { loadVectors, cosine } from './embedding.js';
@@ -93,6 +93,8 @@ export function retrieve(tools, query, options = {}) {
   // 查詢端正規化（2026-10-15 第七輪 Q4=A）。放在最外層是為了讓 intent／L2／agent
   // 三方看到同一個查詢字串；冪等，內層再套一次也不會變。見 core/query-normalize.js。
   query = normalizeQuery(query);
+  // deprecated／archived 不進入任何一套引擎（陣列身分記憶化，不破 IDF 快取）
+  tools = getRecommendableTools(tools);
   const { topK = 5, category, language, telemetryStats } = options;
 
   // 1. 跑兩套引擎

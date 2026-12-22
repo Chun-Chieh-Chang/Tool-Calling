@@ -16,6 +16,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRegistry, saveRegistry } from '../core/registry.js';
 import { loadSnapshot, saveSnapshot, parseOwnerRepo } from '../core/snapshot.js';
+import { extractRepoMeta } from '../core/stars.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -25,6 +26,8 @@ async function syncOnce() {
   const registry = loadRegistry();
   const snap = loadSnapshot();
   let updated = 0;
+  let metaUpdated = 0;
+  const checkedAt = new Date().toISOString();
 
   // 支援 CI 環境：提供 GITHUB_TOKEN 可突破匿名 API 60 次/小時速率限制
   const token = process.env.GITHUB_TOKEN;
@@ -46,6 +49,12 @@ async function syncOnce() {
         tool.stars = data.stargazers_count;
         updated++;
       }
+      // 同一份回應順帶取授權／最後推送／封存（可改造性判斷的前提資料，零額外 API 呼叫）
+      const meta = extractRepoMeta(data, checkedAt);
+      if (meta) {
+        tool.repoMeta = meta;
+        metaUpdated++;
+      }
     } catch { /* 個別失敗不影響整體 */ }
     await new Promise(r => setTimeout(r, 200)); // 避免 API rate limit
   }
@@ -56,7 +65,7 @@ async function syncOnce() {
   saveRegistry(registry);
 
   const now = new Date().toISOString().slice(0, 19).replace('T', ' ');
-  console.log(`[${now}] ✅ 同步完成 — ${updated}/${registry.tools.length} 個工具已更新`);
+  console.log(`[${now}] ✅ 同步完成 — ${updated}/${registry.tools.length} 個工具已更新星數，${metaUpdated} 個已更新倉庫事實（授權／最後推送／封存）`);
 }
 
 async function main() {
