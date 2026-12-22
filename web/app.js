@@ -2,6 +2,7 @@ import { search, listByCategory, warmSearchIndex, getCachedSearch as getInMemory
 import { persistCache } from './persist-cache.js';
 import { behaviorTracker } from './behavior-tracker.js';
 import { initAgentsGuide } from './agents-guide.js';
+import { initTaskPlanner } from './task-planner.js';
 import { explainTool } from './core/explain.js';
 
 let registryTools = [];
@@ -20,6 +21,8 @@ const dashboardTabBtn = document.getElementById('dashboardTabBtn');
 const toolsTabBtn = document.getElementById('toolsTabBtn');
 const trendingTabBtn = document.getElementById('trendingTabBtn');
 const agentsGuideTabBtn = document.getElementById('agentsGuideTabBtn');
+const taskPlannerTabBtn = document.getElementById('taskPlannerTabBtn');
+const taskPlannerView = document.getElementById('taskPlannerView');
 
 const dashboardView = document.getElementById('dashboardView');
 const toolsView = document.getElementById('toolsView');
@@ -158,8 +161,10 @@ async function init() {
     if (toolsTabBtn) toolsTabBtn.addEventListener('click', () => switchTab('tools'));
     if (trendingTabBtn) trendingTabBtn.addEventListener('click', () => switchTab('trending'));
     if (agentsGuideTabBtn) agentsGuideTabBtn.addEventListener('click', () => switchTab('agents-guide'));
+    if (taskPlannerTabBtn) taskPlannerTabBtn.addEventListener('click', () => switchTab('task-planner'));
 
     initAgentsGuide();
+    initTaskPlanner();
 
     // 綁定影片式工具解說對話框（四面向解說）
     bindExplainDialog();
@@ -264,8 +269,10 @@ function switchTab(tabName) {
   toolsView.style.display = tabName === 'tools' ? 'block' : 'none';
   if (trendingView) trendingView.style.display = tabName === 'trending' ? 'block' : 'none';
   if (agentsGuideView) agentsGuideView.style.display = tabName === 'agents-guide' ? 'block' : 'none';
+  if (taskPlannerView) taskPlannerView.style.display = tabName === 'task-planner' ? 'block' : 'none';
 
   dashboardTabBtn.classList.toggle('active', tabName === 'dashboard');
+  if (taskPlannerTabBtn) taskPlannerTabBtn.classList.toggle('active', tabName === 'task-planner');
   toolsTabBtn.classList.toggle('active', tabName === 'tools');
   if (trendingTabBtn) trendingTabBtn.classList.toggle('active', tabName === 'trending');
   if (agentsGuideTabBtn) agentsGuideTabBtn.classList.toggle('active', tabName === 'agents-guide');

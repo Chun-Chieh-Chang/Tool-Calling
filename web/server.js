@@ -499,7 +499,12 @@ const server = http.createServer(async (req, res) => {
           res.end(JSON.stringify({ task, source: 'recipe-library', recipe }));
           return;
         }
-        const plan = planToolSet(registry.tools, String(task).trim(), { topK: Math.min(Number(topK) || 3, 10), steps: agentSteps });
+        // 雙軌驗證：與 CLI／MCP 同一路徑（attachVerification），三端回傳同形狀的 verify
+        const { attachVerification } = await import('../core/verification.js');
+        const plan = attachVerification(
+          planToolSet(registry.tools, String(task).trim(), { topK: Math.min(Number(topK) || 3, 10), steps: agentSteps }),
+          registry.tools
+        );
         const byId = new Map(registry.tools.map((t) => [t.id, t]));
         const steps = plan.steps.map((s) => ({
           ...s,

@@ -30,6 +30,7 @@ export const DIST_TO_SRC = {
   'persist-cache.js': 'web/persist-cache.js',
   'behavior-tracker.js': 'web/behavior-tracker.js',
   'agents-guide.js': 'web/agents-guide.js',
+  'task-planner.js': 'web/task-planner.js',
 };
 
 /** 瀏覽器端入口（dist 相對路徑）。 */

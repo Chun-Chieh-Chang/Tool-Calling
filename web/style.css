@@ -2642,3 +2642,154 @@ button {
   font-size: 11px;
   color: var(--text-secondary);
 }
+
+/* ── 任務規劃分頁（Task Planner）— 2026-12-22 ─────────────────────────────
+   工具鏈規劃＋Agent 協作訊號。只用設計 token，手冊風／新擬態兩套主題都自動套用。
+   狀態一律「文字＋顏色」並列（可採用／信心偏低／工具庫缺口），不只靠色彩區分。 */
+#taskPlannerView { max-width: 1080px; margin: 0 auto; }
+.tp-card {
+  background: var(--surface-panel);
+  border: var(--border-precision);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+.tp-title { margin: 0 0 6px; font-size: 18px; color: var(--text-primary); }
+.tp-card-title { margin: 0 0 10px; font-size: 14px; color: var(--text-primary); }
+.tp-muted { color: var(--text-muted); font-size: 12px; }
+.tp-form { display: grid; gap: 6px; margin-top: 14px; }
+.tp-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-top: 6px; }
+.tp-input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--surface-inset);
+  border: var(--border-precision);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-inset-soft);
+  padding: 10px 12px;
+}
+.tp-input:focus { outline: 2px solid var(--brand-cobalt); outline-offset: 1px; }
+.tp-textarea { resize: vertical; min-height: 96px; font-family: var(--font-mono); font-size: 13px; }
+.tp-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.tp-btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 8px 20px;
+  color: #fff;
+  background: var(--brand-cobalt);
+  border: 1px solid var(--brand-cobalt);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.tp-btn:hover { background: var(--brand-cobalt-hover); }
+.tp-btn:disabled { opacity: 0.6; cursor: wait; }
+.tp-btn--ghost {
+  color: var(--brand-cobalt);
+  background: transparent;
+  min-height: 32px;
+  padding: 4px 12px;
+}
+.tp-btn--ghost:hover { background: var(--brand-cobalt-light); }
+.tp-meta { display: flex; align-items: center; gap: 8px; margin: 4px 0 12px; }
+.tp-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+.tp-chip--ok { color: var(--status-success); background: var(--status-success-bg); }
+.tp-chip--low { color: var(--status-warning); background: var(--status-warning-bg); }
+.tp-chip--gap { color: var(--status-error); background: var(--semantic-system-bg); }
+.tp-checklist-list { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+.tp-warn-line { margin: 6px 0 0; font-size: 12px; color: var(--status-warning); }
+.tp-steps { display: grid; gap: 12px; }
+.tp-step {
+  background: var(--surface-panel);
+  border: var(--border-precision);
+  border-left: 3px solid var(--status-success);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-micro);
+  padding: 14px 16px;
+}
+.tp-step--low { border-left-color: var(--status-warning); }
+.tp-step--gap { border-left-color: var(--status-error); }
+.tp-step-head { display: flex; align-items: flex-start; gap: 12px; }
+.tp-step-no {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--brand-cobalt);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tp-step-titles { flex: 1; min-width: 0; }
+.tp-step-action { font-size: 14px; font-weight: 600; color: var(--text-primary); overflow-wrap: anywhere; }
+.tp-step-tool { font-size: 13px; color: var(--text-secondary); margin-top: 2px; overflow-wrap: anywhere; }
+.tp-meter { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.tp-meter-label { font-size: 12px; font-family: var(--font-mono); color: var(--text-secondary); white-space: nowrap; }
+.tp-meter-track { flex: 1; max-width: 240px; height: 6px; background: var(--surface-muted); border-radius: var(--radius-full); overflow: hidden; }
+.tp-meter-fill { height: 100%; background: var(--status-success); }
+.tp-meter-fill--low { background: var(--status-warning); }
+.tp-meter-fill--gap { background: var(--status-error); }
+.tp-hint { margin: 8px 0 0; font-size: 12px; color: var(--text-muted); }
+.tp-split {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: var(--status-warning-bg);
+  border-radius: var(--radius-sm);
+}
+.tp-split-label { font-size: 12px; color: var(--text-secondary); }
+.tp-split-parts { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.tp-split-part {
+  font-size: 12px;
+  padding: 2px 8px;
+  border: var(--border-precision);
+  border-radius: var(--radius-sm);
+  background: var(--surface-panel);
+  color: var(--text-primary);
+}
+.tp-details { margin-top: 10px; font-size: 12px; }
+.tp-details > summary { cursor: pointer; color: var(--text-secondary); font-weight: 600; min-height: 24px; }
+.tp-cands { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--text-primary); }
+.tp-cand-not { color: var(--text-muted); margin-top: 2px; }
+.tp-verify { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 6px 0 0; }
+.tp-verify dt { color: var(--text-muted); }
+.tp-verify dd { margin: 0; color: var(--text-secondary); }
+.tp-notice {
+  background: var(--surface-panel);
+  border: var(--border-precision);
+  border-left: 3px solid var(--status-warning);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+.tp-notice-title { margin: 0 0 6px; font-size: 15px; color: var(--text-primary); }
+.tp-notice-body { margin: 0 0 12px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.tp-notice-cmds { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; font-size: 12px; }
+.tp-notice-cmds dt { color: var(--text-muted); }
+.tp-notice-cmds dd { margin: 0; }
+.tp-notice-cmds code { font-family: var(--font-mono); color: var(--text-primary); overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .tp-card { padding: 16px; }
+  .tp-step-head { flex-wrap: wrap; }
+  .tp-verify, .tp-notice-cmds { grid-template-columns: 1fr; }
+}

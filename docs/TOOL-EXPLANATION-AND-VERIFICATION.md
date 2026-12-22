@@ -75,6 +75,10 @@ agent 無從判斷哪一步可信。現在每步保留並新增：
 `agentChecklist`（依上述訊號產生的待辦）。agent 可用 `steps` 陣列（MCP）、`--steps="a|b"`（CLI）
 或 `/api/chain` 的 `steps` 傳入自己拆好的步驟，此時不做啟發式切分、也不比對配方庫。
 
+Web 工作台的「任務規劃」分頁（`web/task-planner.js`）把上述訊號畫成每步狀態卡，並可一鍵把拆步建議
+回填步驟欄後重新規劃。需本機伺服器；GitHub Pages 靜態版只顯示等價的 CLI／MCP 用法（不做瀏覽器端降級規劃，
+以免訊號與 CLI／MCP 不一致）。
+
 ## 三、工作流（Agent 該怎麼用）
 
 ```

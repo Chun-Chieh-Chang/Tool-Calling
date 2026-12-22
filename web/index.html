@@ -115,6 +115,10 @@
           <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
           <span>每週漲星榜</span>
         </button>
+        <button id="taskPlannerTabBtn" class="tab-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"></path></svg>
+          <span>任務規劃</span>
+        </button>
         <button id="agentsGuideTabBtn" class="tab-btn">
           <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M7 20h10M9 16v4M15 16v4"></path></svg>
           <span>AI Agents 使用指南</span>
@@ -128,7 +132,7 @@
           <span>全鏈路流程圖</span>
         </a>
       </nav>
-      <div class="hint hint-tabs"><span class="hint-num">⑤</span> 切換視圖 · 「儀表板」看統計／「目錄」看檢索結果／「漲星榜」追蹤 GitHub 新星／「AI Agents 使用指南」查桌面代理接入教學／「圖譜・流程圖」開新分頁</div>
+      <div class="hint hint-tabs"><span class="hint-num">⑤</span> 切換視圖 · 「儀表板」看統計／「目錄」看檢索結果／「漲星榜」追蹤 GitHub 新星／「任務規劃」拆步選工具並看協作訊號／「AI Agents 使用指南」查桌面代理接入教學／「圖譜・流程圖」開新分頁</div>
     </div>
 
     <!-- 儀表板視圖 (Dashboard View) -->
@@ -355,6 +359,25 @@
       <div id="newlyAddedGrid" class="grid">
         <!-- 上週新納入工具卡片將由 JS 動態生成 -->
       </div>
+    </div>
+
+    <!-- 任務規劃視圖 (Task Planner View)：工具鏈規劃＋Agent 協作訊號，邏輯見 task-planner.js -->
+    <div id="taskPlannerView" style="display: none;">
+      <section class="tp-card tp-intro">
+        <h2 class="tp-title">任務規劃與 Agent 協作訊號</h2>
+        <p class="tp-muted">輸入任務目標，或在步驟欄逐行填寫拆好的步驟（建議一步一個關注點）。系統為每步選工具，並標出哪一步可採用、哪一步信心偏低、哪一步工具庫沒有可靠對應。</p>
+        <form id="tpForm" class="tp-form" autocomplete="off">
+          <label class="tp-label" for="tpTask">任務目標</label>
+          <input id="tpTask" class="tp-input" type="text" placeholder="例：做一個 Next.js 的 SaaS 網站，含登入、資料庫、Stripe 付款與 E2E 測試" autocomplete="off" spellcheck="false">
+          <label class="tp-label" for="tpSteps">步驟（選填，一行一步）</label>
+          <textarea id="tpSteps" class="tp-input tp-textarea" rows="4" placeholder="用 Next.js 建立 SaaS 專案骨架&#10;實作使用者登入與身分驗證&#10;串接 Stripe 訂閱付款" spellcheck="false"></textarea>
+          <div class="tp-actions">
+            <button id="tpSubmit" class="tp-btn" type="submit">規劃</button>
+            <span class="tp-muted">需本機伺服器；靜態展示版會顯示等價的 CLI／MCP 用法。</span>
+          </div>
+        </form>
+      </section>
+      <div id="tpOutput" class="tp-output" aria-live="polite"></div>
     </div>
 
     <!-- AI Agents 使用指南視圖 (Desktop AI Agents Guide View) -->
