@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.6.1",
   "created": "2026-09-14",
   "description": "工具選用評測集。查詢刻意避開工具名與 trigger 詞，以衡量真正的匹配能力。expected 為可接受答案集合，任一命中即算對。empty-set 類型用於衡量引擎是否誠實回報「無對應工具」。",
   "methodology": {
@@ -64,7 +64,7 @@
       ]
     },
     "collectionTranslationBaseline": {
-      "version": "1.6.0",
+      "version": "1.6.1",
       "capturedAt": "2026-11-02T13:16:37.413Z",
       "note": "尺子建立當下（擴大翻譯套用前）的集合中文化狀態。四象限分組用它當分組依據；擴大翻譯後 registry 現況會全部變成「已中文化」，若不凍結就無法做配對 A/B。重新定基準時請同步更新此快照與評測集版本。",
       "partition": {
@@ -79,8 +79,11 @@
         "agent-toolkit": false,
         "generative-media-skills": false,
         "skill": false
-      }
-    }
+      },
+      "reviewedAt": "2026-12-22",
+      "reviewNote": "v1.6.1 只改 c46／c188／c197（皆非 monorepo 題），monorepo 題目與目標集合未變，故分組值刻意沿用 2026-11-02 的凍結值、只更新版本標籤。若以 --live-partition 重凍，擴大翻譯後全為「已中文化」，A/B 基準端會消失。"
+    },
+    "expected_replacement_2026_12_22": "v1.6.1：c46／c188／c197 的原期望工具倉庫已刪除（404）並於 2026-12-22 改為 deprecated，題目本身仍有效，故改期望而非刪題。新期望一律依 README 查證「滿足查詢全部限制」（同 expected_widening 判準），駁回理由記在各題 note。改動前基線（v1.6.0，327 題）：fusion Hit@1 53.0%／Hit@3 61.8%；agent Hit@1 52.4%／Hit@3 67.2%。三題改動影響 direct 與 semantic 兩型，與 v1.6.0 以前的基線比較時相差最多 3 題。"
   },
   "cases": [
     {
@@ -537,10 +540,11 @@
       "id": "c46",
       "query": "快速製作社群媒體宣傳短片或 YouTube 開場動畫，不用註冊也不用錢",
       "expected": [
-        "ai-animation-video-generator"
+        "hyperframes"
       ],
       "type": "direct",
-      "category": "影片"
+      "category": "影片",
+      "note": "v1.6.1：原期望 ai-animation-video-generator 倉庫已刪除（404）並 deprecated。改為 hyperframes（Apache-2.0，本機 CLI 免帳號免費產出動畫 MP4）。駁回 moneyprinterturbo（需申請 LLM 與 Pexels API Key）、remotion（公司使用需付費授權，NOASSERTION）"
     },
     {
       "id": "c47",
@@ -1877,11 +1881,11 @@
       "id": "c188",
       "query": "有沒有那種能幫我自動盯盤、根據我的策略去買賣股票的 AI 助手？我想把個人的交易流程完全自動化。",
       "expected": [
-        "agent-vibe-trading-personal"
+        "hkuds-vibe-trading"
       ],
       "type": "semantic",
       "category": "金融與投資",
-      "note": "v1.3.0 新增（金融與投資）"
+      "note": "v1.3.0 新增（金融與投資）；v1.6.1：原期望 agent-vibe-trading-personal 倉庫已刪除（404）並 deprecated。改為 hkuds-vibe-trading（README：券商串接、模擬交易、需確認的實盤下單）。駁回 backtrader（只做回測且停更）、ai-hedge-fund（自述不建議真實交易）"
     },
     {
       "id": "c189",
@@ -1967,11 +1971,11 @@
       "id": "c197",
       "query": "我需要在自己的伺服器上部署開源軟體，讓我可以用 Flux 模型自行生成圖片和短片，不依賴外部雲端",
       "expected": [
-        "open-higgsfield-ai"
+        "comfyui"
       ],
       "type": "direct",
       "category": "多媒體生成",
-      "note": "v1.3.0 新增（多媒體生成）"
+      "note": "v1.3.0 新增（多媒體生成）；v1.6.1：原期望 open-higgsfield-ai 倉庫已刪除（404）並 deprecated。改為 comfyui（README：本機執行，Flux.1／Flux.2 圖片與 Wan、LTX-Video 影片工作流）。駁回 open-generative-ai（MuAPI 雲端 API）、open-higgsfield（需平台 API Key），兩者皆違反「不依賴外部雲端」"
     },
     {
       "id": "c198",
@@ -3359,5 +3363,5 @@
       "note": "集合工具內的具體子功能（2026-11-02 新增，量化「擴大翻譯其餘 3,235 筆 subTool」的效益；本批集合在擴大翻譯前尚未有中文描述）"
     }
   ],
-  "updated": "2026-11-02"
+  "updated": "2026-12-22"
 }

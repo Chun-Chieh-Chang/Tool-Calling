@@ -368,6 +368,29 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-22 評測集 c46／c188／c197 改期望（eval-queries v1.6.0 → v1.6.1）
+
+**需求**：三題的期望工具倉庫已刪除（404）並 deprecated，題目必然判錯。
+
+**判斷**：題目本身仍是合理需求，所以**改期望，不刪題、不轉空集**。新期望要能「滿足查詢全部限制」（沿用 `expected_widening` 判準），
+並逐一讀 README 查證，不依 registry 描述推定：
+
+| 題 | 新期望 | 依據 | 駁回 |
+|---|---|---|---|
+| c46 免註冊免費做宣傳短片／開場動畫 | hyperframes | Apache-2.0，本機 CLI 免帳號產出動畫 MP4 | moneyprinterturbo（需申請 LLM 與 Pexels API Key）、remotion（公司使用需付費授權） |
+| c188 依策略自動買賣股票的 AI 助手 | hkuds-vibe-trading | 券商串接、模擬交易、需確認的實盤下單 | backtrader（只回測且停更）、ai-hedge-fund（自述不建議真實交易） |
+| c197 自架、用 Flux 生成圖片與短片、不依賴雲端 | comfyui | 本機執行；Flux.1／Flux.2 圖片、Wan／LTX-Video 影片 | open-generative-ai（MuAPI 雲端 API）、open-higgsfield（需平台 API Key） |
+
+🔴 上一節列的候選（c188 backtrader／finrobot／tradingagents、c197 openmontage）是**檢索結果**，不是正解——讀 README 後全部不符。
+c197 的 registry 描述「Self-hosted … 200+ models」看似完全對題（open-generative-ai），實際卻是雲端 API 的前端，若只看描述就會選錯。
+
+**評測集守門**：`tests/eval-partition.test.js` 要求快照版本與評測集版本一致。集合中文化分組快照是刻意凍結的 A/B 基準端；
+`--live-partition` 重凍會全變「已中文化」、讓基準端消失。本次未動 monorepo 題，故只更新快照版本標籤，分組值沿用並加 `reviewNote` 說明。
+
+**結果**：三題仍全部未中（fusion 首位依序為 manim-community、backtrader、openmontage），整體分數不變
+（fusion Hit@1 53.0%／Hit@3 61.8%；agent 52.4%／67.2%）。差別在於現在是**真實的檢索失誤**，可作為改進目標；之前是尺子壞掉。
+`npm test` 610／608 pass／0 fail／2 skip。
+
 ### 2026-12-22 批量加入 5 個網址：全數已在庫，改為逐筆查證並修正詮釋資料（工具數維持 860）
 
 **需求**：批量加入 `erkamyaman/rust-anything`、`colbymchenry/codegraph`、`tashfeenahmed/freellmapi`、
@@ -467,7 +490,7 @@ dlss5-swapper、awesome-vibecoding-guide、vibe-coding-cn、victory、xcl、vict
 
 ⚠️ **評測集待裁決**：c46、c188、c197 的 `expected` 是剛停用的工具（ai-animation-video-generator、agent-vibe-trading-personal、
 open-higgsfield-ai），現在必然判錯。需人工決定改新答案（c188 候選 backtrader／finrobot／tradingagents；c197 首選 openmontage）
-或轉為空集題（c46 現回 no-match）。**未擅自修改尺子**。
+或轉為空集題（c46 現回 no-match）。**未擅自修改尺子**。→ 已於同日處理，見「評測集 c46／c188／c197 改期望」一節。
 
 **驗證**：`npm test` 596／594 pass／0 fail／2 skip；`validate` 0 錯誤；外洩檢查（融合／agent／L2／規劃 × 14 個查詢）0 外洩。
 
