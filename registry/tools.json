@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-22T12:22:01.864Z",
+  "lastUpdated": "2026-12-22T12:30:06.656Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -79755,8 +79755,8 @@
         "explorer"
       ],
       "install": {
-        "method": "cargo",
-        "command": "cargo install --git https://github.com/Lemxy/WinRust",
+        "method": "download",
+        "command": "https://github.com/HuhDept/WinRust/releases/latest（下載 WinRust.exe，Windows 10／11 x64；未做程式碼簽章，SmartScreen 會警告）",
         "repoUrl": "https://github.com/Lemxy/WinRust"
       },
       "capabilities": [
