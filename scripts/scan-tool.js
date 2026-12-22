@@ -3,6 +3,7 @@
 // 2026-10-15 Q1=B：parseArgs 改為 CLI 分支內延遲載入——本檔會被瀏覽器端
 // 「加入工具庫」管線（web/add-pipeline.js）import，頂端不可有靜態 node: import。
 import { generateId } from '../core/tool-id.js';
+import { splitFrontMatter, parseFrontMatterDescription } from '../core/front-matter.js';
 import { inferSecondary, buildMultiCategories } from '../core/classification-rules.js';
 import { categoryNames } from '../core/categories.js';
 
@@ -375,17 +376,16 @@ async function scan(url, options = {}) {
       const readmeText = await rawRes.text();
       let content = readmeText;
       // YAML frontmatter 的 description 優先（SKILL.md 常用這種格式）
-      if (content.startsWith('---')) {
-        const endIdx = content.indexOf('---', 3);
-        if (endIdx > -1) {
-          const fm = content.substring(3, endIdx);
-          const descMatch = fm.match(/description:\s*(.+)/);
-          if (descMatch) {
-            description = descMatch[1].trim().replace(/^['"]|['"]$/g, '');
-            break;
-          }
-          content = content.substring(endIdx + 3).trim();
+      // 2026-12-22：改用共用解析器，支援 `description: >-` 等 YAML block scalar
+      // （舊單行 regex 只會抓到 ">-"）。
+      const { fm, body } = splitFrontMatter(content);
+      if (fm !== null) {
+        const fmDesc = parseFrontMatterDescription(fm);
+        if (fmDesc) {
+          description = fmDesc;
+          break;
         }
+        content = body.trim();
       }
       // 取第一段「實質內容」。
       //

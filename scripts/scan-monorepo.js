@@ -4,6 +4,9 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
 import { loadRegistry, saveRegistry } from '../core/registry.js';
+import { splitFrontMatter, parseFrontMatterDescription } from '../core/front-matter.js';
+
+export { splitFrontMatter, parseFrontMatterDescription };
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -13,34 +16,13 @@ const TEMP_DIR = join(__dirname, '..', '.temp');
  * 從 Markdown 內容萃取描述（取代 scanner-utils.js）
  */
 export function parseMarkdownDescription(content) {
-  if (content.startsWith('---')) {
-    const endIdx = content.indexOf('---', 3);
-    if (endIdx > -1) {
-      const fm = content.substring(3, endIdx);
-      // 2026-10-19 RCA：cursor/plugins 的 SKILL.md 大量使用 YAML 折疊字串
-      // `description: >-`，舊 regex 只抓到 ">-" 就回傳，18 個子工具描述全是垃圾。
-      // 增補 block scalar（|、|-、|+、>、>-、>+）多行收斂：
-      //   |  literal → 以換行串接；>  folded → 以空白串接。
-      // 下一個非縮排行（下一個 key）即為 block 結束。
-      const fmLines = fm.split('\n');
-      const descIdx = fmLines.findIndex(l => /^description:\s*/.test(l));
-      if (descIdx > -1) {
-        let value = fmLines[descIdx].replace(/^description:\s*/, '').trim();
-        if (/^[|>][-+]?(\s*\d+)?\s*$/.test(value)) {
-          const literal = value.startsWith('|');
-          const blockLines = [];
-          for (let j = descIdx + 1; j < fmLines.length; j++) {
-            const line = fmLines[j];
-            if (/^\S/.test(line)) break;
-            blockLines.push(line.trim());
-          }
-          value = literal ? blockLines.join('\n') : blockLines.join(' ');
-        }
-        value = value.replace(/^['"]|['"]$/g, '').trim();
-        if (value) return value.slice(0, 200);
-      }
-      content = content.substring(endIdx + 3).trim();
-    }
+  const { fm, body } = splitFrontMatter(content);
+  if (fm !== null) {
+    const value = parseFrontMatterDescription(fm);
+    if (value) return value.slice(0, 200);
+    content = body.trim();
+  } else {
+    content = body;
   }
   const paragraphs = content.split('\n\n');
   const firstP = paragraphs.find(p => p.trim() && !p.startsWith('#') && !p.startsWith('!') && !p.startsWith('<') && !p.startsWith('-'));
