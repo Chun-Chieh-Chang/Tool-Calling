@@ -101,13 +101,19 @@ function toDisplayName(entry) {
  * 倉庫裡只要有任何一般的 SKILL.md，就只收 SKILL.md 目錄與連結到的檔案，不收只有 README.md 的目錄
  * （2026-12-23：claude-skills 會多出 96 個外掛／分類根目錄與稽核報告，不是技能）；
  * 完全沒有 SKILL.md 的倉庫仍以 README.md 為準。
- * @returns {{subTools: object[], skipped: {duplicate: number, dead: number, linkedDirs: number, readmeOnly: number}}}
+ * @returns {{subTools: object[], skipped: {duplicate: number, dead: number, linkedDirs: number, readmeOnly: number, testDirs: number, placeholder: number}}}
  */
+// 測試用目錄：裡面的 SKILL.md 是給測試讀的樣本（「A skill with invalid characters in the name」），不是技能
+// （2026-12-23：pi、openai-plugins 等共 23 筆曾被收錄）。examples 不在此列——nuwa-skill 的 examples 是完整可用的技能。
+export const TEST_DIRS = new Set(['test', 'tests', '__tests__', 'fixtures', '__fixtures__', 'testdata']);
+// Anthropic 技能範本的佔位描述：範本不是技能
+const PLACEHOLDER = /^replace with (a )?description of the skill/i;
+
 export function scanDirectory(repoDir) {
   const links = listSymlinks(repoDir);
   const isRegularFile = (rel) => !links.has(rel) && existsSync(join(repoDir, rel)) && statSync(join(repoDir, rel)).isFile();
   const subTools = [];
-  const skipped = { duplicate: 0, dead: 0, linkedDirs: 0, readmeOnly: 0 };
+  const skipped = { duplicate: 0, dead: 0, linkedDirs: 0, readmeOnly: 0, testDirs: 0, placeholder: 0 };
 
   function traverse(currentDir, currentPath) {
     for (const entry of readdirSync(currentDir)) {
@@ -121,6 +127,7 @@ export function scanDirectory(repoDir) {
         continue;
       }
       if (!statSync(fullPath).isDirectory()) continue;
+      if (TEST_DIRS.has(entry.toLowerCase())) { skipped.testDirs++; continue; }
 
       let docRel = null;
       for (const name of ['SKILL.md', 'README.md']) {
@@ -138,7 +145,8 @@ export function scanDirectory(repoDir) {
         }
         if (readFrom) {
           const desc = parseMarkdownDescription(readFileSync(join(repoDir, readFrom), 'utf-8'));
-          if (desc) subTools.push({ name: toDisplayName(entry), description: desc, subpath, kind });
+          if (desc && PLACEHOLDER.test(desc)) skipped.placeholder++;
+          else if (desc) subTools.push({ name: toDisplayName(entry), description: desc, subpath, kind });
         }
       }
       traverse(fullPath, relativePath);
@@ -186,7 +194,7 @@ export function scanMonorepo(toolId) {
     console.log(`掃描目錄結構...`);
     const { subTools, skipped } = scanDirectory(targetDir);
     if (skipped.duplicate || skipped.dead || skipped.linkedDirs || skipped.readmeOnly) {
-      console.log(`略過：連結重複 ${skipped.duplicate}、死連結 ${skipped.dead}、連結目錄 ${skipped.linkedDirs}、只有 README 的目錄 ${skipped.readmeOnly}`);
+      console.log(`略過：連結重複 ${skipped.duplicate}、死連結 ${skipped.dead}、連結目錄 ${skipped.linkedDirs}、只有 README 的目錄 ${skipped.readmeOnly}、測試目錄 ${skipped.testDirs}、範本佔位 ${skipped.placeholder}`);
     }
 
     if (subTools.length > 0) {

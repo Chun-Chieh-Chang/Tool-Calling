@@ -62,7 +62,7 @@ test('scanDirectory：真實 git 倉庫中的鏡像連結不重複收錄、不�
   assert.equal(byPath['commands/cmd.md'].description, 'A slash command for testing.');
   assert.equal(byPath['commands/cmd.md'].name, 'Cmd');
   assert.ok(subTools.every((s) => !/^\.\.?\//.test(s.description)), '描述不可是路徑');
-  assert.deepEqual(skipped, { duplicate: 1, dead: 1, linkedDirs: 1, readmeOnly: 0 });
+  assert.deepEqual(skipped, { duplicate: 1, dead: 1, linkedDirs: 1, readmeOnly: 0, testDirs: 0, placeholder: 0 });
 });
 
 function writeTree(root, files) {
@@ -101,4 +101,20 @@ test('parseMarkdownDescription：描述上限 1000 字（原 200 會截掉多數
   assert.equal(parseMarkdownDescription(`---\ndescription: ${long}\n---\n`), long);
   const huge = 'x'.repeat(1500);
   assert.equal(parseMarkdownDescription(`---\ndescription: ${huge}\n---\n`).length, MAX_DESCRIPTION);
+});
+
+test('scanDirectory：不收測試目錄與技能範本佔位，examples 照收', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'scan-tests-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  writeTree(dir, {
+    'skills/real/SKILL.md': '---\ndescription: A real skill.\n---\n',
+    'skills/real/examples/persona/SKILL.md': '---\ndescription: A complete persona skill.\n---\n',
+    'packages/agent/test/fixtures/skills/invalid-yaml/SKILL.md': '---\ndescription: A skill with invalid YAML.\n---\n',
+    'plugins/eval/Fixtures/minimal/SKILL.md': '---\ndescription: Minimal fixture skill.\n---\n',
+    'template/SKILL.md': '---\ndescription: Replace with description of the skill and when Claude should use it.\n---\n',
+  });
+  const { subTools, skipped } = scanDirectory(dir);
+  assert.deepEqual(subTools.map((x) => x.subpath).sort(), ['skills/real', 'skills/real/examples/persona']);
+  assert.equal(skipped.testDirs, 2);
+  assert.equal(skipped.placeholder, 1);
 });
