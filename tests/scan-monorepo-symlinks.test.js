@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
-import { resolveLinkedDoc, listSymlinks, scanDirectory } from '../scripts/scan-monorepo.js';
+import { resolveLinkedDoc, listSymlinks, scanDirectory, parseMarkdownDescription, MAX_DESCRIPTION } from '../scripts/scan-monorepo.js';
 
 test('resolveLinkedDoc：指向別的技能說明檔 → 重複', () => {
   const r = resolveLinkedDoc('.gemini/skills/a/SKILL.md', '../../../skills/a/SKILL.md', () => true);
@@ -62,5 +62,43 @@ test('scanDirectory：真實 git 倉庫中的鏡像連結不重複收錄、不�
   assert.equal(byPath['commands/cmd.md'].description, 'A slash command for testing.');
   assert.equal(byPath['commands/cmd.md'].name, 'Cmd');
   assert.ok(subTools.every((s) => !/^\.\.?\//.test(s.description)), '描述不可是路徑');
-  assert.deepEqual(skipped, { duplicate: 1, dead: 1, linkedDirs: 1 });
+  assert.deepEqual(skipped, { duplicate: 1, dead: 1, linkedDirs: 1, readmeOnly: 0 });
+});
+
+function writeTree(root, files) {
+  for (const [rel, text] of Object.entries(files)) {
+    const full = join(root, ...rel.split('/'));
+    mkdirSync(join(full, '..'), { recursive: true });
+    writeFileSync(full, text);
+  }
+}
+
+test('scanDirectory：倉庫有 SKILL.md 時不收只有 README 的目錄', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'scan-readme-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  writeTree(dir, {
+    'plugin/README.md': 'Complete suite of plugin skills for testing.\n',
+    'plugin/skills/a/SKILL.md': '---\ndescription: Skill A does a thing.\n---\n',
+    'audit/report/README.md': 'An audit report that is not a skill.\n',
+  });
+  const { subTools, skipped } = scanDirectory(dir);
+  assert.deepEqual(subTools.map((x) => x.subpath), ['plugin/skills/a']);
+  assert.equal(skipped.readmeOnly, 2);
+  assert.ok(subTools.every((x) => !('kind' in x)), '內部欄位 kind 不可外洩');
+});
+
+test('scanDirectory：完全沒有 SKILL.md 的倉庫仍以 README 為準', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'scan-readme-only-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  writeTree(dir, { 'pkg-a/README.md': 'Package A parses things.\n', 'pkg-b/README.md': 'Package B renders things.\n' });
+  const { subTools, skipped } = scanDirectory(dir);
+  assert.deepEqual(subTools.map((x) => x.subpath).sort(), ['pkg-a', 'pkg-b']);
+  assert.equal(skipped.readmeOnly, 0);
+});
+
+test('parseMarkdownDescription：描述上限 1000 字（原 200 會截掉多數技能描述）', () => {
+  const long = 'word '.repeat(150).trim(); // 749 字
+  assert.equal(parseMarkdownDescription(`---\ndescription: ${long}\n---\n`), long);
+  const huge = 'x'.repeat(1500);
+  assert.equal(parseMarkdownDescription(`---\ndescription: ${huge}\n---\n`).length, MAX_DESCRIPTION);
 });

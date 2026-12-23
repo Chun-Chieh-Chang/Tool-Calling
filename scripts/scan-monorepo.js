@@ -12,6 +12,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const TEMP_DIR = join(__dirname, '..', '.temp');
 
+/** 描述長度上限（2026-12-23 由 200 提高：claude-skills 434 筆中 366 筆超過 200，中位數 381，截斷會丟掉檢索文字） */
+export const MAX_DESCRIPTION = 1000;
+
 /**
  * 從 Markdown 內容萃取描述（取代 scanner-utils.js）
  */
@@ -19,14 +22,14 @@ export function parseMarkdownDescription(content) {
   const { fm, body } = splitFrontMatter(content);
   if (fm !== null) {
     const value = parseFrontMatterDescription(fm);
-    if (value) return value.slice(0, 200);
+    if (value) return value.slice(0, MAX_DESCRIPTION);
     content = body.trim();
   } else {
     content = body;
   }
   const paragraphs = content.split('\n\n');
   const firstP = paragraphs.find(p => p.trim() && !p.startsWith('#') && !p.startsWith('!') && !p.startsWith('<') && !p.startsWith('-'));
-  return firstP ? firstP.replace(/\n/g, ' ').trim().slice(0, 200) : '';
+  return firstP ? firstP.replace(/\n/g, ' ').trim().slice(0, MAX_DESCRIPTION) : '';
 }
 
 /**
@@ -95,13 +98,16 @@ function toDisplayName(entry) {
 
 /**
  * 掃描一個已經在本機的倉庫，回傳 subTools（不碰 registry、不做網路存取）。
- * @returns {{subTools: object[], skipped: {duplicate: number, dead: number, linkedDirs: number}}}
+ * 倉庫裡只要有任何一般的 SKILL.md，就只收 SKILL.md 目錄與連結到的檔案，不收只有 README.md 的目錄
+ * （2026-12-23：claude-skills 會多出 96 個外掛／分類根目錄與稽核報告，不是技能）；
+ * 完全沒有 SKILL.md 的倉庫仍以 README.md 為準。
+ * @returns {{subTools: object[], skipped: {duplicate: number, dead: number, linkedDirs: number, readmeOnly: number}}}
  */
 export function scanDirectory(repoDir) {
   const links = listSymlinks(repoDir);
   const isRegularFile = (rel) => !links.has(rel) && existsSync(join(repoDir, rel)) && statSync(join(repoDir, rel)).isFile();
   const subTools = [];
-  const skipped = { duplicate: 0, dead: 0, linkedDirs: 0 };
+  const skipped = { duplicate: 0, dead: 0, linkedDirs: 0, readmeOnly: 0 };
 
   function traverse(currentDir, currentPath) {
     for (const entry of readdirSync(currentDir)) {
@@ -123,14 +129,16 @@ export function scanDirectory(repoDir) {
       if (docRel) {
         let readFrom = docRel;
         let subpath = relativePath;
+        let kind = docRel.endsWith('/SKILL.md') ? 'skill' : 'readme';
         if (links.has(docRel)) {
+          kind = 'linked';
           const r = resolveLinkedDoc(docRel, links.get(docRel), isRegularFile);
           if (r.action !== 'use') { skipped[r.action]++; readFrom = null; }
           else { readFrom = r.targetPath; subpath = r.targetPath; }
         }
         if (readFrom) {
           const desc = parseMarkdownDescription(readFileSync(join(repoDir, readFrom), 'utf-8'));
-          if (desc) subTools.push({ name: toDisplayName(entry), description: desc, subpath });
+          if (desc) subTools.push({ name: toDisplayName(entry), description: desc, subpath, kind });
         }
       }
       traverse(fullPath, relativePath);
@@ -138,7 +146,10 @@ export function scanDirectory(repoDir) {
   }
 
   traverse(repoDir, '');
-  return { subTools, skipped };
+  const hasSkills = subTools.some((x) => x.kind === 'skill');
+  const kept = subTools.filter((x) => !(hasSkills && x.kind === 'readme'));
+  skipped.readmeOnly = subTools.length - kept.length;
+  return { subTools: kept.map(({ kind, ...rest }) => rest), skipped };
 }
 
 export function scanMonorepo(toolId) {
@@ -174,8 +185,8 @@ export function scanMonorepo(toolId) {
 
     console.log(`掃描目錄結構...`);
     const { subTools, skipped } = scanDirectory(targetDir);
-    if (skipped.duplicate || skipped.dead || skipped.linkedDirs) {
-      console.log(`略過符號連結：重複 ${skipped.duplicate}、死連結 ${skipped.dead}、連結目錄 ${skipped.linkedDirs}`);
+    if (skipped.duplicate || skipped.dead || skipped.linkedDirs || skipped.readmeOnly) {
+      console.log(`略過：連結重複 ${skipped.duplicate}、死連結 ${skipped.dead}、連結目錄 ${skipped.linkedDirs}、只有 README 的目錄 ${skipped.readmeOnly}`);
     }
 
     if (subTools.length > 0) {
