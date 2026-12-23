@@ -257,6 +257,10 @@ export function retrieve(tools, query, options = {}) {
     });
   }
 
+  // 查詢就是某支工具的 id／名稱時，首位固定是它：3b／3c 與 rerank 都不得覆蓋。
+  // 2026-12-23 實測：822 支工具各搜自己的名稱，有 247 支被 3b／3c 擠到第 2 名（例 remotion）。
+  const exactNameMatch = l2Results[0]?.matchLevel === 'L1-exact';
+
   // 3b. 讓 agent 的高置信結果有機會競爭首位
   //
   // 實測（2026-09-15，擴充 trigger 後）：agent 引擎 Hit@1 從 11.9% 升到
@@ -266,7 +270,7 @@ export function retrieve(tools, query, options = {}) {
   //
   // 排除條件：L2 若已明確領先（l2Leads）代表詞彙端有很強的訊號，
   // 此時不覆蓋，避免犧牲 L1/L2 精確匹配的優勢。
-  if (agentTop1 && agentTop1.confidence >= AGENT_HIGH && !agentSelfHonest && !l2Leads) {
+  if (!exactNameMatch && agentTop1 && agentTop1.confidence >= AGENT_HIGH && !agentSelfHonest && !l2Leads) {
     const i = merged.findIndex((x) => x.id === agentTop1.id);
     if (i > 0) {
       const [hit] = merged.splice(i, 1);
@@ -283,7 +287,7 @@ export function retrieve(tools, query, options = {}) {
   // 此時把最有希望的候選放前面並不損害誠實性——呼叫端本來就知道不可盡信。
   // 這讓「誠實」與「有用」不再互斥：照樣說不知道，但給出最好的猜測。
   // 空集查詢不受影響（decision 仍為 no-match，語意不變）。
-  if (decision === 'no-match' && agentTop1) {
+  if (!exactNameMatch && decision === 'no-match' && agentTop1) {
     const i = merged.findIndex((x) => x.id === agentTop1.id);
     if (i > 0) {
       const [hit] = merged.splice(i, 1);
@@ -392,6 +396,7 @@ export async function retrieveWithRerank(tools, query, options = {}) {
 
   if (options.rerank === false) return skip('disabled');
   if (base.results.length === 0) return skip('no candidates');
+  if (base.l2Top?.matchLevel === 'L1-exact') return skip('exact name match');
 
   // 2. LLM rerank（動態 import：離線時也不增加啟動成本）
   const { rerankCandidates, promote, buildCandidateText, RICH_DESC_LIMIT_WITH_INTENTS } = await import('./llm-rerank.js');
