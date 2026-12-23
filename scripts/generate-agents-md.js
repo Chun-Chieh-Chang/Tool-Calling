@@ -272,7 +272,7 @@ Types:
 \`\`\`
 refactor(trending): 重構 weekly star delta calculation to use merged snapshots
 feat(scripts): add tracked-repos.js module for fixed pool management
-fix(README): update tool count from 381 to ${totalTools} and add new features
+fix(README): update tool count from 381 to 864 and add new features
 chore: merge origin/main fast-forward (83aa1ec)
 \`\`\`
 

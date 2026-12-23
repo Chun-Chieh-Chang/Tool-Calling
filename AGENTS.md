@@ -213,7 +213,7 @@ Types:
 ```
 refactor(trending): 重構 weekly star delta calculation to use merged snapshots
 feat(scripts): add tracked-repos.js module for fixed pool management
-fix(README): update tool count from 381 to 871 and add new features
+fix(README): update tool count from 381 to 864 and add new features
 chore: merge origin/main fast-forward (83aa1ec)
 ```
 
@@ -484,4 +484,4 @@ GAP 設定: GAP = Math.ceil(tip_offset) + margin → GAP = 5（緊貼）或 6（
 
 > **協議版本**：2026-09-03 v1.3 (AgnesCode × Antigravity IDE 統一協議)
 > **維護者**：chun-chieh-chang
-> **最後更新**：2026-12-23T11:35:33.135Z
+> **最後更新**：2026-12-23T11:38:51.099Z

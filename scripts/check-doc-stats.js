@@ -6,10 +6,15 @@
  *   （README 725 / AGENTS.md 731 / 實際 736）。AGENTS.md 由
  *   `npm run agents:init` 自動同步，README 沒有機制——本門禁補上。
  *   文件標記格式若有調整，請同步修改這裡的 regex。
+ *
+ * --fix：先把 README 的工具數與截止日期改成 registry 的實際值，再照常檢查
+ *   （2026-12-23：每週探勘自動入庫後文件落後，下一次 push 部署必擋；見 npm run docs:sync）。
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { syncReadmeStats } from '../core/readme-stats.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -19,7 +24,16 @@ const actual = registry.tools.length;
 
 const failures = [];
 
-const readme = readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+const README_PATH = path.join(ROOT, 'README.md');
+let readme = readFileSync(README_PATH, 'utf8');
+if (process.argv.includes('--fix')) {
+  const fixed = syncReadmeStats(readme, actual, String(registry.lastUpdated || '').slice(0, 10));
+  if (fixed !== readme) {
+    writeFileSync(README_PATH, fixed, 'utf8');
+    readme = fixed;
+    console.log(`✏️  README.md 工具數已更新為 ${actual}`);
+  }
+}
 const mReadme = readme.match(/(\d+)\s*個頂尖開源/);
 if (!mReadme) {
   failures.push('README.md 找不到「N 個頂尖開源」工具數標記');

@@ -38,6 +38,7 @@
     "aurora:proto": "node scripts/prototype-aurora-clusters.js",
     "categories:sync": "node scripts/sync-categories.js",
     "categories:check": "node scripts/sync-categories.js --check",
+    "docs:sync": "node scripts/generate-agents-md.js && node scripts/sync-categories.js && node scripts/check-doc-stats.js --fix",
     "mcp": "node mcp-server.js",
     "plugin:install": "node scripts/install-plugin.js",
     "embed:build": "node scripts/embed-build.js",

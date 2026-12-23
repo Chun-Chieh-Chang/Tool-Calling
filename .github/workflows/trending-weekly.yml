@@ -25,15 +25,22 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/trending-weekly.js
 
+      # 入庫後工具數改變，README／AGENTS.md／分類統計表必須跟著更新，
+      # 否則下一次 push 的部署會被 check-doc-stats 與 categories:check 擋下（2026-12-23 踩過）。
+      # continue-on-error：同步失敗不可弄丟本週探勘資料，由最後的 Verify Docs 步驟報錯。
+      - name: Sync Docs
+        continue-on-error: true
+        run: npm run docs:sync
+
       - name: Commit Trending Data (save before validate in case of failure)
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          # 只提交 registry 與 core 的變更。dist/ 是建置產物（.gitignore 已排除），
+          # 只提交 registry、core 與 docs:sync 產生的文件。dist/ 是建置產物（.gitignore 已排除），
           # 由 deploy-pages.yml 在部署時自行產生，不進版控。
           # （2026-09-21：原本這裡有 `git add -f dist/`，-f 會無視 .gitignore，
           #   導致每次排程都提交 5 萬行的建置產物並造成反覆衝突，已移除。）
-          git add registry/ core/
+          git add registry/ core/ README.md AGENTS.md docs/CLASSIFICATION.md docs/CATEGORY-SYSTEM.md
           if git diff --staged --quiet; then
             echo "No trending changes detected."
           else
@@ -46,6 +53,11 @@ jobs:
         run: |
           npm install || true
           npm run validate
+
+      - name: Verify Docs
+        run: |
+          node scripts/check-doc-stats.js
+          npm run categories:check
 
       - name: Build Web
         run: node scripts/build-web.js

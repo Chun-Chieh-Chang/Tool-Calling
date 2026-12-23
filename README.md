@@ -196,6 +196,7 @@ node cli.js interview "網頁爬蟲"
 |-----------|------|------|
 | `npm run validate` | `node cli.js validate` | 工具庫完整性驗證 |
 | `npm run check-mece` | `node scripts/check-mece.js` | MECE 分類原則檢查 ＋ 來源一致性守衛 |
+| `npm run docs:sync` | `agents:init` + `categories:sync` + README 工具數 | 工具數變動後一次同步所有文件（每週探勘會自動執行） |
 | `npm run categories:sync` | `node scripts/sync-categories.js` | 重生分類衍生檔（schema enum、文件統計表） |
 | `npm run categories:check` | `node scripts/sync-categories.js --check` | 檢查衍生檔是否同步（CI 門禁） |
 | `npm run rescan-classification` | `node scripts/rescan-classification.js` | 全庫分類重掃（唯讀差異報告） |
