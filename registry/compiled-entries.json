@@ -25130,11 +25130,12 @@
         "讀取附件與文件"
       ],
       "constraints": [
+        "只能在 DSH Superagent 內使用",
         "需以飛書機器人身份設定存取權限",
         "屬研究原型，非生產就緒"
       ],
       "negative": [
-        "只負責讀取飛書內容，不會自行寫程式碼或建立 Pull Request",
+        "僅供讀取，不會送出回覆、寫程式碼或建立 Pull Request",
         "不適用於 Slack、Teams 等其他通訊平台"
       ],
       "tier": 1,
@@ -25189,14 +25190,16 @@
       "actions": [
         "讀取 issue 與 PR",
         "讀取 review 評論",
-        "查看 CI 狀態"
+        "查看 CI 狀態",
+        "回覆並解決 review 討論串"
       ],
       "constraints": [
+        "只能在 DSH Superagent 內使用",
         "需安裝 gh CLI 並具備儲存庫存取權",
         "屬研究原型，非生產就緒"
       ],
       "negative": [
-        "只負責讀取 GitHub 內容，不會自行關閉 issue、修程式碼或開 PR",
+        "本身不會寫程式碼、開 PR、修復 CI 或部署",
         "不適用於 GitLab、Bitbucket 等其他平台"
       ],
       "tier": 1,

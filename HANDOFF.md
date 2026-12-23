@@ -376,7 +376,7 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 **作法**：`compile-wiki.js --ids=… --batch=1 --out=<暫存>` 先寫到暫存檔，讀過詞條、修正後才放進 `registry/compiled-entries.json`。既有 784 筆逐筆比對未變動。
 
 **問題與矯正**（LLM 產出，手動改寫）
-- `dsh-superagent-feishu`、`dsh-superagent-github`：描述只有「讀取」，詞條卻寫成會改程式碼、開 PR。根因在 `tools.json`：這兩支子技能的 useCase／capabilities 抄自母專案，**registry 欄位尚未修正**。
+- `dsh-superagent-feishu`、`dsh-superagent-github`：描述只有「讀取」，詞條卻寫成會改程式碼、開 PR。根因在 `tools.json`：這兩支子技能的 useCase／capabilities／advantages 抄自母專案。同日已依各自的 SKILL.md 改寫 `tools.json`、詞條與翻譯快取：兩支都只能在 DSH Superagent 內使用；github 那支除了讀取，還會回覆並解決審查討論串。**拆解集合入庫的子技能要對照自己的 SKILL.md，不能沿用母專案的描述**。
 - `nomodem`：刪除「部署到偏遠地區」這類 README 明說不支援的情境。`packaging`：刪除「完全離線安裝」。
 - 錯字與亂碼 8 處（例「渲染棃架」「検出」「后面」）；`check-traditional` 抓不到這類錯誤。
 

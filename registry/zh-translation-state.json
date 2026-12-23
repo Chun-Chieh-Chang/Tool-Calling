@@ -304,7 +304,8 @@
       "negativeConstraints_zh": [
         "不適合需要簡易 GUI 拖放式影片編輯器的非技術使用者。",
         "因管線處理開銷，不適合即時串流或即時影片渲染需求。",
-        "對單影格影像操作任務效率不佳，此類任務更適合由專用相片編輯軟體處理。"
+        "對單影格影像操作任務效率不佳，此類任務更適合由專用相片編輯軟體處理。",
+        "FLUX 生圖與進階影片模型走 fal.ai 雲端 API（需 FAL_KEY），不是完全本機的 Flux 環境"
       ]
     },
     "video-use": {
@@ -1143,14 +1144,18 @@
       ]
     },
     "claude-code-best-practice": {
-      "description_zh": "精選的指引與工作流程，用於最佳化 AI 開發中 Claude Code 的使用。",
-      "useCase_zh": "開發者可利用此儲存庫，在使用 Claude Code 建構 AI 代理時標準化提示工程與工作流程自動化。",
-      "advantages_zh": "提供結構化的提示模板以保持一致的 AI 代理行為、簡化 Claude Code 中的工作流程自動化與除錯流程、提供擴展 AI 輔助開發專案的最佳實踐",
+      "description_zh": "Claude Code 實務的大型閱讀指南，從 vibe coding 走到代理式工程：概念（skills、子代理、hooks、MCP、記憶）、編排與開發工作流程、跨模型工作流程、精選 skill 與代理集合、84 則技巧、影片與報告。",
+      "useCase_zh": "想學習如何在單一提示之外組織 Claude Code 工作時使用：在 skills、子代理、hooks 與 MCP 之間取捨、建立編排或跨模型工作流程，或瀏覽社群整理的技巧。",
+      "advantages_zh": [
+        "以圖解與實作工作流程範例說明 Claude Code 的主要元件（skills、子代理、hooks、MCP、記憶）。",
+        "把 84 則技巧與精選 skill、代理集合整理在同一處，更新頻繁。",
+        "MIT 授權的 Markdown 文件，在 GitHub 上直接閱讀，不需安裝。"
+      ],
       "at": "2026-09-20T02:58:52.352Z",
       "negativeConstraints_zh": [
-        "不適合與 AI 無關的軟體開發任務。",
-        "不適用於需在無 AI 協助下嚴格合規的環境。",
-        "避免用於與現代 AI 編碼助理不相容的舊系統。"
+        "是閱讀資源，不是可安裝的工具或外掛：內容本身不會執行任何東西。",
+        "針對 Claude Code，許多內容不適用於其他編碼代理。",
+        "社群整理的內容變動快，建議與 Claude Code 官方文件對照。"
       ]
     },
     "claude-skills": {
@@ -1536,7 +1541,7 @@
       ]
     },
     "codegraph": {
-      "description_zh": "用於 AI 編碼代理的本地程式知識圖譜，自動隨變更同步。",
+      "description_zh": "預先索引的本地程式碼知識圖譜，隨程式碼變更自動同步，並以 MCP 伺服器接入 Claude Code、Codex、Gemini CLI、Cursor、OpenCode、Antigravity、Kiro、Copilot、Hermes 等編碼代理——減少 token 與工具呼叫次數，100% 本地執行。",
       "useCase_zh": "使 AI 編碼助手能在本地理解大型程式庫，避免過多的 token 使用。",
       "advantages_zh": "100% 本地執行確保資料隱私與安全。自動同步減少手動維護開銷。優化以減少 token 消耗與工具呼叫次數。",
       "at": "2026-09-20T03:02:26.808Z",
@@ -2207,12 +2212,13 @@
     },
     "hyperframes": {
       "description_zh": "由 GSAP 和 FFmpeg 驅動的代理 HTML 轉影片渲染框架，用於程式化生成動畫。",
-      "useCase_zh": "使用 AI 代理從 HTML/CSS 佈局程式化生成動態影片內容和動態圖形。",
-      "advantages_zh": "直接將 HTML/CSS DOM 渲染為幀精準的影片輸出，內建 GSAP 動畫引擎與 FFmpeg 硬體加速編碼，專為無頭 AI 代理網頁影片合成管線設計",
+      "useCase_zh": "以 HTML／CSS／GSAP 編排並輸出 MP4：產品發表影片、附動態字幕的社群短片與動態圖形；可用免費的本機 CLI 渲染，或交給 AI 編碼代理產生。",
+      "advantages_zh": "直接將 HTML/CSS DOM 渲染為幀精準的影片輸出，內建 GSAP 動畫引擎與 FFmpeg 硬體加速編碼，專為無頭 AI 代理網頁影片合成管線設計，免費開源（Apache 2.0），本機 CLI 不需帳號即可渲染",
       "at": "2026-09-20T02:33:31.927Z",
       "negativeConstraints_zh": [
         "互動式即時使用者介面的影片串流或即時直播",
-        "無 HTML/DOM 配置需求的原始影片編輯"
+        "無 HTML/DOM 配置需求的原始影片編輯",
+        "線上版 HyperFrames Studio 需要 HeyGen 帳號；不想註冊請用本機 CLI"
       ]
     },
     "ppt-agent-skills": {
@@ -3771,14 +3777,18 @@
       ]
     },
     "claude-plugins-official": {
-      "description_zh": "Anthropic 官方維護的高品質 Claude Code 外掛目錄，包含技能、指令、Agent、Hook 和 MCP 伺服器。",
+      "description_zh": "Anthropic 自家的 Claude 外掛與 Claude Code 的 claude-plugins-official 市集：/plugins 是 Anthropic 開發的外掛（skills、指令、代理、hooks、MCP 伺服器），/external_plugins 是先前收錄的第三方外掛與 Anthropic 的頻道外掛。新的第三方外掛已改到 claude.ai/directory/manage 提交，不再經由本倉庫。",
       "at": "2026-09-20T02:36:58.689Z",
-      "useCase_zh": "當需要為 Claude Code 快速找到官方認可的高品質插件（包含技能、命令、代理與 MCP 伺服器）時瀏覽此目錄。",
-      "advantages_zh": "Anthropic 官方維護，品質有保證，涵蓋技能、命令、代理、hooks 與 MCP 伺服器等多種插件類型，提供官方認可的插件生態系統，降低尋找可信插件的成本",
+      "useCase_zh": "想以名稱安裝 Anthropic 維護的 Claude Code 外掛，或需要參考外掛結構（plugins/example-plugin）來自製外掛時。",
+      "advantages_zh": [
+        "/plugins 內的外掛由 Anthropic 開發，每次拉取請求都會檢查所有外掛目錄。",
+        "可在 Claude Code 以 /plugin install <名稱>@claude-plugins-official 直接安裝；子工具逐一索引各外掛與 skill，支援深層檢索。",
+        "以統一的外掛結構涵蓋 skills、斜線指令、代理、hooks 與 MCP 伺服器設定。"
+      ],
       "negativeConstraints_zh": [
-        "不適合直接安裝使用，需瀏覽後選擇個別插件安裝",
-        "不適合非 Claude Code 環境的插件需求",
-        "不適合需要自訂或修改官方插件行為的進階用例"
+        "不是所有 Claude 外掛的清單：市集檔正逐步縮減為只含 Anthropic 自家外掛，完整目錄在 claude.ai/plugins。",
+        "外掛以 Claude Code 為目標，不能原樣載入其他代理。",
+        "Anthropic 無法控管外掛內含的第三方 MCP 伺服器或檔案，安裝前應先自行審閱。"
       ]
     },
     "executor": {
@@ -4865,7 +4875,7 @@
     },
     "comfyui": {
       "negativeConstraints_zh": [
-        "需要本地 GPU 硬體或付費雲端訂閱；無足夠運算資源存取的使用者不適用",
+        "需要足夠的本機 GPU（付費的 Comfy Cloud 與 API 節點只是選用）；沒有運算資源的使用者不適用",
         "與簡單網頁 UI 相比，基於節點的圖形介面學習曲線較陡峭，對不需微調控制的使用者效果較差"
       ],
       "at": "2026-09-27T05:19:27.455Z"
@@ -7229,18 +7239,18 @@
     "dsh-superagent-feishu": {
       "description_zh": "使用機器人身份讀取飛書訊息、討論串、巢狀轉送、附件和文件。",
       "negativeConstraints_zh": [
-        "非生產就緒軟體；包含潛在錯誤和不一致的工程實踐。",
-        "僅為研究原型；非官方 DeepSeek 產品，且與內部實現不同。",
-        "需要特定的 GitHub 儲存庫上下文和可選的飛書整合；不是通用型編程代理。"
+        "只能在 DSH Superagent 內使用：依賴該系統的 orchestrator_read 工具，不是獨立的飛書用戶端。",
+        "僅供讀取，不會送出回覆、建立觸發、寫程式碼或開 Pull Request。",
+        "屬於研究原型的一部分，非生產就緒。"
       ],
       "at": "2026-12-03T13:23:13.504Z"
     },
     "dsh-superagent-github": {
       "description_zh": "使用 gh 讀取 GitHub 問題、合併請求、評論和 CI。",
       "negativeConstraints_zh": [
-        "這是研究原型，非生產就緒，包含潛在錯誤和不一致的工程實踐。",
-        "這不是官方 DeepSeek 產品，也不與相應研究論文中描述的實現相同。",
-        "設計用於單一 GitHub 儲存庫，而非多儲存庫或企業級管理。"
+        "只能在 DSH Superagent 內使用：依賴該系統的 orchestrator 工具，不是獨立的 GitHub 技能。",
+        "本身不會寫程式碼、開 Pull Request、修復 CI 或部署。",
+        "屬於研究原型的一部分，非生產就緒；只處理部署時設定的單一儲存庫。"
       ],
       "at": "2026-12-03T13:23:13.504Z"
     },
@@ -7456,10 +7466,10 @@
       ]
     },
     "nvdriver": {
-      "description_zh": "未提供說明。",
+      "description_zh": "以 Rust（#![no_std]）從零撰寫的開源 NVIDIA GPU Linux 核心驅動，可直接替換官方閉源核心模組，搭配未修改的 NVIDIA 使用者空間（libcuda、nvidia-smi、PyTorch、Vulkan/OpenGL、NVENC）運作，涵蓋 Maxwell 至 Blackwell／Rubin 架構。",
       "negativeConstraints_zh": [
         "目前僅支援 Linux 平台（README 明確標示為 Linux driver repository，Windows 需使用 nvdriver/nvdriver-windows 倉庫）",
-        "ARM64 支援依賴明確的 non-coherent DMA cache sync 處理，未經驗證的 ARM64 PCIe boards 可能無法保證效能或穩定性",
+        "優先支援獨立 PCIe 顯卡：Jetson Orin 與 Thor SoC 尚未支援（僅接通 Jetson AGX Xavier 的離線 bring-up）",
         "HBM2/GDDR5X memory tuning 與 overclocking 為 opt-in 功能，需手動參數啟用（如 v100_hbm_ndiv=82），預設值為 safety-focused（stock 877.5 MHz）"
       ],
       "at": "2026-12-13T10:40:44.984Z"
@@ -7637,7 +7647,7 @@
       "at": "2026-12-19T12:56:08.202Z"
     },
     "rattle": {
-      "description_zh": "研究預覽版。未維護，不接受貢獻。",
+      "description_zh": "Rattle 是一種類似 Rust 的相依型別語言，目標包括端到端驗證至可執行位元組、預設記憶體安全，以及快速的增量建置。",
       "negativeConstraints_zh": [
         "為研究預覽版，未維護且不接受貢獻。",
         "尚未進行安全稽核，不應用於部署或驗證不受信任或惡意的程式。",

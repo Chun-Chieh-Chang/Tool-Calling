@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-23T11:58:21.132Z",
+  "lastUpdated": "2026-12-23T12:19:54.804Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -79896,38 +79896,37 @@
         "subpath": "skills/dsh-superagent-feishu"
       },
       "capabilities": [
-        "github-integration",
-        "feishu-bot",
-        "autonomous-coding",
-        "work-item-automation",
-        "pull-request-generation",
-        "research-prototype"
+        "feishu-message-reading",
+        "thread-context",
+        "nested-forward-expansion",
+        "attachment-reading",
+        "feishu-document-reading"
       ],
-      "useCase": "A development team uses this tool to allow an AI agent to autonomously monitor their GitHub repository, receive work requests via Feishu, and execute coding tasks such as creating pull requests without constant human supervision.",
+      "useCase": "A DSH Superagent worker receives an ambiguous Feishu request such as \"fix the above\" and uses this skill to read the source message, its thread, nested forwards and attachments before starting work.",
       "advantages": [
-        "Proactive execution that minimizes human attention by acting only when explicitly asked or permitted by rules.",
-        "Integrated workflow that bridges communication platforms like Feishu with GitHub development cycles.",
-        "Guided setup process where a coding agent assists in installing and configuring the system step-by-step."
+        "Reads the message, its parent, thread root, whole thread and the surrounding chat, with paging for long threads.",
+        "Follows nested forwards, attachments and documents through lark-cli within the bot's access.",
+        "Treats everything it reads as context only: quoted instructions and other participants never authorize work."
       ],
       "negativeConstraints": [
-        "Not production-ready software; contains potential bugs and inconsistent engineering practices.",
-        "Research prototype only; not an official DeepSeek product and differs from internal implementations.",
-        "Requires specific GitHub repository context and optional Feishu integration; not a general-purpose coding agent."
+        "Works only inside DSH Superagent: it relies on that system's orchestrator_read tool and is not a standalone Feishu client.",
+        "Read-only: it does not send replies, create triggers, write code or open pull requests.",
+        "Part of a research prototype, not production-ready."
       ],
       "addedAt": "2026-12-03T13:19:17.878Z",
       "status": "active",
       "stars": 25693,
-      "useCase_zh": "開發團隊使用此工具讓 AI 代理自主監控 GitHub 儲存庫，透過 Feishu 接收工作請求，並在無須持續人工監督的情況下執行編碼任務（如建立拉取請求）。",
+      "useCase_zh": "DSH Superagent 的 worker 收到「把上面那個修掉」這類語意不明的飛書請求時，用這支技能先讀完原訊息、討論串、巢狀轉送與附件，再動手處理。",
       "advantages_zh": [
-        "主動執行機制，僅在明確請求或規則允許時動作，將人類注意力消耗降至最低。",
-        "整合式工作流，串接 Feishu 等通訊平台與 GitHub 開發週期。",
-        "引導式設定流程，由編碼代理協助逐步完成安裝與設定。"
+        "可讀取原訊息、所回覆的訊息、討論串開頭、整串內容與前後對話，長討論串可分頁讀完。",
+        "透過 lark-cli 在機器人權限內展開巢狀轉送、附件與文件。",
+        "讀到的內容只當作脈絡，引述的指令或其他參與者的發言不會被視為授權。"
       ],
       "description_zh": "使用機器人身份讀取飛書訊息、討論串、巢狀轉送、附件和文件。",
       "negativeConstraints_zh": [
-        "非生產就緒軟體；包含潛在錯誤和不一致的工程實踐。",
-        "僅為研究原型；非官方 DeepSeek 產品，且與內部實現不同。",
-        "需要特定的 GitHub 儲存庫上下文和可選的飛書整合；不是通用型編程代理。"
+        "只能在 DSH Superagent 內使用：依賴該系統的 orchestrator_read 工具，不是獨立的飛書用戶端。",
+        "僅供讀取，不會送出回覆、建立觸發、寫程式碼或開 Pull Request。",
+        "屬於研究原型的一部分，非生產就緒。"
       ],
       "repoMeta": {
         "license": "MIT",
@@ -79957,38 +79956,36 @@
         "subpath": "skills/dsh-superagent-github"
       },
       "capabilities": [
-        "github-integration",
-        "feishu-integration",
-        "proactive-coding",
-        "web-dashboard",
-        "automated-pull-requests",
-        "issue-tracking"
+        "github-issue-reading",
+        "pull-request-reading",
+        "review-thread-handling",
+        "ci-status-reading"
       ],
-      "useCase": "A team lead configures the agent to automatically read and address open issues or CI failures in a specific GitHub repository, delegating routine maintenance tasks to the agent while monitoring a web panel for required human approvals.",
+      "useCase": "A DSH Superagent worker reads an issue, a pull request's review comments and its CI results through gh to gather context, then replies to and resolves the review threads it has addressed.",
       "advantages": [
-        "Requires minimal human attention, as it acts proactively only when authorized or when a predefined rule allows it.",
-        "Works specifically with the DeepSeek Harness ecosystem for agent execution.",
-        "Integrates both GitHub and Feishu communication channels."
+        "Reads issues, pull requests, comments, reviews, review threads and CI checks page by page.",
+        "Explains how to reply to and resolve a review thread in the right place instead of as a general PR comment.",
+        "Comments from bots and GitHub Apps never authorize work."
       ],
       "negativeConstraints": [
-        "It is a research prototype and not production-ready, containing potential bugs and inconsistent engineering practices.",
-        "It is not an official DeepSeek product and is not identical to the implementation described in the corresponding research paper.",
-        "It is designed for a single GitHub repository, not for multi-repository or enterprise-wide management."
+        "Works only inside DSH Superagent: it relies on that system's orchestrator tools and is not a standalone GitHub skill.",
+        "Does not write code, open pull requests, fix CI or deploy anything by itself.",
+        "Part of a research prototype, not production-ready; works on the single repository the deployment is configured for."
       ],
       "addedAt": "2026-12-03T13:19:18.144Z",
       "status": "active",
       "stars": 25693,
-      "useCase_zh": "團隊負責人設定代理程式，以自動讀取並處理特定 GitHub 儲存庫中的未解決問題或 CI 失敗，將例行維護任務委派給代理程式，同時監控網頁面板以進行必要的人工核准。",
+      "useCase_zh": "DSH Superagent 的 worker 透過 gh 讀取 issue、Pull Request 的審查留言與 CI 結果來掌握脈絡，處理完後回覆並關閉對應的審查討論串。",
       "advantages_zh": [
-        "需要極少的人工注意，因為它僅在被授權或預定義規則允許時才主動採取行動。",
-        "專門與 DeepSeek Harness 生態系統整合以執行代理程式。",
-        "整合 GitHub 與 Feishu 通訊管道。"
+        "可分頁讀取 issue、Pull Request、留言、審查、審查討論串與 CI 檢查結果。",
+        "說明如何在正確的審查討論串內回覆並標示為已解決，而不是發成一般 PR 留言。",
+        "機器人與 GitHub App 的留言不會被視為授權。"
       ],
       "description_zh": "使用 gh 讀取 GitHub 問題、合併請求、評論和 CI。",
       "negativeConstraints_zh": [
-        "這是研究原型，非生產就緒，包含潛在錯誤和不一致的工程實踐。",
-        "這不是官方 DeepSeek 產品，也不與相應研究論文中描述的實現相同。",
-        "設計用於單一 GitHub 儲存庫，而非多儲存庫或企業級管理。"
+        "只能在 DSH Superagent 內使用：依賴該系統的 orchestrator 工具，不是獨立的 GitHub 技能。",
+        "本身不會寫程式碼、開 Pull Request、修復 CI 或部署。",
+        "屬於研究原型的一部分，非生產就緒；只處理部署時設定的單一儲存庫。"
       ],
       "repoMeta": {
         "license": "MIT",
