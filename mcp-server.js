@@ -131,7 +131,11 @@ export function formatToolForAgent(tool, { query = "", ...extra } = {}) {
 
 server.tool(
   "search_tools",
-  "搜尋工具（支援自然語言查詢、分類與專案上下文過濾；回傳含推薦/禁用場景供 AI Agent 精準決策）",
+  "搜尋工具（支援自然語言查詢、分類與專案上下文過濾；回傳含推薦/禁用場景供 AI Agent 精準決策）。" +
+  "查詢請寫成「動作＋對象＋技術名」（例：用 Playwright 寫 Next.js 的 E2E 測試）。" +
+  "採用前先讀 description／useCase 確認它做的事就是你要做的事，並核對 negativeConstraints；" +
+  "decision 只是參考（實測判 adopt 的首選約一半不合適，判 no-match 也可能正解排第一）。" +
+  "集合工具（subToolCount > 0）請採用 matchedSubTools 中具名的技能，而不是整個集合。",
   {
     query: z.string().min(1).describe("搜尋查詢（例如 '我要做簡報'）"),
     category: z.string().optional().describe("依分類過濾"),
@@ -451,8 +455,11 @@ server.tool(
 server.tool(
   "plan_tool_chain",
   "把多步驟任務拆解成一組可搭配使用的工具鏈（走融合引擎，非單一最佳解），每步附驗證設計與協作訊號。" +
-  "建議：由你（agent）先把任務拆成一步一個關注點，以 steps 傳入；" +
-  "回應的 agentChecklist 列出你接著該做的事（拆開過粗的步驟、工具庫缺口改用一般套件、低信心步驟比對候選、跨步重複、把 verify 改寫成可執行檢查）。",
+  "建議：由你（agent）先把任務拆成一步一個關注點，每步寫成「動作＋對象＋技術名」，以 steps 傳入；" +
+  "回應的 agentChecklist 列出你接著該做的事（拆開過粗的步驟、工具庫缺口改用一般套件、低信心步驟比對候選、跨步重複、把 verify 改寫成可執行檢查）。" +
+  "每一步都要覆核，不只低信心的步驟（實測首選只有約 4 成合適）：讀候選說明確認用途對得上、核對禁用場景與技術棧衝突；" +
+  "no-match 不等於庫裡沒有，先看前 3 名；首選是集合工具時，對該步呼叫 search_tools 取得 matchedSubTools 並採用具名技能；" +
+  "後面的步驟能由前面已選的工具涵蓋就沿用。",
   {
     task: z.string().min(1).describe("任務描述（整體目標；未提供 steps 時以『然後／接著／逗號』等切分步驟）"),
     steps: z.array(z.string().min(1)).max(20).optional().describe("agent 已拆好的步驟，一步一個關注點（建議提供；提供時不再啟發式切分、也不比對配方庫）"),

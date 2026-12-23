@@ -63,14 +63,34 @@ node "$TOOL_CALLING_HOME/cli.js" verify-environment <id>  # 沙盒環境預檢
    一步只放一個關注點（框架骨架／登入／資料庫／金流／E2E 測試各自一步），再以
    `plan_tool_chain`（`steps` 陣列）或 `cli.js plan --steps="步驟一|步驟二" --json` 規劃。
    系統的標點切分只是後備：它不在「、／與」切，整段丟進去常會把多個關注點擠成一步。
+   **每步寫成「動作＋對象＋技術名」**：寫「用 Playwright 寫 Next.js 的 E2E 測試」，不要寫
+   「用瀏覽器自動化撰寫 E2E 測試」。技術還沒選定時先寫關注點，把回傳結果當候選清單。
    每步回傳首選工具、備選、Input/Output，以及**驗證方法／檢查／通過條件／反向檢查**。
-3. **依協作訊號選工具（選工具的依據）**：讀回應的 `agentChecklist`，逐項處理：
+3. **依協作訊號選工具（選工具的依據）**：
+
+   **先記住：信心訊號不能代替判斷，每一步都要覆核，不只低信心的步驟。**
+   2026-12-23 用 6 個真實專案、28 步實測（見 `docs/field-test-2026-12-23.md`）：
+   庫裡有合適工具的 21 步中，首選正確只有 8 步（38%）；系統判「採用」的步驟只有 45% 首選真的合適；
+   判「無匹配」的步驟裡也有正解排第一。照下面三問覆核後，選對 17 步（81%，樣本內測試，數字偏樂觀）。
+
+   **每步覆核三問**（看 `search_tools` 回傳的 `description`、`useCase`、`negativeConstraints`、`matchedSubTools`）：
+   1. **它做的事就是這步要做的事嗎？** 讀說明判斷，不要看名稱或分數就採用。
+      實例：directus 是無頭 CMS，不是 React UI 元件；excel-to-html 是把 Excel 轉 HTML，方向相反；
+      rapid-mlx 是 Apple 本機推理引擎，不是在伺服器上呼叫 LLM 的框架。
+   2. **禁用場景或技術棧衝突嗎？** 實例：open-saas 是整套 Wasp 範本，不能塞進既有的 Next.js 專案。
+   3. **是集合工具嗎？** 集合（`subToolCount > 0`）要看 `matchedSubTools`，採用的是集合內**具名的技能**
+      （例：claude-skills 的「Stripe Integration Expert」），不是整個集合。
+      `plan_tool_chain` 不回傳子技能，請對該步再呼叫一次 `search_tools` 取得。
+
+   再逐項處理回應的 `agentChecklist`：
    - `needsDecomposition`：該步混了多個關注點 → 依 `suggestedSubSteps` 拆開後重新規劃。
-   - `registryGap`（`decision = no-match`）：工具庫沒有可靠對應 → 先補技術棧／動作／對象
-     重寫該步再查；仍無就改用該領域一般套件或官方 SDK，**不要硬套候選**。
-     工具庫以 AI 工具與 Agent Skill 為主，不是通用套件目錄。
+   - `registryGap`（`decision = no-match`）：**不等於庫裡沒有**——先用三問看前 3 名，有合適的就用。
+     都不合適，再補技術棧／動作／對象重寫該步再查（最多兩次）；仍無就改用該領域一般套件或官方 SDK，
+     **不要硬套候選**，並向使用者說明這步沒有現成工具。工具庫以 AI 工具與 Agent Skill 為主，不是通用套件目錄。
    - `lowConfidence`（信心 < 30%）：對 `candidates` 逐一 `explain_tool`，先用 `whenNotToUse`
-     淘汰，再從剩下的選；首選命中率約 6 成，正確答案常在前 3 名。
+     淘汰，再從剩下的選；正確答案常在前 3 名。
+   - **跨步沿用**：後面的步驟若能由前面已選的工具涵蓋，就沿用，不要每步各找一個工具
+     （例：多 agent 框架本身就支援 function calling，「呼叫訂單 API」那步不必另外找工具）。
    - `crossStepIssues`：同一工具被多步選為首選 → 確認它真的涵蓋，否則改採備選。
    - `constraintHits`：首選工具的禁用場景與任務內容可能衝突 → 核對後再決定。
    - `needsAdaptation`（該步非現成可用）：每個候選附 `adaptation`——`verdict` 為
