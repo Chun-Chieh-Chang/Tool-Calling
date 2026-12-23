@@ -131,7 +131,10 @@ export function scanDirectory(repoDir) {
 
       let docRel = null;
       for (const name of ['SKILL.md', 'README.md']) {
-        if (existsSync(join(fullPath, name))) { docRel = `${relativePath}/${name}`; break; }
+        // 先查連結表：Linux／macOS 上死連結是真的懸空連結，existsSync 會跟進去回 false，死連結就漏算
+        // （Windows 上它是文字檔所以存在；2026-12-23 CI 只在 Linux 失敗的根因）
+        const rel = `${relativePath}/${name}`;
+        if (links.has(rel) || existsSync(join(fullPath, name))) { docRel = rel; break; }
       }
       if (docRel) {
         let readFrom = docRel;
