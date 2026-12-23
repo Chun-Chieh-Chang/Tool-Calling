@@ -69,6 +69,36 @@ const L2_LEAD_MARGIN = 0.4;       // top-1 比第 K 筆高 ≥0.4 視為「明�
 const AGENT_MIN_CONSISTENT = 3;   // topK=5 中至少 3 筆高置信才算「強一致」
 const AGENT_MIN_MODERATE = 1;     // topK=5 中至少 1 筆高置信，視為「中等信心」（保險版）
 
+// Reciprocal Rank Fusion 的平滑常數（文獻慣用值，未針對評測集調過）
+const RRF_K = 60;
+
+/**
+ * 首位不動，其餘依 RRF（Σ 1/(RRF_K + 名次)）合併兩份排名；同分時 agent 優先。
+ *
+ * 為什麼：原本先放滿 L2 再補 agent 獨有的，L2 回滿時 agent 找到的正解會被擠出前 5 名。
+ * 量測數字與其他作法的比較見 HANDOFF.md「融合前 5 名改為依名次合併」（2026-12-23）。
+ *
+ * @param {{id: string}[]} merged - 首位已決定的候選清單
+ * @param {string[]} agentIds - agent 引擎的排名
+ * @param {string[]} l2Ids - L2 引擎的排名
+ * @returns {{id: string}[]} 同一批候選，重新排序
+ */
+export function mergeByRank(merged, agentIds, l2Ids) {
+  if (merged.length < 3) return merged;
+  const rankScore = (ids, id) => {
+    const i = ids.indexOf(id);
+    return i < 0 ? 0 : 1 / (RRF_K + i + 1);
+  };
+  const agentRank = (id) => {
+    const i = agentIds.indexOf(id);
+    return i < 0 ? Infinity : i;
+  };
+  const [first, ...rest] = merged;
+  const scored = rest.map((x) => ({ x, s: rankScore(agentIds, x.id) + rankScore(l2Ids, x.id), a: agentRank(x.id) }));
+  scored.sort((p, q) => q.s - p.s || (p.a === q.a ? 0 : p.a - q.a));
+  return [first, ...scored.map((y) => y.x)];
+}
+
 /**
  * 融合檢索：對同一查詢同時跑 L2 與 agent-retrieval，回傳融合結果。
  * @param {object[]} tools - 工具註冊表（registry.tools）
@@ -261,7 +291,10 @@ export function retrieve(tools, query, options = {}) {
     }
   }
 
-  // 重新排序：L2 結果保持原分數；agent 補充結果的 score 維持 0~1 量級
+  // 3d. 首位確定後，其餘名次依兩引擎的名次合併（見 mergeByRank）
+  const ordered = mergeByRank(merged, agentResult.topK.map((x) => x.id), l2Results.slice(0, topK).map((r) => r.tool.id));
+
+  // L2 結果保持原分數；agent 補充結果的 score 維持 0~1 量級（兩者量尺不同，清單順序不等於分數高低）
   // 用 source 標記讓調用端知道哪邊來的
   return {
     query,
@@ -269,7 +302,7 @@ export function retrieve(tools, query, options = {}) {
     confidence: Number(confidence.toFixed(4)),
     fallbackHint,
     source,
-    results: merged.slice(0, topK),
+    results: ordered.slice(0, topK),
     l2Top: l2Results[0] ? {
       id: l2Results[0].tool.id,
       score: l2Results[0].score,
