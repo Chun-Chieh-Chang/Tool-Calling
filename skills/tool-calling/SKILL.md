@@ -103,9 +103,26 @@ node "$TOOL_CALLING_HOME/cli.js" verify-environment <id>  # 沙盒環境預檢
 4. **彈性協同執行**：工具可作為 npm/pip 相依、獨立 CLI、Docker 或 MCP 服務運作；
    執行前先 `verify-environment` 預檢 Node/Python/Docker。
 5. **逐步驗證**：`verify` 是驗證**方向**（`executable: false`），不是命令——系統不知道
-   目標專案的測試框架。你要依 `verify.concretize` 把通過條件改寫成可執行檢查
-   （例如 `npx playwright test auth.spec.ts` 全綠、webhook 回 200），每步完成即執行並記錄；
-   同時核對是否落在工具的使用場景、有沒有踩到禁用場景（`negativeCheck`）。
+   目標專案的測試框架與路徑。各欄位怎麼用：
+   - `passCriteria`：依步驟類型（`kind`：e2e、db、deploy、payment、crawl、eval…）給的「做對了會看到什麼」。
+     `kind` 為 `null` 時是依產出格式推導的通用條件，請依這步的實際目標補具體化。
+   - `concretize`：內含一個範例指令，**只是範例**；改寫成目標專案實際能跑的檢查。
+   - `failureModes`：取自工具的禁用場景，執行時要確認沒有踩到。
+   - `check`：下一步能直接使用本步產出，不需要手動修補。
+
+   **可執行檢查的標準**：一個指令或請求、有明確的通過／失敗訊號（結束碼、HTTP 狀態、筆數），
+   別人照著跑會得到同樣結果。「看起來正常」「應該可以」不算驗證。例：
+
+   | 步驟 | 可執行檢查 |
+   |---|---|
+   | 資料庫 migration | `npx prisma migrate status` 顯示無待套用項，再用一句 SELECT 查回剛寫入的資料 |
+   | E2E 測試 | `npx playwright test` 0 失敗，且至少一條測試走完登入→主要操作 |
+   | Stripe webhook | `stripe trigger checkout.session.completed` 後 webhook 回 200，資料庫訂閱狀態變更 |
+   | 部署 | `curl -fsS -o /dev/null -w "%{http_code}" <網址>` 回 200，頁面顯示本次提交 SHA |
+   | 爬取 | 對一個已知網址跑一次，抽查 3 筆欄位與網頁顯示一致 |
+   | RAG 評測 | 固定評測集跑出分數並存檔，改動後分數不低於基準 |
+
+   每步完成就執行，**向使用者回報實際執行的指令與結果**（含失敗）；驗證失敗不要進下一步。
 6. **任務結束自動解耦**：若目標專案不需永久保留工具，執行 `cli.js cleanup <tool-id>`，
    保持目標代碼庫零冗餘依賴。
 

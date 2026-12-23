@@ -947,7 +947,9 @@ async function cmdPlan(taskDescription, opts = {}) {
         recommendedTool: { id: s.toolId },
       }, registry.tools);
       console.log(`    ${c.magenta}✅ 驗證方法: ${c.reset}${verify.method}`);
+      console.log(`    ${c.magenta}   通過條件: ${c.reset}${verify.passCriteria}`);
       console.log(`    ${c.red}   反向檢查: ${c.reset}${verify.negativeCheck}`);
+      console.log(`    ${c.dim}   agent 要做: ${verify.concretize}${c.reset}`);
     });
     console.log(`\n  ${c.magenta}🔗 資料流: ${recipe.dataFlow}${c.reset}`);
     console.log(`  ${c.dim}驗證方式: ${recipe.validatedHow}${c.reset}\n`);
@@ -1017,6 +1019,7 @@ async function cmdPlan(taskDescription, opts = {}) {
       console.log(`    ${c.magenta}   檢查: ${c.reset}${s.verify.check}`);
       console.log(`    ${c.magenta}   通過條件: ${c.reset}${s.verify.passCriteria}`);
       console.log(`    ${c.red}   反向檢查: ${c.reset}${s.verify.negativeCheck}`);
+      console.log(`    ${c.dim}   agent 要做: ${s.verify.concretize}${c.reset}`);
     }
   });
 

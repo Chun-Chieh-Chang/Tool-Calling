@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import {
   planToolSet, annotatePlan, suggestSubSteps, findConstraintHits, LOW_CONFIDENCE,
 } from '../core/tool-chain.js';
-import { deriveVerification } from '../core/verification.js';
+import { deriveVerification, classifyStepKind } from '../core/verification.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const registry = JSON.parse(readFileSync(join(__dirname, '..', 'registry', 'tools.json'), 'utf-8'));
@@ -121,4 +121,33 @@ test('deriveVerification：標示為驗證方向（非可執行命令）並附�
   assert.equal(v.executable, false);
   assert.ok(v.concretize.includes('串接付款'));
   assert.ok(v.negativeCheck.includes('不適合 Vue 專案'));
+});
+
+// 2026-12-23：驗證設計改為「可觀察的成功結果＋失敗模式」，不再重述工具用途
+test('classifyStepKind：先比意圖詞，工具名不搶判（實測反例）', () => {
+  assert.equal(classifyStepKind('用 Playwright 或 Crawl4AI 爬取電商網站價格').key, 'crawl');
+  assert.equal(classifyStepKind('價格異常時透過 Slack webhook 發通知').key, 'notify');
+  assert.equal(classifyStepKind('用 cron 或 GitHub Actions 每日排程執行爬蟲').key, 'schedule');
+  assert.equal(classifyStepKind('用 Playwright 寫 Next.js 的 E2E 測試').key, 'e2e');
+  assert.equal(classifyStepKind('串接 Stripe 訂閱付款與 webhook').key, 'payment');
+  assert.equal(classifyStepKind('設計多 agent 協作架構'), null);
+});
+
+test('deriveVerification：通過條件是可觀察結果，不重述工具 useCase；失敗模式取自禁用場景', () => {
+  const tools = [{ id: 't', name: 'T', useCase_zh: '工具用途說明文字',
+    negativeConstraints_zh: ['甲', '乙', '丙', '丁'] }];
+  const v = deriveVerification({ action: '對程式碼做資安弱點掃描', recommendedTool: { id: 't' } }, tools);
+  assert.equal(v.kind, 'security');
+  assert.ok(!v.passCriteria.includes('工具用途說明文字'));
+  assert.ok(v.passCriteria.includes('high'));
+  assert.deepEqual(v.failureModes, ['甲', '乙', '丙']);
+  assert.equal(v.executable, false);
+  assert.ok(v.concretize.includes('回報實際執行的指令與結果'));
+});
+
+test('deriveVerification：未命中步驟類型時依 outputFormat 後備', () => {
+  const v = deriveVerification({ action: '設計多 agent 協作架構', outputFormat: 'LLM 回應 / 結構化 JSON' }, []);
+  assert.equal(v.kind, null);
+  assert.ok(v.passCriteria.includes('解析'));
+  assert.deepEqual(v.failureModes, []);
 });
