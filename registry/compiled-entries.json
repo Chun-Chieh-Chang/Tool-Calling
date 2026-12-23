@@ -23576,14 +23576,15 @@
     "strata": {
       "intents": [
         "我有 NVIDIA 或 AMD 顯卡，想在本地跑大模型來輔助寫程式碼",
-        "我不想把提示傳給外部 API，希望在本地電腦上部署 AI 模型來自己調用",
-        "我的工具想透過標準 API 連接到本地跑的 Qwen 模型，不需要帳號或金鑰",
-        "我有兩張顯示卡，想把它們一起用上加速本地模型的推理速度"
+        "我不想把提示傳給外部 API，希望在自己的電腦上部署 AI 模型來調用",
+        "我的工具想透過標準 API 連接到本機跑的 DeepSeek 或 Qwen 模型",
+        "我用 Apple Silicon 的 Mac，想安裝一個能離線聊天的大型語言模型程式"
       ],
       "objects": [
+        "大型語言模型",
         "NVIDIA 顯卡",
         "AMD 顯示卡",
-        "Qwen 模型",
+        "Apple Silicon Mac",
         "本機 API"
       ],
       "actions": [
@@ -23592,15 +23593,15 @@
         "推理"
       ],
       "constraints": [
-        "至少需要 12 GB VRAM 與 32 GB 系統記憶體，Windows 或 Linux 環境"
+        "記憶體需求依模型而定，支援 Windows、Linux 與 Apple Silicon Mac"
       ],
       "negative": [
-        "沒有滿足最低硬體規格（12 GB 以上 VRAM）的舊款或低階設備",
+        "Intel 處理器的 Mac",
         "需要伺服器端雲端 API、無法在本機執行的批次處理流程"
       ],
       "tier": 1,
       "epistemic": "S",
-      "compiled_at": "2026-11-01T13:18:36.630Z"
+      "compiled_at": "2026-12-23T13:02:14.104Z"
     },
     "vectorcraft": {
       "intents": [
