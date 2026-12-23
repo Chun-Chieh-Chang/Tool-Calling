@@ -102,3 +102,49 @@
 | S5.2 | 把資料存進 Postgres → `postgres-mcp`（adopt-with-warning） | ✅ | 把爬到的資料寫入 Postgres → postgres-mcp | ✅ |  |
 | S5.3 | 設定每日排程執行 → `openworker`（no-match） | — 庫缺 | 用 cron 或 GitHub Actions 每日排程執行爬蟲 → （庫缺）cron 或 GitHub Actions | ✅ 判庫缺 | 排程一般用 cron／GitHub Actions；庫內無對應；剔除 best-deals-bot（是應用，不是排程工具） |
 | S5.4 | 價格異常時發送 Slack 通知 → `awesome-n8n-templates`（adopt-with-warning） | ✅ | 價格異常時透過 Slack webhook 發通知 → awesome-n8n-templates，或直接呼叫 Slack webhook | ✅ |  |
+
+---
+
+## 第二輪（同日，樣本外）
+
+**目的**：第一輪的補強規則是從第一輪 28 步歸納出來的（樣本內）。第二輪用規則寫好之後才擬的新任務再測一次，
+同時替信心校準收集樣本外資料。情境由 agent 擬、使用者審核，刻意選第一輪沒涵蓋的領域。
+
+| | 基準：直接採用首選 | 照 SOP 覆核 |
+|---|---|---|
+| 庫裡有合適工具的 11 步 | 首選正確 **6 步（55%）**，前 3 名內 7 步 | 選對 **9 步（82%）**，部分正確 1、漏 1 |
+| 庫裡沒有合適工具的 11 步 | 只有 5 步判 `no-match`，6 步判「採用」並附錯誤工具 | 全部正確判定庫缺 |
+
+**發現**：
+1. **補強後的 SOP 在樣本外仍有效**：82%，與第一輪（85%，樣本內）接近。最大的貢獻是「讀說明覆核」——
+   基準有 6 個庫缺步驟被判成「採用」（例：Go CLI 首選 ollama、Docusaurus 首選瀏覽器自動化技能），覆核後全部剔除。
+2. **信心在這一輪反過來**：信心 ≥ 0.35 的 3 個可服務步驟首選全錯，另有 5 個庫缺步驟也落在這一區；
+   < 0.30 的 7 步反而對了 5 步。兩輪合計見 `core/calibration.js`。
+3. **漏掉的仍是集合子技能**：N5.5 的 `awesome-copilot/Publish To Pages` 沒浮上來；N1.1 的 `ai-research-skills/Data Processing` 也沒有。
+4. **資料品質問題**：`claude-skills` 有兩筆「Docker Development」，其中一筆的描述是檔案路徑（`../../../engineering/...SKILL.md`）——
+   克隆時連結資料夾變成文字檔留下的殘跡。
+
+| 步 | 原始步驟 → 基準第一名 | 基準 | 協議改寫後查詢 → 最終選擇 | 協議 | 說明 |
+|---|---|---|---|---|---|
+| N1.1 | 準備與清理微調用的資料集 → `exercises-dataset`（no-match） | ❌ | 用 Python 清理與格式化 LLM 微調資料集 → llamafactory（資料格式化） | ⚠️ 部分 | 正解是 ai-research-skills 的 Data Processing 技能，沒浮上來；llamafactory 只涵蓋資料格式 |
+| N1.2 | 用 LoRA 微調開源 LLM → `stable-diffusion-webui`（adopt-with-warning） | ❌ | 改寫後前 5 名都不合適 → 回看基準前 3 名，採 llamafactory | ✅ | 基準首選是影像生成介面；改寫反而讓 llamafactory 掉出前 5，靠「看前 3 名」救回 |
+| N1.3 | 評測微調後模型的表現 → `llamafactory`（no-match） | ✅ | 改寫後只出現 agent harness → 沿用 N1.2 的 llamafactory（內建評測） | ✅ | 跨步沿用 |
+| N1.4 | 把模型量化並部署成推論 API → `model-optimizer`（no-match） | ✅ | 量化成 GGUF／AWQ 並用 vLLM 部署 → model-optimizer＋sie | ✅ | |
+| N2.1 | 用 Go 建立 CLI 指令與參數解析 → `ollama`（adopt-with-warning） | — 庫缺 | 用 Cobra → （判庫缺）Cobra 官方套件 | ✅ 判庫缺 | 系統判採用，首選是 LLM 執行工具 |
+| N2.2 | 讀取設定檔與環境變數 → `openai-plugins`（no-match） | — 庫缺 | 用 Viper → （判庫缺）Viper | ✅ 判庫缺 | 唯一沾邊的是 Vercel 環境變數技能，不適用 |
+| N2.3 | 跨平台打包並發佈到 GitHub Releases → `context-hub`（no-match） | — 庫缺 | 用 GoReleaser → （判庫缺）GoReleaser | ✅ 判庫缺 | |
+| N2.4 | 自動產生 CLI 使用文件 → `pi`（no-match） | — 庫缺 | 從 Cobra 產生 Markdown → （判庫缺）cobra/doc | ✅ 判庫缺 | |
+| N3.1 | 為 Node 服務撰寫 Dockerfile → `nvm`（adopt-with-warning） | ❌ | 多階段建置 Dockerfile → claude-skills（Docker Development） | ✅ | |
+| N3.2 | 撰寫 Helm chart 部署到 Kubernetes → `kiri`（adopt） | ❌ | 撰寫 Helm chart → claude-skills（Helm Chart Builder） | ✅ | 系統判最高等級「採用」，首選是容器執行環境 |
+| N3.3 | 用 Prometheus 與 Grafana 監控服務 → `awesome-copilot`（adopt-with-warning） | — 庫缺 | Prometheus＋Grafana 儀表板 → （判庫缺） | ✅ 判庫缺 | 唯一沾邊的是 Vercel Observability 與 Qdrant 監控技能 |
+| N3.4 | 集中收集與查詢服務日誌 → `anthropic-cybersecurity-skills`（no-match） | ✅ | Fluent Bit／Loki → anthropic-cybersecurity-skills（Log Forwarding With Fluentd） | ✅ | |
+| N3.5 | 設定自動擴縮容 → `baserow-baserow`（adopt-with-warning） | — 庫缺 | Kubernetes HPA → （判庫缺） | ✅ 判庫缺 | |
+| N4.1 | 把使用者語音轉成文字 → `moonshine`（no-match） | ✅ | 用 Whisper → whisper | ✅ | |
+| N4.2 | 呼叫 LLM 產生客服回覆 → `jev-chat-jarvis`（no-match） | — 庫缺 | 用 OpenAI 或 Claude API → （判庫缺）官方 SDK | ✅ 判庫缺 | |
+| N4.3 | 把回覆文字轉成語音 → `elevenlabs-voice-skills`（no-match） | ✅ | 用 TTS → edge-tts | ✅ | |
+| N4.4 | 量測端到端延遲 → `awesome-copilot`（adopt-with-warning，信心 0.14） | — 庫缺 | STT 到 TTS 端到端延遲 → （判庫缺） | ✅ 判庫缺 | 信心只有 0.14 卻判採用 |
+| N5.1 | 用 Docusaurus 建立文件網站 → `browserbase-web-automation-skills`（adopt-with-warning） | — 庫缺 | 用 Docusaurus → （判庫缺） | ✅ 判庫缺 | |
+| N5.2 | 從程式碼註解產生 API 文件 → `awesome-copilot`（adopt-with-warning） | — 庫缺 | 用 TypeDoc → （判庫缺） | ✅ 判庫缺 | |
+| N5.3 | 為文件站加入全文搜尋 → `openai-codex-skills`（no-match） | — 庫缺 | Algolia DocSearch／Pagefind → （判庫缺） | ✅ 判庫缺 | |
+| N5.4 | 把文件翻譯成多語系 → `translation-agent`（no-match） | ✅ | 用 LLM 翻譯 Markdown → translation-agent | ✅ | |
+| N5.5 | 部署文件站到 GitHub Pages → `dsh-superagent-github`（no-match） | ❌ | 用 GitHub Actions 部署到 GitHub Pages → （判庫缺） | ❌ | 正解 awesome-copilot 的 Publish To Pages 技能沒浮上來 |

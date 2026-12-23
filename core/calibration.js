@@ -5,8 +5,8 @@
  * ──────────
  * 融合引擎回傳的 `confidence` 與 `decision` 在評測集上分得出對錯，在真實專案上幾乎分不出來：
  *   - 評測集（327 題，引擎曾反覆依它調整 → 樣本內）：信心 ≥ 0.35 的首選 82% 正確。
- *   - 真實專案實測（docs/field-test-2026-12-23.md，28 步 → 樣本外）：同一區間只有 5／11 正確，
- *     而且 2 個庫缺步驟也落在這一區。
+ *   - 真實專案實測兩輪（docs/field-test-2026-12-23.md，50 步 → 樣本外）：同一區間只有 5／14 正確，
+ *     而且 7 個庫缺步驟也落在這一區；第二輪甚至是 0／3，信心反而比 < 0.30 區間更不可靠。
  * 用戶決定（2026-12-23）：先不改決策邏輯（任何改法只在評測集上有效），
  * 改為把兩組實測命中率直接附在輸出上，讓 agent 知道標籤不能盡信；等收集更多樣本外資料再校準。
  *
@@ -21,22 +21,22 @@ export const MEASURED = {
     {
       label: '< 0.30', min: 0, max: 0.30,
       eval: { hit1: 68, n: 181, emptySetHere: 14 },
-      field: { hit1: 1, n: 7, gapsHere: 6 },
+      field: { hit1: 6, n: 14, gapsHere: 12 },
     },
     {
       label: '0.30–0.35', min: 0.30, max: 0.35,
       eval: { hit1: 20, n: 32, emptySetHere: 2 },
-      field: { hit1: 2, n: 2, gapsHere: 0 },
+      field: { hit1: 3, n: 3, gapsHere: 0 },
     },
     {
       label: '≥ 0.35', min: 0.35, max: Infinity,
       eval: { hit1: 80, n: 98, emptySetHere: 0 },
-      field: { hit1: 5, n: 11, gapsHere: 2 },
+      field: { hit1: 5, n: 14, gapsHere: 7 },
     },
   ],
   sources: {
     eval: '評測集 v1.7.1（樣本內：引擎曾依它調整）',
-    field: '真實專案實測 6 案 28 步（樣本外，docs/field-test-2026-12-23.md）',
+    field: '真實專案實測兩輪 11 案 50 步（樣本外，docs/field-test-2026-12-23.md）',
   },
 };
 

@@ -158,7 +158,7 @@ test('describeConfidence：依區間回傳評測集與真實專案的實測命�
   assert.equal(describeConfidence(null), null);
   const hi = describeConfidence(0.4);
   assert.equal(hi.band, '≥ 0.35');
-  assert.equal(hi.fieldHit1, '5/11');
+  assert.equal(hi.fieldHit1, '5/14');
   assert.ok(hi.note.includes('樣本外'));
   assert.equal(describeConfidence(0.1).band, '< 0.30');
   assert.equal(describeConfidence(0.32).band, '0.30–0.35');
