@@ -122,8 +122,16 @@ export function isSkippedPath(relPath) {
 }
 
 /** 回傳該行是否已被豁免（行內標記，或檔頭 skip-file 標記）。 */
+// JSON 的 "subpath" 欄位是上游倉庫的真實資料夾路徑（例：子技能目錄名本身就是簡體），
+// 不是給使用者看的文字；轉成繁體會讓路徑指向不存在的資料夾。JSON 不能寫行內註解，所以按欄位名豁免。
+// （2026-12-23：重掃 skill 集合時 my-skills/07-微信自動化 這類路徑擋住 npm test。） // allow-simplified：說明用
+// 翻譯快取（subtool-zh-state.json）以同一個路徑當物件的鍵，獨佔一行："a/b/c": {——鍵含「/」才算路徑，
+// 譯文（description_zh 等）在下一行，照常檢查。
+const SUBPATH_LINE = /^\s*("subpath":\s*"|"[^"\s]*\/[^"]*":\s*\{\s*$)/;
+
 export function isLineExempt(lineText, fileHeader = '') {
   if (fileHeader.includes(FILE_ESCAPE)) return true;
+  if (SUBPATH_LINE.test(lineText)) return true;
   return lineText.includes(LINE_ESCAPE);
 }
 

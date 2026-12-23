@@ -430,3 +430,14 @@ test('CLI：位置參數在預設模式會被當成整檔掃描目標（不再�
   assert.match(out, /整檔掃描 1 個檔案/);
   assert.match(out, /未發現簡體字/);
 });
+
+test('isLineExempt：JSON 的 subpath 欄位是上游真實路徑，不檢查簡繁', () => {
+  assert.equal(isLineExempt('      "subpath": "my-skills/07-\u5fae\u4fe1\u81ea\u52a8\u5316/wechat-auto-sender",', ''), true);
+  // 其他欄位照常檢查——只豁免 subpath 這個鍵
+  assert.equal(isLineExempt('      "description": "\u5fae\u4fe1\u81ea\u52a8\u5316",', ''), false);
+  assert.equal(isLineExempt(' const subpath = "\u81ea\u52a8";', ''), false);
+  // 翻譯快取：路徑當物件鍵獨佔一行 → 豁免；不含「/」的鍵或帶值的行照常檢查
+  assert.equal(isLineExempt('    "my-skills/07-\u5fae\u4fe1\u81ea\u52a8\u5316/x": {', ''), true);
+  assert.equal(isLineExempt('    "\u81ea\u52a8": {', ''), false);
+  assert.equal(isLineExempt('    "a/\u81ea\u52a8": "\u81ea\u52a8",', ''), false);
+});
