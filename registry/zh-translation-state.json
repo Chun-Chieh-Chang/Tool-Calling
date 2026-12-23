@@ -7384,23 +7384,6 @@
       ],
       "at": "2026-12-13T10:13:58.439Z"
     },
-    "layout": {
-      "description_zh": "在消費級硬體上執行大型 AI 模型：Windows / Linux / Mac 一鍵安裝。Strata 推理引擎支援所有 Intel、AMD、Nvidia 及 Apple 硬體。",
-      "negativeConstraints_zh": [
-        "需要特定的消費級硬體資源；較大的模型套件可能無法在低於 6-8 GiB VRAM/RAM 的低階 GPU 上執行。",
-        "特定模型套件（如 ISTA-DASLab 或 Strata Compact）針對確切的記憶體等級調校；使用不匹配的套件可能造成效能問題或當機。",
-        "引擎下載於首次啟動時進行，需連網以取得正確的硬體專屬二進位檔。"
-      ],
-      "at": "2026-12-13T10:13:58.439Z"
-    },
-    "packaging": {
-      "description_zh": "在消費級硬體上執行大型 AI 模型：Windows / Linux / Mac 一鍵安裝。Strata 推理引擎支援所有 Intel、AMD、Nvidia 及 Apple 硬體。",
-      "negativeConstraints_zh": [
-        "不適合沒有相容消費級 GPU 或系統 RAM 不足（部分套件最多需 128 GiB）的環境。",
-        "模型可用範圍限於特定精選套件與 ISTA-DASLab、Unsloth 等提供者。"
-      ],
-      "at": "2026-12-13T10:13:58.439Z"
-    },
     "usd-brep": {
       "description_zh": "USD BRep 是獨立的 C++ 與 Python 函式庫，用於基於 NURBS 的邊界表示法（BRep）固體建模。",
       "negativeConstraints_zh": [

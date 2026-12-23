@@ -470,7 +470,8 @@ L1 精確命中 25 次都排對，是融合層 3b／3c 把 agent 的首選提到
 - `V5_WEIGHT` 維持 0.20：0.25 只多 1 題，屬雜訊範圍。
 
 **未處理**：`lint:wiki` 仍有 E1 來源漂移 52 筆、E2 孤兒詞條 31 筆（皆為既有）。未跑 `--update-baseline`，否則會把那 52 筆漂移一併蓋掉。
-`layout`、`packaging` 指向 Strata 的 `tools/` 子目錄，內容與母專案相同，是否該收錄待確認。
+`layout`、`packaging` 同日經用戶決定移除（870 → 868）：前者是 Strata 搬移資料夾的一次性腳本，後者是它的打包建置腳本，都不是獨立工具；`strata` 本體保留。
+**拆解 repo 入庫前要確認子目錄有自己的使用說明（SKILL.md 或面向使用者的 README），`tools/`、`scripts/` 多半是內部腳本。**
 
 **驗證**：`npm test` 652／650 pass／0 fail／2 skip；13 項檢查皆通過。
 

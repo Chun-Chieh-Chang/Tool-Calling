@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-23T12:19:54.804Z",
+  "lastUpdated": "2026-12-23T12:49:30.047Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -80900,124 +80900,6 @@
         "license": "Apache-2.0",
         "pushedAt": "2023-05-16T14:42:30Z",
         "archived": true,
-        "checkedAt": "2026-12-23T11:27:31.258Z"
-      }
-    },
-    {
-      "id": "layout",
-      "name": "Layout",
-      "url": "https://github.com/Niko1221/Strata/tree/main/tools/layout",
-      "description": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
-      "category": "AI 框架",
-      "language": "c++",
-      "triggers": [
-        "layout",
-        "ai 代理"
-      ],
-      "install": {
-        "method": "git-clone-sparse",
-        "command": "git clone https://github.com/Niko1221/Strata.git",
-        "repoUrl": "https://github.com/Niko1221/Strata",
-        "branch": "main",
-        "subpath": "tools/layout"
-      },
-      "capabilities": [
-        "local-llm-inference",
-        "cross-platform-support",
-        "mixed-precision-quantization",
-        "desktop-application",
-        "terminal-interface",
-        "hardware-accelerated-computation"
-      ],
-      "useCase": "A developer wants to run a large language model (e.g., Qwen or Hy4-Flash) locally on their Windows, Linux, or Mac machine without needing an API key or cloud server, using the Strata desktop app or terminal.",
-      "advantages": [
-        "Supports all major hardware vendors: Intel, AMD, Nvidia, and Apple silicon",
-        "One-click install for Windows, Linux, and Mac with no account required",
-        "Optimized model packs specifically sized for consumer-grade GPU memory limits (e.g., 12GB, 24GB, 32GB cards)"
-      ],
-      "negativeConstraints": [
-        "Requires specific consumer-grade hardware resources; larger model packs may not run on low-end GPUs with less than 6-8 GiB VRAM/RAM",
-        "Specific model packs (like ISTA-DASLab or Strata Compact) are tuned for exact memory tiers; using mismatched packs may cause performance issues or crashes",
-        "Engine download occurs on first start, requiring initial internet access to fetch the correct hardware-specific binaries"
-      ],
-      "addedAt": "2026-12-13T10:10:54.380Z",
-      "status": "active",
-      "stars": 68168,
-      "useCase_zh": "開發者希望在 Windows、Linux 或 Mac 本機上執行大型語言模型（例如 Qwen 或 Hy4-Flash），無需 API 金鑰或雲端伺服器，並透過 Strata 桌面應用程式或終端機進行操作。",
-      "advantages_zh": [
-        "支援所有主要硬體廠商：Intel、AMD、Nvidia 和 Apple 晶片",
-        "Windows、Linux 和 Mac 一鍵安裝，且無需註冊帳戶",
-        "針對消費級 GPU 記憶體限制（例如 12GB、24GB、32GB 顯卡）最佳化模型封裝大小"
-      ],
-      "description_zh": "在消費級硬體上執行大型 AI 模型：Windows / Linux / Mac 一鍵安裝。Strata 推理引擎支援所有 Intel、AMD、Nvidia 及 Apple 硬體。",
-      "negativeConstraints_zh": [
-        "需要特定的消費級硬體資源；較大的模型套件可能無法在低於 6-8 GiB VRAM/RAM 的低階 GPU 上執行。",
-        "特定模型套件（如 ISTA-DASLab 或 Strata Compact）針對確切的記憶體等級調校；使用不匹配的套件可能造成效能問題或當機。",
-        "引擎下載於首次啟動時進行，需連網以取得正確的硬體專屬二進位檔。"
-      ],
-      "repoMeta": {
-        "license": "MIT",
-        "pushedAt": "2026-12-23T02:21:48Z",
-        "archived": false,
-        "checkedAt": "2026-12-23T11:27:31.258Z"
-      }
-    },
-    {
-      "id": "packaging",
-      "name": "Packaging",
-      "url": "https://github.com/Niko1221/Strata/tree/main/tools/packaging",
-      "description": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
-      "category": "AI 框架",
-      "language": "c++",
-      "triggers": [
-        "packaging",
-        "ai 代理"
-      ],
-      "install": {
-        "method": "git-clone-sparse",
-        "command": "git clone https://github.com/Niko1221/Strata.git",
-        "repoUrl": "https://github.com/Niko1221/Strata",
-        "branch": "main",
-        "subpath": "tools/packaging"
-      },
-      "capabilities": [
-        "local-ai-inference",
-        "cross-platform-support",
-        "model-quantization",
-        "code-generation",
-        "image-processing",
-        "desktop-app"
-      ],
-      "useCase": "A software developer installs Strata on their Windows desktop to run Qwen3.6 models locally for code generation without sending data to the cloud.",
-      "advantages": [
-        "Supports all major hardware vendors including Intel, AMD, Nvidia, and Apple Silicon.",
-        "Requires no account creation or cloud dependencies for local inference.",
-        "Provides one-click installers for Windows, Linux, and Mac OS.",
-        "Optimized to run large models on consumer-grade hardware with as little as 6 GiB of GPU memory."
-      ],
-      "negativeConstraints": [
-        "Not suitable for environments without compatible consumer-grade GPUs or insufficient system RAM (some packs require up to 128 GiB).",
-        "Model availability is limited to specific curated packs and providers like ISTA-DASLab and Unsloth."
-      ],
-      "addedAt": "2026-12-13T10:10:54.476Z",
-      "status": "active",
-      "stars": 68168,
-      "useCase_zh": "軟體開發人員在 Windows 桌面安裝 Strata，在本地端運行 Qwen3.6 模型以進行程式碼生成，無需將資料傳輸至雲端。",
-      "advantages_zh": [
-        "支援所有主要硬體供應商，包括 Intel、AMD、Nvidia 和 Apple 晶片。",
-        "無需建立帳號或依賴雲端服務即可進行本地端推論。",
-        "提供 Windows、Linux 和 Mac OS 的一鍵安裝程式。",
-        "針對消費級硬體最佳化，僅需 6 GiB 的顯示卡記憶體即可運行大型模型。"
-      ],
-      "description_zh": "在消費級硬體上執行大型 AI 模型：Windows / Linux / Mac 一鍵安裝。Strata 推理引擎支援所有 Intel、AMD、Nvidia 及 Apple 硬體。",
-      "negativeConstraints_zh": [
-        "不適合沒有相容消費級 GPU 或系統 RAM 不足（部分套件最多需 128 GiB）的環境。",
-        "模型可用範圍限於特定精選套件與 ISTA-DASLab、Unsloth 等提供者。"
-      ],
-      "repoMeta": {
-        "license": "MIT",
-        "pushedAt": "2026-12-23T02:21:48Z",
-        "archived": false,
         "checkedAt": "2026-12-23T11:27:31.258Z"
       }
     },
