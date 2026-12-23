@@ -129,6 +129,7 @@ tokenize 把「瀏覽器」切成 瀏覽/覽器、「浏览器」切成 浏览/�
 4. `git status` 應只剩自己的變更 → 重新提交
 
 ⚠️ **此環境禁用 `git rebase` 與 `git stash`，改用 `git merge`，或先備份再操作。
+（2026-12-23 又踩一次：`git stash` 沒存到東西時，接著的 `git stash pop` 會套用更早的舊 stash。要比對舊版檔案請用 `git show <commit>:<path>` 輸出到暫存檔。）
 
 ### 13. 🔴 Web 靜態根目錄：改動服務來源後必須枚舉所有依賴資源
 
@@ -367,6 +368,50 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 ---
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
+
+### 2026-12-23 部署失敗修復、CI 升級 Node 24、每週探勘自動同步文件、W52 新增工具補齊（工具數 864 → 870）
+
+**需求**：Deploy GitHub Pages 連續失敗（#556～#559），先查要不要處理；修好後依序升級 workflow、驗證排程工作、補齊新工具。
+
+**1. 部署失敗（`76e9d72`）**
+- 根因：`tests/scan-monorepo-symlinks.test.js` 只在 Linux 失敗。死連結在 Windows 是文字檔，`existsSync` 為 true；
+  在 Linux 是懸空的真連結，`existsSync` 跟進去回 false，目錄在查連結表之前就被略過，`dead` 少算 1。只影響計數，不影響收錄結果。
+- 矯正：`scripts/scan-monorepo.js` 先查 git 連結表，再用 `existsSync`。
+- 教訓：本機（Windows）全綠不代表 CI（Linux）會過；牽涉符號連結的改動要看 CI 結果。
+
+**2. CI 升級（`8d8cc2e`、`7b873e7`）**
+- Actions 換成 Node 24 版並維持 SHA 釘選：checkout v7.0.1、setup-node v7.2.0、configure-pages v6.0.0、upload-pages-artifact v5.0.1、deploy-pages v5.0.1。
+- 三個 workflow 的 `node-version` 由 20 改 24（Node 20 已於 2026-04 停止維護）；`package.json` 的 `engines` 不變。三個 workflow 皆已在 Node 24 實跑通過。
+- `upload-pages-artifact` v4 起預設不上傳點開頭的檔案；目前 `dist/` 沒有這類檔案，日後若新增（例 `.nojekyll`）要開 `include-hidden-files`。
+
+**3. 每週探勘自動同步文件（`1b57959`、`cec70c2`）**
+- 根因：`trending-weekly` 自動入庫後工具數改變，README、AGENTS.md、CATEGORY-SYSTEM.md 沒跟上；機器人提交帶 `[skip ci]` 不會觸發部署，
+  要到下一次人工 push 才被 `check-doc-stats`／`categories:check` 擋下。
+- 矯正：新增 `npm run docs:sync`（`agents:init`＋`categories:sync`＋`check-doc-stats --fix`；README 改寫邏輯在 `core/readme-stats.js`），
+  workflow 在提交前執行。同步失敗不會弄丟探勘資料，由後面的 Verify Docs 步驟報錯。
+- 手動增刪工具後也請跑 `npm run docs:sync`。
+
+**4. W52 探勘新增 7 支（`7251cc6`、`fe9cb2f`、`cd98ee3`、`fef3b59`）**
+- 以 `enrich-new-tools.js --ids` 補齊後逐條對 README 核實，LLM 產出有多處與 README 相反：ace-music-v1-flash「不能當 API、不能連續生成」、
+  f-ck-data-brokers「不會自動寄信」、humanoit「Companion 為專有軟體」、nomodem 的發射限制（README：未經許可在授權頻段發射幾乎處處違法，只支援有屏蔽的實驗室）。
+  皆已改寫；中文欄位手寫，未用 `translate-to-zh`。
+- 分類：explainer-video 改 `影片`、ace-music-v1-flash 改 `音訊`（`音訊` 的定義未提音樂生成，屬最接近的分類）。
+- mitnc 是軟體授權條款、不是工具 → 用戶決定移除。`scripts/trending-weekly.js` 新增 `INGEST_EXCLUSIONS`（不自動入庫清單）；
+  被排除的 repo 仍會出現在排名與週報。**移除自動入庫的工具時要同時加進這份清單，否則下週會再加回來**。
+
+**5. 本輪踩到的坑**
+- **違反陷阱 12**：曾在 WSL 執行 `git stash` 後接 `git stash pop`。stash 沒有存到任何東西，`pop` 套用了 `stash@{0}` 的舊內容
+  （「Added 7 new tools: react-d3-tree…」），使 `tools.json`、`star-snapshots.json` 衝突。已還原成 HEAD，舊 stash 仍在，沒有遺失資料。
+- `sync-stars` 與 `trending-weekly` 都會推送 `tools.json`，且推送前不拉取 → 手動觸發時要一個跑完再跑另一個。
+- 同一週重跑 `trending-weekly` 會重寫上週週報，「新增入庫數量」歸 0（W51 已還原為 `7251cc6` 版，`133eb8d`）；週初基準快照不受影響。
+
+**未處理**
+- W52 留下的 6 支沒有 wiki 詞條（V5 恆為 0），屬既有缺口：`lint:wiki` 目前列出 69 支缺詞條。補編譯後需重跑 `npm run ablate:v5` 重定權重，故未順手處理。
+- `scripts/generate-agents-md.js` 的 `TEST_STATS` 仍是 513／511，實際為 652／650，AGENTS.md 的測試數因此過期。
+- `docs:sync` 遇到真正新增工具、`INGEST_EXCLUSIONS` 實際略過，這兩件事只有測試與模擬驗證，尚未在排程中發生過；下次排程為 2026-12-28。
+- `stash@{0}` 是否還需要，待用戶決定。
+
+**驗證**：`npm test` 652／650 pass／0 fail／2 skip；`cli.js validate` 0 錯誤（12 個警告）；`check-mece`、`check-doc-stats`、`categories:check`、`rescan-classification --ci`、`check-traditional` 通過。
 
 ### 2026-12-23 examples／fixtures 路徑下的子功能：刪測試樣本，留可用技能
 
