@@ -32,7 +32,7 @@
 |---|---:|---|
 | `AI 代理` | 169 | 成品 Agent 產品、agent harness、通用型 skill・plugin 集合（領域專屬 skill 包歸該領域，見 CLASSIFICATION.md §2-4） |
 | `開發工具` | 158 | CLI、IDE、代碼審查、token 壓縮、開發流程 proxy |
-| `AI 框架` | 101 | LLM SDK、模型本體、推理／訓練框架、本地模型運行時（不含 skill・plugin 包） |
+| `AI 框架` | 100 | LLM SDK、模型本體、推理／訓練框架、本地模型運行時（不含 skill・plugin 包） |
 | `學習資源` | 67 | 教程、課程、書籍、Awesome Lists（以閱讀學習為主要價值） |
 | `文件生產力` | 63 | 簡報／PPT、Office、PDF |
 | `UI/UX設計` | 62 | 前端框架、設計系統、網頁動畫、原型、圖標庫 |
@@ -49,7 +49,7 @@
 | `數據分析` | 12 | Pandas/Polars、資料框架、產品分析 |
 | `測試與自動化` | 10 | 測試框架、CI/CD、自動化腳本 |
 
-**合計**: 871 個工具, 18 個分類, 無「其他」殘留（MECE 強制 100% 覆蓋）。
+**合計**: 870 個工具, 18 個分類, 無「其他」殘留（MECE 強制 100% 覆蓋）。
 <!-- CATEGORIES:INVENTORY:END -->
 
 > 本表為**衍生內容**，由 `registry/tools.json` ＋ `registry/categories.json` 自動產生，

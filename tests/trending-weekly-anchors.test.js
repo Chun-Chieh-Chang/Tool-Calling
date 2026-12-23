@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { pickWeekBoundaryAnchors, inferCategory, normalizeLanguage } from '../scripts/trending-weekly.js';
+import { pickWeekBoundaryAnchors, inferCategory, normalizeLanguage, ingestExclusionReason } from '../scripts/trending-weekly.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -151,5 +151,20 @@ describe('SSOT 守門：分類與語言不得寫出 categories.json／schema enu
     assert.equal(normalizeLanguage('Jupyter Notebook'), 'jupyter notebook');
     assert.equal(normalizeLanguage('C++'), 'c++');
     assert.equal(normalizeLanguage('Rust'), 'rust');
+  });
+});
+
+describe('不自動入庫清單', () => {
+  test('mitnc 被排除（不分大小寫），其他 repo 不受影響', () => {
+    assert.ok(ingestExclusionReason('the-shop/mitnc'));
+    assert.ok(ingestExclusionReason('The-Shop/MITNC'));
+    assert.equal(ingestExclusionReason('someone/mitnc'), null);
+    assert.equal(ingestExclusionReason(undefined), null);
+  });
+
+  test('排除的 repo 不在工具庫中', () => {
+    const { tools } = JSON.parse(readFileSync(join(ROOT, 'registry', 'tools.json'), 'utf8'));
+    const hit = tools.filter((t) => ingestExclusionReason(String(t.url).replace(/^https?:\/\/github\.com\//i, '').replace(/\/$/, '')));
+    assert.deepEqual(hit.map((t) => t.id), []);
   });
 });

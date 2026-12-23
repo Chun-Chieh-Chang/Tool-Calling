@@ -108,6 +108,20 @@ function normalizeLanguage(lang) {
 }
 
 // ──────────────────────────────────────────────
+// 不自動入庫清單
+// ──────────────────────────────────────────────
+
+// 會上漲星榜、但不是工具的 repo。只擋自動入庫，仍照常列入排名與週報。
+// 移除已入庫的條目時要一併加在這裡，否則下次探勘會再加回來。鍵一律小寫。
+const INGEST_EXCLUSIONS = new Map([
+  ['the-shop/mitnc', '軟體授權條款，不是工具（2026-12-23 移除）'],
+]);
+
+export function ingestExclusionReason(fullName) {
+  return INGEST_EXCLUSIONS.get(String(fullName || '').toLowerCase()) || null;
+}
+
+// ──────────────────────────────────────────────
 // GitHub Search API
 // ──────────────────────────────────────────────
 
@@ -474,6 +488,11 @@ export async function discoverTrendingTools() {
     const repoUrl = repo.html_url;
     if (existingUrls.has(repoUrl?.toLowerCase())) continue;
     if (repo.delta <= 0) continue;
+    const exclusion = ingestExclusionReason(repo.fullName);
+    if (exclusion) {
+      console.log(`   ⏭ 略過 ${repo.fullName}：${exclusion}`);
+      continue;
+    }
 
     let toolId = repo.name.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-');
     if (existingIds.has(toolId)) toolId = `${toolId}-${repo.owner.toLowerCase().slice(0, 8)}`;

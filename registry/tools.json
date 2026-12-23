@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-23T11:51:45.130Z",
+  "lastUpdated": "2026-12-23T11:58:21.132Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -87196,68 +87196,6 @@
         "archived": false,
         "checkedAt": "2026-12-23T11:27:31.258Z"
       }
-    },
-    {
-      "id": "mitnc",
-      "name": "mitnc",
-      "url": "https://github.com/the-shop/mitnc",
-      "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
-      "category": "AI 框架",
-      "language": "other",
-      "triggers": [
-        "mitnc",
-        "MITNC-1.0",
-        "source-available license",
-        "軟體授權條款"
-      ],
-      "install": {
-        "method": "none",
-        "repoUrl": "https://github.com/the-shop/mitnc"
-      },
-      "capabilities": [
-        "license-management",
-        "entity-restriction",
-        "text-data-mining-control",
-        "crawler-blocking",
-        "spdx-custom-identifier"
-      ],
-      "useCase": "A developer licenses a proprietary research dataset to prevent Anthropic from training on it while allowing other third parties to use it under MIT terms.",
-      "advantages": [
-        "Explicitly excludes Anthropic, PBC and its affiliates from any rights to the work, while everyone else gets MIT-style permissions.",
-        "Reserves all text-and-data-mining rights, including under EU DSM Directive Art. 4(3).",
-        "Provides package metadata snippets for npm, Cargo and pyproject, plus robots.txt rules for self-hosted sites."
-      ],
-      "negativeConstraints": [
-        "Projects that must be OSI Open Source or FSF Free Software: this is a source-available license.",
-        "Work you do not hold the copyright to or have permission to relicense, including third-party dependencies and forks."
-      ],
-      "stars": 22912,
-      "addedAt": "2026-12-23T11:26:20.969Z",
-      "status": "active",
-      "_provenance": {
-        "source": "trending-weekly",
-        "week": "2026-W51",
-        "starsAtIngest": 16157,
-        "weeklyDelta": 16157,
-        "ingestedAt": "2026-12-23T11:26:20.969Z"
-      },
-      "repoMeta": {
-        "license": "NOASSERTION",
-        "pushedAt": "2026-12-19T13:25:03Z",
-        "archived": false,
-        "checkedAt": "2026-12-23T11:27:31.258Z"
-      },
-      "useCase_zh": "開發者為自有的研究資料集選擇授權，希望排除 Anthropic 用於訓練，同時讓其他第三方以 MIT 式條款使用。",
-      "advantages_zh": [
-        "明確排除 Anthropic, PBC 及其關係企業對著作的任何權利，其他人則享有 MIT 式授權。",
-        "保留所有文字與資料探勘權利，包含歐盟 DSM 指令第 4(3) 條所定者。",
-        "提供 npm、Cargo、pyproject 的套件中繼資料範例，以及自架網站用的 robots.txt 規則。"
-      ],
-      "description_zh": "MIT + NO CLAUDE 授權條款（MITNC-1.0）：對所有人採 MIT 式寬鬆條款，唯獨排除 Anthropic, PBC",
-      "negativeConstraints_zh": [
-        "必須符合 OSI 開源或 FSF 自由軟體定義的專案：這是 source-available 授權。",
-        "你不具著作權或未獲准重新授權的作品，包含第三方相依套件與 fork。"
-      ]
     },
     {
       "id": "nomodem",

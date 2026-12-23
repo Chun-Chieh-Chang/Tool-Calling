@@ -31390,9 +31390,9 @@
     "fullName": "the-shop/mitnc",
     "owner": "the-shop",
     "repo": "mitnc",
-    "category": "AI 框架",
-    "addedAt": "2026-12-23T11:26:20.969Z",
-    "status": "tracking",
+    "category": null,
+    "addedAt": null,
+    "status": "tracked_not_in_registry",
     "initialStars": 16157,
     "sourceSnapshotWeek": "2026-W52",
     "discoveredAt": "2026-12-21T08:26:54.932Z"
@@ -31729,8 +31729,8 @@
   },
   "_meta": {
     "total": 3093,
-    "inRegistry": 830,
-    "trackedOnly": 2263,
+    "inRegistry": 829,
+    "trackedOnly": 2264,
     "lastGenerated": "2026-12-23T11:42:09.472Z"
   },
   "lastGenerated": "2026-12-23T11:42:09.419Z"

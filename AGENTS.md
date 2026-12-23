@@ -32,17 +32,17 @@
 ## Project Stats — 專案統計
 
 ```yaml
-工具庫規模: 871 個工具
+工具庫規模: 870 個工具
 追蹤 repos: 3093 個
-總 star 數: 37,647,128 ⭐
-平均 star 數: 43,223 ⭐
+總 star 數: 37,624,216 ⭐
+平均 star 數: 43,246 ⭐
 最後更新: 2026/12/23
 ```
 
 ### Top 5 分類
 - `AI 代理`: 169 個工具
 - `開發工具`: 158 個工具
-- `AI 框架`: 101 個工具
+- `AI 框架`: 100 個工具
 - `學習資源`: 67 個工具
 - `文件生產力`: 63 個工具
 
@@ -50,7 +50,7 @@
 - `python`: 281 個工具
 - `typescript`: 191 個工具
 - `javascript`: 97 個工具
-- `other`: 68 個工具
+- `other`: 67 個工具
 - `rust`: 64 個工具
 
 ---
@@ -100,7 +100,7 @@ node cli.js plan "<長任務>"           # 多工具鏈 DAG 規劃
 node cli.js interview "<需求>"        # 白話互動問答
 node cli.js validate                  # 詮釋資料品質門禁
 node cli.js add <github-url>          # 新增單一工具
-node cli.js list                      # 列出所有工具 (871+)
+node cli.js list                      # 列出所有工具 (870+)
 ```
 
 ### Git 工作流
@@ -134,7 +134,7 @@ node scripts/check-mece.js  # 目標：無「其他」殘留分類
 
 ### 部署前檢查清單
 - [ ] 所有測試通過 (511/511，另有 2 筆整合測試跳過)
-- [ ] 工具庫驗證通過 (871+ 工具)
+- [ ] 工具庫驗證通過 (870+ 工具)
 - [ ] MECE 分類無殘留
 - [ ] HANDOFF.md 已更新（本輪日期快照）
 - [ ] README.md 已同步（如有 CLI 變更）
@@ -244,7 +244,7 @@ Tool-Calling/
 ├── cli.js              # 主入口點
 ├── mcp-server.js       # MCP 通訊伺服器
 ├── registry/           # 工具庫與快照
-│   ├── tools.json      # 871+ 工具 (單一真理來源)
+│   ├── tools.json      # 870+ 工具 (單一真理來源)
 │   ├── tracked-repos.json  # 3093 追蹤 repos
 │   ├── star-snapshots.json  # 歷史星數快照
 │   └── weekly-reports/    # 每週報告
@@ -484,4 +484,4 @@ GAP 設定: GAP = Math.ceil(tip_offset) + margin → GAP = 5（緊貼）或 6（
 
 > **協議版本**：2026-09-03 v1.3 (AgnesCode × Antigravity IDE 統一協議)
 > **維護者**：chun-chieh-chang
-> **最後更新**：2026-12-23T11:51:45.821Z
+> **最後更新**：2026-12-23T11:58:21.802Z
