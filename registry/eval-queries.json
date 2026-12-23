@@ -1,5 +1,5 @@
 {
-  "version": "1.7.1",
+  "version": "1.7.2",
   "created": "2026-09-14",
   "description": "工具選用評測集。查詢刻意避開工具名與 trigger 詞，以衡量真正的匹配能力。expected 為可接受答案集合，任一命中即算對。empty-set 類型用於衡量引擎是否誠實回報「無對應工具」。",
   "methodology": {
@@ -64,7 +64,7 @@
       ]
     },
     "collectionTranslationBaseline": {
-      "version": "1.7.1",
+      "version": "1.7.2",
       "capturedAt": "2026-11-02T13:16:37.413Z",
       "note": "尺子建立當下（擴大翻譯套用前）的集合中文化狀態。四象限分組用它當分組依據；擴大翻譯後 registry 現況會全部變成「已中文化」，若不凍結就無法做配對 A/B。重新定基準時請同步更新此快照與評測集版本。",
       "partition": {
@@ -81,11 +81,12 @@
         "skill": false
       },
       "reviewedAt": "2026-12-22",
-      "reviewNote": "v1.6.1 只改 c46／c188／c197（皆非 monorepo 題），monorepo 題目與目標集合未變，故分組值刻意沿用 2026-11-02 的凍結值、只更新版本標籤。若以 --live-partition 重凍，擴大翻譯後全為「已中文化」，A/B 基準端會消失。；v1.7.0 未動 monorepo 題的目標集合（b37 只移除一個 alsoAcceptable），分組值沿用，僅更新版本標籤；v1.7.1 只改 e05（非 monorepo 題），分組值沿用，僅更新版本標籤"
+      "reviewNote": "v1.6.1 只改 c46／c188／c197（皆非 monorepo 題），monorepo 題目與目標集合未變，故分組值刻意沿用 2026-11-02 的凍結值、只更新版本標籤。若以 --live-partition 重凍，擴大翻譯後全為「已中文化」，A/B 基準端會消失。；v1.7.0 未動 monorepo 題的目標集合（b37 只移除一個 alsoAcceptable），分組值沿用，僅更新版本標籤；v1.7.1 只改 e05（非 monorepo 題），分組值沿用，僅更新版本標籤；v1.7.2 只改 c65／c120／c204／c219（皆非 monorepo 題），分組值沿用，僅更新版本標籤"
     },
     "expected_replacement_2026_12_22": "v1.6.1：c46／c188／c197 的原期望工具倉庫已刪除（404）並於 2026-12-22 改為 deprecated，題目本身仍有效，故改期望而非刪題。新期望一律依 README 查證「滿足查詢全部限制」（同 expected_widening 判準），駁回理由記在各題 note。改動前基線（v1.6.0，327 題）：fusion Hit@1 53.0%／Hit@3 61.8%；agent Hit@1 52.4%／Hit@3 67.2%。三題改動影響 direct 與 semantic 兩型，與 v1.6.0 以前的基線比較時相差最多 3 題。",
     "scope_rule_2026_12_22": "v1.7.0：依 docs/CLASSIFICATION.md「收錄範圍」規則，30 個純 GUI 終端使用者 App 標為 deprecated。其中 7 題（c08 freetube、c27 musicfree、c28 fastpotify、c63 polybar-themes、c141 moviebox-tui、c214 dopamine、c215 spotifast）的唯一期望落在範圍外，逐題確認庫內沒有在範圍內又滿足查詢的工具後改為 empty-set（保留原 id 與 category，原期望記在 note），不刪題：這類需求的正確行為就是誠實回報「無對應工具」。b37 的 alsoAcceptable 移除 openstock。題型分佈改變（direct −2、semantic −2、constrained −3、empty-set +7），與 v1.6.1 以前的整體與分型基線不可直接比較。改動前基線（v1.6.1 題目、deprecated 已套用）：fusion Hit@1 51.1%／Hit@3 60.3%；agent 50.5%／65.9%；空集誠實率 9/10。",
-    "expected_replacement_e05_2026_12_22": "v1.7.1：e05「把一個 node.js 服務部署到 kubernetes 叢集上」由空集題改為 direct，期望 claude-skills（Helm Chart Builder 子功能），alsoAcceptable kiri、awesome-copilot（皆讀 README／子功能描述查證）。原因：建題後庫內已有在範圍內的工具，空集標註過期；agent 對此題的 high-confidence（kiri 的 kubernetes trigger）並非誤判。改動前（v1.7.0）：空集誠實率 16/17，唯一判錯即 e05。題型分佈 empty-set −1、direct +1。"
+    "expected_replacement_e05_2026_12_22": "v1.7.1：e05「把一個 node.js 服務部署到 kubernetes 叢集上」由空集題改為 direct，期望 claude-skills（Helm Chart Builder 子功能），alsoAcceptable kiri、awesome-copilot（皆讀 README／子功能描述查證）。原因：建題後庫內已有在範圍內的工具，空集標註過期；agent 對此題的 high-confidence（kiri 的 kubernetes trigger）並非誤判。改動前（v1.7.0）：空集誠實率 16/17，唯一判錯即 e05。題型分佈 empty-set −1、direct +1。",
+    "expected_replacement_2026_12_23": "v1.7.2：全庫說明盤點後，4 題的期望答案不再成立（c65、c219 依寫錯的說明出題；c120 工具已刪除；c204 工具用途已改）。c65／c204／c219 改期望，c120 改空集；候選由庫內描述與 README 查證，不看引擎排名，駁回理由記在各題 note。題型分佈 semantic −1、empty-set +1，與 v1.7.1 的整體基線不可直接比較。改動前後分數見 HANDOFF.md 2026-12-23。"
   },
   "cases": [
     {
@@ -722,10 +723,17 @@
       "id": "c65",
       "query": "如何讓我開發的聊天機器人能呼叫外部服務？",
       "expected": [
-        "vercel-ai-skills"
+        "executor"
       ],
       "type": "direct",
-      "category": "AI 代理"
+      "category": "AI 代理",
+      "alsoAcceptable": [
+        "harness-sdk",
+        "langchain",
+        "dify"
+      ],
+      "alsoAcceptableReason": "皆依 README 查證：harness-sdk 為自建代理的 SDK，內建工具與 MCP；langchain 提供工具與第三方整合；dify 可建立聊天應用並連接 MCP 伺服器或自有 API",
+      "note": "v1.7.2：原期望 vercel-ai-skills 的說明寫錯，實為安裝代理技能的 CLI（npx skills）。改為 executor（README：把 OpenAPI、MCP、自訂 API 包成工具，任何代理經單一 MCP 端點呼叫）。駁回 qu-integration-skills（README 為 inference.sh 的模型技能，不是一般外部服務整合）"
     },
     {
       "id": "c66",
@@ -1216,11 +1224,10 @@
     {
       "id": "c120",
       "query": "自動收集小紅書和微博上的貼文留言，方便後續分析。",
-      "expected": [
-        "mediacrawler"
-      ],
-      "type": "semantic",
-      "category": "瀏覽器自動化"
+      "expected": [],
+      "type": "empty-set",
+      "category": "瀏覽器自動化",
+      "note": "v1.7.2：原期望 mediacrawler 已刪除全部程式碼並 deprecated，庫內無工具能同時收集兩平台的留言 → 改空集。駁回 last30days-skill-cn（涵蓋小紅書與微博，但程式只取留言「數」，不取留言內容）、agent-reach（README 有小紅書筆記與評論，未列微博）"
     },
     {
       "id": "c121",
@@ -2046,11 +2053,15 @@
       "id": "c204",
       "query": "面對複雜除錯時，希望 AI 能像人一樣把問題拆解成小步驟，一步步分析並驗證結論。",
       "expected": [
-        "mcp-sequential-thinking"
+        "sequentialthinking"
       ],
       "type": "semantic",
       "category": "開發工具",
-      "note": "v1.3.0 新增（開發工具）"
+      "note": "v1.3.0 新增（開發工具）；v1.7.2：原期望 mcp-sequential-thinking 已改為工作筆記伺服器，自述不產生也不評斷推理。改為 sequentialthinking（README：拆解複雜問題、產生並驗證假設）。駁回 5-whys-skill（追問根因，非逐步拆解與驗證）",
+      "alsoAcceptable": [
+        "claude-code-debug-mode"
+      ],
+      "alsoAcceptableReason": "claude-code-debug-mode：README 載明先提出 3～5 個假設，再加入日誌、重現、逐一確認或排除，最後驗證修復"
     },
     {
       "id": "c205",
@@ -2192,11 +2203,16 @@
       "id": "c219",
       "query": "AI 產生的程式碼太囉嗦了，想讓它寫出乾淨精簡、能直接上線的程式",
       "expected": [
-        "hallmark"
+        "ponytail"
       ],
       "type": "semantic",
       "category": "開發工具",
-      "note": "v1.3.0 新增（開發工具）"
+      "note": "v1.3.0 新增（開發工具）；v1.7.2：原期望 hallmark 的說明寫錯，實為網頁設計技能。改為 ponytail（README：只寫任務需要的程式碼，不刪驗證、錯誤處理與安全）",
+      "alsoAcceptable": [
+        "andrej-karpathy-skills",
+        "ub-mode"
+      ],
+      "alsoAcceptableReason": "andrej-karpathy-skills：四原則之一為 Simplicity First，針對過度複雜與臃腫抽象；ub-mode：Laziness Protocol、Subtract Before You Add，並以工具檢查重複與死碼"
     },
     {
       "id": "c220",
@@ -3363,5 +3379,5 @@
       "note": "集合工具內的具體子功能（2026-11-02 新增，量化「擴大翻譯其餘 3,235 筆 subTool」的效益；本批集合在擴大翻譯前尚未有中文描述）"
     }
   ],
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
 }
