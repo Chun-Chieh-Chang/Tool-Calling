@@ -31,3 +31,16 @@ test('全名命中時不送 LLM rerank，首位不會被換掉', async () => {
     if (realKey === undefined) delete process.env.AGNES_API_KEY; else process.env.AGNES_API_KEY = realKey;
   }
 });
+
+test('搜工具全名或 id 時不會標成 no-match', () => {
+  const active = tools.filter((t) => t.status === 'active' || t.status === 'experimental');
+  for (const t of active.filter((_, i) => i % 10 === 0)) {
+    for (const q of [t.id, t.name]) assert.equal(retrieve(tools, q, { topK: 5 }).decision, 'adopt', q);
+  }
+});
+
+test('只提到工具名稱的一般句子不套用例外', () => {
+  const r = retrieve(tools, '想找一家會修理機械錶的鐘錶行，不是 remotion', { topK: 5 });
+  assert.notEqual(r.l2Top?.matchLevel, 'L1-exact');
+  assert.notEqual(r.decision, 'adopt');
+});

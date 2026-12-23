@@ -186,9 +186,17 @@ export function retrieve(tools, query, options = {}) {
   const agentModerateCount = agentResult.topK.filter((x) => x.confidence >= AGENT_HIGH).length;
   const agentModerate = agentModerateCount >= AGENT_MIN_MODERATE && agentModerateCount < AGENT_MIN_CONSISTENT;
 
+  // 查詢就是某支工具的 id／名稱時，首位固定是它：3b／3c 與 rerank 都不得覆蓋。
+  // 2026-12-23 實測：822 支工具各搜自己的名稱，有 247 支被 3b／3c 擠到第 2 名（例 remotion）。
+  const exactNameMatch = l2Results[0]?.matchLevel === 'L1-exact';
+
   let decision, source, fallbackHint = '', confidence = agentConf;
 
-  if (agentConsistent && (l2Leads || l2HasAny)) {
+  if (exactNameMatch) {
+    // 指名搜尋：命中是事實、不是信心估計，不可標成 no-match。confidence 仍是 agent 端的估計值，不改寫。
+    decision = 'adopt';
+    source = 'l2-only';
+  } else if (agentConsistent && (l2Leads || l2HasAny)) {
     // agent 一致高置信（≥3 筆 conf≥0.35）+ L2 有候選 → 採用（最高信心）
     decision = 'adopt';
     source = l2Leads ? 'both' : 'agent-only';
@@ -256,10 +264,6 @@ export function retrieve(tools, query, options = {}) {
       reasons: a.reasons?.slice(0, 4) || [],
     });
   }
-
-  // 查詢就是某支工具的 id／名稱時，首位固定是它：3b／3c 與 rerank 都不得覆蓋。
-  // 2026-12-23 實測：822 支工具各搜自己的名稱，有 247 支被 3b／3c 擠到第 2 名（例 remotion）。
-  const exactNameMatch = l2Results[0]?.matchLevel === 'L1-exact';
 
   // 3b. 讓 agent 的高置信結果有機會競爭首位
   //
