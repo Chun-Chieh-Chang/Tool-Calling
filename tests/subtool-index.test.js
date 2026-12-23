@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildSubToolIndex, subToolTokenize } from '../core/subtool-index.js';
+import { buildSubToolIndex, subToolTokenize, RARE_CJK_DF } from '../core/subtool-index.js';
 import { agentRetrieve } from '../core/agent-retrieval.js';
 
 test('subToolTokenize：中英混合斷詞、連字號拆細與功能詞過濾', () => {
@@ -183,4 +183,21 @@ test('subToolTokenize：數量詞 bigram（一個／一些…）視為功能詞�
   assert.ok(!tokens.includes('一些'));
   assert.ok(tokens.includes('統一'), '「統一」是實詞，不應被濾掉');
   assert.ok(tokens.includes('個人'), '「個人」是實詞，不應被濾掉');
+});
+
+test('subtool-index：只出現在極少數文件的中文 bigram 視同未見過，英文罕見詞照常加權', () => {
+  // 「程式套件」會切出跨詞界的碎片「式套」；只要一份文件剛好含它，IDF 就會跳到最高
+  const filler = Array.from({ length: 30 }, (_, i) => ({ id: `t${i}`, name: `T${i}`, description: `tool number ${i} for general use 一般用途` }));
+  const tools = [
+    ...filler,
+    { id: 'coll', name: 'Coll', subTools: [{ name: 'Apk', description: 'Analyze Android malware with apktool 分析惡意程式' }] },
+    { id: 'other', name: 'Other', description: '這是一個程式套件管理工具' },
+  ];
+  const idx = buildSubToolIndex(tools);
+  assert.equal(RARE_CJK_DF, 3);
+  assert.equal(idx.idf.get('式套'), undefined, '罕見中文 bigram 不可拿到高權重');
+  assert.ok(idx.idf.get('apktool') > 1, '英文罕見詞仍是強證據');
+  // 查詢含跨詞界碎片時，集合的覆蓋率不被它拖垮
+  const q = idx.prepareQuery('用 apktool 分析 Android 惡意程式套件');
+  assert.ok(idx.coverageOf('coll', q.tokens, q.norm) > 0.8);
 });

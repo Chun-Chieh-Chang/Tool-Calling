@@ -20,23 +20,23 @@ export const MEASURED = {
   bands: [
     {
       label: '< 0.30', min: 0, max: 0.30,
-      eval: { hit1: 68, n: 181, emptySetHere: 14 },
+      eval: { hit1: 63, n: 173, emptySetHere: 14 },
       field: { hit1: 6, n: 14, gapsHere: 12 },
     },
     {
       label: '0.30–0.35', min: 0.30, max: 0.35,
-      eval: { hit1: 20, n: 32, emptySetHere: 2 },
+      eval: { hit1: 18, n: 35, emptySetHere: 2 },
       field: { hit1: 3, n: 3, gapsHere: 0 },
     },
     {
       label: '≥ 0.35', min: 0.35, max: Infinity,
-      eval: { hit1: 80, n: 98, emptySetHere: 0 },
+      eval: { hit1: 84, n: 103, emptySetHere: 0 },
       field: { hit1: 5, n: 14, gapsHere: 7 },
     },
   ],
   sources: {
-    eval: '評測集 v1.7.1（樣本內：引擎曾依它調整）',
-    field: '真實專案實測兩輪 11 案 50 步（樣本外，docs/field-test-2026-12-23.md）',
+    eval: '評測集 v1.7.1（樣本內：引擎曾依它調整）；2026-12-23 重掃 38 個技能集合並加入罕見中文 bigram 規則後重量',
+    field: '真實專案實測兩輪 11 案 50 步（樣本外，docs/field-test-2026-12-23.md）；量於重掃前，重掃後有 8 步首選改變，未重新分段',
   },
 };
 

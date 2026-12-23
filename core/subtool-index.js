@@ -93,6 +93,9 @@ export function subToolTokenize(text) {
  * @param {object[]} tools - 工具註冊表
  * @returns {object} index
  */
+export const RARE_CJK_DF = 3;
+const CJK_BIGRAM = /^[\u4e00-\u9fff]{2}$/;
+
 export function buildSubToolIndex(tools) {
   // ── 文件集 ──
   // 每支工具一份「能力文件」＋ 每個 subTool 一份文件。
@@ -122,6 +125,13 @@ export function buildSubToolIndex(tools) {
 
   const df = documentFrequency(docs);
   const idf = idfFromDf(df, docs.length);
+  // 極罕見的中文 bigram 視同未見過（2026-12-23，重掃 38 個技能集合後的回歸）：
+  // 中文以滑動 bigram 切詞，會產生跨詞界的碎片（「程式套件」→ 式套）。未見過的詞權重 1，
+  // 但只要有一份文件剛好含它，IDF 就跳到最高（式套 1.0 → 8.9），成為查詢裡最重的詞——
+  // 加一份資料就讓不相干的查詢分數大幅擺盪（b01 的資安集合覆蓋率 0.534 → 0.385，掉出前 4）。
+  // 英文詞不受影響：apktool 這種真的罕見詞仍是強證據。
+  // 門檻 3 是試過 1／2／3 後在評測集最好的值（2 反而比 1 差，有雜訊成分），見 HANDOFF。
+  for (const [t, n] of df) if (n <= RARE_CJK_DF && CJK_BIGRAM.test(t)) idf.delete(t);
   const bags = docs.map((d) => new Set(subToolTokenize(d)));
 
   // 每支工具 → 其文件詞袋清單（專用工具只有自己那份，集合則是全部 subTool）
