@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-22T12:16:40.513Z",
+  "generatedAt": "2026-12-23T12:12:16.883Z",
   "entries": {
     "ppt-master": {
       "intents": [
@@ -24518,6 +24518,2371 @@
       "tier": 1,
       "epistemic": "S",
       "compiled_at": "2026-12-22T12:16:40.491Z"
+    },
+    "dsh-superagent-prototype": {
+      "intents": [
+        "我想讓一個代理盯著我們 GitHub 倉庫和飛書群組，有人指派任務後它自己動手寫程式碼、開 PR，不用我每次去 IDE 裡一行行敲。",
+        "我不想代理一直在背景嗡嗡動、無時無刻彈通知，只想讓它在我明確交代或團隊設定的規則允許時才動手，其他時候安靜待機。",
+        "我需要一塊網頁儀表板，一眼看出哪些任務代理已經搞定、哪些卡住等我來看結果或拍板，不用逐筆翻 log。",
+        "我想先跑一個半自主的編碼工作流原型，看看從「接到需求」到「PR 開出來」這段能不能自動化，再決定要不要自己從零蓋整套系統。",
+        "飛書上有人 @我說『幫我把那個 issue 修掉』，我希望代理自動偵測到這條訊息，就去 GitHub 開 branch、寫 diff、提 PR，整條路不用我碰。"
+      ],
+      "objects": [
+        "GitHub 倉庫與 Pull Request",
+        "飛書（Feishu / Lark）群組與訊息",
+        "網頁監控面板",
+        "DeepSeek harness 執行環境",
+        "授權使用者的任務請求",
+        "人工介入標記（attention flag）"
+      ],
+      "actions": [
+        "監控 GitHub 事件與飛書訊息",
+        "自動生成 Pull Request",
+        "在面板上標識需人工關注的任務",
+        "依授權與規則觸發編碼動作"
+      ],
+      "constraints": [
+        "屬研究原型，非產品級；可能含 bug 與不一致的工程實踐，上線前需逐項檢視調整",
+        "公開的程式碼與論文描述的內部版本有落差，部分規劃中的功能尚未實作",
+        "需具備飛書開放平台 API 權限與 GitHub Webhook 可觸達的環境"
+      ],
+      "negative": [
+        "不適合需要 99.9% 穩定性的生產環境，原型階段不保證行為一致",
+        "團隊若不用 GitHub＋飛書組合、而用 GitLab＋Slack 等其他生態，無法直接套用",
+        "不適合期望代理完全自主、無需任何人工授權即可動作的場景；本設計核心是「被授權才動」"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:07:38.818Z"
+    },
+    "dsh-go": {
+      "intents": [
+        "我想在手機上本機跑編碼代理，但不想 Root 也不想裝 Termux，有沒有內建 Linux 就能直接動的方案",
+        "公司電腦上已經開著 DeepSeek 編碼代理，出外勤時想用手機一鍵接上去繼續操作同一個工作流",
+        "AI 還在生成程式碼的時候我想插一句修改需求或按停止，但又怕把正在跑的行程斷掉",
+        "想要一個不用動系統權限的行動端環境來跑 DeepSeek Harness，開 app 就能用",
+        "手機上跑著編碼代理突然想換到電腦續跑，能不能無縫切過去不用重新開對話"
+      ],
+      "objects": [
+        "行動裝置內建的 Linux 執行環境",
+        "電腦端的 DeepSeek Harness（DSH）執行個體",
+        "DeepSeek 編碼代理的對話訊息與任務佇列",
+        "Android 8.0 以上裝置"
+      ],
+      "actions": [
+        "本機運行（在手機上啟動內建 Linux 環境執行編碼代理）",
+        "遙控切換（一鍵連線至電腦端 DSH 個體並切換操作端）",
+        "中斷與佇列（在 AI 回應生成中插入訊息或停止行程，自動折疊過程）"
+      ],
+      "constraints": [
+        "僅支援 Android 8.0 以上；iOS 與 HarmonyOS 不適用",
+        "不需 Root，但須安裝內建 Linux 環境（無需 Termux）",
+        "僅適用於 DeepSeek Harness 生態系統；裝置上若有不同憑證簽署的舊版需先卸除（會清除本機資料）"
+      ],
+      "negative": [
+        "想在 iPhone、iPad 或華為 HarmonyOS 裝置上使用",
+        "需要跑 DeepSeek 以外的 AI 編碼代理或 Harness 生態外的工具鏈",
+        "需要在手機本機端跑大型專案的完整編譯或長時程 CI/CD（行動裝置資源有限）"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:07:39.318Z"
+    },
+    "unslop": {
+      "intents": [
+        "我剛用 AI 隨手搓了一個 React 後台，版型跟配色都那種「AI 味」很重，幫我把它審過一遍、重構成有設計感的介面",
+        "我手上只有一支活站的 URL，想先截圖存檔，再把它那些 Tailwind 寫法的樣式改得像正式產品，不是那種 template 感",
+        "改完 UI 之後要拍一支十秒以內的方形短片給團隊看 before/after 的差異，不用我去剪映剪",
+        "我的 Vue 元件庫是前面 vibecode 出來的，整套組件長得跟 SaaS template 一樣，想把它拉到我自己的 brand 風格",
+        "Next.js 的 landing page 是 AI 三秒生成的，但我客戶要的是有品牌調性的頁面，幫我重構排版跟視覺層次"
+      ],
+      "objects": [
+        "React / Next.js / Vue / Svelte 前端元件與頁面",
+        "Tailwind CSS 或純 HTML/CSS 樣式檔",
+        "活站 URL（供截圖與快照）",
+        "方形故事影片（<10s，MP4）",
+        "Claude Code / Codex / Google Antigravity 工作區中的前端專案"
+      ],
+      "actions": [
+        "審計既有 UI 的 AI 生成痕跡並重構為正式設計",
+        "對活站截圖取快照後修正樣式",
+        "自動產生 before/after 方形故事影片"
+      ],
+      "constraints": [
+        "本機需安裝 Playwright 與 Chromium 才能對活站截圖或產影片",
+        "ffmpeg 需已安裝且在系統 PATH 中，影片產生才不會報錯",
+        "若要產視覺素材（例：產品截圖配圖），需另外接 fal / Replicate / OpenAI / Higgsfield 的付費 API"
+      ],
+      "negative": [
+        "不適合從零開始設計全新 UI，它的前提是手上已有 AI 生成的界面要審與改",
+        "不處理後端邏輯、資料庫 schema 或 API 設計",
+        "不支援桌面原生框架（Electron、Swift、Kotlin 等），僅限網頁前端技術棧"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:07:45.197Z"
+    },
+    "misterdownloadmanager": {
+      "intents": [
+        "我每次抓 10GB 以上的 ISO 或影片檔，IDM 要跑五六秒才完，有沒有比它快好幾倍的下載加速器能直接掛上",
+        "我手上積了一堆 .torrent 檔跟磁力連結，想要一個免費客戶端下載完還能做種，不要那種 trial 七天或塞廣告的",
+        "我們團隊跨好幾個國家，下載管理員的介面至少要能切繁中跟其他語系，不要鎖死英文",
+        "我跑 Linux 伺服器想自動抓更新包跟大型資料集，要一個輕量、沒有雜七雜八依賴的下載佇列管理員"
+      ],
+      "objects": [
+        "大檔案（ISO、影片、壓縮檔）",
+        ".torrent 檔案",
+        "磁力連結（magnet links）",
+        "BitTorrent 種子（seeders / peers）",
+        "瀏覽器下載佇列"
+      ],
+      "actions": [
+        "加速下載",
+        "管理下載佇列",
+        "做種／上傳（seeding）",
+        "解析磁力連結與 .torrent"
+      ],
+      "constraints": [
+        "macOS 上的支援目前僅為實驗性質，Apple Silicon 與 Intel 皆然",
+        "採用 GPL-3.0 授權，與專有（proprietary）軟體的整合需求可能產生授權衝突",
+        "純 Rust 撰寫，若要嵌入非 Rust 生態的專案需額外加裝綁定層"
+      ],
+      "negative": [
+        "需要與專有／商業閉源軟體做深度 API 整合的情境（GPL-3.0 授權不相容）",
+        "需要穩定、正式支援的 macOS 生產環境（目前僅實驗性，不建議上線）",
+        "純 HTTP 線性下載、對速度沒有極端要求、也不需要 BitTorrent 協定的場景，工具優勢無法體現"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:07:45.910Z"
+    },
+    "agent-skills": {
+      "intents": [
+        "我做的教學機器人老是直接把答案講出來，學生根本沒有在思考，我想要它改成一句一句用問題引導，但引導完才給提示，絕對不能一開始就把解答丟出來",
+        "我想幫班上的學生追蹤每個知識點到底熟不熟，不用我一個一個問，讓系統用四到十道小題自動定位他卡在哪個子技能，然後用技能樹畫出來讓我一眼看到",
+        "我的 coding agent 日常問答沒問題，但我想加一個模式：學生明確說要學或要測的時候才切換成蘇格拉底式引導，平常聊程式問題不要突然變成老師在那邊反問",
+        "學過的東西一週後就忘了，我想讓 AI 教學工具自己排間隔複習的時機點，不用我手動記說誰該複習哪一課",
+        "學生嘴上說『我懂了』但一測就錯，我想要系統能精確定位他到底缺的是哪個子技能，而不是籠統說『再加油』"
+      ],
+      "objects": [
+        "編碼代理或聊天機器人的教學工作流",
+        "4–10 項子技能診斷題組",
+        "Level 0–5 ASCII 技能樹進度",
+        "間隔複習排程",
+        "蘇格拉底式提問流程"
+      ],
+      "actions": [
+        "診斷定位弱點子技能",
+        "以提問引導而非直接給答案",
+        "追蹤技能樹進度",
+        "排程間隔複習"
+      ],
+      "constraints": [
+        "需在既有編碼代理或聊天機器人內整合，非獨立教學 App",
+        "教學迴圈需明確的學習或測驗意圖觸發，日常問答不受影響",
+        "不適用於量化交易演算法或金融交易機器人之建置（儘管專案由 Jane Street 發布）"
+      ],
+      "negative": [
+        "不適合只要快速取得現成程式碼或直接代寫的日常開發工作流",
+        "不適合需要直接給答案的速查或參考手冊場景",
+        "不是量化交易策略引擎或自動下單機器人"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:07:51.710Z"
+    },
+    "rea-video": {
+      "intents": [
+        "我刷到一支 TikTok 廣告超火，想知道每個鏡頭到底是拍出來的還是 AI 跑的，還有能不能照著步驟重做一版自己的",
+        "競對新出的那支短片我拆不開，想逐鏡頭看哪些是實拍、哪些是動畫、哪些是程式生成的，再拿到一份可以給團隊照做的藍圖",
+        "客戶丟來一支影片說要用 AI 重製，但我得先搞清楚裡面每個場景是哪種技術做的，才能選對工具跟流程",
+        "我在做一支教學片，需要把參考影片的鏡頭切換、節奏、字幕軌全部拆出來變成結構化筆記，方便逐段重拍",
+        "想確認那支病毒式短片到底是真人拍的還是 AIGC 產的，如果是 AI 的，大概用哪類模型、我要怎麼用類似方法做自己的版本"
+      ],
+      "objects": [
+        "影片檔（MP4、MOV 等常見格式）",
+        "VIDEO.md 拆解藍圖",
+        "report.html 互動式報告",
+        ".SRT / .ASS 字幕檔",
+        "TikTok、Reels 等短影片平台上的參考作品"
+      ],
+      "actions": [
+        "逐鏡頭逆向分析，判斷實拍、AI 生成或程式製作",
+        "輸出結構化拆解藍圖（VIDEO.md）與互動式 HTML 報告",
+        "匯出對應的字幕軌（.SRT / .ASS）",
+        "將重製步驟分類為拍攝、生成、程式實作三類操作指引"
+      ],
+      "constraints": [
+        "本機需安裝 Python 3.10+ 與 FFmpeg",
+        "需離線執行，不支援純瀏覽器無後端環境"
+      ],
+      "negative": [
+        "單純影片格式轉檔、基礎裁切或合併",
+        "即時直播串流處理",
+        "無法安裝系統二進位檔的純網頁環境"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:07:53.786Z"
+    },
+    "cleanyourtv": {
+      "intents": [
+        "我電視開機就跳一堆製造商塞的廣告跟推播，想要一個像 Apple TV 那種乾淨簡潔的開機畫面",
+        "Android TV 上面預裝的服務跟 app 太多太慢，想一次全關掉，但又不想拆機、刷機或 root",
+        "有沒有辦法不用拿 USB 線去電視後面插，直接用 Wi-Fi 就把那些冗餘軟體處理掉",
+        "我想把首頁換成一個超輕量、沒有廣告的介面，之後萬一覺得不好用還能一條指令還原回原樣",
+        "電視上那些製造商自己塞的系統服務我一個都用不到，想全停用但怕搞壞不能開機"
+      ],
+      "objects": [
+        "Android TV / Google TV 電視主機",
+        "製造商預裝服務與冗餘 app（bloatware）",
+        "自訂輕量啟動器（572 KB）",
+        "USB 除錯（ADB）通道",
+        "電視主畫面／開機首頁"
+      ],
+      "actions": [
+        "以 pm disable-user 停用預裝服務與 app（可逆）",
+        "建置並安裝自訂啟動器取代原生首頁",
+        "自動偵測品牌特定冗餘項並在停用前確認",
+        "一鍵還原所有已停用項目"
+      ],
+      "constraints": [
+        "電視需啟用開發者選項並開啟 USB 除錯（ADB），且主機電腦能存取該電視",
+        "主機環境需安裝 Python 3、JDK 17–22，以及含 build-tools 34 的 Android SDK platform 34",
+        "僅支援 Android TV 與 Google TV 機種"
+      ],
+      "negative": [
+        "不適用於 Samsung Tizen、LG WebOS、Roku、Vizio、Hisense VIDAA 等非 Android 系統電視",
+        "電視韌體若已移除或鎖死 ADB 支援則無法執行",
+        "不處理電視以外的 Android 手機或平板裝置"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:07:58.823Z"
+    },
+    "rune": {
+      "intents": [
+        "我想用 Rust 寫一個跨平台桌面 app，UI 要走 GPU 加速渲染，不要再拖一整包 Electron 或瀏覽器引擎進來",
+        "UI 寫完之後要離頭跑一輪，把畫面截成 PNG、同時把元件樹 dump 出來，讓自動化測試腳本能驗證布局有沒有跑歪",
+        "按鈕跟卡片要有彈簧物理的過場動畫，不用另外接 animation 套件，框架內建就好",
+        "同一份程式碼要同時跑 macOS、Windows、Linux 和 Web，文字渲染跟排版不能各平台長得不一樣",
+        "我要寫腳本去操控 UI、觸發特定事件，然後檢查某個節點有沒有出現、狀態對不對，當作 agent 自動驗證的迴圈"
+      ],
+      "objects": [
+        "Rust 專案",
+        "GPU 渲染畫布",
+        "PNG 截圖",
+        "元件樹（element tree）",
+        "跨平台桌面 / Web 應用程式",
+        "彈簧物理動畫曲線"
+      ],
+      "actions": [
+        "建構 UI 元件與布局",
+        "GPU 渲染畫面",
+        "離頭渲染並輸出 PNG 與元件樹",
+        "腳本化觸發輸入事件"
+      ],
+      "constraints": [
+        "需 Rust 開發環境",
+        "目前為原始版本，須鎖定特定 Git 修訂版，無穩定語意版本號",
+        "跨平台涵蓋 macOS、Windows、Linux、Web"
+      ],
+      "negative": [
+        "需要長期維護保障與穩定版本號的商業專案",
+        "大型開源協作專案（不收程式碼合併請求，貢獻須經代理人）",
+        "純即時計算圖學或離線渲染管線場景"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:00.793Z"
+    },
+    "craft-anything": {
+      "intents": [
+        "我有一個競品網站，想搞清楚它前端動畫跟狀態管理到底怎麼跑的，然後用 React 從零重寫一版，但不能直接抄它程式碼",
+        "我抓到了某款遊戲的關卡資料，想讓它用 Unity 重做出來，出完之後還要自動跟原版比對，確認行為沒跑偏才能合併",
+        "目標 app 底層用了什麼協議、介面長什麼樣我完全沒概念，想先讓它自動拆一遍，再決定用哪支技術棧去重構",
+        "重構完的新 build 要自動跑多寬度檢查跟 self-test，把差異報告吐出來給我 review，通過了才敢部署",
+        "想把這套流程接進我現有的 agent 管線裡，用 MCP 端點調用，不用另外寫整合腳本"
+      ],
+      "objects": [
+        "目標網站（競品、現有產品）",
+        "目標遊戲（關卡資料、行為邏輯）",
+        "目標行動應用程式",
+        "指定技術棧的重構輸出（React、Unity、Rust 等）",
+        "自動比對報告（多寬度檢查、self-test 差異結果）",
+        "MCP 工具端點 / CLI 指令介面"
+      ],
+      "actions": [
+        "拆解目標（用 320 支專用工具 inspect，不需 LLM 介入分析）",
+        "以指定技術棧重建專案（clean-room 重構）",
+        "比對驗證（生成 build 與原版自動差異比對）",
+        "輸出重構後的完整專案與比對報告"
+      ],
+      "constraints": [
+        "目前為早期 Alpha，不適合用於產線關鍵型工作流程",
+        "啟動前必須指定具體目標成果（網站、應用程式或遊戲），不能無目標空跑",
+        "純 Rust 實作，授權為 MIT / Apache-2.0 雙授權，以 CLI 指令或 MCP 工具方式執行"
+      ],
+      "negative": [
+        "不是通用 IDE，無法用於一般功能開發、除錯或日誌排查",
+        "不能跳過「學習／拆解」階段直接出 build，必須先指向一個具體目標",
+        "功能嚴格限定在「拆解→重構→比對」這條複製流程，不涵蓋部署、運維或 CI 管線"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:06.997Z"
+    },
+    "kiri": {
+      "intents": [
+        "Docker Desktop 開一個容器要等好幾秒、記憶體還吃幾百 MB，我想找個輕量方案，用 docker CLI 就能直接跑映像檔不用裝那套 GUI",
+        "本地要起一個 Kubernetes 叢集跑開發測試，不想再裝 minikube 或 kind 那一整套，一鍵就能開最好了",
+        "macOS 上跑 Linux 容器但不想把 VM 一直掛在記憶體裡，希望閒置一分鐘就自動睡掉、要用的時候零點幾秒喚醒",
+        "寫前端要連後端服務，想要直接打 http://myapi.local 這種本地域名就通，不用再手動改 /etc/hosts 或記 IP",
+        "跑大量快測容器時 Docker 每次啟動都要兩三秒，整組 CI 拖很久，需要毫秒等級的開關機速度"
+      ],
+      "objects": [
+        "Docker / OCI 映像檔",
+        "Linux 容器",
+        "本地 Kubernetes 叢集",
+        "macOS、Windows（WSL 2）、Linux 開發環境",
+        "本地域名（*.kiri.local）與自動 HTTPS 憑證"
+      ],
+      "actions": [
+        "啟動、停止、執行容器",
+        "一鍵建立本地 Kubernetes 叢集",
+        "解析本地域名並自動簽發憑證",
+        "休眠與喚起底層虛擬機器"
+      ],
+      "constraints": [
+        "macOS 原生版須 macOS 14 以上",
+        "Windows 端必須先安裝 WSL 2",
+        "無內建映像檔組建功能，需搭配外部 buildx 或其他 build 工具產出映像"
+      ],
+      "negative": [
+        "需要跑 Windows 原生容器（僅支援 Linux 容器）",
+        "複雜多階段 Dockerfile 的本地組建流程（無內建 build pipeline）",
+        "作為生產環境的容器引擎使用（定位為本地開發與測試）"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:09.035Z"
+    },
+    "sheeridverify": {
+      "intents": [
+        "我論文實驗要同時排七八筆 SheerID 身分驗證，但其中幾筆有真人互動步驟，需要一個本機佇列讓我排進去、再手動去填表",
+        "教學用的，要一個跑在本機的 dashboard，學生能看每筆驗證卡在哪個步驟、有沒有被拒，不用把個資送上去",
+        "網路抖動的時候重送邏輯要能分清楚是 timeout 還是 SheerID 真的回拒，不要無腦重試把 quota 耗光",
+        "Node.js 專案裡串 SheerID 的表單自動填報，碰到要刷臉或手動確認的環節就跳出來讓我接管"
+      ],
+      "objects": [
+        "SheerID 驗證任務",
+        "本機 Web 儀表板",
+        "瀏覽器表單（含 Camoufox）",
+        "HTTP 狀態輪詢",
+        "Node.js 專案"
+      ],
+      "actions": [
+        "排入任務佇列並並行管控",
+        "輪詢驗證狀態與自動重試",
+        "自動化瀏覽器表單填報",
+        "手動接管真人互動步驟"
+      ],
+      "constraints": [
+        "Node.js >= 22.15，且需手動安裝 Camoufox 瀏覽器",
+        "僅限教育、研究或經合法授權的流程測試"
+      ],
+      "negative": [
+        "不可用於偽造、修改或批量產出身分驗證文件",
+        "不適用於非 SheerID 平台的驗證流程",
+        "不作為生產環境的大規模驗證後端"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:12.242Z"
+    },
+    "rust-anything": {
+      "intents": [
+        "我們那個跑了好幾年的 Python 後端要換成 Rust，但我不確定重寫完每個 API 回傳的欄位跟值還是一模一樣的，想要每換一個 module 就先跟舊版對一遍。",
+        "公司那個 TypeScript 的電商後台要逐個 service 搬到 Rust，中間不能斷線，所以想一小塊一小塊橋接，搬完一塊就自動跑舊版跟新版的差異報告。",
+        "手上有個 Ruby 寫的批處理腳本，想轉成 Rust 讓它跑快一點，但最怕轉完 log 格式跟 exit code 變了下游就炸掉，希望工具能幫我錄下舊版行為再比對。",
+        "Go 寫的那個微服務有五、六個 handler，我要一個一個 port 到 Rust，每個換完都拿同一組輸入跑兩邊、看輸出是否一致，不通過就不讓上線。",
+        "我們團隊沒有專人寫 Rust，想讓 AI agent 幫我逐行搬移，但搬完一定要有人（或工具）幫我把關，確認跟原本 Java 版的行為沒有偏移。"
+      ],
+      "objects": [
+        "TypeScript / JavaScript 程式碼庫",
+        "Python 應用程式",
+        "Go 微服務模組",
+        "Java 單體應用",
+        "Rust 移植目標程式",
+        "AI coding agent（Claude Code、Codex、Cursor、Gemini CLI）"
+      ],
+      "actions": [
+        "逐模組橋接（FFI 連結舊實作與 Rust 新實作）",
+        "錄製原始程式的輸入輸出行為作為基準",
+        "比對兩版程式在相同輸入下的產出差異",
+        "委托 AI agent 執行實際的程式碼移植作業"
+      ],
+      "constraints": [
+        "原始應用程式或待遷移元件必須可執行，才能錄製行為基準",
+        "需要已設定好的 AI coding agent 環境（如 Claude Code 或 Codex）",
+        "源語言限於 TypeScript、JavaScript、Python、Go、Ruby、Java、C、PHP、C#、Kotlin、PowerShell"
+      ],
+      "negative": [
+        "純前端 UI 框架整包重做（例如 React 換 Vue 那種介面層重構）",
+        "只需要語法或格式轉換、不需要行為驗證的批次重寫",
+        "源語言不在上述支援清單內的專案（如 Swift、Scala）"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:17.897Z"
+    },
+    "soduwork": {
+      "intents": [
+        "我們團隊有五、六個代理在跑，但產出沒有第二個模型幫我看過就交付，我想加一道同儕審查，最後還要有人按簽核才能算完。",
+        "我想讓流程裡例行性的步驟用便宜模型跑，關鍵決策那幾步才動用強模型，省成本但品質不能掉。",
+        "公司要求 AI 工具必須自架、有稽核日誌、能看到誰叫了哪個代理做了什麼，我沒辦法用純 SaaS 的 agent 平台。",
+        "我們同時接了 DeepSeek、Codex 好幾個後端，想放在同一個環境裡調度，不要每換一個模型就重新搭一套。",
+        "交付成果要符合驗收標準，不能 AI 跑完就自動上線，中間必須有人工 sign-off 卡關。"
+      ],
+      "objects": [
+        "AI 代理（多代理編排）",
+        "工作流 / 任務委派",
+        "同儕審查（第二模型交叉驗證）",
+        "人工簽核 / 驗收標準",
+        "稽核日誌與成本追蹤",
+        "自架環境（多後端：Pi、OpenCode、DeepSeek、Codex）"
+      ],
+      "actions": [
+        "委派任務給多個代理並編排執行順序",
+        "以獨立 harness 對產出進行交叉審查",
+        "按角色分配不同模型到各步驟",
+        "監控用量、追蹤成本、記錄稽核日誌"
+      ],
+      "constraints": [
+        "需從原始碼執行，並設定 Python 3.12.x 與 Node.js 22.x 環境，非托管 SaaS",
+        "目前為公開測試階段，正式上線前需謹慎評估",
+        "流程強制要求人工審核簽核，無完整無人值守模式"
+      ],
+      "negative": [
+        "不適合需要完全自主、零人工介入就自動更新系統的管線",
+        "不適合不想自己架維護、希望開即用 SaaS 的團隊",
+        "不適合只需要單一模型跑簡單任務、無多代理協作需求的場景"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:18.147Z"
+    },
+    "linger": {
+      "intents": [
+        "我筆記型電腦只有 RTX 3060 加 64GB 記憶體，想在本機跑一個 125B 的模型來幫我管郵件和行事曆，不要再付雲端 API 的錢了",
+        "我的資料絕對不想讓任何雲端碰到，但又要一個 AI 能主動幫我整理進信、提醒會議檔期，有沒有辦法完全在自家電腦上跑",
+        "我想要一個開源的個人 agent，會主動幫我處理事情而不是每次都要我開口問，也不用訂閱什麼服務，就在自己 PC 上跑就好"
+      ],
+      "objects": [
+        "125B 規模的 PolyStrata 相容 MoE 模型",
+        "消費者級 GPU（RTX 3060 / 12GB VRAM）",
+        "64GB 系統記憶體",
+        "個人電子郵件與行事曆資料",
+        "本機推論環境（無雲端依賴）"
+      ],
+      "actions": [
+        "在本機 GPU + 記憶體混合記憶體架構上執行大模型推論",
+        "自動偵測硬體資源並選擇最優模型配置（Model Autopilot）",
+        "主動管理個人郵件、行事曆等日常事務",
+        "將所有推論結果與記憶存取保留在本地裝置"
+      ],
+      "constraints": [
+        "需具備至少 64GB 系統記憶體與 12GB VRAM 的 GPU",
+        "僅支援與 PolyStrata 架構相容的 MoE 模型",
+        "需在 PC 端本機執行，不支援純雲端部署"
+      ],
+      "negative": [
+        "不適用於行動裝置或低規格電腦（記憶體不足）",
+        "不支援非 MoE 架構的模型（如標準 Transformer）",
+        "不適用需要多節點分散式訓練或大規模雲端推論的場景"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:23.856Z"
+    },
+    "phonebox": {
+      "intents": [
+        "家裡一堆淘汰的舊 Android 手機不想丟，想拿來放桌邊當監控面板，一眼看到伺服器 CPU、記憶體有沒有異常",
+        "想用手機當觸控台，遠端操控電腦上的 Claude Code 或 Codex 跑 AI 編程，不用一直盯著螢幕打指令",
+        "想找一個不用 root、不用開雲端帳號就能把舊手機變成桌面 dashboard 的方案，小工具要能自己拖來拖去排列",
+        "手上有兩台舊手機，想一台綁 Windows 一台綁 Mac，各自顯示不同電腦的系統狀態，版面獨立不互相干擾",
+        "要一個能在瀏覽器裡拖曳佈局、即時預覽的視覺化編輯器，不用寫程式就能把小工具排好上線"
+      ],
+      "objects": [
+        "舊 Android 手機（Android 5 以上）",
+        "桌面系統監控小工具（CPU、記憶體、溫度等）",
+        "AI 編程工具（Claude Code、Codex）",
+        "Windows / Linux / macOS 桌面環境",
+        "瀏覽器視覺化編輯器與 30 款版面範本",
+        ".NET runtime"
+      ],
+      "actions": [
+        "改裝舊手機為觸控桌面面板",
+        "遠端監控系統狀態",
+        "觸控控制 AI 編程會話",
+        "視覺化拖曳自訂小工具版面"
+      ],
+      "constraints": [
+        "需 Android 5 以上手機，建議 Android 6 或更新",
+        "Windows 端 Release 代理未簽章，可能觸發 SmartScreen 或防毒軟體警告",
+        "免 root、免手機帳號、免雲端服務"
+      ],
+      "negative": [
+        "不適用 iPhone 或其他非 Android 裝置",
+        "無法取代手機原本的通話、簡訊等基本行動功能",
+        "Android 4 及以下版本無法安裝"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:24.867Z"
+    },
+    "google-qr-sms-helper": {
+      "intents": [
+        "我用 Antigravity 或 Gemini Code Assist 開發的時候，一進 Google Cloud Console 就強迫我掃 QR 碼，我想改回以前那種收簡訊拿 6 位數碼的流程",
+        "我的開發機沒接相機、也不方便拿手機掃碼，有沒有辦法讓 Google 登入驗證直接走簡訊路徑，不要卡在這個 QR 掃描畫面",
+        "每次要驗證 Google 帳號就彈出 QR 碼讓我掃，我根本不想用手機，想讓瀏覽器自動把 QR 解碼後走 RPC 備用路徑拿簡訊驗證碼",
+        "我的團隊幾個人都在用 Edge 做前端開發，結果 Google 把驗證流程改成只能掃碼，我要一個不用手動開 DevTools 改 header 的解法",
+        "Google 後端一直拒絕我手動改 user-agent 的請求，我想讓驗證時自動帶上 iPad Mini 的 UA 讓簡訊 fallback 能通過"
+      ],
+      "objects": [
+        "Chrome / Edge / Brave 瀏覽器（Chromium 核心）",
+        "Google Cloud Console 登入驗證頁面",
+        "QR code 掃描驗證流程",
+        "6 位數簡訊驗證碼（SMS OTP）",
+        "Antigravity / Gemini Code Assist 開發工作流",
+        "iPad Mini user-agent 設定檔"
+      ],
+      "actions": [
+        "以 BarcodeDetector API 自動解碼 QR 碼並抽取 RPC payload",
+        "注入 [3,null,4] RPC 請求觸發簡訊驗證 fallback",
+        "在整條驗證路徑上偽裝 iPad Mini user-agent",
+        "將 QR 掃描流程切換為簡訊收碼流程"
+      ],
+      "constraints": [
+        "需 Chrome / Edge 88 以上版本（依賴原生 BarcodeDetector API）",
+        "Chrome MV3 擴充功能，直接安裝即可，不需外部伺服器",
+        "初始連結必須從 Google Cloud Console 進入；若從第三方客戶端（如 Antigravity 本身）直接授權則無效"
+      ],
+      "negative": [
+        "無法從 Antigravity 或 Gemini Code Assist 的第三方授權頁直接啟動，巢狀重定向會被 Google 攔截",
+        "不適用於 Firefox、Safari 等非 Chromium 瀏覽器",
+        "Google 若更換 MypxBd / YDtwf 等內部 RPC 端點或驗證邏輯，擴充功能會失效"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:29.255Z"
+    },
+    "portwatch-vi": {
+      "intents": [
+        "社群那幾組人在重編譯 GTA VI 上 PC 到底進度到哪了，我不想一個 repo 一個 repo 手動去翻，想有東西自動幫我盯著。",
+        "想在 GitHub Pages 上掛一個公開的進度看板給同好看，但又不想自己養一台伺服器 24 小時跑著。",
+        "社群裡一堆假的「GTA VI 下載」釣魚連結跟複製 repo 亂入，想自動把垃圾跟真正在做的項目分開。",
+        "想把社群移植的里程碑跟那些未經證實的聲明匯整成一個頁面，每幾小時自己刷新，不用我手動維護。"
+      ],
+      "objects": [
+        "GitHub 重編譯／模擬倉庫",
+        "GitHub Pages 靜態頁面",
+        "Reddit 與 X 貼文",
+        "社群排行榜（leaderboard）",
+        "進度條與里程碑數據"
+      ],
+      "actions": [
+        "排程偵測與自動刷新",
+        "部署靜態追蹤頁面",
+        "過濾垃圾與仿冒項目",
+        "匯整里程碑與未經證實聲明"
+      ],
+      "constraints": [
+        "需要 GitHub Actions 工作流程權限才能啟用排程偵察與部署",
+        "AI 自動重新評分與新聞撰寫需要付費 ANTHROPIC_API_KEY，否則只能手動干預",
+        "爬取 Reddit 與 X 需要對應 API 憑證，可能面臨存取限制或核准延遲"
+      ],
+      "negative": [
+        "不是遊戲模擬器，無法實際執行或模擬 GTA VI",
+        "專門追蹤 GTA VI PC 移植進度，不適用於其他遊戲或一般專案追蹤",
+        "僅匯整社群未經證實聲明，不構成任何官方發布資訊"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:31.156Z"
+    },
+    "dsh-superagent-feishu": {
+      "intents": [
+        "飛書討論串裡有人轉發了好幾層的訊息，還附了設計檔跟截圖，我要代理把整串脈絡跟附件一次讀完",
+        "需求都散在飛書群組的對話裡，想讓編碼代理直接去讀訊息內容，不用我複製貼上給它",
+        "同事丟來一份飛書文件連結，想讓代理用機器人身份打開來看內容"
+      ],
+      "objects": [
+        "飛書訊息",
+        "討論串",
+        "巢狀轉送訊息",
+        "附件",
+        "飛書文件"
+      ],
+      "actions": [
+        "讀取訊息",
+        "展開轉送內容",
+        "讀取附件與文件"
+      ],
+      "constraints": [
+        "需以飛書機器人身份設定存取權限",
+        "屬研究原型，非生產就緒"
+      ],
+      "negative": [
+        "只負責讀取飛書內容，不會自行寫程式碼或建立 Pull Request",
+        "不適用於 Slack、Teams 等其他通訊平台"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:38.065Z"
+    },
+    "xnulinux": {
+      "intents": [
+        "我有一台 Apple Silicon 的 Linux 機器，想直接在上面開 Safari、Finder 跑 macOS 桌面，但不想另外開一個 VM 把記憶體切掉一半",
+        "DGX Spark 上要同時跑 CUDA 工作負載和 macOS 桌面應用，不想用 Hypervisor 把整台機器切成兩半，希望共用同一組 CPU 和 GPU",
+        "macOS 的 Metal 繪圖在 Linux 環境裡根本跑不起來，有沒有辦法讓它直接橋接到主機的 GPU 做渲染，不用再虛擬化一層",
+        "我管著幾台 arm64 Linux 伺服器，需要給團隊一個能開 Chrome、Xcode 的 macOS GUI，但不想為每個用戶切一個獨立虛擬機器"
+      ],
+      "objects": [
+        "arm64 Linux 核心（以 xnu.ko 可載入模組方式掛入）",
+        "macOS userspace 桌面應用（Safari、Finder、Xcode、Chrome）",
+        "Apple Silicon 硬體（M 系列、NVIDIA DGX Spark）",
+        "Metal / Vulkan GPU 繪圖管線",
+        "主機 CPU、記憶體、網路資源（直通共享）"
+      ],
+      "actions": [
+        "載入：將 xnu.ko 模組掛進未修改的 arm64 Linux 核心",
+        "橋接：透過 Metal→Vulkan 把 macOS 繪圖指令接到主機實體 GPU",
+        "共享：讓 macOS userspace 直接複用主機的 CPU、記憶體、網路，不需虛擬化切分"
+      ],
+      "constraints": [
+        "需實體 arm64 Linux 主機，核心必須支援 PAC（FEAT_PAuth）且使用 4K 分頁；x86_64 或 16K 分頁的 arm64 主機不適用",
+        "必須放寬 Security and Privacy（SIP）並修改 AMFI 才能正常啟動",
+        "目前僅提供 macOS userspace，非完整 macOS 映像"
+      ],
+      "negative": [
+        "無法滿足 Mac App Store 上架稽核或 iOS 開發所需的未修改（untouched）系統完整性要求",
+        "不適用於對 Apple 安全強制機制有嚴格合規需求的環境（如企業資安審計）",
+        "無法在 x86_64 平台或採用 16K 分頁的 arm64 主機上運行"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:38.859Z"
+    },
+    "dsh-superagent-github": {
+      "intents": [
+        "CI 又紅了，想讓代理自己用 gh 去看是哪個檢查失敗、log 寫了什麼，不用我貼給它",
+        "這支 PR 底下有一堆 review 留言，想讓代理先全部讀過再跟我說重點",
+        "想讓編碼代理動手前先把 GitHub issue 的內容跟討論讀完，掌握前因後果"
+      ],
+      "objects": [
+        "GitHub Issues",
+        "Pull Requests",
+        "Review 評論",
+        "CI 執行結果與 log"
+      ],
+      "actions": [
+        "讀取 issue 與 PR",
+        "讀取 review 評論",
+        "查看 CI 狀態"
+      ],
+      "constraints": [
+        "需安裝 gh CLI 並具備儲存庫存取權",
+        "屬研究原型，非生產就緒"
+      ],
+      "negative": [
+        "只負責讀取 GitHub 內容，不會自行關閉 issue、修程式碼或開 PR",
+        "不適用於 GitLab、Bitbucket 等其他平台"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:45.532Z"
+    },
+    "asd-ste100-skill": {
+      "intents": [
+        "我寫給代理的指令一句裡面塞了三個條件，代理老是漏掉後兩個，我想把它拆成一詞一義、沒有歧義的嚴格格式",
+        "兩支代理傳訊息的時候英文寫得太繞，被動語態滿篇跑、分號隨便用，我想在它們溝通前把指令過一遍結構檢查，不靠 LLM 猜",
+        "工具的使用說明寫得跟合約條款一樣長，代理讀完還是會漏掉限定條件，我想把它改成簡化技術英語、一句只講一件事",
+        "我要確認代理產出的英文指令有沒有被動語態、固定片語動詞這些結構毛病，需要一個確定性的 Python 偵錯器來標，不要語意模糊的評分",
+        "代理的操作程序裡錯誤訊息寫得太口語，我想把它轉成 Strict 模式的格式，讓每句都只有單一解讀"
+      ],
+      "objects": [
+        "AI 代理間傳遞的英文指令與訊息",
+        "面向代理的工具說明文件",
+        "程式錯誤訊息與操作程序（SOP）",
+        "Python 結構偵錯器輸出的模式違反報告",
+        "ASD-STE100 詞彙與句式規則"
+      ],
+      "actions": [
+        "將模糊英文指令改寫為一詞一義的簡化技術英語",
+        "以確定性規則偵測被動語態、分號、固定片語動詞等結構模式",
+        "在 Strict 模式與 STE-flavored 模式間切換詞彙鎖定程度",
+        "標準化代理間溝通的詞彙與句式"
+      ],
+      "constraints": [
+        "須在 Claude Code 環境中作為 skill 載入使用",
+        "結構偵錯器為 Python 實作，只檢查固定清單的結構模式",
+        "ASD-STE100 為英文標準，僅適用英文文本"
+      ],
+      "negative": [
+        "不適用行銷文案或創意寫作，那些需要模糊性與風格變化",
+        "偵錯器不驗證改寫後是否保留原始語意、需求強度或範圍限定詞",
+        "無法檢查名詞叢集長度（需詞性標記），許多非固定清單的片語動詞不會被標出"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:47.879Z"
+    },
+    "simpleenglish": {
+      "intents": [
+        "我們航空業的安全手冊要重寫成受控語言，每句話不能超過兩個動詞、不准用比喻和短語，LLM 自己寫總是違反 ASD-STE100 規定，我要它一次就過 linter",
+        "AI 產出的操作指引一直混入破折號、粗體字、 markdown 標題，客戶的品質審查直接掛掉，我要它只輸出乾淨的純文字段落",
+        "整套系統文件有兩百多頁，我讓 AI 代理逐章轉成簡化技術英語，省得工程師一句句手改",
+        "我同時在用 Cursor 和 Claude Code 寫文件，想裝同一支受控語言技能就能跨平台跑，不要每個代理環境都重新調",
+        "安全文件丟進 STE linter 掃出三百多筆違規，重寫之後要把違規數砍掉一半以上，不然過不了審"
+      ],
+      "objects": [
+        "系統操作手冊 / 安全文件",
+        "ASD-STE100 受控語言規則",
+        "STE linter 違規報告",
+        "LLM 代理（Claude Code、Cursor、OpenAI Codex）",
+        "技術文件（系統文件、維護指引、操作手冊）"
+      ],
+      "actions": [
+        "將技術文件重寫為受控語言",
+        "清除 LLM 輸出中多餘的格式標記（粗體、破折號、標題）",
+        "降低 STE linter 違規數"
+      ],
+      "constraints": [
+        "需部署於支援 Agent Skills 標準的代理環境",
+        "進階設定（session hooks、輸出樣式）需 Node.js 且僅限 Claude Code 插件",
+        "基礎版為 60-token 系統提示，不支援完整技能安裝的環境也可用"
+      ],
+      "negative": [
+        "不是要把文件翻譯成中文或其他語言，而是產出英文受控語言",
+        "不適用程式碼生成或除錯，只針對技術文件撰寫",
+        "不適用非 ASD-STE100 體系的受控語言（如 ISO 15038、RAL 等）"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:51.446Z"
+    },
+    "fast-anything": {
+      "intents": [
+        "我 Python 專案裡有個 fuzzy dedup 函數跑起來要十二秒，整支程式其他部分都快，就卡在這一個 hot function，我不想整支重寫成 Rust，只想把這一個慢的地方換掉就夠了。",
+        "我的 Go service 裡有一段 JSON 序列化的 hot loop 拖垮整體延遲，我能不能只把那一段 port 到 Rust，其他程式碼完全不用動，然後自動幫我驗證行為沒變。",
+        "我寫了個 Java batch job，中間有個排序函數跑了很久，我想要一個方法讓 coding agent 自動把那個函數搬到 Rust 跑，再重播我之前錄好的幾百個呼叫記錄幫我確認結果一致。",
+        "我不想手寫一堆 FFI boilerplate 把 Python 函數包成 Rust 模組，我想讓 agent 直接透過 MCP 幫我把移植和驗證整包搞定。",
+        "我的 Ruby on Rails 專案有個資料處理函數跑 N+1 之後很慢，我想只把那個 hot path 用 Rust 重寫，剩下的 Ruby 程式碼保持原樣。"
+      ],
+      "objects": [
+        "Python / JS/TS / Ruby / Java / Kotlin / Go / PHP / C/C++ / C# / R / PowerShell 專案中的熱點函數",
+        "錄製的函數呼叫記錄（含 edge cases，最多 500 筆）",
+        "Rust 工具鏈（rustup）",
+        "Coding agent（如 Claude Code）",
+        "FFI 邊界模組"
+      ],
+      "actions": [
+        "分析應用程式並定位效能熱點",
+        "將熱點函數移植為 Rust 實作",
+        "重播已錄製呼叫以驗證移植後行為一致性",
+        "透過 MCP 驅動 coding agent 自動完成移植流程"
+      ],
+      "constraints": [
+        "系統需安裝 Rust 工具鏈（rustup）",
+        "透過 MCP 協作 coding agent（如 Claude Code）執行",
+        "應用程式需具有明確可辨識的單一或多數熱點函數"
+      ],
+      "negative": [
+        "不適合即時系統，FFI 邊界交錯開銷會吃掉省下的計算時間",
+        "不是整個程式碼庫的通用編譯器最佳化工具，無法全量搬移",
+        "熱點函數與宿主語言交錯呼叫過於頻繁時，FFI 開銷可能高於收益，不適用"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:08:58.881Z"
+    },
+    "vlx-seek": {
+      "intents": [
+        "機器人在倉庫巡檢，要即時認出特定型號的貨架或管線，但不能把不存在的東西也標出來",
+        "我想用自然語言描述要找的物件，例如「左邊那根裂縫的紅色鐵管」，模型直接在畫面裡把區域圈出來",
+        "邊緣裝置算力有限，跑不了大型多模態模型，但還是需要細粒度感知，要能判斷目標到底有沒有出現在畫面裡",
+        "比起硬回一組像素座標，我比較需要模型自己挑候選區域再比較，這樣在雜訊多的複雜背景下穩定度比較高",
+        "野外巡檢鏡頭拍到的影像雜訊一大堆，要確認目標物有沒有在，不要模型硬捏一個不存在的出來"
+      ],
+      "objects": [
+        "邊緣裝置 / 嵌入式硬體",
+        "即時影像串流（鏡頭輸入）",
+        "自然語言目標描述（open-vocabulary query）",
+        "候選視覺區域（candidate regions）",
+        "具身視覺系統（機器人 / 無人載具）"
+      ],
+      "actions": [
+        "區域檢索與候選比較（region retrieval）",
+        "目標存在性判斷（確認在 / 不在）",
+        "細粒度視覺定位（fine-grained visual grounding）",
+        "開詞表物件偵測（open-vocabulary detection）"
+      ],
+      "constraints": [
+        "需部署於邊緣裝置硬體，非純雲端推理",
+        "無網路連線或運算資源受限的環境",
+        "專責視覺定位，非通用語言推理模型"
+      ],
+      "negative": [
+        "下游任務需要精確數值像素座標（x, y）而非區域參考",
+        "純文字推理、摘要、對話等語言生成需求",
+        "無邊緣運算資源、只能在雲端 GPU 跑的場景"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:09:05.959Z"
+    },
+    "eigent": {
+      "intents": [
+        "公司資料不能出網，但我還是想讓 AI 幫我串一堆重複的報表產生、資料抓取的活，有沒有完全跑在本機、不用雲端的方案",
+        "我想要 AI 自己開瀏覽器查資料、進終端機跑 script，整條流程不用我一直盯，還能分幾個 agent 同時處理不同步驟",
+        "我電腦上已經有 Ollama 在跑了，想找一個不用寫太多程式碼的框架，把本地模型包進多步驟工作流裡面直接用",
+        "不想每月付 API 費給外部服務，但要多智能體幫我分頭處理任務，有沒有開源、免費、跑在本機的替代",
+        "我有一組跨系統的流程（抓資料→清洗→出報告→寄信），想讓 AI 自己規劃順序、分派任務給不同 agent，全程不離開我的機器"
+      ],
+      "objects": [
+        "本地大型語言模型（vLLM、Ollama、LM Studio）",
+        "內建瀏覽器（browser toolkit）",
+        "終端機（terminal toolkit）",
+        "多智能體工作流（multi-agent workflow）",
+        "本機檔案與資料"
+      ],
+      "actions": [
+        "在本機部署並執行多智能體工作流",
+        "編排任務分派給不同 agent 並行處理",
+        "操作瀏覽器與終端機完成系統互動",
+        "將本地模型接入手動無需額外 API 的工作流"
+      ],
+      "constraints": [
+        "本地硬體需能執行大型語言模型（GPU 或同等算力）",
+        "需自行安裝模型提供者（Ollama、vLLM、LM Studio 等）",
+        "開源本地部署版不含 SSO 與企業級自訂開發功能"
+      ],
+      "negative": [
+        "硬體規格不足以跑大型語言模型的使用者",
+        "需要 SSO 統一登入、企業審計等合規功能的使用者",
+        "只需要純雲端 API 調用、不想要本地部署的場景"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:09:07.365Z"
+    },
+    "context-meter-pane": {
+      "intents": [
+        "我在 Antigravity 裡面一直開長對話，完全不知道 context 用到 20 萬計價線沒有，想要一個浮在畫面上隨時顯示剩餘配額的小窗，不用自己跑去後台查。",
+        "對話拉到後段脈絡全亂了，想一鍵把目前這段摘要抓出來、直接開一個乾淨的新對話接續，但不想為了生成摘要再多打一次 API、多燒 token。",
+        "我同時跑了好幾支大型工具，transcript 檔案一直改，監控不能每次都重頭解析，要靠檔案修改時間快取住，不然監控本身比被監控的還重。",
+        "我就想要一個極簡的雙語（繁中＋英文）浮水印疊在畫面上，不佔版面但隨時看得到 context window 現在塞到 128K 還是 8M 了。",
+        "我訂閱的是 Gemini Pro 方案，25 萬使用上限到底還有幾成，想要即時數字跳在角落，不用手動算。"
+      ],
+      "objects": [
+        "Google Antigravity 客戶端",
+        "本地 transcript.jsonl 檔案",
+        "上下文視窗（context window，128KB–8MB）",
+        "Gemini Pro-tier 計費門檻（200k 計價關卡／250k 使用上限）",
+        "會話摘要（handoff summary）",
+        "~/.gemini/config/plugins 目錄"
+      ],
+      "actions": [
+        "即時讀取本地 transcript 並渲染上下文用量浮水印",
+        "本地萃取會話摘要並自動開啟零 token 新對話",
+        "依檔案修改時間做適應性視窗快取（128KB–8MB 動態調整）",
+        "監控 token 消耗是否接近計價關卡或使用上限"
+      ],
+      "constraints": [
+        "必須在 Google Antigravity 客戶端環境內執行，依賴 ~/.gemini/config/plugins 目錄結構",
+        "計費精確度綁定 Gemini Pro-tier 特定門檻，其他 LLM 供應商不適用",
+        "需擁有 Google 訂閱（Pro 層級）才有 200k／250k 門檻意義"
+      ],
+      "negative": [
+        "不適用 OpenAI、Claude 或其他非 Gemini 供應商的使用量監控",
+        "不是通用的 context 監控元件，無法嵌入任意 IDE 或終端機",
+        "離線或無 Antigravity 環境下無法取得 transcript.jsonl，監控無資料來源"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:09:18.134Z"
+    },
+    "openbot": {
+      "intents": [
+        "我們團隊的 AI 流程不能把客戶資料送出去，需要一個完全跑在自家伺服器上的智能體工作區，模型跟工具都可以自己挑",
+        "想要一套有登入、權限分級、操作審計紀錄的 AI 平台，但不能綁死在某一家模型供應商上面",
+        "我寫了一堆 browser automation 腳本，想跟自訂的 AI agent 串起來做端到端流程，中間缺一個能整合前端的桌面中樞",
+        "IT 部門要一個 macOS 跟 Windows 都能跑的簽名桌面應用，裡面可以接我們自己的 LLM 端點跟內部工具",
+        "不想要被鎖在單一 closed 的 AI 聊天機器人裡，需要可以隨時換底層模型、換 agent 框架、加新工具模組的開放架構"
+      ],
+      "objects": [
+        "自架 AI 智能體（agent）",
+        "自備 AI 模型端點（LLM API）",
+        "桌面應用程式（macOS / Windows 簽名安裝包）",
+        "瀏覽器自動化作業（browser automation）",
+        "企業權限、審批與審計紀錄",
+        "AG-UI 前端介面"
+      ],
+      "actions": [
+        "架設（自架部署到內部基礎設施）",
+        "整合（串接任意 agent、模型、工具模組）",
+        "管控（權限分級、操作審批、審計追蹤）",
+        "自動化（browser 操作流程）"
+      ],
+      "constraints": [
+        "需自行準備 AI 模型與 agent，不內建單一模型服務",
+        "進階部署（Kubernetes）或商業功能可能需要工程支援或提前存取資格",
+        "桌面應用僅限 macOS（Apple Silicon / Intel）與 Windows，無 Linux 桌面版"
+      ],
+      "negative": [
+        "只想要一個開箱即用的 AI 聊天窗口，不打算自己架模型或寫 agent",
+        "需要 Linux 桌面端原生應用",
+        "僅需輕量瀏覽器 extension 等級的自動小工具，不需要完整 agent 工作區與企業治理"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:09:19.706Z"
+    },
+    "mika": {
+      "intents": [
+        "我想邊開會邊讓手機在後台自動去三個電商 App 比價，不用我切畫面、停下來操作",
+        "我想用嘴巴講一句話，就讓它幫我把剛看完的文章收藏到 Notion 再去開下一頁，我手繼續打字回訊息",
+        "我想讓手機自己去瀏覽器抓一個報價單上的數字，整理好丟進我的試算表，我不用手動複製貼上",
+        "我不想中斷手邊在玩的手遊，想讓 AI 在另一個看不到的畫面上幫我按完一連串的表單按鈕再回報結果"
+      ],
+      "objects": [
+        "Android 手機裝置端",
+        "任意 Android 應用程式（透過輔助功能讀取畫面）",
+        "網頁瀏覽器與網頁內容",
+        "語音指令",
+        "背景隱藏畫面（hidden screen）"
+      ],
+      "actions": [
+        "在背景自動點擊、滑動、填表單等操作應用程式",
+        "透過輔助功能讀取螢幕並辨識按鈕與文字",
+        "依語音指令串接跨 App 與網頁的多步驟任務",
+        "瀏覽網頁並擷取、整理資訊後回報"
+      ],
+      "constraints": [
+        "需 Android 10 或更新版本",
+        "必須啟用輔助功能（accessibility service），部分 App 可能阻擋背景互動",
+        "不需 root、不需外部伺服器或電腦端設定，純裝置端執行"
+      ],
+      "negative": [
+        "不適用於 iOS 裝置",
+        "不適用於 App 明確限制背景互動或使用 secure content 的場景",
+        "不適用於需要大量運算或高複雜度推理的任務（受裝置端記憶體限制）"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:09:22.403Z"
+    },
+    "pixelfx": {
+      "intents": [
+        "我的 HTML5 小遊戲需要爆炸、煙霧、粒子這類的像素特效，但我不想一幀一幀手繪，有沒有現成的程式碼可以直接丟進 canvas 跑",
+        "整組像素特效的顏色要跟新版美術方向對齊，我只想換一套色板，底層邏輯不要動",
+        "我寫在 Phaser 裡的像素動畫要轉成 sprite sheet 給 Godot 專案用，有沒有能直接輸出 Aseprite 格式的 JSON",
+        "我想要一個工具能幫我程序化生成新的像素動畫效果，不用每次從零寫迴圈，最好能丟個簡述就自動出草稿再迭代",
+        "專案包體積很敏感，像素特效能不能零依賴直接掛進 PixiJS，不要再多帶一個外部函式庫"
+      ],
+      "objects": [
+        "HTML5 Canvas",
+        "Aseprite 相容 JSON Sprite Sheet",
+        "Phaser / PixiJS",
+        "Godot / Unity / GameMaker",
+        "Hex 色板（color ramp）",
+        "244 種預設像素特效程式碼"
+      ],
+      "actions": [
+        "在 canvas 上逐幀渲染像素特效",
+        "透過 hex 色板整體換色而不改動動畫邏輯",
+        "匯出 Aseprite 相容的 JSON sprite sheet 供其他引擎使用",
+        "以程式化方式生成新的像素動畫效果（draft-render-refine 迴圈）"
+      ],
+      "constraints": [
+        "需要 JavaScript runtime 或 Node.js 環境才能執行或產生 sprite sheet",
+        "效果風格綁定特定像素藝術方法論與參考素材，不適用所有視覺風格"
+      ],
+      "negative": [
+        "不適合需要 3D shader 粒子系統或光線追蹤特效的專案",
+        "不適用於平滑向量圖形或 photorealistic 風格的美術資產",
+        "不適合無法使用 JavaScript / Node.js 的純 C++ 原生引擎環境"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:09:27.344Z"
+    },
+    "ub-mode": {
+      "intents": [
+        "讓 AI 代理改完程式碼後自動卡關——循環複雜度超標或重複碼沒清掉就不算完成",
+        "逼 AI 寫程式碼時先寫測試再寫實作，不能跳過 TDD 的流程",
+        "專案裡重複碼太多了，希望 AI 代理改完後自動偵測那些重複區塊並重構掉",
+        "讓 AI 代理改專案時守住 first-principles 架構，不要亂塞邏輯進來",
+        "AI 改完程式要跑 mutation testing 驗測試夠不夠嚴，不夠就重來一遍"
+      ],
+      "objects": [
+        "AI 程式碼代理（Claude、Grok、Copilot）",
+        "專案裡的程式碼",
+        "TDD 測試用例",
+        "循環複雜度指標",
+        "重複程式碼區塊",
+        "mutation tests"
+      ],
+      "actions": [
+        "強制卡關（gate）",
+        "偵測（detect）",
+        "重構（refactor）",
+        "執行測試"
+      ],
+      "constraints": [
+        "需要額外安裝 Crapper、Dryer、Mutator 三個工具才能發揮品質守門",
+        "專為 AI agent 環境（Copilot、Claude、Grok）設計，不能獨立當傳統 linter 或 IDE plugin 用",
+        "需搭配 AI agent 啟動三段式工作流（Work → Right → Practice）"
+      ],
+      "negative": [
+        "純手動開發、沒有 AI 代理參與的專案",
+        "想當作 standalone linter 或 IDE 外掛直接掛上去用",
+        "快速寫 script 或 prototype、不需要工程紀律的場景"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:09:27.823Z"
+    },
+    "totk-pc-recomp": {
+      "intents": [
+        "我電腦有塊 RTX 4070，想直接跑王國之淚不用開模擬器，畫質還想套 DLSS 把解析度拉到 2 倍",
+        "我有一台 Linux 桌機，想把薩爾達王國之淚編譯成 native 的 x86-64 執行檔來跑，不要再開模擬器了",
+        "我用 34 吋的 21:9 螢幕，玩王國之淚的時候畫面不能被裁掉，最好還能鎖 144fps",
+        "我下載了一組 4K 材質包想丟進王國之淚的資料夾，想確認重編譯版本能不能直接讀到不用再另外打 patch",
+        "我把 Atmosphere 的 cheat 檔設定好了，想在 PC 上跑王國之淚的時候 cheat 直接生效，不用再回 Switch 逐項設定"
+      ],
+      "objects": [
+        "薩爾達傳說 王國之淚 遊戲檔案（NSP / XCI / NSZ / XCZ）",
+        "Windows x86-64 或 Linux x86-64 原生執行檔",
+        "Vulkan 1.3 GPU（NVIDIA / AMD）",
+        "AI 超解析度 preset（NVIDIA DLSS / AMD FSR / supersampling）",
+        "高解析度材質包與 Atmosphere cheats",
+        "超寬螢幕（4:3 至 32:9）與 144Hz 更新率"
+      ],
+      "actions": [
+        "將 ARM64 遊戲碼靜態重新編譯為 x86-64 原生執行檔",
+        "以 Vulkan 渲染器輸出畫面並套用 AI 超解析度",
+        "讀取並套用高解析度材質包與 cheat 碼",
+        "執行原生程式（無需模擬器）"
+      ],
+      "constraints": [
+        "需使用者自行依法轉儲遊戲檔案（NSP、XCI、NSZ 或 XCZ），工具本身不含遊戲本體",
+        "硬體門檻：x86-64 CPU 須支援 SSE4.2、約 36GiB 可用空間、GPU 須支援 Vulkan 1.3",
+        "屬早期開發階段，預期會遇到視覺錯誤、當機與未完成功能"
+      ],
+      "negative": [
+        "不適用於《薩爾達傳說 曠野之息》（BotW），此工具僅針對王國之淚（TotK）",
+        "不適用於 ARM 架構（Apple Silicon、Raspberry Pi 等），僅支援 x86-64",
+        "不適用於不具備 Vulkan 1.3 支援的 GPU（例如極舊整合顯卡或純 CPU 軟渲染環境）"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:09:36.938Z"
+    },
+    "claude-cage": {
+      "intents": [
+        "我同時跑了兩三筆 Claude Code 訂閱，切帳號的時候怕同一台電腦的 IP 和瀏覽器指紋被偵測出來直接封號",
+        "我想確認我跑 Claude 的時候它有沒有在背景偷偷把檔案或環境資訊傳出去，要一個完全切斷外網的隔離環境",
+        "我在外面想透過手機遠端操作桌上那台跑 Claude 的 VM，但不想開 SSH 把整台主機暴露出去",
+        "有一支便宜 VPS 想部署 Claude 工作環境，但不想花大錢開高規格機器也不需要 KVM",
+        "本地有好幾支 CLI 工具想讓 Claude 透過 MCP 外掛調用，但每次都要手動確認權限，不想搞成完全無限制的 root"
+      ],
+      "objects": [
+        "Debian 13 輕量虛擬機",
+        "Claude Code 訂閱帳號（多筆）",
+        "瀏覽器指紋與網路流量",
+        "MCP 外掛與本地主機能力",
+        "遠端 VPS / 行動裝置",
+        "代理伺服器（proxy）"
+      ],
+      "actions": [
+        "隔離（網路流量與指紋）",
+        "管理（多帳號切換）",
+        "遠端操控（行動裝置 / VPS 部署）",
+        "封裝（MCP 外掛權限邊界）"
+      ],
+      "constraints": [
+        "不支援 Windows ARM64 與 Linux ARM64 架構",
+        "網路隔離嚴格依賴代理；關鍵檢查失敗時環境直接離線，不會 fallback 到直連",
+        "需要本地能跑起 Debian 13 VM（非全虛擬機，不需要 KVM）"
+      ],
+      "negative": [
+        "不是要跑一般 Docker 容器做微服務隔離",
+        "不適用 ARM64 晶片（M 系列 Mac、部分 ARM 伺服器）",
+        "不是要透過 SSH 無中介直接操作遠端主機"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:09:40.303Z"
+    },
+    "ai-pose-gallery-zh": {
+      "intents": [
+        "我想畫一個穿唐朝襦裙的女角色，但每次都要翻一堆 Pinterest 找姿勢參考，有沒有現成的中國史詩裝角色姿勢圖可以直接挑？",
+        "我在 ComfyUI 跑 ControlNet 的 depth 流程，每組姿勢都要另外算深度圖太費時了，有沒有跟姿勢圖 1:1 對應的 depth map 可以即取即用？",
+        "同一組角色設定我要同時丟給 Gemini 和 Qwen 出圖，提示詞格式還不一樣，能不能選好參考圖之後自動幫我組好各平台的提示詞？",
+        "機房沒有外網，我需要一個開瀏覽器就能翻、不用裝任何依賴的離線姿勢參考庫，最好連深度圖都內建。",
+        "做 3D 角色建模時需要大量武術、書法、劍術這類中國傳統動態姿勢參考，一般姿勢庫完全沒有這些。"
+      ],
+      "objects": [
+        "中國史詩裝／武術／書法姿勢參考圖",
+        "1:1 對應的深度圖（Depth map）",
+        "ComfyUI 自訂節點",
+        "Gemini／GPT／Qwen／Doubao／ComfyUI 格式提示詞",
+        "角色設定圖（五官、服裝、動態組合）",
+        "零依賴靜態網頁畫廊"
+      ],
+      "actions": [
+        "從 6,162 組漢化記錄中挑選姿勢、服裝、肖像元素",
+        "自動組合成結構化提示詞並輸出多平台格式",
+        "輸出對應深度圖供 ControlNet 直接使用",
+        "離線瀏覽／本機託管完整參考圖庫"
+      ],
+      "constraints": [
+        "離線瀏覽需本機託管靜態檔案",
+        "不內含擴散模型或大型語言模型，需搭配外部 AI API 或 ComfyUI 才能實際出圖",
+        "限個人學習與合法藝術創作"
+      ],
+      "negative": [
+        "不適用商業轉售或再授權影像資料庫",
+        "無法作為獨立 AI 影像生成器運作（無模型託管）",
+        "不支援非中國文化主題（西裝、日系動漫姿勢等）的參考檢索"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:09:43.626Z"
+    },
+    "apple-design-skill": {
+      "intents": [
+        "我 Flutter app 要上 App Store，但不確定哪些排版跟無障礙設定會被 Apple 打槍，想提交前先自己過一遍 HIG 檢查",
+        "Tauri 桌面程式要兼顧 macOS 的視覺規範，我又不熟 Apple 的設計詞彙，想讓 AI 幫我比對哪個元件尺寸或間距不符合指引",
+        "React Native 專案的無障礙對比度、動態字型縮放、觸控目標大小這些，上審件前想先掃一圈看哪裡會被拒",
+        "iPhone Duo 雙螢幕的版式跟 Liquid Glass 效果到底怎麼排，想有人幫我把 Apple 官方指引翻成 Flutter 或 SwiftUI 的實作參數",
+        "在 Cursor 裡寫完 UI 之後，想要一個東西用 Apple 標準幫我 review 一遍，標出哪些地方有 App Review 拒絕風險"
+      ],
+      "objects": [
+        "Flutter 專案",
+        "Tauri / Electron 桌面應用程式",
+        "React Native 專案",
+        "SwiftUI / UIKit / AppKit 原始碼",
+        "Claude Code / Cursor / Codex 工作流"
+      ],
+      "actions": [
+        "審計無障礙合規性與 HIG 數值準則",
+        "比對 Apple 設計系統並轉譯為跨平台實作參數",
+        "標註 App Review 拒絕風險項目",
+        "評估 Liquid Glass、雙螢幕版式等特殊生態系功能"
+      ],
+      "constraints": [
+        "需在 Claude Code、Cursor、Codex、Antigravity 或 Windsurf 中透過 skills CLI 或手動設定載入",
+        "審查結果為純文字說明，無法執行應用程式驗證視覺佈局與執行時效能",
+        "市場外掛版省略 Apple 原始指引文字，解讀為獨立判斷，可能不代表目前官方政策"
+      ],
+      "negative": [
+        "不適用 Android / Material Design 體系",
+        "無法產出截圖或執行實際 UI 驗證，視覺完整性須另行確認",
+        "不涵蓋非 Apple 生態系（如 Windows 11 Fluent Design）的規範比對"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:09:45.432Z"
+    },
+    "forma": {
+      "intents": [
+        "我手邊有個幾萬個 path 的大 SVG，拖進來轉一下就卡死，想要它能即時拖曳縮放不卡，但又不想把整個渲染框架換掉",
+        "Rust 寫的跨平台繪圖 app，不想綁死某家 GPU 驅動也不想拉 Skia 那麼多依賴，CPU 跟 GPU 後端要能切換",
+        "圖形只挪了一小段或轉了個角度，整張不需要重算，動到哪塊 tile 就只重繪那塊，省 CPU 又保持全品質",
+        "貝茲曲線要 flatten 成多邊形餵給光柵化，但曲率大的地方要切密一點、直線段可以稀疏，不要無腦等距取點",
+        "Rust 專案裡要嵌一個向量圖形渲染引擎，依賴盡量少、啟動快，大型 SVG 還能達到互動式幀率"
+      ],
+      "objects": [
+        "SVG 檔案",
+        "貝茲曲線 / 向量路徑",
+        "CPU 與 GPU 渲染後端",
+        "Tile（圖塊）",
+        "Rust 專案 / Cargo 套件"
+      ],
+      "actions": [
+        "渲染（向量圖形、SVG 光柵化）",
+        "曲率感知 flatten（曲線轉多邊形）",
+        "tile 增量更新（只重繪變動區塊）",
+        "四階段平行 pipeline（CPU / GPU）"
+      ],
+      "constraints": [
+        "Rust 專案，以 Cargo 套件引入",
+        "實驗性專案，API 可能隨時不相容變更，不適合要長期穩定的生產環境",
+        "行動裝置上 GPU 後端表現不佳，官方建議改用 CPU 後端"
+      ],
+      "negative": [
+        "需要描邊（stroke）風格、自動圖層排序、或大量漸層與混色色彩空間的進階向量圖形應用",
+        "行動裝置上期望 GPU 硬體加速達到高幀率",
+        "穩定生產環境中不能接受 API 不相容變更的專案"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:09:49.565Z"
+    },
+    "layout": {
+      "intents": [
+        "我家用 Mac 想本機跑 Qwen 或 Hy4-Flash，不想再去申請 API key 也不用開雲端 GPU，有沒有裝完就能直接用的",
+        "我 AMD 顯卡 24GB 想跑量化過的大模型，但很多框架只支援 N 卡，有沒有跨 Intel、AMD、Nvidia、Apple 都能跑的方案",
+        "我想用終端機或桌面 App 直接在本機啟動 LLM 做推論，不想自己寫程式去串遠端 API",
+        "我 N 卡只有 12GB 顯存，想跑大模型但怕 OOM，有沒有針對消費者等級 VRAM 調校過的模型套件可以套",
+        "在家用電腦上跑 AI 模型做測試，不想連雲端伺服器，一台 Windows 或 Linux 電腦就夠"
+      ],
+      "objects": [
+        "大型語言模型（Qwen、Hy4-Flash 等）",
+        "消費級 GPU 與 Apple Silicon（Intel / AMD / Nvidia / Apple 各平台）",
+        "混合精度量化模型套件（12GB / 24GB / 32GB VRAM 等級）",
+        "Windows / Linux / Mac 桌面應用程式與終端機介面",
+        "Strata 推論引擎二進位檔"
+      ],
+      "actions": [
+        "本機 LLM 推理（無需雲端）",
+        "一鍵安裝跨平台執行環境",
+        "依硬體加速計算（GPU / Apple Silicon 離散）"
+      ],
+      "constraints": [
+        "需 6–8 GiB 以上 VRAM 或 RAM 的消費級硬體",
+        "首次啟動需連網下載對應硬體的二進位檔",
+        "模型套件須與顯示卡記憶體等級匹配，否則效能退化或當機"
+      ],
+      "negative": [
+        "不適用需 32GB 以上 VRAM 全精度推論的超大型模型",
+        "不適用完全離線環境（引擎首次下載需網路）",
+        "不適用需要遠端 API 串接、雲端部署或多節點分散推論的情境"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:09:51.310Z"
+    },
+    "packaging": {
+      "intents": [
+        "公司內部的 Windows 桌上型電腦要跑大型語言模型做程式碼生成，但資安規定不准把程式碼傳上雲端，想在本地端就把活幹完",
+        "我的 Mac 顯卡只有 6 GiB，想在本機跑量化後的大模型處理圖片，不想每次都要付雲端 API 費用",
+        "團隊機器有 Intel 也有 AMD 還有 Apple Silicon，想一套安裝包就能在所有機器上跑同一套推理引擎，不用各自搭環境",
+        "想把 Qwen 系列模型量化後塞進自己的 Linux 工作站做程式碼補全，不要依賴任何外部服務"
+      ],
+      "objects": [
+        "Windows / Linux / macOS 桌面系統",
+        "大型語言模型（Qwen、Llama 等精選套件）",
+        "Intel / AMD / Nvidia / Apple Silicon 消費級硬體",
+        "程式碼（生成、補全）",
+        "圖片（本機端處理）"
+      ],
+      "actions": [
+        "本地端模型推理",
+        "量化模型部署與執行",
+        "一鍵安裝跨平台推理引擎",
+        "程式碼生成與圖片處理"
+      ],
+      "constraints": [
+        "需相容消費級 GPU，最少 6 GiB 顯卡記憶體；部分套件最多需 128 GiB 系統 RAM",
+        "可用模型限於特定精選套件與 ISTA-DASLab、Unsloth 等提供者，無法任意載入模型",
+        "執行環境為 Windows / Linux / macOS 桌面，非伺服器或嵌入式平台"
+      ],
+      "negative": [
+        "不適合沒有相容消費級 GPU 或系統 RAM 不足的機器",
+        "不適合需要自訂訓練、微調（fine-tune）模型的情境，此為純推理引擎",
+        "不適合需要雲端並行多租戶服務或大規模 API 串流的場景"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:10:09.776Z"
+    },
+    "usd-brep": {
+      "intents": [
+        "我手上 OpenCASCADE 裡有一批 NURBS 實體，要丟進 USD 場景給渲染引擎用，但轉完拓撲有破洞，想一鍵修好再寫出去",
+        "兩個 NURBS 固體要做 union 跟 intersection，結果想直接落在 USD 裡面，不要再手動拆面、重建拓撲",
+        "USD 場景已經有例示化、材質和層級結構，裡面幾個固體拓撲有缺陷，要修但不能把那些場景資料搞丟",
+        "同一批零件 OCCT 跟 USD 之間要來回轉，轉完還要自動驗證幾何有沒有跑掉、schema 有沒有缺欄位",
+        "圓柱、球、環面這些零件轉 USD 之後要保留成解析曲面，不要全變成一坨 NURBS 控制點佔記憶體"
+      ],
+      "objects": [
+        "NURBS 實體（BRep 固體）",
+        "USD 場景檔（.usd / .usda）",
+        "OpenCASCADE（OCCT）模型檔",
+        "解析曲面（平面、圓柱、圓錐、球、環面）",
+        "USD 場景層級（例示化、材質、transform）"
+      ],
+      "actions": [
+        "OCCT ↔ USD 格式轉換",
+        "拓撲缺陷修復（topological healing）",
+        "布林運算（union / intersection / difference）",
+        "幾何與 schema 驗證"
+      ],
+      "constraints": [
+        "Python 版目前僅限 Linux x86_64、aarch64 及 Windows 上的 CPython 3.12",
+        "C++ 函式庫需自行編譯或透過套件整合進專案",
+        "專案目前不接受外部貢獻，功能擴充得找上游排程"
+      ],
+      "negative": [
+        "不適用於純三角網格（mesh）模型的拓撲修復",
+        "拋物線與旋轉曲面會降級成 NURBS 表示，無法保留為解析曲線",
+        "不支援 USD 以外的場景格式（如 glTF、FBX）輸出"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:10:11.697Z"
+    },
+    "tiny-charts": {
+      "intents": [
+        "我們專案原本用 ECharts 手寫 option 物件，現在想改成元件式掛上去，但怕 API 全要重寫、團隊學成本太高",
+        "我在 Vue 專案裡要搭一個數據儀表板，折線圖、長條圖、圓餅圖、散佈圖都要能直接 import 進組件，不要自己從 canvas 畫起",
+        "無障礙審查要求所有圖表要有 alt 文字和鍵盤導航，有沒有圖表函式庫是內建這類的，不用我再外面包一層 ARIA",
+        "同一個圖表元件要能從手機寬度到 27 吋桌機都自動縮放重排，不想另外寫一堆 media query 去調尺寸",
+        "我們 Angular 團隊已經很熟 ECharts 那些 setOption 的寫法，想找一個能直接套用那些選項的元件函式庫，不要再學一套全新 API"
+      ],
+      "objects": [
+        "Vue / React / Angular 前端專案",
+        "ECharts option 物件（系列、軸、工具列等配置）",
+        "數據儀表板（Dashboard）頁面",
+        "折線圖、長條圖、圓餅圖、散佈圖等 40+ 互動式圖表元件",
+        "Web 瀏覽器環境（Chrome、Safari、Firefox）"
+      ],
+      "actions": [
+        "以元件方式渲染互動式圖表，免手寫底層畫布",
+        "從既有 ECharts 程式碼無縫遷移，選項寫法不變",
+        "自訂圖表主題配色與響應式布局",
+        "為圖表加入內建無障礙支援（鍵盤操作、替代文字）"
+      ],
+      "constraints": [
+        "Node.js 版本需 10.13 以上才能安裝",
+        "僅支援 Vue、React、Angular 三大 Web 前端框架",
+        "純瀏覽器端渲染，無原生行動 App 或桌面端（Electron、WPF）版本"
+      ],
+      "negative": [
+        "不適用原生 iOS / Android 行動裝置上的圖表",
+        "不適用桌面端非 Web 技術棧（WPF、SwiftUI、Qt）的視覺化需求",
+        "不適用需要後端產出靜態圖片（PDF 報表、CSV 附件）的場景，此函式庫是前端即時渲染"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:10:15.853Z"
+    },
+    "teardown": {
+      "intents": [
+        "我要跟新進的工程師講解 V8 引擎裡活塞跟曲軸怎麼連動，但辦公室沒實體模型，就想產一個直接在瀏覽器裡把零件一顆顆拆開轉著看的互動頁面。",
+        "液壓臂那組連桿機構我改了三個關節角度，要錄一段 60 幀影片給設計審查會看，但不想自己開 Blender 手動 Key，輸入機器描述後它幫我自動跑完整個循環就出片。",
+        "廠區產線操作員的平板沒網路，所以訓練工具必須是單檔 HTML，打開就能轉、能拆、能聽引擎聲，不能靠任何外部 CDN 或伺服器。",
+        "我是軟體背景完全不會建模，但技術分享會前要把 Cessna 變速箱內齒輪組做成可以手動拖動觀察的 3D 演示，只要我寫清楚文字描述就行，不要我去學 three.js。"
+      ],
+      "objects": [
+        "機械結構零組件（活塞、齒輪、液壓臂、曲軸、連桿）",
+        "單頁 HTML 檔案（內嵌 three.js 與字型、無外部相依）",
+        "60 fps MP4 影片",
+        "程序化音效（引擎運轉聲、連桿碰撞聲）",
+        "離線可開啟的互動 3D 模擬器"
+      ],
+      "actions": [
+        "拆解（把機器逐層分解為可互動零組件）",
+        "產出（生成離線 HTML 模擬器與影片）",
+        "錄製（逐幀渲染 60 fps 影片）",
+        "模擬（live 手動操作模式 / film 自動巡覽模式）"
+      ],
+      "constraints": [
+        "需要 ffmpeg 與 Python 3 環境才能產出影片與音效",
+        "輸出綁定 HTML / three.js 技術棧，非原生桌面或行動 App",
+        "影片錄製走 Playwright / Chromium 逐幀渲染，複雜機構耗時極高"
+      ],
+      "negative": [
+        "不適合需要即時多體物理碰撞偵測的動態模擬場景",
+        "不產出原生桌面或行動端 3D 應用程式",
+        "目標裝置若無法執行 HTML 與 JavaScript 則完全無法使用"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:10:21.206Z"
+    },
+    "factory-skill": {
+      "intents": [
+        "我產線上工站的週期時間一直在調，每次改完都要等仿真跑完才看到瓶頸移去哪，我想直接拖一下 buffer 容量或 cycle time，馬上看到整條線 lead time 怎麼變",
+        "我要跟主管講新廠布局，但我只會用一句話描述產線，就想要一個能轉、能縮的 3D 微縮模型，不用打開任何 3D 軟體建模",
+        "我想把產線模擬包成一個 HTML 檔丟到內部網頁讓客戶自己玩，不用裝 plugin、不用註冊帳號，打開就能拖參數看產出",
+        "工站參數改來改去，我想快速跑個 what-if，看看把第二站週期從 8 秒拉到 12 秒，整條線會堵在哪個工站"
+      ],
+      "objects": [
+        "工廠工站與緩衝區（cycle time、buffer 容量）",
+        "離散事件產線模擬",
+        "移軸微縮（isometric）3D 即時視覺化",
+        "單一自含 HTML 檔案",
+        "Node.js 20+ 執行環境"
+      ],
+      "actions": [
+        "即時調參並重算瓶頸與 lead time",
+        "產出可互動的 3D 微縮產線模擬",
+        "以單檔 HTML 輸出整組模擬引擎"
+      ],
+      "constraints": [
+        "宿主環境需 Node.js 20 或更高版本才能跑建置與檢查腳本",
+        "完全使用 Node 內建套件，不需安裝外部相依、不需 API key",
+        "輸出為單一自含 HTML，無法拆成多頁或串接外部資料庫"
+      ],
+      "negative": [
+        "專為製造業產線／工站模擬設計，不適用服務業、物流或通用離散事件建模",
+        "不是通用 3D 建模或 CAD 工具，無法替換 SolidWorks、Blender 等軟體的產出"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:10:21.924Z"
+    },
+    "anima": {
+      "intents": [
+        "我想把多巴胺受體的結合機制畫成一張可以按按鈕切換配體狀態的等距圖，順便標明哪個數字是哪篇文獻來的",
+        "semaglutide 到底怎麼影響 GLP-1 受體的，我需要一張能讓聽眾自己翻轉看不同階段的 HTML 圖，不用開伺服器",
+        "成癮迴路那幾條神經路徑，我想把鼠類數據和人類數據分層顯示，讓讀者一眼看出哪些是已確認、哪些還是推論",
+        "興奮劑作用在突觸間的濃度變化，我要一個 standalone 檔案，打開就能互動，不用裝任何套件",
+        "受體結合的 Kd 值跟條件我講不清，想要一張圖把數值旁邊直接掛上引用來源和適用條件"
+      ],
+      "objects": [
+        "生物學分子機制（受體、配體、神經迴路）",
+        "standalone HTML 互動頁面",
+        "等距圖（isometric diagram）",
+        "文獻與數據引用（鼠類／人類／模型推論）",
+        "藥物作用路徑圖示"
+      ],
+      "actions": [
+        "將文字描述的機制轉譯為可互動等距圖",
+        "生成無外部依賴的單一 HTML 檔案",
+        "為每個數值與論述標注來源與適用條件",
+        "透過 toggle 切換不同機制狀態或假設情境"
+      ],
+      "constraints": [
+        "需於 Claude Code 環境中執行，Node.js ≥ 20.10",
+        "截圖與驗證腳本需 Chrome 或 Chromium",
+        "零執行階段外部依賴，僅用 Node 內建模組"
+      ],
+      "negative": [
+        "不作為醫療建議；不顯示劑量、給藥途徑或劑量時程",
+        "不適用於非生物學／非神經科學主題的視覺化",
+        "不適用需要即時連線後端或資料庫的情境"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:10:26.374Z"
+    },
+    "seecode": {
+      "intents": [
+        "系統有 12 個微服務，想畫一張拓撲圖給團隊看，但要能自己點開節點展開看資料流細節，不是貼一張死掉的 PNG",
+        "簡報要放動態架構圖，公司內網又沒法跑 animation framework，我想要一個雙擊就開的 HTML 檔、動畫自己會動、不依賴任何外部資源",
+        "在 Claude Code 寫 refactoring 的時候，想讓 agent 直接幫我把改完後的資料流圖畫出來，不用另外開 Figma 重畫",
+        "架構文件每次改版，wiki 裡的 SVG 都要重新截圖貼上去，想要寫個 JSON 規格它自動生圖，還能一鍵匯出 MP4 塞進訓練影片",
+        "想讓 AI agent 產出的圖表是單檔、零外部依賴，部署到離線或內網環境也能直接開來探索"
+      ],
+      "objects": [
+        "自包含單檔 HTML（無外部 CDN 或 library 依賴）",
+        "JSON 圖表規格（簡短 descriptor）",
+        "45 種預定義圖表類型（架構圖、流程圖、拓撲圖等）",
+        "匯出檔：SVG、PNG、GIF、MP4",
+        "互動式動態圖表（可拖曳、展開、自訂動畫邏輯）",
+        "微服務拓撲 / 資料流 / pipeline 視覺化"
+      ],
+      "actions": [
+        "從 JSON 規格產生可互動的動態圖表",
+        "匯出至 SVG / PNG / GIF / MP4 等標準格式",
+        "在瀏覽器中即時探索與操作圖表（拖曳、展開、播放動畫）",
+        "由 AI agent 自動產出圖表規格並渲染"
+      ],
+      "constraints": [
+        "需要宿主 AI agent 框架（如 Claude Code）來產生 JSON 圖表規格",
+        "僅限 45 種預定義圖表類型，無法自由定義全新圖型",
+        "產出為單檔 HTML，不支援即時連線後端或資料庫"
+      ],
+      "negative": [
+        "需要 45 種預定義類型之外的完全自訂或高度抽象視覺概念（例如自創 3D 空間圖）",
+        "離線環境中無任何 AI agent 可用，無法產出 JSON 規格",
+        "圖表需要即時串接 live 資料庫或 API 動態更新節點狀態"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:10:28.201Z"
+    },
+    "claude-code-skill-factory": {
+      "intents": [
+        "團隊要一次上好幾十個 Claude skills，手動一個一個寫太慢了，想有方法可以批量產生結構化範本再統一部署到各專案",
+        "我想用四到七個互動式問題就建好一個 code agent，不用自己從零配 YAML frontmatter，有沒有引導式的流程可以走",
+        "Claude Code 這邊的 agent 要跟 Codex CLI 環境互通，想找個橋接方案讓兩邊的 skill 和 commands 可以共用",
+        "generated hooks 裝上生產環境之前要先自動跑一遍安全驗證，不想手動逐筆檢查",
+        "想直接拿分好 15 個領域、共 69 組的 prompt 預設值，不用自己從零做 prompt engineering"
+      ],
+      "objects": [
+        "Claude Skills（YAML frontmatter 格式）",
+        "Code Agents",
+        "自訂 Slash Commands",
+        "LLM Prompt Presets",
+        "Codex CLI 環境",
+        "MCP（Model Context Protocol）"
+      ],
+      "actions": [
+        "批量產生結構化 skill 範本",
+        "互動式引導建立 agent 與 hooks",
+        "部署至生產環境",
+        "自動安全驗證 generated hooks"
+      ],
+      "constraints": [
+        "需在 Claude Code 環境中執行，且已設定好 slash commands 與 skill 安裝路徑",
+        "與 Anthropic Claude 生態系緊密耦合（YAML frontmatter、MCP 格式），不支援其他 LLM 平台",
+        "適合有動態 agent 編排需求的場景；僅需簡單靜態 prompt 的使用者會覺得複雜度過高"
+      ],
+      "negative": [
+        "不適用於非 Claude/Anthropic 生態系的 LLM 或 Agent 框架",
+        "不適用於只需要一個靜態 prompt、沒有動態 agent 流程的簡單需求",
+        "不適用於不想依賴 Codex CLI 或 MCP 協議的部署環境"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:10:32.295Z"
+    },
+    "awesome-design-md": {
+      "intents": [
+        "我用 coding agent 在跑著陸頁，出來的頁面長得像裸 HTML，我想要它直接套上 Apple 那種視覺規範——留白、字距、色板——不用我手動一行行調 CSS。",
+        "專案裡已經有 agent 在產前端了，但我需要把某個品牌（例如 Linear、Vercel）的設計規則喂給它，讓生成的元件自動符合那套 design tokens，別再出那種萬年不變的 Bootstrap 長相。",
+        "我不想從 Figma 匯出、再手動整理成 token 檔案，能不能有一份現成的 Markdown 設計說明直接丟進專案根目錄，agent 讀完就知道怎麼寫 UI？",
+        "我在做一組品牌著陸頁模板，想讓 AI 產出的結果看起來像特定官網那種乾淨、大字、大留白的風格，又不想自己從無到有寫一份設計規範。"
+      ],
+      "objects": [
+        "DESIGN.md 純文字設計說明檔案",
+        "品牌設計系統（色板、字距、間距等 design tokens）",
+        "AI agent 產出的 HTML / CSS / 前端頁面",
+        "著陸頁與前端元件",
+        "專案根目錄（DESIGN.md 的放置位置）"
+      ],
+      "actions": [
+        "收錄各品牌設計系統的 Markdown 分析",
+        "將 DESIGN.md 注入專案供 agent 讀取",
+        "驅動 AI agent 依設計規則產出對應 UI"
+      ],
+      "constraints": [
+        "專案必須正在使用 AI coding agent 或 LLM 驅動的網頁建置工具，傳統手動寫前端無效",
+        "僅支援純 Markdown 格式的 DESIGN.md；需要 JSON schema 或專有格式輸入的設計 agent 可能不相容",
+        "收錄範圍約 134 個品牌，未收錄的品牌無法產生對應設計"
+      ],
+      "negative": [
+        "傳統手動前端開發、不經由 AI agent 的場景完全無助益",
+        "需要即時從 Figma 同步設計變更的團隊工作流",
+        "為收錄清單以外的品牌自訂設計風格"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:10:38.658Z"
+    },
+    "wsm": {
+      "intents": [
+        "公司只配 Windows 筆電，但案子要寫 iOS app、開 Xcode 跑模擬器除錯，想在本機直接把 Xcode 和 iOS Simulator 開起來，不用排隊等那台 Mac mini",
+        "iPhone 用 USB 插在 Windows 電腦上，想讓 Xcode 或模擬器直接認到裝置做真機除錯，不用再拿另一台 Mac 來跑",
+        "想在 Windows 桌面上同時開 macOS 的 Terminal 和 Console 跑腳本、看 log，工作列上也能直接點圖示，不要切到遠端桌面",
+        "沒有實體 Mac 但週報要截 iOS 模擬器的畫面、錄操作影片，想在 Windows 視窗裡直接 60fps 串流操作",
+        "新進的開發環境是 Windows on ARM 的 Surface，想確認能不能直接在上面跑 Xcode 寫 Swift，不用另外買 Mac"
+      ],
+      "objects": [
+        "Xcode",
+        "iOS Simulator",
+        "macOS 系統應用（Finder、Terminal、Console）",
+        "USB 裝置（iPhone、iPad）",
+        "Windows 工作列與桌面快捷方式",
+        "Windows 上的共享剪貼簿與磁碟"
+      ],
+      "actions": [
+        "在 Windows 獨立視窗中串流執行 macOS 應用程式",
+        "轉送 USB 裝置讓 macOS 端識別真機",
+        "整合 Windows 工作列、Start 選單與共享剪貼簿",
+        "以 GPU 加速串流 macOS 桌面（約 60 fps）"
+      ],
+      "constraints": [
+        "需至少 16 GB RAM 才能順跑 iOS Simulator",
+        "主機必須能啟用虛擬化；Windows on ARM64 且無硬體模擬時會退回軟體模擬",
+        "macOS 27 的支援目前為實驗性，工作流可能較慢"
+      ],
+      "negative": [
+        "不適合需要 Apple Silicon 原生效能或極低延遲實時互動的場景",
+        "無法在已禁用虛擬化的 VM、容器或遠端雲端 Windows 中啟用",
+        "不適用於純後端 CLI 工作（如只跑 bash 腳本卻不需要圖形視窗）"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:10:44.663Z"
+    },
+    "nvdriver": {
+      "intents": [
+        "我這台 ARM64 伺服器（Ampere Altra 跑 Linux）插了 NVIDIA 顯示卡，官方驅動在 ARM 上支援很爛，我想要一個開源核心模組讓 PyTorch、Vulkan、nvidia-smi 這些東西完全不用改就照常跑",
+        "我們 GPU 集群裡兩張卡要走 PCIe P2P 直連傳資料，但官方驅動把 BAR1 路徑鎖死了，我需要用開源驅動把那個鎖打掉，讓節點間能直接互相讀寫顯存",
+        "手上有一張跑過礦的 V100，官方驅動把它限制成低級別 compute 不能用，我想恢復完整 CUDA 運算，順便把 HBM2 從預設 877.5 拉到 1107 MHz",
+        "同一台機器要同時開好多路 NVENC 影片編碼 session，官方驅動有數量上限，我需要一個不設上限的驅動",
+        "工作站要同時跑 Wayland 桌面、CUDA 訓練腳本、NVENC 轉碼，我不想裝閉源核心 blob 再搭配一堆使用者空間 .so，想要一個開源核心模組一次全包"
+      ],
+      "objects": [
+        "NVIDIA GPU 顯示卡（Maxwell / Pascal / Volta / Turing / Ampere / Ada / Hopper / Blackwell / Rubin）",
+        "Linux 核心驅動模組（kernel module）",
+        "libcuda.so、nvidia-smi、PyTorch、NVENC 等 NVIDIA 使用者空間元件",
+        "x86_64 與 ARM64 PCIe 平台（RK3588、Ampere Altra、Apple Silicon Linux）",
+        "HBM2 / GDDR5X 顯存（如 V100 HBM2）",
+        "Wayland / X11 桌面環境"
+      ],
+      "actions": [
+        "替換閉源核心驅動模組",
+        "啟用 PCIe / BAR1 P2P 直連",
+        "解除 NVENC session 數量與 mining card compute 限制",
+        "調校 HBM2 / GDDR5X 記憶體頻寬（opt-in 超頻）"
+      ],
+      "constraints": [
+        "僅支援 Linux；Windows 需另用 nvdriver-windows 倉庫",
+        "獨立 PCIe 顯卡優先，Jetson Orin 與 Thor SoC 尚未支援（僅 Jetson AGX Xavier 離線 bring-up）",
+        "HBM2 超頻與 memory tuning 為 opt-in，需手動傳入 kernel 參數（如 v100_hbm_ndiv=82），預設值偏保守"
+      ],
+      "negative": [
+        "不適用於 Windows 平台",
+        "不適用於 Jetson Orin / Thor 等 SoC 內建 GPU（整合型 PCIe 未接通）",
+        "不適用於需要原廠閉源驅動認證或 OEM 韌體鎖定的合規場景"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:10:48.428Z"
+    },
+    "unlimited-svg": {
+      "intents": [
+        "我有一張手繪掃描稿想轉成能在 Illustrator 裡拉的控制點向量檔，但不想拿外部 API 金鑰",
+        "專案裡面幾百張 PNG 圖示要全部變 SVG 丟給網頁前端用，數量多又不想每張都付調用費",
+        "一張 2048 乘 2048 的 UI 截圖要轉成可編輯 SVG，上面有很小的文字跟細線條，轉完細節不能糊掉",
+        "公司資安規定設計素材不能傳出去，需要在本機 GPU 上就能跑完的點陣轉向量流程",
+        "一張超過 10000 token 的長圖要一次 trace 完、不要分段切，而且要即時看到結果"
+      ],
+      "objects": [
+        "高解析度點陣圖（PNG、JPG、BMP）",
+        "結構化 SVG 向量檔",
+        "2048×2048 像素圖片",
+        "手繪掃描稿 / 圖示 / Logo 圖檔",
+        "視覺 token 序列（壓縮後 1024 tokens）"
+      ],
+      "actions": [
+        "點陣圖向量化（trace）",
+        "本機即時生成 SVG",
+        "視覺 token 壓縮並保留細部",
+        "輸出可編輯的結構化 SVG"
+      ],
+      "constraints": [
+        "需本機部署，依賴 GPU 環境，非雲端 API 調用",
+        "不依賴 GPT / Gemini 等前沿 API 金鑰，但 attribute fidelity 通過率僅約 60.8%，複雜語意標籤精確度有限",
+        "模型每 token 僅啟用 0.5B 參數，適合即時場景但非最高精度"
+      ],
+      "negative": [
+        "不適用於需要 100% 語意標籤精確對應的 CAD 工程圖解讀",
+        "不替代前端互動式向量繪製（D3、Canvas、SVG DOM 操作）",
+        "非用於影片逐幀向量化或動畫關鍵幀提取"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:10:54.647Z"
+    },
+    "freehand": {
+      "intents": [
+        "我不想讓 coding agent 被鎖死在一堆預設步驟裡，模型能力已經很強了，我只給它一個 bash 工具就夠了，剩下的讓它自己決定先做什麼再做什麼。",
+        "我跑 benchmark 覺得其他主流 coding agent 的 token 費用跟延遲都太高，想找一個 prompt 極簡、跑分更高但成本更低的 harness 來處理日常編碼任務。",
+        "現有 agent 框架的 system prompt 太長、workflow 太死，前沿模型根本沒辦法自己管理 context window，想換一個只有兩百多字 prompt 的精簡架構讓模型自由發揮。",
+        "我要一個 pip 裝一下或下 CLI 就能在本地跑的 coding agent，不要 SaaS、不要雲端，整個專案的程式碼改完就好。",
+        "模型很強了但 harness 還在用固定 pipeline 套它反而限制效能，我想要一個『什麼都不擋』的最小架構，只保留 bash 讓模型自主決定步驟。"
+      ],
+      "objects": [
+        "bash shell",
+        "前沿 LLM 模型",
+        "編碼專案 / 程式碼",
+        "context window（上下文）",
+        "容器（container）/ 虛擬機器",
+        "CLI 指令列介面"
+      ],
+      "actions": [
+        "執行編碼任務",
+        "自主管理上下文",
+        "呼叫 bash / shell",
+        "跑 benchmark 比較效能與成本"
+      ],
+      "constraints": [
+        "需搭配前沿模型；較弱模型搭配時效果較差，因為那些模型需要固定的預設工作流",
+        "無內建 sandbox，執行不可信程式時需自行部署 container 或 VM 防止權限提升",
+        "原生 Windows 支援為預覽版，需從原始碼編譯或使用特定安裝腳本"
+      ],
+      "negative": [
+        "不適合搭配較弱的模型使用，弱模型需要固定預設工作流才能穩定表現",
+        "不適合需要內建沙箱隔離的場景，本身沒有 sandbox 機制",
+        "不適合需要完整 Windows 原生支援的環境，目前仍為預覽階段"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:10:55.163Z"
+    },
+    "reims-go": {
+      "intents": [
+        "我手上沒有 Mac，但公司專案要跑 Xcode 跟 Final Cut Pro，想在 Windows 桌上型電腦用 NVIDIA RTX 顯卡加速跑 macOS 畫面",
+        "我受夠了 macOS 安裝流程要一直手動打東西，我想要一鍵就能從 Apple 拉安裝器裝好整台 VM，不要再卡在中途",
+        "我想讓 Windows 主機跟 macOS 虛擬機之間可以直接拖曳檔案、共用剪貼簿、用同一個輸入法，不用再另外開 SSH 或掛網路磁碟",
+        "我要在 Windows 上開 VS Code 透過 Remote-SSH 連進 macOS VM 裡面寫程式，圖形介面要順、不能像純 QEMU 那樣卡成 PPT",
+        "我有一張 RTX 4070 但只有 Windows 11 系統，想不用買 Mac 就能體驗 macOS Tahoe 26 的圖形效能"
+      ],
+      "objects": [
+        "macOS Tahoe 26 虛擬機",
+        "NVIDIA RTX 獨立顯卡（Vulkan）",
+        "Windows 10/11 64 位元宿主系統",
+        "QEMU 虛擬化引擎",
+        "Apple 官方 macOS 安裝器",
+        "VS Code Remote-SSH / SSH 遠端連線"
+      ],
+      "actions": [
+        "建立並啟動 GPU 加速的 macOS 虛擬機",
+        "將 NVIDIA 顯卡的 Vulkan 算力橋接給 macOS Metal 圖形管線",
+        "在 Windows 宿主與 macOS VM 之間橋接剪貼簿、共用資料夾、拖曳放與 IME",
+        "一鍵下載 Apple 安裝器並自動完成 macOS 安裝流程"
+      ],
+      "constraints": [
+        "必須是支援 Vulkan 的獨立顯卡，目前主要測試在 NVIDIA RTX 系列",
+        "系統至少 16 GB RAM，且系統磁碟以外要有 150 GB 可用空間",
+        "僅限 64 位元 Windows 10/11，BIOS 中須啟用虛擬化（VT-x / AMD-V）"
+      ],
+      "negative": [
+        "不適用 ARM 架構的 Windows 裝置（如 Snapdragon X、Surface Pro X）",
+        "不適用沒有獨立顯卡、或顯卡不支援 Vulkan 的整合圖卡主機",
+        "不是用來在 macOS 上反向跑 Windows 虛擬機的工具"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:00.533Z"
+    },
+    "unslop-anything": {
+      "intents": [
+        "我剛用 AI 寫了一個 landing page，打開一看滿屏紫色漸層加上一堆巢狀卡片，完全沒有品牌感，怎麼讓它看起來像正常人設計的？",
+        "我的 App 是 AI 輔助開發的，但 UX 上觸控目標太小、文字對比度也不足，有沒有辦法在程式碼層面直接修好這些可及性問題？",
+        "我寫了一個行動版網站，結果 AI 把桌面版的 hero section 和 hamburger menu 直接套上來了，手機上根本沒法用，要怎麼把這些 web 特有的東西砍掉改成行動適配的布局？",
+        "我在 Cursor 裡面開發專案，寫完 UI 之後希望能自動掃一遍，把 AI 味很重的元件替換成設計系統裡現成的標準元件，不用一個一個手動改。",
+        "整個前端視覺太「AI 產出」了，能不能在 IDE 裡面跑個檢查，把漸層橫幅、多層卡片堆疊這類通用模式全部換成乾淨的元件結構？"
+      ],
+      "objects": [
+        "AI 生成的 UI 元件（漸層橫幅、巢狀卡片、hero section、hamburger menu）",
+        "行動版 App 的布局與觸控目標",
+        "網頁／網站的前端頁面",
+        "設計系統標準元件",
+        "可及性屬性（文字對比度、focus ring、touch target 尺寸）"
+      ],
+      "actions": [
+        "辨識並移除 AI 感 UI 模式",
+        "替換為設計系統標準元件",
+        "修正可及性問題（對比度、焦點、觸控目標尺寸）",
+        "調整行動版布局（移除桌面端特有元件）"
+      ],
+      "constraints": [
+        "需在支援的 coding agent 環境中執行（Claude Code、Cursor、GitHub Copilot）",
+        "專案須使用受支援的程式語言",
+        "僅做靜態程式分析，不做視覺渲染或模擬器執行"
+      ],
+      "negative": [
+        "不適用：從零設計全新視覺風格、配色方案或插圖",
+        "不適用：需要在即時模擬器或瀏覽器中驗證視覺效果",
+        "不適用：專案使用不受支援的語言或框架"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:01.065Z"
+    },
+    "all-uncensored-ai": {
+      "intents": [
+        "我電腦上有塊 RTX，想離線跑一個沒有審查的 AI 寫東西用，但不要我自己去算 VRAM 夠不夠、挑哪個 GGUF 檔",
+        "手機上想裝個無審查 LLM 當私人助理，但不確定自己這台 8 GB 的機子跑哪顆模型比較穩，希望一鍵幫我看硬體再裝",
+        "剛下載了一顆 abliterated 模型，想確認它真的沒被審查，幫我跑一組題目驗一下它會不會隨便拒答",
+        "不想把資料傳上雲端 API，就在本機跑隱私的 AI，安裝、挑模型、調上下文窗口大小這一套流程能自動搞定就好"
+      ],
+      "objects": [
+        "GGUF 格式的無審查（abliterated）LLM 模型",
+        "Ollama 本機推理環境",
+        "本機 GPU 顯存（VRAM）與可用 RAM",
+        "上下文窗口大小（8K–64K）",
+        "手機儲存空間與裝置硬體配置"
+      ],
+      "actions": [
+        "偵測硬體並自動挑選最適合的無審查模型",
+        "在 Ollama 中安裝並調校模型（含上下文窗口動態設定）",
+        "執行 20 題拒絕對策測試（uai test）驗證無審查程度"
+      ],
+      "constraints": [
+        "需本機具備足夠的 GPU 顯存、RAM 或手機儲存空間才能載入大型模型",
+        "需已安裝 Ollama",
+        "效能調校指標目前僅在 Windows + RTX 環境驗證過；Mac、Linux 及手機未量測"
+      ],
+      "negative": [
+        "不適用於需要呼叫雲端 API 或跨裝置串流的推理場景",
+        "不適合需要多顆模型同時並行推理的工作負載",
+        "不保證在 Mac 或 Linux 上能達到與 Windows/RTX 相同的效能與上下文配置"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:05.847Z"
+    },
+    "sculta": {
+      "intents": [
+        "我有一堆 AI agent 要跑參數化零件設計，不想每一支都拉起一個 950MB 的 Blender，有沒有幾 MB 的引擎可以直接吃管線吐網格？",
+        "我想讓 LLM 直接下指令生成水密的 CAD 模型，然後匯出 3MF 送印表機，整個流程不用手動開建模軟體",
+        "我要做批次評估，幾百個 B-rep 管線要跑 cold-start，Blender 啟動太慢，需要一個輕量引擎能直接產出 GLTF 給網頁端看",
+        "我的 serverless 環境根本裝不下 Blender，想要一個 WASM 版的 3D 建模引擎讓 agent 在上面跑就行",
+        "齒數、壁厚這些參數一改，整組 B-rep 參數化模型要自動跟著重新生成水密網格，不要我每次手動開軟體重算"
+      ],
+      "objects": [
+        "B-rep 參數化 3D CAD 模型",
+        "水密 3D 網格",
+        "3MF 檔案",
+        "GLTF 檔案",
+        "MCP 伺服器 / AI agent 管線"
+      ],
+      "actions": [
+        "生成（watertight 3D 網格）",
+        "匯出（3MF、GLTF）",
+        "評估（B-rep 聲明式管線）",
+        "建置（輕量 3D 建模執行環境）"
+      ],
+      "constraints": [
+        "需要 Rust 原生執行或 WASM 環境",
+        ".blend 匯出須搭配本機 Blender 橋接元件，純 WASM 零依賴環境不支援",
+        "透過 MCP 伺服器與 AI agent 對接"
+      ],
+      "negative": [
+        "不適合複雜手動動畫或電影級非 CAD 視覺特效工作流程",
+        "不適合需要 .blend 原始檔逐關鍵幀編輯的桌面 Blender 工作流",
+        "不適合角色雕刻、有機造型等非 CAD 藝術向 3D 建模"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:08.629Z"
+    },
+    "game-anything": {
+      "intents": [
+        "我要把演算法那章節的重心路徑演算法變成一個學生在瀏覽器裡就能玩的小遊戲，讓他們自己走決策路徑而不是看教材背",
+        "樂理課每次都考選擇題很無聊，我想讓學生透過在遊戲裡排和弦、判斷調性來學，而且要能立刻看到結果對不對",
+        "我手邊有一段教學影片，想快速把它切成 sprite sheet 當作遊戲角色素材，不用另外找美術外包",
+        "生命科學那門課的代謝路徑太抽象了，我想把每個酵素反應做成一個小關卡，學生要自己選擇催化條件才能通過",
+        "課綱改了，我想兩週內把整組互動式挑戰做完上架給學生用，不想要依賴什麼雲端 API 或付費素材包"
+      ],
+      "objects": [
+        "瀏覽器互動遊戲",
+        "影片片段（轉 sprite sheet）",
+        "學科教材（演算法、樂理、生命科學等）",
+        "內建美術素材（84 件）",
+        "課程大綱與關卡設計",
+        "互動式挑戰關卡"
+      ],
+      "actions": [
+        "將學科知識編譯成遊戲規則與決策機制",
+        "把影片片段切割為 sprite sheet 素材",
+        "在瀏覽器中部署並執行互動遊戲",
+        "客製化不同領域的關卡與回饋邏輯"
+      ],
+      "constraints": [
+        "需要 Node.js 20.10 以上環境",
+        "需要 Python 3.10 以上環境",
+        "離線運作，不需外部 API 金鑰"
+      ],
+      "negative": [
+        "純手動技能練習（如打字、鋼琴指法、繪畫筆觸）沒有認知決策成分的主題",
+        "需要即時多人大規模連線的線上遊戲開發",
+        "純觀測型物理模擬（沒有玩家需要做選擇的情境）"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:10.563Z"
+    },
+    "rscode": {
+      "intents": [
+        "我 VS Code 開了十幾個擴充記憶體直接吃到 4G，想換一個輕的但又不想重裝所有 plugin、重設捷徑",
+        "有沒有辦法讓我現在 VS Code 的那套 keybinding 跟 workspace 設定直接搬過去，不用一個一個重新調",
+        "我開發環境不想被微軟塞 telemetry 跟 AI 功能，想要一個乾淨的本機編輯器但擴充生態跟 VS Code 共通",
+        "Zed 用了一陣子但很多我慣用的擴充跑不起來，有沒有效能比 VS Code 好又不用重學整套生態的方案",
+        "我的專案要跨 Windows 跟 macOS 用同一套設定跟擴充，冷啟動還要比現在快很多"
+      ],
+      "objects": [
+        "VS Code 擴充（.vsix）",
+        "VS Code settings.json / keybindings.json",
+        "本機開發專案（Rust、C++、Go、Python 等）",
+        "自訂捷徑組合",
+        "Webview 面板"
+      ],
+      "actions": [
+        "載入 VS Code 格式擴充",
+        "遷移設定與捷徑至新編輯器",
+        "以 Rust 原生執行編輯核心",
+        "降低冷啟動與多 tab 切換時的記憶體佔用"
+      ],
+      "constraints": [
+        "擴充需為 VS Code 格式（.vsix），非任意 LSP 外掛",
+        "不支援 Remote-SSH 與 Dev Containers 遠端工作流",
+        "Webview、SCM 及部分 UI 元件仍有功能缺口，無法 100% 取代 VS Code"
+      ],
+      "negative": [
+        "需要 Remote-SSH 或 Dev Containers 遠端開發流程的使用者",
+        "依賴 Microsoft Copilot 或微軟專有 AI 功能的開發者",
+        "擴充重度依賴 Webview 渲染的使用者（目前支援不完整）"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:14.463Z"
+    },
+    "anneal": {
+      "intents": [
+        "核心系統裡有一堆 unsafe Rust 模組要整合進來，上線前得正式證明它們真的不會出記憶體安全問題，光靠 type checker 跟 safe Rust 那套自動檢查根本不夠",
+        "自己寫了一段 unsafe 的記憶體管理函式，想形式化驗證它符合我手動定義的正確性 invariant，不是 safe 部分自動就過的程度",
+        "安全關鍵元件要接手外部 unsafe 模組，需要一份人能讀的驗證結果，清楚標出來哪些是證明了對的、哪些是假設前提、哪些已知有問題，好讓稽核的人看得懂",
+        "想確認 Rust 程式在抽象機器模型內的行為正確，但外面還有 FFI 跟 inline asm 的部分自動覆蓋不到，得先想辦法處理再往下驗",
+        "要把 unsafe Rust 的記憶體安全介面拿到正式驗證的層級，不是隻做 static analysis 就收工，是要 Lean 4 那種可審計的小核心來背書"
+      ],
+      "objects": [
+        "unsafe Rust 模組",
+        "Rust 程式碼（含 unsafe 區塊）",
+        "記憶體安全介面 / 自訂正確性 invariant",
+        "Lean 4 形式化證明",
+        "人類可讀的驗證 receipt",
+        "Rust 抽象機器模型"
+      ],
+      "actions": [
+        "形式化驗證 unsafe Rust 程式碼",
+        "產生可讀證明 receipt（區分已證明、假設、已知錯誤）",
+        "偵測缺陷",
+        "以公理化方式處理範圍外程式碼"
+      ],
+      "constraints": [
+        "目前為 Alpha 階段，僅能偵測缺陷，不可作為程式正確性的可靠判據",
+        "需 Lean 4 環境與 Rust 專案",
+        "FFI 與 inline assembly 不在 Rust 抽象機器範圍內，必須以公理化方式手動處理"
+      ],
+      "negative": [
+        "不適用於 pure safe Rust 的常規型別檢查，那直接用 Rust 編譯器本身就好",
+        "不適用於需要 100% 正確性保證的場景，目前階段只能偵測缺陷而非證明完整正確",
+        "不涵蓋 FFI 外掛函式、inline assembly、非 Rust 抽象機器內的程式碼行為"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:18.520Z"
+    },
+    "awesome-claude-trading": {
+      "intents": [
+        "我想從基礎數學一路搞懂 MEV 跟鏈上那套機制，有沒有一條完整路線圖可以邊看邊跑腳本",
+        "策略構想到底行不行，想拿含真實交易成本的 backtest 來驗證，看跟論文裡的數字差多少，別讓我自己手搓 hold-out",
+        "寫了一堆 Python 回測範例，想讓 AI 直接讀 repo 裡的檔案、執行腳本、當助教幫我 debug，不用一行行自己看",
+        "想從 spot 到鏈上 DEX、從 cost model 到 on-chain 機制，一個 repo 裡全涵蓋，不用東找西拼"
+      ],
+      "objects": [
+        "Python 回測腳本（含真實成本與 hold-out 集合）",
+        "量化交易策略（演算法交易、MEV、鏈上 DEX）",
+        "學習路線圖與提示模板",
+        "Claude Code / MCP servers",
+        "真實交易成本模型"
+      ],
+      "actions": [
+        "執行回測腳本驗證策略",
+        "依路線圖系統性學習交易概念",
+        "驅動 AI 讀取並運行 repo 內腳本作為助教"
+      ],
+      "constraints": [
+        "需安裝 Claude 或特定 AI IDE 才能完整使用「Ask Claude」與「Open in Claude Code」功能",
+        "鏈上與加密貨幣部分需特定 API 金鑰或區塊鏈節點存取權限",
+        "非實盤交易執行引擎，進行真實資金操作須搭配外部券商或基礎設施"
+      ],
+      "negative": [
+        "不適合直接下實盤交易指令或掛單",
+        "不適合沒有 Python 基礎、只想純圖文了解概念的人快速上手",
+        "不適合純手工 spot 交易、不涉演算法的策略研究"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:20.390Z"
+    },
+    "tailremote": {
+      "intents": [
+        "我在家用瀏覽器就能連回辦公室的 Mac 改程式，但我不想再裝一個遠端桌面客戶端，更不想註冊什麼雲端帳號。",
+        "同事想連我這台跑 Hyprland 的 Arch 看我的終端畫面，能不能不用 RDP 那套重型的，輕量一點、延遲低一點。",
+        "電腦彈出 UAC 確認框或鎖屏了，我想遠端把鎖解掉繼續操作，不用跑過去實體按鍵盤。",
+        "我們整團隊已經在跑 Tailscale，想直接走 Tailscale 的 P2P 通道串遠端桌面，不經過任何中繼伺服器。",
+        "打 code 時畫面不能卡，最好 HEVC 硬解能跑到 120fps，不然打字跟捲動體驗太爛。"
+      ],
+      "objects": [
+        "macOS 13.0+（Apple Silicon）桌面主機",
+        "Windows 10/11 x64 桌面主機",
+        "Omarchy（Hyprland + Arch Linux）桌面主機",
+        "Tailscale 私有網路",
+        "區域網路 / WireGuard VPN",
+        "瀏覽器（觀看端）"
+      ],
+      "actions": [
+        "串流遠端桌面畫面",
+        "遠端解鎖（Lock / UAC 畫面）",
+        "透過 P2P WebRTC 傳輸螢幕影像"
+      ],
+      "constraints": [
+        "主機端僅支援 macOS 13.0+（Apple Silicon）、Windows 10/11 x64、Omarchy（Hyprland Arch Linux）",
+        "主機與觀看端之間必須有 Tailscale 存取或共用 LAN/VPN（如 WireGuard），無法直接走一般公共網路",
+        "主機端需安裝約 0.5 MB 的原生 host 程式；觀看端只需瀏覽器，不需另裝軟體"
+      ],
+      "negative": [
+        "兩端沒有 Tailscale 或共用 LAN/VPN 的純公共網路連線情境",
+        "主機端是 Intel Mac、非 Hyprland 的 Linux 桌面、或手機／平板等行動裝置",
+        "需要透過廠商雲端中繼或註冊帳號才能使用的場景（本工具完全 P2P、無雲端依賴）"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:24.187Z"
+    },
+    "quant-trading-math": {
+      "intents": [
+        "我在寫策略的倉位管理模組，要套 Kelly 公式跟 Black-Scholes 定價，但不想讓 AI 自己手推公式怕算錯，希望它能直接調用一套已經跑過 unit test 的量化函式",
+        "回測跑完後拿到一串每日報酬的 CSV，想快速驗一下 Sharpe 比率是不是真的有效還是純運氣，順便算出 VaR，給我一句白話結論說這個策略有沒有 edge",
+        "準備量化面試，想快速過一遍從機率論到市場微觀結構這十層的核心公式，最好附有可執行範例跟面試題",
+        "我在 Cursor 裡面寫交易系統，想要 AI 寫程式時底層公式是精確的（例如 Greeks、最大似然估計），而不是 LLM 憑空氣一個數字",
+        "把現有的 Python 回測框架接上一套標準量化數學函式庫，不用自己從頭包每個公式"
+      ],
+      "objects": [
+        "每日報酬 CSV 檔",
+        "Python 函式庫（numpy / scipy）",
+        "Black-Scholes、Kelly 公式等量化定價模型",
+        "MCP 伺服器（對接 Claude、Cursor 等 AI 編碼助手）",
+        "量化面試題目集",
+        "交易策略統計指標（Deflated Sharpe、VaR）"
+      ],
+      "actions": [
+        "調用經測試的量化數學函式（152 個）",
+        "分析每日報酬序列並計算統計顯著性指標",
+        "驗證策略邊際是否統計上可區分於隨機",
+        "作為 MCP tool 供 AI 助手在寫程式時即時呼叫公式"
+      ],
+      "constraints": [
+        "Python 環境，依賴 numpy 與 scipy",
+        "需透過 MCP 伺服器連接 AI 編碼助手才能讓 AI 自動調用函式",
+        "qtmath-check CLI 需輸入每日報酬 CSV，格式為日頻收益序列"
+      ],
+      "negative": [
+        "不是回測引擎，無法模擬訂單執行、滑點或流動性約束",
+        "無法偵測前視偏誤、遺漏的交易成本或資料中的制度轉換",
+        "不提供實盤執行架構或券商 API 對接"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:27.763Z"
+    },
+    "freefall": {
+      "intents": [
+        "我每次填那個報銷表單都要點二十幾個欄位，想說直接嘴巴講「把發票號碼填進第三欄」它就幫我點進去填好",
+        "我在 Mac 上跑一堆桌面 App，選單藏得深，想講一句話就幫我一路點到「匯出為 CSV」那種",
+        "我寫程式寫到一半要切換視窗、複製貼上、按執行，想讓 AI 代理幫我接手這些重複動作，我只負責講要幹嘛",
+        "同一套語音指令流程，今天用 Claude 跑、明天換 Gemini 跑，不要被我鎖死在一家模型上面"
+      ],
+      "objects": [
+        "macOS 桌面（14 以上）",
+        "Apple Silicon 晶片 Mac",
+        "網頁表單／桌面 App 選單",
+        "語音麥克風輸入",
+        "AI 模型 API（OpenAI、Anthropic、Gemini、Ollama）"
+      ],
+      "actions": [
+        "語音指令驅動螢幕點擊與鍵盤輸入",
+        "跨視窗自動導航選單並填寫欄位",
+        "切換不同模型供應商或本地模型",
+        "以語音＋畫面方式代理使用者操作桌面"
+      ],
+      "constraints": [
+        "僅支援 Apple Silicon；Intel Mac 無法安裝",
+        "macOS 需 14 及以上版本",
+        "App 未以 Apple Developer ID 簽章，首次啟動須手動略過 Gatekeeper"
+      ],
+      "negative": [
+        "Intel 架構 Mac 完全無法安裝或執行",
+        "不適合需要 Windows 或 Linux 上線穩定版號的團隊流程",
+        "不適合純規則式、不需要 AI 判斷的固定腳本自動化（例如固定 5 步驟的批處理）"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:29.722Z"
+    },
+    "opensky": {
+      "intents": [
+        "我手腕舊傷打不了鍵盤，想直接對著螢幕講「打開 Excel 把第五列數字改成 3000」讓電腦自己點、自己輸，不用我動手",
+        "我 ChatGPT 訂閱已經在跑了，不想再付另一個 AI 代理服務的錢就為了讓它幫我操控桌面，有沒有免額外的方案",
+        "公司稽核要求資料不能上雲，我想整套語音操控桌面都跑在本機，用 Ollama 加 Whisper，斷網也照樣用",
+        "辦公室是 Mac、家裡是 Windows，我想兩邊裝同一套語音控制桌面的環境，不用每換一台就重新調",
+        "我要 Gemini Live 跟我語音對講的同時，它能直接幫我按按鈕、填表單、切視窗，不用我自己再切回去動手操作"
+      ],
+      "objects": [
+        "macOS / Windows / Linux 桌面環境與桌面應用程式",
+        "ChatGPT 或 Gemini Live 的語音及文字對話介面",
+        "Ollama 本地推論模型與 Whisper 語音模型",
+        "點擊、鍵盤輸入、視窗切換等桌面操作事件",
+        "ChatGPT 訂閱或自訂 API key"
+      ],
+      "actions": [
+        "以語音或文字指令驅動桌面應用程式執行點擊與輸入",
+        "透過本地模型（Ollama + Whisper）離線完成語音辨識與推論",
+        "跨 macOS、Windows、Linux 同一套代理邏輯操控各平台桌面",
+        "接上現有 ChatGPT 或 Gemini Live 對話串流作為指令入口"
+      ],
+      "constraints": [
+        "離線模式需事先在本機安裝 Ollama 與 Whisper 模型",
+        "Linux 的語音輸入未預設內建，需手動設定 Whisper 或具備語音能力的 AI",
+        "Wayland 及 niri、Sway、Hyprland 等實驗性視窗管理器需符合特定設定才能完整運作"
+      ],
+      "negative": [
+        "不適用於 Android、iOS 等移動裝置的螢幕操控",
+        "不適用於無桌面環境的遠端伺服器或 CLI-only 機器",
+        "不適用於需要完全無縫支援 Wayland 實驗性合成器的場景，仍需手動調整設定"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:37.300Z"
+    },
+    "rattle": {
+      "intents": [
+        "我要寫 OS 核心的底層驅動，不想靠 Rust 的 runtime 檢查兜底，想從型別層面就證明記憶體不會越界，而且編出來的 x86 位元組真的能跑對",
+        "我實作完一個 zlib 解壓縮函式，要端到端證明功能正確性，不是只跑單元測試，是從原始碼一路推到 x86 Linux 可執行檔都是對的",
+        "我改了一行程式碼，增量建置要在 100 毫秒內就出新 binary 並帶上證明，Rust 的 debug 建置跑太慢搞不贏",
+        "我在做語言 runtime，需要底層記憶體操控但絕不能出 UB，有沒有辦法在型別系統裡就把不合法的存取擋掉，建置速度還要跟 LLVM O3 差不多",
+        "我要驗證分散式系統的底層組件，要預設記憶體安全加上功能正確性證明，不要再靠 fuzzing 碰運氣了"
+      ],
+      "objects": [
+        "x86 可執行位元組",
+        "OS 核心 / 驅動程式 / 語言 runtime",
+        "相依型別定義",
+        "MIR（中間表示）",
+        "分散式系統底層碼"
+      ],
+      "actions": [
+        "端到端驗證（原始碼到 x86 位元組）",
+        "證明記憶體安全與功能正確性",
+        "增量編譯生成 O3 等級二進位檔",
+        "形式化證明（proof assistant）"
+      ],
+      "constraints": [
+        "目標平台為 x86 Linux",
+        "研究預覽版，未維護且不接受外部貢獻",
+        "尚未完成安全稽核，前端至 MIR 編譯層被視為可信（表面語意未定義）"
+      ],
+      "negative": [
+        "不應用於生產部署或驗證不受信任、惡意的程式",
+        "不適合需要完整形式語義保證的場景（表面語言語意尚未定義）",
+        "不適合非 x86 目標平台的二進位驗證需求"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:37.384Z"
+    },
+    "humanoit": {
+      "intents": [
+        "我把角色的腰身拉細了，但身上那套衣服的版型還卡在舊比例上，想同一個分頁裡直接重新對齊看看有沒有皺到。",
+        "頭髮要做成一根一根的髮絲，能拿起來梳、打結，不是整片貼上來的，我不想另外再開一套做頭髮的工具。",
+        "裁片已經在紙上畫好了，想把 2D 的服裝版型直接縫到 3D 角色身上，看垂墜跟皺摺是不是自然，不用手動跑 UV。",
+        "角色 sculpt 完要連骨架綁定跟選定的動畫片段一起匯出成 GLB，丟進遊戲引擎就能跑，不要再單獨抓一個骨架檔。",
+        "從身體 sculpt、臉部細節、頭髮梳理到服裝模擬全在同一個瀏覽器分頁搞定，不要再在 Blender、ZBrush、Marionette 之間拖檔案。"
+      ],
+      "objects": [
+        "3D 角色模型（身體、臉部幾何）",
+        "strand 髮絲",
+        "2D 服裝裁片／版型圖",
+        "GLB 模型檔（含綁定與動畫片段）",
+        "OBJ 幾何檔",
+        "布料模擬（皺摺、垂墜）"
+      ],
+      "actions": [
+        "雕塑身體與臉部",
+        "梳整髮絲",
+        "縫合裁片到角色並重算版型適配",
+        "匯出 GLB／OBJ"
+      ],
+      "constraints": [
+        "桌面版 Chrome 或 Edge 瀏覽器",
+        "布料模擬需另外安裝 Companion 程式",
+        "不支援行動裝置"
+      ],
+      "negative": [
+        "只需要純布料物理模擬，不涉及角色 sculpt 或髮絲",
+        "在手機或平板上操作",
+        "使用 Firefox、Safari 等非 Chrome／Edge 瀏覽器"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:42.733Z"
+    },
+    "nomodem": {
+      "intents": [
+        "我在有屏蔽的實驗室裡，手上只有幾顆 ESP32-S3 開發板，想直接用它的 Wi-Fi 射頻跟自己的測試基地台跑通 LTE 註冊",
+        "實驗室裡有一座測試基地台，我想把旁邊幾台 ESP32-S3 板子當接收器掃一圈，看看哪個 cell 訊號最強，不用買掃頻儀。",
+        "我在做軟體定義無線電的課程 demo，需要在一顆幾塊錢的板子上載入 SoftSIM profile 完成 LTE signaling，給學生看整個流程，不用整台 USRP。",
+        "想在屏蔽環境裡研究 ESP32-S3 的 Wi-Fi radio 怎麼處理 LTE 訊號，看它到底能不能建立 TCP socket"
+      ],
+      "objects": [
+        "ESP32-S3 開發板",
+        "SoftSIM 檔案（profile）",
+        "LTE 基地台（cell）",
+        "ESP-IDF 網路介面（TCP / UDP socket）",
+        "Wi-Fi 射頻（作為軟體定義無線電使用）",
+        "屏蔽實驗室 / 授權測試基地台環境"
+      ],
+      "actions": [
+        "用 Wi-Fi 射頻執行軟體定義 LTE 訊號處理與 signaling",
+        "載入 SoftSIM 完成 LTE 註冊並建立 TCP / UDP socket",
+        "以僅接收模式掃描並列出附近 LTE 基地台",
+        "將 LTE 連線掛上 ESP-IDF 標準網路介面供程式碼呼叫"
+      ],
+      "constraints": [
+        "硬體限 ESP32-S3，其他 ESP 系列不適用",
+        "必須在有屏蔽的實驗室或經電信授權的測試基地台環境操作，戶外公開頻段發射幾乎各地皆違法",
+        "連線約一分鐘後會中斷再重連，不適合需要連續不中斷的場景"
+      ],
+      "negative": [
+        "在公開場域、公園、路邊等未經屏蔽的環境發射 LTE 訊號",
+        "需要在多個基地台之間漫遊（handover）的移動產品",
+        "商用產品需要 24 小時穩定 LTE 連線、不可接受中斷重連"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:45.153Z"
+    },
+    "deskdive": {
+      "intents": [
+        "我讓 Claude Code 寫完程式後，要它直接在我桌面上點「執行」再截圖看結果，不用我手動切視窗",
+        "代理要幫我點「刪除」或「寄出」這種高風險操作時，我希望能先在本機點確認鍵才放行，不能讓它自己決定",
+        "螢幕被代理操控的時候，我只要碰一下實體滑鼠或鍵盤，它就要立刻停下來讓路",
+        "我不想把螢幕畫面送到雲端 API，想用本機 Ollama 跑模型，再讓代理操作桌面完成表單填寫"
+      ],
+      "objects": [
+        "桌面螢幕畫面",
+        "滑鼠與鍵盤（實體輸入裝置）",
+        "MCP 伺服器（stdio 協定）",
+        "本機 LLM（Ollama、DeepSeek、Gemini Live）",
+        "程式代理（Claude Code、Cursor）",
+        "桌面應用程式（瀏覽器、IDE、系統對話框）"
+      ],
+      "actions": [
+        "擷取螢幕畫面（< 6 ms）",
+        "模擬滑鼠移動、點擊與鍵盤輸入",
+        "偵測實體輸入中斷並暫停代理",
+        "暫止高風險動作等待本機手動確認"
+      ],
+      "constraints": [
+        "Windows 上執行檔尚未經 Authenticode 簽章，需在允許未簽章二進位的環境執行",
+        "Linux 需 GLIBC 2.39 以上（Ubuntu 24.04 起）",
+        "須由支援 stdio MCP 的代理端（Claude Code、Cursor 等）主動呼叫，非獨立 GUI 程式"
+      ],
+      "negative": [
+        "無螢幕的 headless / 遠端伺服器環境（沒有實體滑鼠鍵盤可中斷）",
+        "需要代理全自動、不可人為介入確認的 24/7 無人值班流程",
+        "純文字終端機場景，不涉及視覺化桌面操作"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:51.653Z"
+    },
+    "ace-music-v1-flash": {
+      "intents": [
+        "我寫了歌詞跟一段歌曲描述，想要在本機直接跑出整首歌的音訊檔，不想上傳到雲端",
+        "我想先用 ABC 記譜法把旋律跟和弦寫好、改到滿意了，再讓它變成真正能聽的音訊",
+        "我要生一首五分鐘的純音樂，48k 立體聲，跑完還要拆成分軌拿去混音",
+        "我只有 M 系列 Mac 筆電，想要全程本機跑音樂生成，不用申請 API key、不用等雲端回傳",
+        "我想寫一首德文歌、要有歌聲，但歌詞跟成品都不離開我的電腦"
+      ],
+      "objects": [
+        "文字歌曲描述與歌詞",
+        "ABC 記譜法（旋律與和弦譜）",
+        "48 kHz 立體聲音訊檔（最長 10 分鐘）",
+        "分軌（stems）",
+        "本機 GPU（NVIDIA / Apple Silicon / AMD / Vulkan / CPU）"
+      ],
+      "actions": [
+        "從文字與歌詞串流式生成整首歌曲音訊",
+        "先產出 ABC 記譜旋律與和弦，再轉成音訊",
+        "將成品拆分成分軌",
+        "邊生成邊串流播放（先於播放速度產出音訊）"
+      ],
+      "constraints": [
+        "本機磁碟空間至少需 13 GB",
+        "需安裝 MLX、PyTorch/vLLM 或 llama-cpp（C++）環境之一",
+        "最低硬體門檻：8 GB 顯示記憶體（含 CPU -only 模式）"
+      ],
+      "negative": [
+        "磁碟空間不足 13 GB、無法本機部署的機器",
+        "需要透過雲端 API 遠端呼叫、不願本機跑模型的情境",
+        "要求模型權重以 Apache-2.0 授權商用（權重採 ACE Music v1 Flash 社群授權，與程式碼授權不同）"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:11:56.567Z"
+    },
+    "f-ck-data-brokers": {
+      "intents": [
+        "我受夠了一直被不知道哪來的仲介商打行銷電話，想一次性把個資從那幾百家資料仲介那邊洗掉，但不想花錢請代辦",
+        "CCPA、GDPR 的刪除申請要一家一家寫信、蓋章、等回覆，太繁瑣了，想寫個腳本自動幫我跑",
+        "信寄出去之後業者回信找藉口說刪不了，要我自動辨識他的藉口、再寫一封覆信追上去，不要讓事情就卡在那",
+        "他們過幾個月又會重新蒐集我的資料，想排一個每個月自動重跑的排程，省得我手動再跑一次",
+        "個資跟寄件紀錄只想留自己電腦上，不要上傳到任何第三方平台"
+      ],
+      "objects": [
+        "600+ 家註冊資料仲介商的個資帳戶",
+        "刪除／退出請求信函（含法律條款引用）",
+        "業者回覆信（含找藉口拒刪的內容）",
+        "使用者本機 SMTP 信箱",
+        "各地隱私法規條文（CCPA、GDPR、LGPD 等）"
+      ],
+      "actions": [
+        "自動撰寫並從本機信箱寄出刪除／退出請求",
+        "讀取業者回覆、辨識找藉口、起草覆信並跟進無回應者",
+        "排程定期重複發送請求",
+        "依使用者所在地法律自動選用對應條款"
+      ],
+      "constraints": [
+        "需要 Python 環境（單一 .py 檔、無第三方依賴）",
+        "需自備 SMTP 信箱帳號才能寄信",
+        "純本機執行，資料不上傳雲端、不需 API key"
+      ],
+      "negative": [
+        "期待取得業者正式「已刪除」證明書——工具只能回報業者自己的說法，無外部稽核",
+        "期待一次執行就永久解決——業者會再次蒐集，需定期重跑",
+        "需要圖形介面或雲端代辦服務的使用情境"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:12:02.722Z"
+    },
+    "explainer-video": {
+      "intents": [
+        "我想做一支像 Kurzgesagt 那種扁平插畫風格的科普片，但畫面裡的數據跟文字要準確，不能用 AI 影片模型那種會亂寫字的",
+        "我要在 Claude Code 裡面直接跑出一支 1080p 的 MP4，不用另外訂閱影片 API，本地渲染就好",
+        "做一支帶旁白、字幕跟配樂的 3Blue1Brown 風格數學動畫，文字重疊的話要自動幫我檢出",
+        "公司要每週產五支 Vox 風格的短片，但預算不允許每支都付 AI 影片生成費，想純用程式碼畫出來",
+        "用 Fern 那種 3D 物件旋轉加解說的風格，把我們產品功能拍成一支兩分鐘的說明影片"
+      ],
+      "objects": [
+        "1080p MP4 影片檔案",
+        "Three.js 與 Canvas 繪製程式碼",
+        "132 種 YouTube 頻道視覺風格（Vox、Kurzgesagt、Fern、3Blue1Brown 等）",
+        "畫面文字、數據圖表、字幕軌、旁白音軌",
+        "本地渲染管線"
+      ],
+      "actions": [
+        "以程式碼繪製文字與圖表並渲染成 MP4",
+        "套用指定頻道視覺風格生成動畫",
+        "加入旁白、字幕與配樂音軌",
+        "自動偵測畫面文字重疊"
+      ],
+      "constraints": [
+        "必須在程式代理環境中執行（Claude Code、Codex、Cursor、Antigravity）",
+        "渲染使用 Three.js 與 Canvas，純本地、不需付費影片 API key",
+        "影片輸出為 1080p MP4"
+      ],
+      "negative": [
+        "不適用於直接在瀏覽器或一般終端機手動觸發，它是代理技能",
+        "不產生 AI 生成式影片（如 Sora、Runway 那種逐幀生成），它是程式碼繪製",
+        "不適用於純靜態圖片或文字文稿產出，目標一定是影片檔案"
+      ],
+      "tier": 1,
+      "epistemic": "S",
+      "compiled_at": "2026-12-23T12:12:16.851Z"
     }
   },
   "generatedBy": "compile-wiki LLM (Tier 1, agnes-2.5-flash)"
