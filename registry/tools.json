@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-23T09:49:35.232Z",
+  "lastUpdated": "2026-12-23T11:26:44.299Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -87195,6 +87195,257 @@
         "pushedAt": "2026-12-22T11:07:31Z",
         "archived": false,
         "checkedAt": "2026-12-22T12:14:59.130Z"
+      }
+    },
+    {
+      "id": "mitnc",
+      "name": "mitnc",
+      "url": "https://github.com/the-shop/mitnc",
+      "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+      "category": "AI 框架",
+      "language": "other",
+      "triggers": [
+        "mitnc"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/the-shop/mitnc"
+      },
+      "capabilities": [],
+      "useCase": "",
+      "advantages": [],
+      "negativeConstraints": [],
+      "stars": 16157,
+      "addedAt": "2026-12-23T11:26:20.969Z",
+      "status": "experimental",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W51",
+        "starsAtIngest": 16157,
+        "weeklyDelta": 16157,
+        "ingestedAt": "2026-12-23T11:26:20.969Z"
+      }
+    },
+    {
+      "id": "nomodem",
+      "name": "NoModem",
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
+      "category": "開發工具",
+      "language": "c",
+      "triggers": [
+        "nomodem"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/jonathanmuller/NoModem"
+      },
+      "capabilities": [],
+      "useCase": "",
+      "advantages": [],
+      "negativeConstraints": [],
+      "stars": 8300,
+      "addedAt": "2026-12-23T11:26:20.969Z",
+      "status": "experimental",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W51",
+        "starsAtIngest": 8300,
+        "weeklyDelta": 8300,
+        "ingestedAt": "2026-12-23T11:26:20.969Z"
+      }
+    },
+    {
+      "id": "humanoit",
+      "name": "humanoit",
+      "url": "https://github.com/azakhary/humanoit",
+      "description": "Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
+      "category": "3D工程繪圖",
+      "language": "javascript",
+      "triggers": [
+        "humanoit"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/azakhary/humanoit"
+      },
+      "capabilities": [],
+      "useCase": "",
+      "advantages": [],
+      "negativeConstraints": [],
+      "stars": 5735,
+      "addedAt": "2026-12-23T11:26:20.969Z",
+      "status": "experimental",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W51",
+        "starsAtIngest": 5735,
+        "weeklyDelta": 5735,
+        "ingestedAt": "2026-12-23T11:26:20.969Z"
+      }
+    },
+    {
+      "id": "deskdive",
+      "name": "DeskDive",
+      "url": "https://github.com/lymvista/DeskDive",
+      "description": "Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
+      "category": "AI 框架",
+      "language": "rust",
+      "triggers": [
+        "deskdive",
+        "codex",
+        "computer-use",
+        "computer-use-agent",
+        "deepseek",
+        "desktop-agent"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/lymvista/DeskDive"
+      },
+      "capabilities": [
+        "codex",
+        "computer-use",
+        "computer-use-agent",
+        "deepseek",
+        "desktop-agent",
+        "desktop-automation"
+      ],
+      "useCase": "",
+      "advantages": [],
+      "negativeConstraints": [],
+      "stars": 4671,
+      "addedAt": "2026-12-23T11:26:20.969Z",
+      "status": "experimental",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W51",
+        "starsAtIngest": 4671,
+        "weeklyDelta": 4671,
+        "ingestedAt": "2026-12-23T11:26:20.969Z"
+      }
+    },
+    {
+      "id": "explainer-video",
+      "name": "explainer-video",
+      "url": "https://github.com/doorlessai/explainer-video",
+      "description": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Claude Code, Codex, An",
+      "category": "AI 框架",
+      "language": "html",
+      "triggers": [
+        "explainer-video",
+        "agent-skills",
+        "claude-code",
+        "claude-skills",
+        "code-animation",
+        "codex"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/doorlessai/explainer-video"
+      },
+      "capabilities": [
+        "agent-skills",
+        "claude-code",
+        "claude-skills",
+        "code-animation",
+        "codex",
+        "codex-skill"
+      ],
+      "useCase": "",
+      "advantages": [],
+      "negativeConstraints": [],
+      "stars": 4637,
+      "addedAt": "2026-12-23T11:26:20.969Z",
+      "status": "experimental",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W51",
+        "starsAtIngest": 4637,
+        "weeklyDelta": 4637,
+        "ingestedAt": "2026-12-23T11:26:20.969Z"
+      }
+    },
+    {
+      "id": "ace-music-v1-flash",
+      "name": "ACE-Music-V1-Flash",
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
+      "category": "AI 框架",
+      "language": "python",
+      "triggers": [
+        "ace-music-v1-flash",
+        "llama-cpp",
+        "local-ai",
+        "looped-transformer",
+        "mlx",
+        "music-generation"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/ACE-Music/ACE-Music-V1-Flash"
+      },
+      "capabilities": [
+        "llama-cpp",
+        "local-ai",
+        "looped-transformer",
+        "mlx",
+        "music-generation",
+        "song-generation"
+      ],
+      "useCase": "",
+      "advantages": [],
+      "negativeConstraints": [],
+      "stars": 6804,
+      "addedAt": "2026-12-23T11:26:20.969Z",
+      "status": "experimental",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W51",
+        "starsAtIngest": 6804,
+        "weeklyDelta": 4477,
+        "ingestedAt": "2026-12-23T11:26:20.969Z"
+      }
+    },
+    {
+      "id": "f-ck-data-brokers",
+      "name": "f-ck_data_brokers",
+      "url": "https://github.com/gary23w/f-ck_data_brokers",
+      "description": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+      "category": "安全性",
+      "language": "python",
+      "triggers": [
+        "f-ck-data-brokers",
+        "ccpa",
+        "cli",
+        "data-brokers",
+        "data-deletion",
+        "gdpr"
+      ],
+      "install": {
+        "method": "none",
+        "repoUrl": "https://github.com/gary23w/f-ck_data_brokers"
+      },
+      "capabilities": [
+        "ccpa",
+        "cli",
+        "data-brokers",
+        "data-deletion",
+        "gdpr",
+        "lgpd"
+      ],
+      "useCase": "",
+      "advantages": [],
+      "negativeConstraints": [],
+      "stars": 11086,
+      "addedAt": "2026-12-23T11:26:20.969Z",
+      "status": "experimental",
+      "_provenance": {
+        "source": "trending-weekly",
+        "week": "2026-W51",
+        "starsAtIngest": 11086,
+        "weeklyDelta": 3772,
+        "ingestedAt": "2026-12-23T11:26:20.969Z"
       }
     }
   ]
