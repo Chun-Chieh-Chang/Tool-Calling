@@ -32,26 +32,26 @@
 ## Project Stats — 專案統計
 
 ```yaml
-工具庫規模: 864 個工具
-追蹤 repos: 3059 個
-總 star 數: 37,507,160 ⭐
-平均 star 數: 43,411 ⭐
-最後更新: 2026/12/22
+工具庫規模: 871 個工具
+追蹤 repos: 3093 個
+總 star 數: 37,647,128 ⭐
+平均 star 數: 43,223 ⭐
+最後更新: 2026/12/23
 ```
 
 ### Top 5 分類
 - `AI 代理`: 169 個工具
-- `開發工具`: 157 個工具
-- `AI 框架`: 99 個工具
+- `開發工具`: 158 個工具
+- `AI 框架`: 103 個工具
 - `學習資源`: 67 個工具
 - `文件生產力`: 63 個工具
 
 ### Top 5 語言
-- `python`: 279 個工具
+- `python`: 281 個工具
 - `typescript`: 191 個工具
-- `javascript`: 96 個工具
-- `other`: 67 個工具
-- `rust`: 63 個工具
+- `javascript`: 97 個工具
+- `other`: 68 個工具
+- `rust`: 64 個工具
 
 ---
 
@@ -88,7 +88,7 @@
 ```bash
 # 核心命令 (必記)
 npm run trending          # 每週 GitHub 漲星探勘 (v4: Search API only)
-npm run tracked-repos     # 重建追蹤池 (3059 repos)
+npm run tracked-repos     # 重建追蹤池 (3093 repos)
 npm test                  # 執行所有測試 (513 tests, 511 pass + 2 筆整合測試跳過)
 npm run enrich            # AI 批次補齊詮釋資料
 npm run agents:init       # 生成/驗證 AGENTS.md
@@ -100,7 +100,7 @@ node cli.js plan "<長任務>"           # 多工具鏈 DAG 規劃
 node cli.js interview "<需求>"        # 白話互動問答
 node cli.js validate                  # 詮釋資料品質門禁
 node cli.js add <github-url>          # 新增單一工具
-node cli.js list                      # 列出所有工具 (864+)
+node cli.js list                      # 列出所有工具 (871+)
 ```
 
 ### Git 工作流
@@ -134,7 +134,7 @@ node scripts/check-mece.js  # 目標：無「其他」殘留分類
 
 ### 部署前檢查清單
 - [ ] 所有測試通過 (511/511，另有 2 筆整合測試跳過)
-- [ ] 工具庫驗證通過 (864+ 工具)
+- [ ] 工具庫驗證通過 (871+ 工具)
 - [ ] MECE 分類無殘留
 - [ ] HANDOFF.md 已更新（本輪日期快照）
 - [ ] README.md 已同步（如有 CLI 變更）
@@ -213,7 +213,7 @@ Types:
 ```
 refactor(trending): 重構 weekly star delta calculation to use merged snapshots
 feat(scripts): add tracked-repos.js module for fixed pool management
-fix(README): update tool count from 381 to 864 and add new features
+fix(README): update tool count from 381 to 871 and add new features
 chore: merge origin/main fast-forward (83aa1ec)
 ```
 
@@ -244,8 +244,8 @@ Tool-Calling/
 ├── cli.js              # 主入口點
 ├── mcp-server.js       # MCP 通訊伺服器
 ├── registry/           # 工具庫與快照
-│   ├── tools.json      # 864+ 工具 (單一真理來源)
-│   ├── tracked-repos.json  # 3059 追蹤 repos
+│   ├── tools.json      # 871+ 工具 (單一真理來源)
+│   ├── tracked-repos.json  # 3093 追蹤 repos
 │   ├── star-snapshots.json  # 歷史星數快照
 │   └── weekly-reports/    # 每週報告
 ├── core/               # 核心模組
@@ -484,4 +484,4 @@ GAP 設定: GAP = Math.ceil(tip_offset) + margin → GAP = 5（緊貼）或 6（
 
 > **協議版本**：2026-09-03 v1.3 (AgnesCode × Antigravity IDE 統一協議)
 > **維護者**：chun-chieh-chang
-> **最後更新**：2026-12-22T23:42:37.147Z
+> **最後更新**：2026-12-23T11:35:33.135Z
