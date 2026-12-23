@@ -33,14 +33,17 @@
       ]
     },
     "vercel-ai-skills": {
-      "description_zh": "Vercel AI SDK 的可組合工具呼叫技能，用於擴展 AI 聊天機器人與代理。",
-      "useCase_zh": "將預建資料檢索與動作工具整合至 AI 驅動的客戶支援聊天機器人中。",
-      "advantages_zh": "模組化技能架構簡化新增或替換工具的步驟，無需重寫核心邏輯。、原生相容 Vercel AI SDK，簡化串流與函式呼叫工作流程。、預建整合減少常見代理工具需求的樣板程式碼。",
+      "description_zh": "開放代理技能生態系的命令列工具（npx skills），可為 Claude Code、Codex、Cursor 等多種程式碼代理搜尋、安裝、更新與移除技能。",
+      "useCase_zh": "開發者想從 git 儲存庫安裝技能到多個程式碼代理，並為整個專案鎖定版本。",
+      "advantages_zh": [
+        "一個指令即可為七十多種代理安裝技能",
+        "鎖定檔記錄內容雜湊，讓專案還原相同的技能",
+        "可不安裝就執行一次技能，也能產生新的 SKILL.md 範本"
+      ],
       "at": "2026-09-20T02:21:27.760Z",
       "negativeConstraints_zh": [
-        "不適合需要完整 LLM 訓練或微調功能的應用程式",
-        "避免用於非 AI 工作流程或缺乏對話介面的傳統 CRUD API",
-        "無法取代高吞吐量批次處理任務的後端基礎設施"
+        "只負責管理技能，不是 Vercel AI SDK 的工具函式庫",
+        "需要較新的 Node.js（22.20 以上）"
       ]
     },
     "github-mcp-server": {
@@ -77,14 +80,17 @@
       ]
     },
     "mcp-sequential-thinking": {
-      "description_zh": "啟用逐步推理與結構化規劃的 MCP server，供 LLM 使用。",
-      "useCase_zh": "將複雜的多步驟除錯工作分解為結構化的可驗證推理鏈。",
-      "advantages_zh": "強制使用線性邏輯以提升複雜規劃任務的準確性。與任何 MCP 相容的客戶端環境無縫整合。透過要求明確的中間推理步驟來減少幻覺。",
+      "description_zh": "本機 MCP 伺服器，提供可接續的工作筆記：代理把困難任務的證據、決策、風險與下一步記錄在 SQLite 中。",
+      "useCase_zh": "代理在多個工作階段中處理複雜除錯，逐步記錄證據與下一步，重新啟動後仍可接續。",
+      "advantages_zh": [
+        "筆記保存在 SQLite，重新啟動後仍可讀取",
+        "每個步驟都有類型，例如證據、假設、選項、風險或決策",
+        "可用於 Claude Code、Gemini CLI、Codex CLI、Claude Desktop 與 VS Code"
+      ],
       "at": "2026-09-20T02:50:55.826Z",
       "negativeConstraints_zh": [
-        "簡單的事實查詢不需要分析即可提供即時答案。",
-        "需要次秒級回應的即時延遲關鍵應用。",
-        "不適合偏好非線性關聯性想法的創意腦力激盪時段。"
+        "只記錄代理寫入的內容，不會產生、評斷或改善推理",
+        "簡單且不需追蹤的問題不必使用"
       ]
     },
     "memmy-agent": {
@@ -121,14 +127,17 @@
       ]
     },
     "hallmark": {
-      "description_zh": "透過在 IDE 中強制執行乾淨精簡的編碼規範，防止 AI 生成程式碼過度膨脹。",
-      "useCase_zh": "適合在 Cursor 或 Claude Code 中重構舊有專案或生成生產就緒的程式碼，避免冗長的 AI 產物。",
-      "advantages_zh": "強制執行嚴格的編碼規範以消除多餘的 AI 樣板。與 Cursor 與 Claude Code 等熱門 AI 驅動 IDE 無縫整合。透過精簡的輸出產生提升程式碼可讀性與可維護性。",
+      "description_zh": "給 Claude Code、Codex、Cursor 與 OpenCode 使用的網頁設計技能，用來製作、重新設計與稽核網頁，避免看起來像 AI 生成的樣板。",
+      "useCase_zh": "開發者請程式碼代理製作或重新設計網頁，希望版面有自己的風格，而不是常見的 AI 樣板外觀。",
+      "advantages_zh": [
+        "提供五十種主題，也能依提示詞客製設計",
+        "在真實瀏覽器中檢查完成頁面的對比、焦點、減少動態與手機版面",
+        "可保留原有內容重新設計頁面，也可以只做稽核"
+      ],
       "at": "2026-09-20T02:51:10.120Z",
       "negativeConstraints_zh": [
-        "不適合需要詳細解釋來學習基礎程式設計概念的初學者。",
-        "生成需要大量註解的複雜、高度記錄的企業應用程式時，應避免使用。",
-        "不適合創意寫作或非技術性內容生成任務。"
+        "只處理網頁視覺設計，不審查或精簡程式碼",
+        "需要支援技能的程式碼代理"
       ]
     },
     "code-review-graph": {
@@ -880,14 +889,18 @@
       ]
     },
     "nousresearch-hermes-coding-agent": {
-      "description_zh": "Nous Research 開發的開源 AI 編碼 agent，用於智慧軟體開發自動化。",
-      "useCase_zh": "軟體工程師直接在 IDE 中以自然語言自動化複雜的重構與除錯工作流程。",
-      "advantages_zh": "支援多個 LLM 後端，包括 OpenAI、Anthropic 與本地模型。提供具備記憶與工具整合的自主 agent 能力。完全開源且可依特定開發環境客製化。",
+      "description_zh": "Nous Research 的 Hermes Agent：會累積記憶與可重用技能、持續改進的個人 AI 代理，可從終端機、桌面版與通訊軟體使用。",
+      "useCase_zh": "使用者想要一個會記住偏好與過往對話、能執行排程任務，並可從筆電、伺服器或通訊軟體使用的代理。",
+      "advantages_zh": [
+        "跨工作階段保留記憶，並把複雜任務轉成可重用的技能",
+        "可透過 Telegram、Discord、Slack、WhatsApp、Signal 與完整的終端機介面使用",
+        "可切換模型供應商，也能使用自己的端點",
+        "內建排程，並可用隔離的子代理平行處理工作"
+      ],
       "at": "2026-09-20T02:55:05.603Z",
       "negativeConstraints_zh": [
-        "不適用於通用聊天或非技術性查詢。",
-        "需要外部 LLM API 存取或本地模型配置才能運作。",
-        "可能會產生 token 成本，視所選模型供應商而定。"
+        "需要可用的模型，可來自供應商或自己的端點",
+        "使用費用取決於所選的模型供應商"
       ]
     },
     "maigret": {
@@ -1001,14 +1014,16 @@
       ]
     },
     "the-evolution-of-a-go-programmer": {
-      "description_zh": "不適合用於查詢即時Go套件文件或是API參考資料。",
-      "useCase_zh": "適合自學者或需要結構化學習路徑以掌握 Go 基礎知識與進階模式的團隊。",
-      "advantages_zh": "提供清晰的漸進式技能發展，從語法到高級併發處理。涵蓋標準函式庫精通與生產就緒的架構模式。視覺化組織便於快速參考與持續學習追蹤。",
+      "description_zh": "以幽默方式呈現的 Go 階乘函式範例集，模仿不同資歷的程式設計師各自會怎麼寫。",
+      "useCase_zh": "Go 開發者想找輕鬆的讀物來比較各種寫法（從簡單迴圈到過度設計），用於分享或團隊討論。",
+      "advantages_zh": [
+        "用同一個小題目呈現多種寫法，容易比較差異",
+        "篇幅短，一次就能讀完"
+      ],
       "at": "2026-09-20T02:58:04.329Z",
       "negativeConstraints_zh": [
-        "不適合用於查找即時 Go 套件文件說明或 API 參考文件。",
-        "不適合用於產生生產環境程式碼或自動化測試框架。",
-        "無法取代實際編碼練習或互動式除錯工具。"
+        "不是學習路線圖，也不是 Go 教學",
+        "範例帶有諷刺性質，不是建議的正式寫法"
       ]
     },
     "dotnet-developer-roadmap": {
@@ -1871,14 +1886,16 @@
       ]
     },
     "ui-skills": {
-      "description_zh": "供設計工程師建構一致介面所需的 UI 元件程式庫。",
-      "useCase_zh": "提供可重複使用且無障礙的 UI 元件，加速前端開發流程。",
-      "advantages_zh": "簡化一致使用者介面的建立過程。專為設計工程師的工作流程量身打造。開源，可透過 GitHub 輕鬆整合。",
+      "description_zh": "為設計工程師整理的代理技能目錄，提供命令列工具與 MCP 伺服器，讓程式碼代理瀏覽並取用 UI 相關技能。",
+      "useCase_zh": "設計工程師想讓程式碼代理遵循更好的介面做法（例如動態效果或基本介面規範），因此取用對應的技能。",
+      "advantages_zh": [
+        "可在終端機依分類列出並取得技能",
+        "透過 MCP 伺服器，代理能自行查找技能"
+      ],
       "at": "2026-09-20T03:03:41.106Z",
       "negativeConstraints_zh": [
-        "不適合用於後端邏輯實作。",
-        "不適合未適應的手機原生應用程式開發。",
-        "無法取代完整前端框架需求。"
+        "提供的是給代理的指引，不是現成的 UI 元件",
+        "不適用於後端開發"
       ]
     },
     "ossie": {
@@ -2036,14 +2053,17 @@
       ]
     },
     "rigorpilot-skills": {
-      "description_zh": "RigorPilot Skills：專為嚴謹任務執行與工作流程自動化而設計的特殊 AI 代理能力。",
-      "useCase_zh": "自動化需要高精準度與錯誤處理的複雜多步驟技術工作流程。",
-      "advantages_zh": "透過結構化技能模組提升代理可靠性、支援專業 AI 行為的模組化整合、最佳化嚴謹規則導向任務的效能",
+      "description_zh": "依 README 重現研究程式庫的代理技能，限制執行範圍，並為每個段落附上可查證的結果卡片。",
+      "useCase_zh": "研究者想請代理確認論文程式庫 README 中的指令是否真的能執行，並記錄哪些通過、失敗或未執行。",
+      "advantages_zh": [
+        "在 README 各段落旁加上結果，不改寫原文",
+        "清楚區分通過、部分完成、受阻與未執行的步驟",
+        "超出 README 的探索需要明確授權"
+      ],
       "at": "2026-09-20T03:04:29.671Z",
       "negativeConstraints_zh": [
-        "不適用於創意寫作或開放式腦力激盪",
-        "不適用於輕鬆、低風險的對話任務",
-        "簡單單輪查詢回應應避免使用"
+        "檢查通過不代表已重現論文結果",
+        "不是一般的 CI 或排程工具"
       ]
     },
     "qu-integration-skills": {
@@ -2557,14 +2577,17 @@
       ]
     },
     "sequential-thinking-skill": {
-      "description_zh": "Claude Code skill 複製 Sequential Thinking MCP server 的功能，包含分支、修訂、動態深度與持久磁碟狀態——無需 MCP server。",
+      "description_zh": "think-different：讓代理在工作時以簡短筆記公開假設、證據、決策與修正的技能，方便使用者提問並調整方向。",
       "at": "2026-09-20T03:12:07.555Z",
-      "useCase_zh": "當 Claude Code 需要對複雜問題進行多步驟、可修訂的結構化推理，且不想架設 MCP 伺服器時，使用此 Skill 以純本地 TypeScript 狀態機實現同等功能。",
-      "advantages_zh": "與官方 Sequential Thinking MCP 功能完全對等，但無需額外配置 MCP 伺服器；思考歷程持久化至磁碟 JSON，跨次對話不遺失推理脈絡；支援分支探索、修訂前次思考與動態調整推理深度。",
+      "useCase_zh": "使用者與程式碼代理一起調查棘手的錯誤，想看到假設與決策點，在答案完成前就修正方向。",
+      "advantages_zh": [
+        "可用於 Claude Code 與 Codex，不需要 MCP 伺服器",
+        "工作進行時就在對話中公開簡短筆記",
+        "可選用筆記腳本記錄修正與分支"
+      ],
       "negativeConstraints_zh": [
-        "不適合非 Claude Code 環境，依賴 Claude Code Skill 協議",
-        "需要 tsx 執行環境，不適合完全無 Node.js 的部署場景",
-        "不適合簡單單步問題，引入狀態機會增加不必要的複雜度"
+        "筆記不會揭露模型的內部推理，也不能證明內容正確",
+        "可選用的筆記腳本需要 Bun"
       ]
     },
     "appkit": {
@@ -2733,18 +2756,22 @@
       ]
     },
     "loopx": {
-      "description_zh": "LoopX 透過可設定循環工作流程的靈活觸發與動作串鏈，自動化重複性任務。",
-      "useCase_zh": "透過定義循環條件與重試邏輯，跨多個 API 自動化每日資料同步任務，無需編寫自訂腳本。",
-      "advantages_zh": "支援巢狀循環結構，適用於複雜的多步驟自動化工作流程；循環迭代內可配置重試與錯誤處理策略；宣告式工作流程定義讓快速設定無需深入程式設計知識",
+      "description_zh": "管理長時間 AI 代理工作的控制平台：為 Codex、Claude Code 等代理設定目標，並追蹤進度、待核准事項與驗證結果。",
+      "useCase_zh": "開發者交給程式碼代理一個需要多次工作階段才能完成的目標，並想掌握改了什麼、哪些要核准、結果如何驗證。",
+      "advantages_zh": [
+        "可跨 Codex、Claude Code、DeepSeek Harness 等執行環境使用",
+        "集中管理待辦、重新規劃與人工核准，方便接續工作",
+        "從本機 SQLite 起步，可擴展到多代理團隊"
+      ],
       "at": "2026-09-20T03:12:48.803Z",
       "negativeConstraints_zh": [
-        "不適合迴圈開銷不可接受的即時低延遲處理",
-        "避免用於無法從迭代或重複執行中受益的一次性任務",
-        "不適合需要在多次循環中維持持久會話管理的狀態應用程式"
+        "不是一般的 API 串接或檔案批次處理工具",
+        "Workbench 介面仍屬實驗性質",
+        "需要 Python 3.11 以上與 Node.js 24"
       ]
     },
     "deepseek-reasonix": {
-      "description_zh": "DeepSeek 模型的 LLM 推理最佳化框架，提升推理效率與輸出品質。",
+      "description_zh": "可在終端機、桌面、瀏覽器與編輯器使用的開源程式碼代理。自 2026-11-12 起停止維護，最終版本為 v2.61.0。",
       "useCase_zh": "最佳化 DeepSeek 模型推理管線，用於需要快速且精確推理輸出的生產環境應用。",
       "advantages_zh": "透過最佳化推理路徑降低推理延遲；藉由結構化推理最佳化提升輸出品質；無縫整合於既有 DeepSeek 模型部署",
       "at": "2026-09-20T03:12:48.803Z",
@@ -2788,25 +2815,30 @@
       ]
     },
     "karpathy-llm-wiki": {
-      "description_zh": "由 Andrej Karpathy 策劃整理的大型語言模型資源、教學和論文精選集合",
-      "useCase_zh": "開發者或學生想系統性學習大型語言模型時，可將此 wiki 作為有組織的起點，探索關鍵論文、教學內容與基礎概念",
-      "advantages_zh": "由知名 AI 教育家和研究者 Andrej Karpathy 策劃整理,涵蓋從基礎概念到前沿研究的廣泛 LLM 主題,提供適合初學者和進階從業者的結構化學習路徑",
+      "description_zh": "建立並維護 Karpathy 式 LLM Wiki 的 Agent Skill：匯入來源、整理成 Markdown 頁面、附引用回答問題，並檢查知識庫一致性。",
+      "useCase_zh": "開發者或研究者想讓程式碼代理把蒐集的文章與筆記整理成可長期累積、互相連結的知識庫，查詢時附上引用來源。",
+      "advantages_zh": [
+        "把整理後的知識存成純 Markdown，不必每次提問都重讀原始文件",
+        "提供匯入、查詢、檢查三個明確的操作",
+        "可用於 Claude Code、Cursor、Codex 等支援 Agent Skills 的工具"
+      ],
       "at": "2026-09-20T03:12:55.690Z",
       "negativeConstraints_zh": [
-        "不適合動手實作或程式碼執行任務",
-        "無法取代官方文件或最新的模型論文",
-        "尋求即時或互動式 LLM 實驗的用戶並非最佳選擇"
+        "不是 LLM 課程或論文清單",
+        "若要在非常大量的文件中廣泛檢索，RAG 較合適"
       ]
     },
     "jetbrains-cc-gui": {
-      "description_zh": "為 JetBrains IDE 設計的 AI 驅動程式碼審查與分析工具",
-      "useCase_zh": "開發者可在 JetBrains IDE 中直接使用此工具執行自動化程式碼審查，並取得 AI 生成的程式碼品質改善建議",
-      "advantages_zh": "無縫整合 JetBrains IDE 進行區內程式碼分析,提供 AI 驅動的程式碼改善建議與最佳實踐,支援自動化程式碼審查流程以提升團隊程式碼品質",
+      "description_zh": "IntelliJ IDEA 外掛，為 Claude Code、OpenAI Codex 等 AI 程式碼 CLI 提供 JetBrains IDE 內的圖形介面。",
+      "useCase_zh": "使用 JetBrains IDE 的開發者想在聊天面板中操作 Claude Code 或 Codex，而不必另開終端機。",
+      "advantages_zh": [
+        "支援多種引擎，包括 Claude Code、Codex、Grok CLI、Kimi CLI 與 OpenCode",
+        "支援 @檔案引用、傳送圖片與對話回溯"
+      ],
       "at": "2026-09-20T03:12:55.690Z",
       "negativeConstraints_zh": [
-        "不適用於 VS Code 或 Eclipse 等非 JetBrains IDE 環境",
-        "需要即時回饋的即時協作編輯工作階段並非理想選擇",
-        "沒有 AI 解讀能力的靜態程式碼分析並非其設計目的"
+        "僅能在 JetBrains IDE 使用，不支援 VS Code 或 Eclipse",
+        "是程式碼代理的操作介面，不是專門的程式碼審查或靜態分析工具"
       ]
     },
     "crm": {
@@ -3106,7 +3138,7 @@
       ]
     },
     "nativ": {
-      "description_zh": "原生於 Mac 的本地 AI。透過單一 macOS 應用程式進行聊天、服務、監控並連接 MLX 模型",
+      "description_zh": "Neywa Labs 的開源 Mac 本機 AI 應用程式，可在 Apple Silicon 上對話、提供服務並監控開放模型。",
       "at": "2026-09-27T05:19:10.776Z",
       "advantages_zh": "純 macOS 原生 App，與 MLX 框架原生整合，效能優於跨平台方案,一介面整合 LLM 聊天、模型管理、效能監控，無需切換多個工具,本地推理，資料不出裝置，隱私完整",
       "useCase_zh": "Mac 開發者想在本地跑 LLM 並監控效能，不想依賴雲端 API 的場景。",
@@ -3370,14 +3402,17 @@
       ]
     },
     "moneyprinterv2": {
-      "description_zh": "自動化 Twitter 影片內容製作與發布的 CLI 工具。",
-      "useCase_zh": "運用 AI 生成影片，自動化每日 Twitter 推文。",
-      "advantages_zh": "CLI 驅動的自動化實現免手動操作內容流程、JSON 配置提供彈性的工作流自訂能力、與 Twitter API 整合支援直接發布與擴散",
+      "description_zh": "Python 命令列工具，可自動化 Twitter 機器人、YouTube Shorts、Amazon 聯盟行銷，以及對在地商家的陌生開發。",
+      "useCase_zh": "創作者從命令列排程，自動發布 Twitter 貼文與 YouTube Shorts。",
+      "advantages_zh": [
+        "一個工具涵蓋 Twitter 貼文、YouTube Shorts、聯盟行銷與陌生開發",
+        "Twitter 與 YouTube Shorts 支援排程"
+      ],
       "at": "2026-09-20T03:16:01.509Z",
       "negativeConstraints_zh": [
-        "不適合用於非影片或純文字內容策略",
-        "如果需要手動控制每個影片的創意，請避免使用",
-        "不適合用於沒有 API 存取或影片支援的平台"
+        "需要 Python 3.12，電子郵件開發另需 Go",
+        "自動發文與大量陌生開發可能牴觸平台規範或反垃圾郵件法規",
+        "採 AGPL-3.0 授權"
       ]
     },
     "open-saas": {
@@ -3446,14 +3481,18 @@
       ]
     },
     "caveman-code": {
-      "description_zh": "簡潔的程式設計擴充功能，用於精簡、原始的開發工作流程。",
-      "useCase_zh": "最適合希望無干擾環境以專注於純粹邏輯與效率的開發人員。",
-      "advantages_zh": "輕量級效能且無多餘功能，促進乾淨原始的程式碼結構，透過極簡設計降低認知負擔。",
+      "description_zh": "附終端機用戶端的 Mac 應用程式，可在不同 Git worktree 中並行執行 Claude、Codex 等程式碼代理，再比較各自的差異。",
+      "useCase_zh": "開發者想讓兩個代理在同一個儲存庫嘗試不同修法，再並排檢視差異並擇一採用。",
+      "advantages_zh": [
+        "每個對話可使用各自的 worktree，互不影響",
+        "可用 Git 檢查點還原儲存庫變更",
+        "可沿用現有訂閱或 API 金鑰"
+      ],
       "at": "2026-09-20T02:52:47.860Z",
       "negativeConstraints_zh": [
-        "不適合需要複雜工具鏈的大型企業級應用程式",
-        "需要大量內建外掛程式的使用者應避免此方案",
-        "需要導向式學習支援的初學者並不適用"
+        "桌面應用程式需要 macOS 13.5 以上",
+        "獨立的 npm 套件尚未發布",
+        "檢查點無法還原儲存庫以外的變更"
       ]
     },
     "codex-plugin-cc": {
@@ -3711,14 +3750,17 @@
       ]
     },
     "colibri": {
-      "description_zh": "透過純 C 引擎與磁碟串流專家，在低 RAM 裝置上執行 GLM-5.2。",
-      "useCase_zh": "在記憶體資源有限的邊緣裝置或消費性硬體上部署大型語言模型。",
-      "advantages_zh": "純 C 實作，零外部依賴。透過專家串流最佳化低 RAM 消耗（25GB+）。在消費級硬體上提供高效能推論。",
+      "description_zh": "純 C 撰寫的推理引擎，從磁碟串流載入專家層，讓一般電腦也能執行超大型開放混合專家（MoE）模型，顯卡為選配。",
+      "useCase_zh": "使用者想在普通筆電或桌機上，本地執行 GLM、DeepSeek、Qwen 或 Kimi 等大型開放模型。",
+      "advantages_zh": [
+        "支援多個模型家族，也能直接讀取已發布的 GGUF 檔",
+        "有顯卡時可透過 CUDA 或 Vulkan 加速，沒有也能只用 CPU 執行",
+        "安裝程式會檢查電腦並推薦合適的模型"
+      ],
       "at": "2026-09-20T02:32:31.551Z",
       "negativeConstraints_zh": [
-        "不適合需要 GPU 加速的環境",
-        "不適合需要立即完整載入模型至記憶體的工作",
-        "不適合缺乏足夠磁碟 I/O 輸送量的系統"
+        "至少需要 8 GB 記憶體，最小的模型也需 22 GB 磁碟空間",
+        "從磁碟串流時，速度高度取決於磁碟效能"
       ]
     },
     "openhands": {
@@ -4649,9 +4691,8 @@
     },
     "hermes-studio-EKKOLearnAI": {
       "negativeConstraints_zh": [
-        "不適合直接用於模型訓練或微調",
-        "缺乏後端支援時，不適合低延遲即時推論",
-        "未設計用於獨立的 CLI 自動化任務"
+        "程式碼代理需在執行後端的機器上另行安裝 CLI",
+        "不適用於模型訓練或微調"
       ],
       "at": "2026-09-20T03:03:10.318Z"
     },
@@ -5324,9 +5365,8 @@
     },
     "openhuman": {
       "negativeConstraints_zh": [
-        "不適合需要即時多使用者同步的雲端依賴型即時協作場景。",
-        "需要伺服器等級運算與擴展能力的高吞吐量生產負載應避免使用。",
-        "需要免自訂設定的預訓練企業整合方案的使用者並非理想選擇。"
+        "仍為早期測試版，可能有不穩定之處",
+        "速度與成本數字來自專案自己的測試"
       ],
       "at": "2026-09-20T03:18:31.111Z"
     },
@@ -5802,9 +5842,8 @@
     },
     "dsh-desktop-bruc3van": {
       "negativeConstraints_zh": [
-        "非 DeepSeek 官方出品，遇到執行時核心 Bug 需回報官方而非客戶端倉庫",
-        "不適用於需自定義大幅修改 Web UI 前端介面的情境",
-        "不適用於純無頭伺服器（Headless Server）部署"
+        "並非 DeepSeek 官方產品",
+        "企業功能需要另外部署管理伺服器"
       ],
       "at": "2026-09-20T03:17:11.112Z"
     },
@@ -6241,9 +6280,9 @@
     },
     "cue": {
       "negativeConstraints_zh": [
-        "無法確保在 macOS 15.4+ 上進行螢幕共享時完全不可見，因為現代擷取工具可能偵測到浮動面板。",
-        "透過系統環回進行會議音訊擷取需要 macOS 14.4+；較舊版本會保持靜音。",
-        "在監控考試或求職面試中使用 cue 可能違反平台服務條款或同意法律。"
+        "在螢幕分享中隱藏僅為盡力而為，無法保證，macOS 15.4 以上尤其如此",
+        "macOS 需 14.4 以上才能擷取會議聲音",
+        "用於考試、面試或錄音會議可能違反規定或同意相關法律"
       ],
       "at": "2026-10-04T03:24:09.310Z"
     },
@@ -6994,7 +7033,7 @@
       "at": "2026-11-14T13:40:07.612Z"
     },
     "ccbaga": {
-      "description_zh": "無說明。",
+      "description_zh": "適用 macOS、Linux 與 Windows 的桌面工具，用來管理本機 Claude 身分、搭配瀏覽器的指紋與系統地區設定，並與網路出口比對。",
       "negativeConstraints_zh": [
         "限用於 macOS 12+ 的 Apple Silicon、Linux x86_64 (GTK3/WebKitGTK) 以及 Windows 10/11 x86_64；Intel macOS 與 Linux ARM64 不支援。",
         "Windows 安裝程式未經 Authenticode 簽署，可能會觸發 SmartScreen 警告或被企業安全政策封鎖。",
@@ -7012,7 +7051,7 @@
       "at": "2026-11-14T13:40:07.612Z"
     },
     "plexo": {
-      "description_zh": "無說明。",
+      "description_zh": "桌面下載管理工具，可結合 Wi-Fi、乙太網路與行動網路等多條連線，加快檔案與 torrent 下載。",
       "negativeConstraints_zh": [
         "若多個網卡連接至同一路由器或共用單一上游連線，不會提升速度。",
         "Windows 安裝程式未進行程式碼簽署，需手動略過安全警告。",
@@ -7068,7 +7107,7 @@
       "at": "2026-11-14T13:40:15.504Z"
     },
     "hghub": {
-      "description_zh": "YellowFruit 第三方客戶端",
+      "description_zh": "透過使用者自行安裝的 JavaScript 外掛瀏覽與播放內容的通用影片播放器，本身不內建任何內容來源。",
       "at": "2026-11-14T13:40:22.437Z"
     },
     "agent-skills": {

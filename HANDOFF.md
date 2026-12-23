@@ -369,6 +369,32 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-23 全庫說明盤點：修正 27 筆錯誤或過期的資料
+
+**做法**：以 GraphQL 抓 868 支工具的 GitHub 現行說明逐一比對；585 筆文字不同，多數只是改寫。約 30 筆可疑者再讀 README 確認。
+
+**處理**
+- 停用（改為 `deprecated`）：`dsh-go`（repo 404）、`mediacrawler`（作者刪除全部程式碼）、`deepseek-reasonix`（2026-11-12 停止維護，說明也寫錯）。
+- 搬遷：`nativ` 改指向 `Neywa-Labs/nativ`。
+- 用途寫錯 9 筆：`hallmark`、`karpathy-llm-wiki`、`vercel-ai-skills`、`ui-skills`、`jetbrains-cc-gui`、`loopx`、`rigorpilot-skills`、`nousresearch-hermes-coding-agent`、`the-evolution-of-a-go-programmer`。
+- 收錄後已改變 10 筆：`caveman-code`、`openhuman`、`hermes-studio-EKKOLearnAI`、`dsh-desktop-bruc3van`、`ai-pose-gallery-zh`、`sequential-thinking-skill`、`mcp-sequential-thinking`、`hghub`、`colibri`、`cue`。
+- 說明空白或過窄 4 筆：`plexo`、`ccbaga`、`mars`、`moneyprinterv2`。
+- 同步修正觸發詞、wiki 詞條（20 筆）與翻譯快取。
+
+**根因**：早期說明由 LLM 依名稱推測，錯誤再傳到觸發詞、詞條與評測題；排程只更新星數，不檢查說明或 repo 是否仍存在。
+
+**量測**（367 題）：首位 180 → 180、前 3 名 242 → 239、前 5 名 274 → 270；16 題無對應工具仍全部判 `no-match`。
+- 另有 3 題進、3 題出前 5 名，互相抵銷。離開的 c251、b27 目前首位是 `hallmark`、`caveman-code`，屬新詞條的誤命中，未為評測題調整文字。
+- 淨減 4 題都是期望答案本身有問題：c65（`vercel-ai-skills`）、c219（`hallmark`）依錯誤說明出題；c120（`mediacrawler`）已不存在；c204（`mcp-sequential-thinking`）用途已改。
+- **評測集未改**，待用戶決定是否修訂這 4 題。
+
+**待辦**
+- 另有 9 支 active 工具的 repo 已封存（例 `autogen`、`polaris-react`），39 個 repo 已改名（GitHub 目前會轉址）。
+- 分類未動：`hallmark`（開發工具）、`karpathy-llm-wiki`（學習資源）、`openhuman`（知識管理）可能不再合適；`hghub` 是影片播放器，可能不符收錄範圍。
+- 本次主要比對一行說明，使用情境與限制若過期仍可能漏掉；子目錄工具 44 支與無 GitHub 說明者 35 支無從比對。
+
+**驗證**：`npm test` 660／658 pass／0 fail／2 skip；13 項檢查皆通過。
+
 ### 2026-12-23 更新過期的 strata 資料
 
 **問題**：搜「在自己的電腦上跑大型語言模型，支援 AMD 顯卡」時，`strata` 不在前 5 名。
@@ -381,7 +407,7 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 **量測**（融合 30 筆候選，CLI／MCP 所用路徑）：7 種問法進前 5 名由 1 題增為 5 題；367 題評測不變（首位 180、前 5 名 274）。
 7 種問法是為這次檢查自擬的，不是獨立測試；「用 AMD GPU 做本地 LLM 推理」由第 8 名降到第 12 名。
 
-**待辦**：排程的星數同步不會改寫說明文字，其他更新快的專案可能也過期，尚未盤點。
+**待辦**：排程的星數同步不會改寫說明文字，其他更新快的專案可能也過期（同日已盤點並修正 27 筆，見上一節）。
 
 ### 2026-12-23 搜工具全名時固定排第 1
 
