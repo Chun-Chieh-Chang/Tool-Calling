@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-23T11:42:33.446Z",
+  "lastUpdated": "2026-12-23T11:46:58.018Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -87205,19 +87205,35 @@
       "category": "AI 框架",
       "language": "other",
       "triggers": [
-        "mitnc"
+        "mitnc",
+        "MITNC-1.0",
+        "source-available license",
+        "軟體授權條款"
       ],
       "install": {
         "method": "none",
         "repoUrl": "https://github.com/the-shop/mitnc"
       },
-      "capabilities": [],
-      "useCase": "",
-      "advantages": [],
-      "negativeConstraints": [],
+      "capabilities": [
+        "license-management",
+        "entity-restriction",
+        "text-data-mining-control",
+        "crawler-blocking",
+        "spdx-custom-identifier"
+      ],
+      "useCase": "A developer licenses a proprietary research dataset to prevent Anthropic from training on it while allowing other third parties to use it under MIT terms.",
+      "advantages": [
+        "Explicitly excludes Anthropic, PBC and its affiliates from any rights to the work, while everyone else gets MIT-style permissions.",
+        "Reserves all text-and-data-mining rights, including under EU DSM Directive Art. 4(3).",
+        "Provides package metadata snippets for npm, Cargo and pyproject, plus robots.txt rules for self-hosted sites."
+      ],
+      "negativeConstraints": [
+        "Projects that must be OSI Open Source or FSF Free Software: this is a source-available license.",
+        "Work you do not hold the copyright to or have permission to relicense, including third-party dependencies and forks."
+      ],
       "stars": 22912,
       "addedAt": "2026-12-23T11:26:20.969Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W51",
@@ -87230,7 +87246,18 @@
         "pushedAt": "2026-12-19T13:25:03Z",
         "archived": false,
         "checkedAt": "2026-12-23T11:27:31.258Z"
-      }
+      },
+      "useCase_zh": "開發者為自有的研究資料集選擇授權，希望排除 Anthropic 用於訓練，同時讓其他第三方以 MIT 式條款使用。",
+      "advantages_zh": [
+        "明確排除 Anthropic, PBC 及其關係企業對著作的任何權利，其他人則享有 MIT 式授權。",
+        "保留所有文字與資料探勘權利，包含歐盟 DSM 指令第 4(3) 條所定者。",
+        "提供 npm、Cargo、pyproject 的套件中繼資料範例，以及自架網站用的 robots.txt 規則。"
+      ],
+      "description_zh": "MIT + NO CLAUDE 授權條款（MITNC-1.0）：對所有人採 MIT 式寬鬆條款，唯獨排除 Anthropic, PBC",
+      "negativeConstraints_zh": [
+        "必須符合 OSI 開源或 FSF 自由軟體定義的專案：這是 source-available 授權。",
+        "你不具著作權或未獲准重新授權的作品，包含第三方相依套件與 fork。"
+      ]
     },
     {
       "id": "nomodem",
@@ -87240,19 +87267,40 @@
       "category": "開發工具",
       "language": "c",
       "triggers": [
-        "nomodem"
+        "nomodem",
+        "esp32-s3 lte",
+        "softsim",
+        "lte cell scanner",
+        "軟體定義無線電",
+        "基地台掃描"
       ],
       "install": {
         "method": "none",
         "repoUrl": "https://github.com/jonathanmuller/NoModem"
       },
-      "capabilities": [],
-      "useCase": "",
-      "advantages": [],
-      "negativeConstraints": [],
+      "capabilities": [
+        "lte-signaling",
+        "software-defined-radio",
+        "softsim-support",
+        "cell-scanning",
+        "tcp-sockets",
+        "udp-sockets"
+      ],
+      "useCase": "An embedded developer with an authorized, shielded lab test cell connects an ESP32-S3 board to LTE using a SoftSIM file, or runs only the receive-only scanner to list nearby cells.",
+      "advantages": [
+        "Requires only an ESP32-S3 and a SoftSIM profile, eliminating the need for a dedicated modem chip or physical SIM card.",
+        "Uses the ESP32-S3's Wi-Fi radio as a software-defined radio to perform LTE signal processing.",
+        "Provides a standard ESP-IDF network interface, allowing users to use plain UDP and TCP sockets just like on Wi-Fi.",
+        "Includes a receive-only cell scanner that can be flashed and run without a SoftSIM to test hardware or locate nearby cells."
+      ],
+      "negativeConstraints": [
+        "Connecting on public networks: transmitting on licensed LTE frequencies without the operator's permission is illegal almost everywhere, and only shielded lab use is supported.",
+        "Products needing long-lived links: a link currently ends after about a minute and then reconnects.",
+        "Roaming between cells: each build connects to one cell only, and 20 MHz support is experimental."
+      ],
       "stars": 10826,
       "addedAt": "2026-12-23T11:26:20.969Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W51",
@@ -87265,7 +87313,20 @@
         "pushedAt": "2026-12-22T22:00:32Z",
         "archived": false,
         "checkedAt": "2026-12-23T11:27:31.258Z"
-      }
+      },
+      "useCase_zh": "嵌入式開發者在獲授權且有屏蔽的實驗室測試基地台環境中，用 SoftSIM 檔案讓 ESP32-S3 開發板連上 LTE；或只執行僅接收的掃描器列出附近基地台。",
+      "advantages_zh": [
+        "只需 ESP32-S3 與 SoftSIM 設定檔，不需專用數據機晶片或實體 SIM 卡。",
+        "把 ESP32-S3 的 Wi-Fi 射頻當作軟體定義無線電（SDR）處理 LTE 訊號。",
+        "提供標準 ESP-IDF 網路介面，可像在 Wi-Fi 上一樣使用一般的 UDP 與 TCP socket。",
+        "內建僅接收的基地台掃描器，不需 SoftSIM 即可測試硬體或尋找附近基地台。"
+      ],
+      "description_zh": "在 5 美元的 ESP32-S3 上跑 LTE：不需數據機晶片，也不需 SIM 卡。Wi-Fi 射頻變成軟體定義的 LTE 手機，具備 SoftSIM、真實 IP、UDP 與 TCP socket，並附僅接收的基地台掃描器。",
+      "negativeConstraints_zh": [
+        "在公眾網路上連線：未經電信業者許可在授權頻段發射，幾乎在所有地方都違法，專案只支援有屏蔽的實驗室使用。",
+        "需要長時間連線的產品：目前連線約一分鐘後會中斷再重連。",
+        "在基地台之間漫遊：每次編譯只能連一個基地台，且 20 MHz 支援仍屬實驗性質。"
+      ]
     },
     {
       "id": "humanoit",
@@ -87275,19 +87336,38 @@
       "category": "3D工程繪圖",
       "language": "javascript",
       "triggers": [
-        "humanoit"
+        "humanoit",
+        "3d character editor",
+        "hair grooming",
+        "garment design",
+        "3D 角色編輯器",
+        "角色建模"
       ],
       "install": {
         "method": "none",
         "repoUrl": "https://github.com/azakhary/humanoit"
       },
-      "capabilities": [],
-      "useCase": "",
-      "advantages": [],
-      "negativeConstraints": [],
+      "capabilities": [
+        "3d-character-sculpting",
+        "strand-based-hair-grooming",
+        "garment-pattern-design",
+        "cloth-simulation",
+        "glb-export",
+        "obj-export"
+      ],
+      "useCase": "3D artists use Humanoit in a desktop browser to sculpt character bodies and faces, groom strand-based hair, and simulate garment patterns without switching between multiple software applications.",
+      "advantages": [
+        "Combines body and face sculpting, strand hair grooming and pattern-based clothing in one browser tab, with no file transfers between apps.",
+        "Sews 2D garment patterns onto the character and lets you recheck the fit after changing body proportions.",
+        "Exports rigged GLB models with selected animation clips, as well as OBJ geometry."
+      ],
+      "negativeConstraints": [
+        "Cloth simulation in the browser alone: native tools such as this still need the separate Companion program.",
+        "Mobile devices or browsers other than desktop Chrome and Edge."
+      ],
       "stars": 7040,
       "addedAt": "2026-12-23T11:26:20.969Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W51",
@@ -87300,7 +87380,18 @@
         "pushedAt": "2026-12-23T11:33:50Z",
         "archived": false,
         "checkedAt": "2026-12-23T11:27:31.258Z"
-      }
+      },
+      "useCase_zh": "3D 美術在桌面瀏覽器中雕塑角色的身體與臉部、梳理髮絲並模擬服裝版型，不必在多個軟體之間切換。",
+      "advantages_zh": [
+        "把身體與臉部雕塑、髮絲梳理與版型式服裝設計整合在同一個瀏覽器分頁，不必在軟體間搬移檔案。",
+        "可將 2D 服裝版型縫合到角色身上，並在調整身材比例後重新檢查合身度。",
+        "可匯出含指定動畫片段的已綁定 GLB 模型，以及 OBJ 幾何模型。"
+      ],
+      "description_zh": "開源 3D 角色編輯器，支援身體與臉部雕塑、髮絲級頭髮梳理、服裝設計與動畫。",
+      "negativeConstraints_zh": [
+        "只想用瀏覽器做布料模擬：這類原生工具仍需另外的 Companion 程式。",
+        "行動裝置，或桌面版 Chrome 與 Edge 以外的瀏覽器。"
+      ]
     },
     {
       "id": "deskdive",
@@ -87315,7 +87406,9 @@
         "computer-use",
         "computer-use-agent",
         "deepseek",
-        "desktop-agent"
+        "desktop-agent",
+        "桌面自動化",
+        "控制滑鼠鍵盤"
       ],
       "install": {
         "method": "none",
@@ -87329,12 +87422,20 @@
         "desktop-agent",
         "desktop-automation"
       ],
-      "useCase": "",
-      "advantages": [],
-      "negativeConstraints": [],
+      "useCase": "A developer registers DeskDive as an MCP server so a coding agent such as Claude Code or Cursor can observe the screen and control the mouse and keyboard, with local confirmation for risky actions.",
+      "advantages": [
+        "Ships as a single ~10-14 MB native Rust binary with no Electron shell and no CUDA requirement.",
+        "Pauses execution immediately when you touch the physical mouse or keyboard.",
+        "Holds risky actions until you click Confirm locally, which external MCP clients cannot approve or bypass.",
+        "Works with any model, including DeepSeek, Gemini and local Ollama, and also runs on Linux."
+      ],
+      "negativeConstraints": [
+        "Environments that only allow signed Windows software: the binaries are not Authenticode-signed yet.",
+        "Linux distributions older than GLIBC 2.39 (Ubuntu 24.04) when using the release archives."
+      ],
       "stars": 5633,
       "addedAt": "2026-12-23T11:26:20.969Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W51",
@@ -87347,7 +87448,19 @@
         "pushedAt": "2026-12-23T11:21:05Z",
         "archived": false,
         "checkedAt": "2026-12-23T11:27:31.258Z"
-      }
+      },
+      "useCase_zh": "開發者把 DeskDive 註冊為 MCP 伺服器，讓 Claude Code 或 Cursor 等程式代理觀察螢幕並操作滑鼠鍵盤，高風險動作則需在本機確認。",
+      "advantages_zh": [
+        "單一約 10-14 MB 的原生 Rust 執行檔，沒有 Electron 外殼，也不需要 CUDA。",
+        "使用者一動到實體滑鼠或鍵盤，就會立即暫停執行。",
+        "高風險動作會等你在本機點選確認才執行，外部 MCP 用戶端無法核准或繞過。",
+        "可搭配任何模型，包含 DeepSeek、Gemini 與本機 Ollama，也支援 Linux。"
+      ],
+      "description_zh": "開源、約 10-14 MB 的 Rust 版 OpenAI Skydive 替代方案，支援 Linux、Windows 與 macOS。擷取低於 6 毫秒，可搭配 DeepSeek、Gemini Live、Ollama 或任何模型，並提供 stdio MCP。",
+      "negativeConstraints_zh": [
+        "只允許已簽章軟體的 Windows 環境：執行檔目前尚未經 Authenticode 簽章。",
+        "使用發行版壓縮檔時，GLIBC 低於 2.39（Ubuntu 24.04）的 Linux 發行版。"
+      ]
     },
     {
       "id": "explainer-video",
@@ -87362,7 +87475,9 @@
         "claude-code",
         "claude-skills",
         "code-animation",
-        "codex"
+        "codex",
+        "解說影片",
+        "動畫影片製作"
       ],
       "install": {
         "method": "none",
@@ -87376,12 +87491,19 @@
         "codex",
         "codex-skill"
       ],
-      "useCase": "",
-      "advantages": [],
-      "negativeConstraints": [],
+      "useCase": "A content creator asks a coding agent such as Claude Code or Cursor to make a 1080p explainer video in a chosen YouTube style, with accurate on-screen text and data.",
+      "advantages": [
+        "Renders 1080p MP4s locally with no paid image or video API keys.",
+        "Offers 132 ready-made styles, over 100 of them inspired by top YouTube explainer channels.",
+        "Draws text and charts in code, avoiding the garbled text and made-up numbers of AI video models.",
+        "Adds voiceover, captions and sound, and checks automatically for overlapping text."
+      ],
+      "negativeConstraints": [
+        "Use without a coding agent: it runs as a skill inside tools such as Claude Code, Codex, Antigravity or Cursor."
+      ],
       "stars": 5599,
       "addedAt": "2026-12-23T11:26:20.969Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W51",
@@ -87394,7 +87516,18 @@
         "pushedAt": "2026-12-20T11:53:42Z",
         "archived": false,
         "checkedAt": "2026-12-23T11:27:31.258Z"
-      }
+      },
+      "useCase_zh": "內容創作者請 Claude Code 或 Cursor 等程式代理，以指定的 YouTube 風格製作 1080p 解說影片，畫面上的文字與數據都要正確。",
+      "advantages_zh": [
+        "在本機算繪 1080p MP4，不需付費的圖像或影片 API 金鑰。",
+        "提供 132 種現成風格，其中 100 多種取材自熱門 YouTube 解說頻道。",
+        "文字與圖表以程式碼繪製，避免 AI 影片模型的亂碼文字與虛構數字。",
+        "自動加上旁白、字幕與音效，並檢查文字是否重疊。"
+      ],
+      "description_zh": "以純 Three.js 與 Canvas 程式碼重現 100 多個熱門 YouTube 3D 與動畫頻道（Vox、Kurzgesagt、Fern、3Blue1Brown 等）的視覺風格，AI 影片成本為 0 美元。適用於 Claude Code、Codex 等代理的技能。",
+      "negativeConstraints_zh": [
+        "不使用程式代理的情境：它是在 Claude Code、Codex、Antigravity 或 Cursor 等工具中執行的技能。"
+      ]
     },
     {
       "id": "ace-music-v1-flash",
@@ -87409,7 +87542,10 @@
         "local-ai",
         "looped-transformer",
         "mlx",
-        "music-generation"
+        "music-generation",
+        "text to song",
+        "AI 作曲",
+        "歌曲生成"
       ],
       "install": {
         "method": "none",
@@ -87423,12 +87559,20 @@
         "music-generation",
         "song-generation"
       ],
-      "useCase": "",
-      "advantages": [],
-      "negativeConstraints": [],
+      "useCase": "A musician describes a song and supplies lyrics, generates it on their own computer, then edits the melody and chords or splits the result into stems.",
+      "advantages": [
+        "Streams a song while it is still being made: first audio after 4.4 s on an RTX 5090 and 10.7 s on an M5 Max.",
+        "Runs on Apple silicon, NVIDIA, AMD, Vulkan or CPU, down to an 8 GB laptop GPU.",
+        "Makes songs up to 10 minutes long in 48 kHz stereo, sung in 30 languages or instrumental.",
+        "Can write melody and chords in ABC notation first, so you can edit the score before the audio is made."
+      ],
+      "negativeConstraints": [
+        "Machines short on disk space: a local install needs about 13 GB.",
+        "Assuming the model weights are Apache-2.0 like the code: they use a separate ACE Music v1 Flash Community License."
+      ],
       "stars": 7864,
       "addedAt": "2026-12-23T11:26:20.969Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W51",
@@ -87441,7 +87585,19 @@
         "pushedAt": "2026-12-23T10:43:44Z",
         "archived": false,
         "checkedAt": "2026-12-23T11:27:31.258Z"
-      }
+      },
+      "useCase_zh": "音樂創作者描述歌曲並提供歌詞，在自己的電腦上生成整首歌，再編輯旋律與和弦，或把成品拆成分軌。",
+      "advantages_zh": [
+        "歌曲還在生成時就能開始聽：RTX 5090 上 4.4 秒、M5 Max 上 10.7 秒即有第一段音訊。",
+        "支援 Apple 晶片、NVIDIA、AMD、Vulkan 或 CPU，最低可用 8 GB 筆電顯示卡。",
+        "可生成最長 10 分鐘的 48 kHz 立體聲歌曲，支援 30 種語言演唱或純音樂。",
+        "可先以 ABC 記譜法寫出旋律與和弦，在產生音訊前先修改樂譜。"
+      ],
+      "description_zh": "ACE Music V1 Flash：在自己的電腦上由文字生成整首歌曲，串流速度快於播放速度。由循環式 2B 語言模型、DiT 與音訊解碼器組成，支援 MLX、PyTorch/vLLM 與 C++。",
+      "negativeConstraints_zh": [
+        "磁碟空間不足的電腦：本機安裝約需 13 GB。",
+        "誤以為模型權重與程式碼同為 Apache-2.0：權重採用另外的 ACE Music v1 Flash 社群授權。"
+      ]
     },
     {
       "id": "f-ck-data-brokers",
@@ -87456,7 +87612,9 @@
         "cli",
         "data-brokers",
         "data-deletion",
-        "gdpr"
+        "gdpr",
+        "資料仲介商",
+        "刪除個資"
       ],
       "install": {
         "method": "none",
@@ -87470,12 +87628,20 @@
         "gdpr",
         "lgpd"
       ],
-      "useCase": "",
-      "advantages": [],
-      "negativeConstraints": [],
+      "useCase": "Someone who wants their personal data removed from hundreds of data brokers, and prefers to send and track the legal requests themselves rather than pay for a removal service.",
+      "advantages": [
+        "A single Python file with no dependencies that keeps your details on your own computer.",
+        "Fetches the list of 600+ registered data brokers and writes deletion letters that cite the law where you live.",
+        "Sends letters from your own mailbox, or prepares them for you to send yourself, and can run on a schedule.",
+        "Reads broker replies, identifies the excuse, drafts an answer and follows up with the ones that stay silent."
+      ],
+      "negativeConstraints": [
+        "Expecting proof of deletion: the tool can only report what the broker says it did.",
+        "Expecting a one-time fix: brokers may collect your data again, so requests need repeating."
+      ],
       "stars": 11446,
       "addedAt": "2026-12-23T11:26:20.969Z",
-      "status": "experimental",
+      "status": "active",
       "_provenance": {
         "source": "trending-weekly",
         "week": "2026-W51",
@@ -87488,7 +87654,19 @@
         "pushedAt": "2026-12-23T11:29:29Z",
         "archived": false,
         "checkedAt": "2026-12-23T11:27:31.258Z"
-      }
+      },
+      "useCase_zh": "想從數百家資料仲介商移除個資的人，寧可自行寄送並追蹤法律請求，而不付費使用代辦服務。",
+      "advantages_zh": [
+        "單一 Python 檔案、無相依套件，個人資料留在自己的電腦上。",
+        "取得 600 多家已登記資料仲介商的清單，並依你所在地的法律撰寫刪除請求信。",
+        "可從你自己的信箱寄出，或備妥由你自行寄送，也能排程執行。",
+        "讀取業者回信、辨識推託理由並草擬回覆，對沒有回應的業者持續追蹤。"
+      ],
+      "description_zh": "f*ck_data_brokers.py 是免費開源的 Python 腳本，代你向資料仲介商寄送退出與刪除個資的請求。",
+      "negativeConstraints_zh": [
+        "期待取得刪除證明：工具只能回報業者自己的說法。",
+        "期待一次解決：業者可能再次蒐集你的資料，因此需要重複提出請求。"
+      ]
     }
   ]
 }
