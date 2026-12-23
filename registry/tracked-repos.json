@@ -29923,12 +29923,12 @@
     "fullName": "gary23w/f-ck_data_brokers",
     "owner": "gary23w",
     "repo": "f-ck_data_brokers",
-    "initialStars": 2754,
-    "discoveredAt": "2026-11-30T11:08:04.500Z",
-    "sourceSnapshotWeek": "2026-W49",
-    "category": null,
+    "category": "安全性",
     "addedAt": "2026-12-23T11:26:20.969Z",
-    "status": "in_registry"
+    "status": "tracking",
+    "initialStars": 2754,
+    "sourceSnapshotWeek": "2026-W49",
+    "discoveredAt": "2026-11-30T11:08:04.500Z"
   },
   "opensetlabs/openset-llm": {
     "fullName": "opensetlabs/openset-llm",
@@ -31100,12 +31100,12 @@
     "fullName": "ACE-Music/ACE-Music-V1-Flash",
     "owner": "ACE-Music",
     "repo": "ACE-Music-V1-Flash",
-    "initialStars": 2327,
-    "discoveredAt": "2026-12-14T16:54:40.369Z",
-    "sourceSnapshotWeek": "2026-W51",
-    "category": null,
+    "category": "AI 框架",
     "addedAt": "2026-12-23T11:26:20.969Z",
-    "status": "in_registry"
+    "status": "tracking",
+    "initialStars": 2327,
+    "sourceSnapshotWeek": "2026-W51",
+    "discoveredAt": "2026-12-14T16:54:40.369Z"
   },
   "zhojyu/nedo": {
     "fullName": "zhojyu/nedo",
@@ -31390,56 +31390,56 @@
     "fullName": "the-shop/mitnc",
     "owner": "the-shop",
     "repo": "mitnc",
-    "initialStars": 16157,
-    "discoveredAt": "2026-12-21T08:26:54.932Z",
-    "sourceSnapshotWeek": "2026-W52",
-    "category": null,
+    "category": "AI 框架",
     "addedAt": "2026-12-23T11:26:20.969Z",
-    "status": "in_registry"
+    "status": "tracking",
+    "initialStars": 16157,
+    "sourceSnapshotWeek": "2026-W52",
+    "discoveredAt": "2026-12-21T08:26:54.932Z"
   },
   "jonathanmuller/NoModem": {
     "fullName": "jonathanmuller/NoModem",
     "owner": "jonathanmuller",
     "repo": "NoModem",
-    "initialStars": 8300,
-    "discoveredAt": "2026-12-21T08:26:54.932Z",
-    "sourceSnapshotWeek": "2026-W52",
-    "category": null,
+    "category": "開發工具",
     "addedAt": "2026-12-23T11:26:20.969Z",
-    "status": "in_registry"
+    "status": "tracking",
+    "initialStars": 8300,
+    "sourceSnapshotWeek": "2026-W52",
+    "discoveredAt": "2026-12-21T08:26:54.932Z"
   },
   "azakhary/humanoit": {
     "fullName": "azakhary/humanoit",
     "owner": "azakhary",
     "repo": "humanoit",
-    "initialStars": 5735,
-    "discoveredAt": "2026-12-21T08:26:54.932Z",
-    "sourceSnapshotWeek": "2026-W52",
-    "category": null,
+    "category": "3D工程繪圖",
     "addedAt": "2026-12-23T11:26:20.969Z",
-    "status": "in_registry"
+    "status": "tracking",
+    "initialStars": 5735,
+    "sourceSnapshotWeek": "2026-W52",
+    "discoveredAt": "2026-12-21T08:26:54.932Z"
   },
   "lymvista/DeskDive": {
     "fullName": "lymvista/DeskDive",
     "owner": "lymvista",
     "repo": "DeskDive",
-    "initialStars": 4671,
-    "discoveredAt": "2026-12-21T08:26:54.932Z",
-    "sourceSnapshotWeek": "2026-W52",
-    "category": null,
+    "category": "AI 框架",
     "addedAt": "2026-12-23T11:26:20.969Z",
-    "status": "in_registry"
+    "status": "tracking",
+    "initialStars": 4671,
+    "sourceSnapshotWeek": "2026-W52",
+    "discoveredAt": "2026-12-21T08:26:54.932Z"
   },
   "doorlessai/explainer-video": {
     "fullName": "doorlessai/explainer-video",
     "owner": "doorlessai",
     "repo": "explainer-video",
-    "initialStars": 4637,
-    "discoveredAt": "2026-12-21T08:26:54.932Z",
-    "sourceSnapshotWeek": "2026-W52",
-    "category": null,
+    "category": "AI 框架",
     "addedAt": "2026-12-23T11:26:20.969Z",
-    "status": "in_registry"
+    "status": "tracking",
+    "initialStars": 4637,
+    "sourceSnapshotWeek": "2026-W52",
+    "discoveredAt": "2026-12-21T08:26:54.932Z"
   },
   "Bndrwe/bob": {
     "fullName": "Bndrwe/bob",
@@ -31729,9 +31729,9 @@
   },
   "_meta": {
     "total": 3093,
-    "inRegistry": 823,
-    "trackedOnly": 2270,
-    "lastGenerated": "2026-12-23T11:26:21.030Z"
+    "inRegistry": 830,
+    "trackedOnly": 2263,
+    "lastGenerated": "2026-12-23T11:42:09.472Z"
   },
-  "lastGenerated": "2026-12-23T11:26:20.969Z"
+  "lastGenerated": "2026-12-23T11:42:09.419Z"
 }
