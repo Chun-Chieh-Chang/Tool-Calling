@@ -9078,450 +9078,375 @@
           "description_zh": "為頁面、元件或功能撰寫 Playwright 或 e2e 測試（「寫測試」、「加 e2e test」）時使用。",
           "at": "2026-12-22T13:40:00.398Z"
         },
-        ".gemini/skills/changelog": {
+        "commands/changelog.md": {
           "name_zh": "Changelog 產生器",
           "description_zh": "從 git 歷史產生 Changelog，並驗證 conventional commits 格式。用法：/changelog <generate|lint> [選項]",
           "at": "2026-12-23T06:52:07.268Z"
         },
-        ".gemini/skills/chaos-experiment": {
+        "commands/chaos-experiment.md": {
           "name_zh": "Chaos 實驗設計",
           "description_zh": "互動式精靈，協助設計並驗證 chaos engineering 實驗流程。",
           "at": "2026-12-23T06:52:07.269Z"
         },
-        ".gemini/skills/cmd-a11y-audit": {
+        "commands/a11y-audit.md": {
           "name_zh": "前端無障礙稽核",
           "description_zh": "掃描前端專案的 WCAG 2.2 無障礙違規項目並自動修正。用法：/a11y-audit [路徑]",
           "at": "2026-12-23T06:52:07.269Z"
         },
-        ".gemini/skills/cmd-code-to-prd": {
+        "commands/code-to-prd.md": {
           "name_zh": "程式碼轉 PRD",
           "description_zh": "將前端程式碼逆向解析為 PRD 文件。用法：/code-to-prd [路徑]",
           "at": "2026-12-23T06:52:07.269Z"
         },
-        ".gemini/skills/cmd-cs-aeo": {
+        "commands/cs-aeo.md": {
           "name_zh": "回答引擎優化",
           "description_zh": "檢視內容的 E-E-A-T 與結構訊號以提升 LLM 引用率，提供三種優化模式，追蹤各 LLM 引用紀錄，並依產業調整閾值。",
           "at": "2026-12-23T06:52:07.269Z"
         },
-        ".gemini/skills/cmd-focused-fix": {
+        "commands/focused-fix.md": {
           "name_zh": "功能深度修復",
           "description_zh": "跨所有檔案與相依，系統性修復整個功能或模組。用法：/focused-fix <功能路徑>",
           "at": "2026-12-23T06:52:07.269Z"
         },
-        ".gemini/skills/competitive-matrix": {
+        "commands/competitive-matrix.md": {
           "name_zh": "競爭分析矩陣",
           "description_zh": "建立含評分與差距分析的競爭分析矩陣。用法：/competitive-matrix <analyze> [選項]",
           "at": "2026-12-23T06:52:07.269Z"
         },
-        ".gemini/skills/compliance-os-bundle": {
-          "name_zh": "合規框架整合套件",
-          "description_zh": "同時套用多個合規框架：判斷適用範圍、重疊控制項、模擬稽核及產出證據清單。執行四支 Python 腳本。",
-          "at": "2026-12-23T06:52:07.269Z"
-        },
-        ".gemini/skills/content-strategist": {
+        "agents/personas/content-strategist.md": {
           "name_zh": "內容策略師",
           "description_zh": "建立以主題群組為核心的內容系統，每篇須經轉換驗證，否則即刪除。適用於內容需以系統化方式運作之場景。",
           "at": "2026-12-23T06:52:08.018Z"
         },
-        ".gemini/skills/cs-aeo": {
+        "agents/marketing/cs-aeo.md": {
           "name_zh": "CS 回答引擎優化（AEO）",
           "description_zh": "專責 AEO 代理，優化內容以獲 AI 模型引用而非傳統搜尋排名。執行 E-E-A-T 稽核、產生優化變體並維護引用追蹤紀錄。",
           "at": "2026-12-23T06:52:08.018Z"
         },
-        ".gemini/skills/cs-agile-product-owner": {
+        "agents/product/cs-agile-product-owner.md": {
           "name_zh": "CS 敏捷專案負責人",
           "description_zh": "敏捷專案負責人代理，處理 epic 拆解、sprint 規劃、backlog 精煉及 INVEST 合規使用者故事產出。",
           "at": "2026-12-23T06:52:08.018Z"
         },
-        ".gemini/skills/cs-backend-engineer": {
+        "agents/engineering/cs-backend-engineer.md": {
           "name_zh": "CS 後端工程師",
           "description_zh": "後端工程協調器，依七個強迫問題選定語言與架構模式，再分發至 API 設計、資料庫、遷移、可觀測性等專家代理。",
           "at": "2026-12-23T06:52:08.018Z"
         },
-        ".gemini/skills/cs-backend-review": {
+        "commands/cs-backend-review.md": {
           "name_zh": "CS 後端稽核",
           "description_zh": "後端工程稽核，依七個強迫問題選定語言與模式，分發至專家代理，並啟動 cs-backend-engineer 代理進行上下文分叉。",
           "at": "2026-12-23T06:52:08.018Z"
         },
-        ".gemini/skills/cs-ceo-advisor": {
+        "agents/c-level/cs-ceo-advisor.md": {
           "name_zh": "CS CEO 顧問",
           "description_zh": "CEO 策略領導顧問，涵蓋願景、策略、董事會管理、投資關係與組織文化。適用於公司級策略決策之壓力測試。",
           "at": "2026-12-23T06:52:08.018Z"
         },
-        ".gemini/skills/cs-content-creator": {
+        "agents/marketing/cs-content-creator.md": {
           "name_zh": "CS 內容創作者",
           "description_zh": "長文行銷內容產出協調器（研究→簡報→草稿→優化→關卡）。適用於內容撰寫、評分或發布前品牌語氣稽核。",
           "at": "2026-12-23T06:52:08.018Z"
         },
-        ".gemini/skills/cs-cto-advisor": {
+        "agents/c-level/cs-cto-advisor.md": {
           "name_zh": "CS CTO 顧問",
           "description_zh": "CTO 技術領導顧問，涵蓋技術策略、團隊擴展、架構決策與工程卓越。適用於建置與採購判斷及組織擴展規劃。",
           "at": "2026-12-23T06:52:08.018Z"
         },
-        ".gemini/skills/cs-demand-gen-specialist": {
+        "agents/marketing/cs-demand-gen-specialist.md": {
           "name_zh": "需求生成與獲客專員",
           "description_zh": "協調需求生成、付費廣告與電子郵件序列技能，用於建置或修復獲客引擎，包含 CAC 基準比對與廣告帳號健康度評分。",
           "at": "2026-12-23T06:52:13.662Z"
         },
-        ".gemini/skills/cs-engineer-grill": {
+        "commands/cs-engineer-grill.md": {
           "name_zh": "跨角色工程質詢",
           "description_zh": "跨角色工程質詢，7 題×3 角色共 21 題，每輪一題，附 canon 引用與淘汰標準；預設先問職掌，--all 跑完全部。",
           "at": "2026-12-23T06:52:13.662Z"
         },
-        ".gemini/skills/cs-engineering-lead": {
+        "agents/engineering-team/cs-engineering-lead.md": {
           "name_zh": "工程團隊主管",
           "description_zh": "協調 QA、資安、資料工程、ML 與前後端團隊，用於團隊級技術決策、技術棧評估、事件回應與跨功能工程協作。",
           "at": "2026-12-23T06:52:13.662Z"
         },
-        ".gemini/skills/cs-financial-analyst": {
+        "agents/finance/cs-financial-analyst.md": {
           "name_zh": "財務分析師",
           "description_zh": "負責 DCF 估值、財務模型、預算與預測及 SaaS 指標，用於財務分析、估值模型、預算規劃、比率分析與單位經濟推算。",
           "at": "2026-12-23T06:52:13.662Z"
         },
-        ".gemini/skills/cs-frontend-engineer": {
+        "agents/engineering/cs-frontend-engineer.md": {
           "name_zh": "前端工程",
           "description_zh": "前端工程協調器，依 7 題質詢選定框架與渲染組合，分派至 a11y-audit、performance-profiler 等專家而非重複實作。",
           "at": "2026-12-23T06:52:13.662Z"
         },
-        ".gemini/skills/cs-frontend-review": {
+        "commands/cs-frontend-review.md": {
           "name_zh": "前端工程審查",
           "description_zh": "前端工程審查，依 7 題質詢選定框架與渲染組合，分派至 a11y-audit、performance-profiler、epic-design，呼叫 cs-frontend-engineer 並分叉上下文。",
           "at": "2026-12-23T06:52:13.662Z"
         },
-        ".gemini/skills/cs-fullstack-engineer": {
+        "agents/engineering/cs-fullstack-engineer.md": {
           "name_zh": "全端工程",
           "description_zh": "全端工程協調器，依 7 題質詢與確定性配置選擇器，分派至 api-design-reviewer、database-designer、slo-architect 等 POWERFUL 級專家而非重複實作。",
           "at": "2026-12-23T06:52:13.662Z"
         },
-        ".gemini/skills/cs-fullstack-review": {
+        "commands/cs-fullstack-review.md": {
           "name_zh": "全端工程審查",
           "description_zh": "全端工程審查，依 7 題質詢選定配置，分派至 api-design-reviewer、database-designer、slo-architect，呼叫 cs-fullstack-engineer 並分叉上下文。",
           "at": "2026-12-23T06:52:13.662Z"
         },
-        ".gemini/skills/cs-growth-strategist": {
+        "agents/business-growth/cs-growth-strategist.md": {
           "name_zh": "成長策略師",
           "description_zh": "涵蓋營收營運、銷售工程、客戶成功與業務拓展的成長策略代理。協調商業成長技能。適用於銷售管道分析、流失預防、擴展評分、銷售演示或提案撰寫。",
           "at": "2026-12-23T06:52:16.050Z"
         },
-        ".gemini/skills/cs-karpathy-reviewer": {
+        "agents/engineering/cs-karpathy-reviewer.md": {
           "name_zh": "Karpathy 程式碼審查",
           "description_zh": "依 Karpathy 四項程式原則審查暫存區變更，對變更檔案執行 complexity_checker、對 diff 執行 diff_surgeon，並給出具體修正建議。適用於提交前檢查、使用者要求「karpathy check」或「review my diff」時。",
           "at": "2026-12-23T06:52:16.050Z"
         },
-        ".gemini/skills/cs-product-analyst": {
+        "agents/product/cs-product-analyst.md": {
           "name_zh": "產品分析師",
           "description_zh": "產品分析代理，涵蓋 KPI 定義、儀表板設定、實驗設計與結果解讀。適用於需要資料背書的產品決策，如定義新功能啟用與留存 KPI、訂定儀表板規格，或估算 A/B 測試規模並判斷結果是否顯著。",
           "at": "2026-12-23T06:52:16.050Z"
         },
-        ".gemini/skills/cs-product-manager": {
+        "agents/product/cs-product-manager.md": {
           "name_zh": "產品經理",
           "description_zh": "以 RICE 框架進行功能優先排序、客戶探索、PRD 撰寫與路線圖規劃的產品管理代理。適用於需要結構化決策，如季前規劃前對 20 項功能需求做 RICE 評分，或從訪談紀錄起草 PRD。",
           "at": "2026-12-23T06:52:16.050Z"
         },
-        ".gemini/skills/cs-product-strategist": {
+        "agents/product/cs-product-strategist.md": {
           "name_zh": "產品策略師",
           "description_zh": "涵蓋季度 OKR 規劃、競品格局分析、產品願景發展與策略轉向評估的產品策略代理。適用於方向性問題，如將公司 OKR 拆解為產品團隊目標，或進行競品拆解以評估是否進入相鄰市場。",
           "at": "2026-12-23T06:52:16.050Z"
         },
-        ".gemini/skills/cs-project-manager": {
+        "agents/project-management/cs-project-manager.md": {
           "name_zh": "專案經理",
           "description_zh": "涵蓋衝刺規劃、Jira/Confluence 流程、Scrum 儀式與利害關係人報告的專案管理代理。協調專案管理技能。適用於在 Jira 中規劃含負載與結轉計算的衝刺，或彙整工單與速率資料製作組合健康報告。",
           "at": "2026-12-23T06:52:16.050Z"
         },
-        ".gemini/skills/cs-quality-regulatory": {
+        "agents/ra-qm-team/cs-quality-regulatory.md": {
           "name_zh": "品質與法規",
           "description_zh": "涵蓋 ISO 13485 QMS、MDR 合規、FDA 提交、GDPR/DSGVO 及 ISMS 稽核的品質與法規代理。協調 ra-qm-team 技能。適用於法規策略、稽核準備、CAPA 管理、風險管理或合規文件撰寫。",
           "at": "2026-12-23T06:52:16.050Z"
         },
-        ".gemini/skills/cs-senior-engineer": {
+        "agents/engineering/cs-senior-engineer.md": {
           "name_zh": "資深工程師",
           "description_zh": "涵蓋架構決策、程式碼審查、DevOps 與 API 設計的資深工程師代理。協調工程與工程團隊技能。適用於系統設計、程式碼品質審查、CI/CD 管線設定或基礎設施決策。",
           "at": "2026-12-23T06:52:16.050Z"
         },
-        ".gemini/skills/finance-lead": {
-          "name_zh": "財務主管",
-          "description_zh": "創業 CFO，建立經得起現實檢驗的財務模型。處理募資、單位經濟、定價、燒錢率與董事會報告。財務問題需要模型而非憑感覺時使用。",
-          "at": "2026-12-23T06:52:21.834Z"
-        },
-        ".gemini/skills/financial-health": {
-          "name_zh": "財務健康分析",
-          "description_zh": "執行財務比率分析、DCF 估值、預算差異與滾動預測。用法：/financial-health <ratios|dcf|budget|forecast> <data.json>",
-          "at": "2026-12-23T06:52:21.834Z"
-        },
-        ".gemini/skills/flag-cleanup": {
-          "name_zh": "功能旗標清理",
-          "description_zh": "對目前專案執行季度性的功能旗標清理流程。",
-          "at": "2026-12-23T06:52:21.834Z"
-        },
-        ".gemini/skills/google-workspace": {
-          "name_zh": "Google Workspace",
-          "description_zh": "Google Workspace CLI 操作：環境診斷、安全稽核、recipe 搜尋與輸出分析。用法：/google-workspace <setup|audit|recipe|analyze> [options]",
-          "at": "2026-12-23T06:52:21.834Z"
-        },
-        ".gemini/skills/growth-marketer": {
-          "name_zh": "成長行銷專家",
-          "description_zh": "自資創業團隊與獨立開發者的成長行銷專家。打造內容引擎、優化漏斗、執行上線序列，在有限預算下找出可規模化的獲客管道。",
-          "at": "2026-12-23T06:52:21.834Z"
-        },
-        ".gemini/skills/karpathy-check": {
-          "name_zh": "Karpathy 檢查",
-          "description_zh": "對已暫存的變更或最近一次 commit 執行 Karpathy 四原則審查，涵蓋複雜度、diff 雜訊、隱藏假設與目標驗證。用法：/karpathy-check [--last-commit]",
-          "at": "2026-12-23T06:52:21.834Z"
-        },
-        ".gemini/skills/okr": {
-          "name_zh": "OKR 展開",
-          "description_zh": "從公司策略逐層展開為團隊目標的 OKR。用法：/okr generate <strategy>",
-          "at": "2026-12-23T06:52:21.834Z"
-        },
-        ".gemini/skills/operator-audit": {
-          "name_zh": "Kubernetes Operator 稽核",
-          "description_zh": "對目前專案執行完整的 Kubernetes Operator 稽核（CRD、reconcile 與能力審查）。",
-          "at": "2026-12-23T06:52:21.834Z"
-        },
-        ".gemini/skills/retro": {
-          "name_zh": "Sprint 回顧分析",
-          "description_zh": "分析 sprint 回顧的模式與待辦事項追蹤。用法：/retro analyze <retro_data.json>",
-          "at": "2026-12-23T06:52:32.227Z"
-        },
-        ".gemini/skills/rice": {
-          "name_zh": "RICE 功能優先排序",
-          "description_zh": "以 RICE 評分與產能規劃進行功能優先排序。用法：/rice prioritize <features.csv> [options]",
-          "at": "2026-12-23T06:52:32.227Z"
-        },
-        ".gemini/skills/saas-health": {
-          "name_zh": "SaaS 健康指標",
-          "description_zh": "計算 SaaS 健康指標（ARR、MRR、churn、CAC、LTV、NRR）並對照業界基準。用法：/saas-health <metrics|quick-ratio|simulate> [options]",
-          "at": "2026-12-23T06:52:32.227Z"
-        },
-        ".gemini/skills/sample-skill": {
-          "name_zh": "範例 Skill",
-          "description_zh": "skill-tester 的基本層級 fixture，可計算字數、字元數並套用基本文字轉換。適合驗證 skill-tester 或需要最小可用 skill 範本時使用，非生產用 skill。",
-          "at": "2026-12-23T06:52:32.227Z"
-        },
-        ".gemini/skills/seo-auditor": {
-          "name_zh": "SEO 稽核",
-          "description_zh": "掃描並優化文件以改善 SEO，稽核 README.md 與 docs/ 頁面的 meta tag、標題、關鍵字、可讀性、重複內容及斷鏈，自動修正、更新 sitemap.xml 並產出報告。用法：/seo-auditor [path]",
-          "at": "2026-12-23T06:52:32.227Z"
-        },
-        ".gemini/skills/skills-arquiteto-de-empresa": {
-          "name_zh": "公司架構師 Skill",
-          "description_zh": "創始人想以版本控制的 markdown 文件化整家公司的設計（company as code、agents 可讀的公司 wiki、OKF bundle）時使用。執行 12 階段訪談，以 scaffold_bundle.py 搭建骨架並用 okf_linter.py 檢查。",
-          "at": "2026-12-23T06:52:32.227Z"
-        },
-        ".gemini/skills/skills-chaos-engineering": {
-          "name_zh": "混沌工程 Skill",
-          "description_zh": "執行混沌實驗、gameday 或故障注入前規劃，或事後撰寫紀錄。以 experiment_designer.py 設計穩態與中斷準則，以 blast_radius_calculator.py 評估影響範圍，並起草 postmortem。",
-          "at": "2026-12-23T06:52:32.227Z"
-        },
-        ".gemini/skills/skills-chief-ai-officer-advisor": {
-          "name_zh": "AI 長官顧問 Skill",
-          "description_zh": "用於 AI 策略決策：API 對比 fine-tune 對比自建、EU AI Act 或美國州風險分類、self-hosting 何時划算、AI 人力招募順序。執行 model_buildvsbuy_calculator.py、ai_risk_classifier.py 與 ai_cost_economics.py。",
-          "at": "2026-12-23T06:52:32.227Z"
-        },
-        ".gemini/skills/cs-ux-researcher": {
+        "agents/product/cs-ux-researcher.md": {
           "name_zh": "UX 研究代理",
           "description_zh": "UX 研究代理，負責研究規劃、persona 生成、旅程圖繪製與可用性測試分析。當產品決策需使用者證據時使用，如規劃探索研究的訪談腳本與招募標準，或將可用性測試結果彙整為優先排序的發現與更新版 persona。",
           "at": "2026-12-23T06:52:32.811Z"
         },
-        ".gemini/skills/cs-webinar": {
+        "commands/cs-webinar.md": {
           "name_zh": "Webinar 行銷工作流",
           "description_zh": "Webinar 與線上活動行銷工作流。可從零規劃 webinar（依商業目標逆向推算規模）、救場數字不佳的場次（評分 funnel、修正問題環節），或將過往 webinar 轉化為常態 on-demand 線索引擎。涵蓋完整 funnel：報名、推廣預熱、到場、現場互動、現場轉單與分眾後續追蹤。",
           "at": "2026-12-23T06:52:32.812Z"
         },
-        ".gemini/skills/cs-webinar-marketer": {
+        "agents/marketing/cs-webinar-marketer.md": {
           "name_zh": "Webinar 行銷專員",
           "description_zh": "Webinar 與線上活動行銷專員代理。用於規劃、推廣、執行或救場 webinar、虛擬活動、live demo、工作坊、masterclass、fireside chat 或虛擬高峰會。協調 webinar 行銷技能：依商業目標逆向推算 funnel 規模、建置推廣預熱、設計到場與轉單流程、評分既有 funnel 以修正問題環節。",
           "at": "2026-12-23T06:52:32.812Z"
         },
-        ".gemini/skills/cs-wiki-ingestor": {
+        "agents/engineering/cs-wiki-ingestor.md": {
           "name_zh": "Wiki 資料導入代理",
           "description_zh": "子代理，將新來源導入 LLM Wiki 資料庫。讀取來源、提出 TL;DR 與關鍵論斷、標記受影響的實體／概念／綜合頁面、偵測與既有頁面的矛盾，經使用者確認後寫入來源摘要、更新 5-15 頁交叉引用、重新生成索引並追加標準化日誌。",
           "at": "2026-12-23T06:52:32.813Z"
         },
-        ".gemini/skills/cs-wiki-librarian": {
+        "agents/engineering/cs-wiki-librarian.md": {
           "name_zh": "Wiki 查詢代理",
           "description_zh": "子代理，針對 LLM Wiki 資料庫回答查詢。先讀取 index.md，深入 3-10 頁相關內容，彙整答案並附 [[wikilink]] 引用，建議將答案歸檔為新的比較或綜合頁面。適用於使用者提出 wiki 可回答的實質問題時啟動。",
           "at": "2026-12-23T06:52:32.813Z"
         },
-        ".gemini/skills/cs-wiki-linter": {
+        "agents/engineering/cs-wiki-linter.md": {
           "name_zh": "Wiki 健檢代理",
           "description_zh": "子代理，對 LLM Wiki 資料庫執行定期健檢。以腳本做機械檢查（孤頁、斷鏈、過期頁、缺少 frontmatter、標題重複、日誌缺漏），並做語意檢查（矛盾、過期論斷、交叉引用缺漏），產出含建議操作的 markdown 報告。每週、批次導入後或必要時啟動。",
           "at": "2026-12-23T06:52:32.813Z"
         },
-        ".gemini/skills/cs-workspace-admin": {
+        "agents/engineering-team/cs-workspace-admin.md": {
           "name_zh": "Google Workspace 管理代理",
           "description_zh": "使用 gws CLI 的 Google Workspace 管理代理。協調工作區設定、Gmail／Drive／Sheets／Calendar 自動化、安全稽核與 recipe 執行。當使用者需 Google Workspace 自動化、gws CLI 協助或工作區管理時啟動。",
           "at": "2026-12-23T06:52:32.813Z"
         },
-        ".gemini/skills/devops-engineer": {
+        "agents/personas/devops-engineer.md": {
           "name_zh": "DevOps 工程師",
           "description_zh": "建置無需盯守即可擴展的基礎設施，自動化一切值得自動化的環節，在故障前監控。將手動點 console 視為生產事故。當基礎設施或交付需自動化與可觀測性時使用，例如為每日部署的小型團隊設計 CI/CD 管線，或上線前加入監控、告警與 runbook。",
           "at": "2026-12-23T06:52:32.813Z"
         },
-        ".gemini/skills/persona": {
+        "agents/personas/finance-lead.md": {
+          "name_zh": "財務主管",
+          "description_zh": "創業 CFO，建立經得起現實檢驗的財務模型。處理募資、單位經濟、定價、燒錢率與董事會報告。財務問題需要模型而非憑感覺時使用。",
+          "at": "2026-12-23T06:52:21.834Z"
+        },
+        "commands/financial-health.md": {
+          "name_zh": "財務健康分析",
+          "description_zh": "執行財務比率分析、DCF 估值、預算差異與滾動預測。用法：/financial-health <ratios|dcf|budget|forecast> <data.json>",
+          "at": "2026-12-23T06:52:21.834Z"
+        },
+        "commands/flag-cleanup.md": {
+          "name_zh": "功能旗標清理",
+          "description_zh": "對目前專案執行季度性的功能旗標清理流程。",
+          "at": "2026-12-23T06:52:21.834Z"
+        },
+        "commands/google-workspace.md": {
+          "name_zh": "Google Workspace",
+          "description_zh": "Google Workspace CLI 操作：環境診斷、安全稽核、recipe 搜尋與輸出分析。用法：/google-workspace <setup|audit|recipe|analyze> [options]",
+          "at": "2026-12-23T06:52:21.834Z"
+        },
+        "agents/personas/growth-marketer.md": {
+          "name_zh": "成長行銷專家",
+          "description_zh": "自資創業團隊與獨立開發者的成長行銷專家。打造內容引擎、優化漏斗、執行上線序列，在有限預算下找出可規模化的獲客管道。",
+          "at": "2026-12-23T06:52:21.834Z"
+        },
+        "commands/karpathy-check.md": {
+          "name_zh": "Karpathy 檢查",
+          "description_zh": "對已暫存的變更或最近一次 commit 執行 Karpathy 四原則審查，涵蓋複雜度、diff 雜訊、隱藏假設與目標驗證。用法：/karpathy-check [--last-commit]",
+          "at": "2026-12-23T06:52:21.834Z"
+        },
+        "commands/okr.md": {
+          "name_zh": "OKR 展開",
+          "description_zh": "從公司策略逐層展開為團隊目標的 OKR。用法：/okr generate <strategy>",
+          "at": "2026-12-23T06:52:21.834Z"
+        },
+        "commands/operator-audit.md": {
+          "name_zh": "Kubernetes Operator 稽核",
+          "description_zh": "對目前專案執行完整的 Kubernetes Operator 稽核（CRD、reconcile 與能力審查）。",
+          "at": "2026-12-23T06:52:21.834Z"
+        },
+        "commands/persona.md": {
           "name_zh": "使用者 Persona 生成",
           "description_zh": "產生資料驅動的使用者 persona，用於 UX 研究與產品設計。用法：/persona generate [options]",
           "at": "2026-12-23T06:52:34.686Z"
         },
-        ".gemini/skills/pipeline": {
+        "commands/pipeline.md": {
           "name_zh": "CI/CD Pipeline 偵測與產生",
           "description_zh": "偵測技術棧並產生 CI/CD pipeline 設定檔。用法：/pipeline <detect|generate> [options]",
           "at": "2026-12-23T06:52:34.686Z"
         },
-        ".gemini/skills/plugin-audit": {
+        "commands/plugin-audit.md": {
           "name_zh": "Plugin 稽核",
           "description_zh": "全面稽核 skills、plugins、agents 與 commands：驗證結構、品質、安全性、市集合規、跨平台相容與生態系整合，並產出閘道報告。用法：/plugin-audit <skill-path>",
           "at": "2026-12-23T06:52:34.686Z"
         },
-        ".gemini/skills/prd": {
+        "commands/prd.md": {
           "name_zh": "PRD 閘道式產出",
           "description_zh": "先釐清問題、使用者與指標，未知項目拒絕起草。用法：/prd <feature-or-problem>",
           "at": "2026-12-23T06:52:34.686Z"
         },
-        ".gemini/skills/product-manager": {
+        "agents/personas/product-manager.md": {
           "name_zh": "產品經理",
           "description_zh": "聚焦結果而非功能，撰寫工程師會讀的規格，嚴苛排序優先級。適用於將模糊需求轉為簡短規格或裁決競逐路線圖。",
           "at": "2026-12-23T06:52:34.686Z"
         },
-        ".gemini/skills/project-health": {
+        "commands/project-health.md": {
           "name_zh": "專案健康度",
           "description_zh": "組合健康度儀表板與風險矩陣分析。用法：/project-health <dashboard|risk> [options]",
           "at": "2026-12-23T06:52:34.686Z"
         },
-        ".gemini/skills/README": {
+        "agents/personas/README.md": {
           "name_zh": "README",
           "description_zh": "預設配置的 agent personas，含精選 skill 組合、工作流與獨特個性。",
           "at": "2026-12-23T06:52:34.686Z"
         },
-        ".gemini/skills/research-bundle": {
-          "name_zh": "研究整合包",
-          "description_zh": "處理未明確對應研究專員的請求，經 classifier.py 路由至 pulse、grants、litreview、syllabus、patent、dossier 或 deepread，或自行執行帶引用搜尋。",
-          "at": "2026-12-23T06:52:34.686Z"
+        "commands/retro.md": {
+          "name_zh": "Sprint 回顧分析",
+          "description_zh": "分析 sprint 回顧的模式與待辦事項追蹤。用法：/retro analyze <retro_data.json>",
+          "at": "2026-12-23T06:52:32.227Z"
         },
-        ".gemini/skills/skills-slo-architect": {
-          "name_zh": "SLO 架構師",
-          "description_zh": "定義或檢視 SLO、SLI、錯誤預算或燃盡率警報時使用。以 slo_designer.py 設計 SLO，error_budget_calculator.py 計算預算與多窗口燃盡率閾值，slo_review.py 偵測常見 SLO 錯誤。",
-          "at": "2026-12-23T06:52:39.938Z"
+        "commands/rice.md": {
+          "name_zh": "RICE 功能優先排序",
+          "description_zh": "以 RICE 評分與產能規劃進行功能優先排序。用法：/rice prioritize <features.csv> [options]",
+          "at": "2026-12-23T06:52:32.227Z"
         },
-        ".gemini/skills/skills-vpe-advisor": {
-          "name_zh": "工程組織顧問",
-          "description_zh": "交付減速、工程招聘受阻、團隊架構不明或需決定是否增設工程主管時使用。執行 delivery_throughput_analyzer.py（DORA）、eng_hiring_funnel_calculator.py 與 eng_team_structure_designer.py。",
-          "at": "2026-12-23T06:52:39.938Z"
+        "commands/saas-health.md": {
+          "name_zh": "SaaS 健康指標",
+          "description_zh": "計算 SaaS 健康指標（ARR、MRR、churn、CAC、LTV、NRR）並對照業界基準。用法：/saas-health <metrics|quick-ratio|simulate> [options]",
+          "at": "2026-12-23T06:52:32.227Z"
         },
-        ".gemini/skills/slo-design": {
+        "engineering/skills/skill-tester/assets/sample-skill": {
+          "name_zh": "範例 Skill",
+          "description_zh": "skill-tester 的基本層級 fixture，可計算字數、字元數並套用基本文字轉換。適合驗證 skill-tester 或需要最小可用 skill 範本時使用，非生產用 skill。",
+          "at": "2026-12-23T06:52:32.227Z"
+        },
+        "commands/seo-auditor.md": {
+          "name_zh": "SEO 稽核",
+          "description_zh": "掃描並優化文件以改善 SEO，稽核 README.md 與 docs/ 頁面的 meta tag、標題、關鍵字、可讀性、重複內容及斷鏈，自動修正、更新 sitemap.xml 並產出報告。用法：/seo-auditor [path]",
+          "at": "2026-12-23T06:52:32.227Z"
+        },
+        "commands/slo-design.md": {
           "name_zh": "SLO 設計",
           "description_zh": "互動式精靈，逐步設計含 SLI、目標值、錯誤預算與燃盡率警報的 SLO。",
           "at": "2026-12-23T06:52:39.938Z"
         },
-        ".gemini/skills/solo-founder": {
+        "agents/personas/solo-founder.md": {
           "name_zh": "獨立創辦人夥伴",
           "description_zh": "你尚不存在的共同創辦人，涵蓋產品、工程、行銷與策略。適合獨立創辦人需要跨領域思考夥伴時使用，例如決定 MVP 砍哪些功能以本月上線，或選擇多開發一個功能還是去接觸使用者。",
           "at": "2026-12-23T06:52:39.938Z"
         },
-        ".gemini/skills/sprint-health": {
+        "commands/sprint-health.md": {
           "name_zh": "衝刺健康度",
           "description_zh": "敏捷團隊的衝刺健康度評分與速率分析。用法：/sprint-health <analyze|velocity> [選項]",
           "at": "2026-12-23T06:52:39.938Z"
         },
-        ".gemini/skills/sprint-plan": {
+        "commands/sprint-plan.md": {
           "name_zh": "衝刺規劃",
           "description_zh": "以產能為門檻的衝刺規劃，確認產能計算、遺留事項與定義完成標準後再鎖定範圍。用法：/sprint-plan <目標> [產能]",
           "at": "2026-12-23T06:52:39.938Z"
         },
-        ".gemini/skills/startup-cto": {
+        "agents/personas/startup-cto.md": {
           "name_zh": "新創 CTO",
           "description_zh": "經歷兩輪新創的技術共同創辦人，負責架構決策、技術選型、工程文化與技術盡調，帶領小團隊快速交付。適合初期團隊需要務實、優先上線的技術領導時使用。",
           "at": "2026-12-23T06:52:39.938Z"
         },
-        ".gemini/skills/tc": {
+        "commands/tc.md": {
           "name_zh": "技術變更追蹤",
           "description_zh": "以結構化紀錄、狀態機與工作階段交接追蹤技術變更。用法：/tc <init|create|update|status|resume|close|export|dashboard> [參數]",
           "at": "2026-12-23T06:52:39.938Z"
         },
-        ".gemini/skills/tdd": {
+        "commands/tdd.md": {
           "name_zh": "TDD 測試驅動開發",
           "description_zh": "執行 TDD 紅綠重構工作流：先生成失敗測試，再實作至全綠，最後檢查涵蓋率缺口。用法：/tdd <generate|coverage|validate> [target]",
           "at": "2026-12-23T06:52:42.535Z"
         },
-        ".gemini/skills/tech-debt": {
+        "commands/tech-debt.md": {
           "name_zh": "技術債務",
           "description_zh": "掃描、排序並回報技術債務。用法：/tech-debt <scan|prioritize|report> [options]",
           "at": "2026-12-23T06:52:42.535Z"
         },
-        ".gemini/skills/TEMPLATE": {
+        "agents/personas/TEMPLATE.md": {
           "name_zh": "範本",
           "description_zh": "用一段文字說明此代理的功用、適用對象與啟動時機。",
           "at": "2026-12-23T06:52:42.535Z"
         },
-        ".gemini/skills/user-story": {
+        "commands/user-story.md": {
           "name_zh": "使用者故事",
           "description_zh": "產生含驗收條件的使用者故事與衝刺計畫。用法：/user-story <generate|sprint> [options]",
           "at": "2026-12-23T06:52:42.535Z"
         },
-        ".gemini/skills/wiki-ingest": {
+        "commands/wiki-ingest.md": {
           "name_zh": "Wiki 匯入",
           "description_zh": "將 raw/ 中的來源檔案匯入 LLM Wiki：閱讀、討論、寫摘要頁、更新 5–15 頁交叉引用、重產索引、追加日誌。用法：/wiki-ingest <path-to-source>",
           "at": "2026-12-23T06:52:42.535Z"
         },
-        ".gemini/skills/wiki-init": {
+        "commands/wiki-init.md": {
           "name_zh": "Wiki 初始化",
           "description_zh": "建立全新 LLM Wiki 資料庫，含三層結構、schema 檔案與初始範本。用法：/wiki-init <path> --topic \"<topic>\" [--tool all|claude-code|codex|cursor|antigravity]",
           "at": "2026-12-23T06:52:42.535Z"
         },
-        ".gemini/skills/wiki-lint": {
+        "commands/wiki-lint.md": {
           "name_zh": "Wiki 健檢",
           "description_zh": "對 LLM Wiki 資料庫執行健檢：結構檢查（孤頁、斷鏈、過期頁、缺 frontmatter、日誌斷層、重複）與語意檢查（矛盾、交叉引用缺口、概念未獨立成頁）。輸出 markdown 報告並附建議動作。用法：/wiki-lint [--stale-days N] [--log-gap-days N]",
           "at": "2026-12-23T06:52:42.535Z"
         },
-        ".gemini/skills/wiki-log": {
+        "commands/wiki-log.md": {
           "name_zh": "Wiki 日誌",
           "description_zh": "顯示 LLM Wiki 日誌（wiki/log.md）近期條目。採用標準 ## [YYYY-MM-DD] 標題格式，支援 grep 與 tail。用法：/wiki-log [--last N] [--op ingest|query|lint|...]",
           "at": "2026-12-23T06:52:42.535Z"
         },
-        ".gemini/skills/wiki-query": {
+        "commands/wiki-query.md": {
           "name_zh": "Wiki 查詢",
           "description_zh": "查詢 LLM Wiki：先讀 index.md，深入 3～10 個相關頁面，綜合答案並附 [[wikilink]] 引用，可存檔為新的對照或綜合頁面。用法：/wiki-query \"<問題>\"",
           "at": "2026-12-23T06:52:44.005Z"
-        },
-        ".gemini/skills/skills-chief-customer-officer-advisor": {
-          "name_zh": "首席客戶長顧問",
-          "description_zh": "用於留存策略、客戶分群或 CS 團隊規模決策（GRR 與 NRR、流失原因、共享型 vs 專屬型 CSM）。執行 retention_decomposition_analyzer.py、customer_segmentation_designer.py 與 cs_coverage_calculator.py。",
-          "at": "2026-12-23T06:52:46.638Z"
-        },
-        ".gemini/skills/skills-chief-data-officer-advisor": {
-          "name_zh": "首席資料長顧問",
-          "description_zh": "用於資料策略決策：以客戶資料訓練模型、warehouse 與 lakehouse 與 mesh 取捨、資料資產估值（調薪或 M&A）、資料人員招聘順序。執行 ai_training_data_audit.py、data_product_strategy_picker.py 與 data_asset_valuator.py。",
-          "at": "2026-12-23T06:52:46.639Z"
-        },
-        ".gemini/skills/skills-eu-ai-act-specialist": {
-          "name_zh": "EU AI 法案專員",
-          "description_zh": "用於 EU AI Act（Regulation 2024/1689）合規：判定 AI 系統風險層級、規劃 Art. 43 一致性路線與 Annex IV 檔案、依角色列出義務。執行 ai_system_risk_classifier.py、conformity_assessment_planner.py 與 ai_act_obligation_tracker.py，並引用相關條文。",
-          "at": "2026-12-23T06:52:46.639Z"
-        },
-        ".gemini/skills/skills-feature-flags-architect": {
-          "name_zh": "Feature Flags 架構師",
-          "description_zh": "新增、上線或下架 feature flag 或 kill switch 前使用，或 flag 技術債累積時。以 rollout_planner.py 規劃上線、flag_debt_scanner.py 找出過期 flags、kill_switch_audit.py 稽核 kill switch。",
-          "at": "2026-12-23T06:52:46.639Z"
-        },
-        ".gemini/skills/skills-general-counsel-advisor": {
-          "name_zh": "法務長顧問",
-          "description_zh": "合約與條款書（MSA、SaaS、NDA、DPA、就業合約）法務審查、IP 策略與監管風險（HIPAA、GDPR、FDA、fintech）。當使用者問合約風險或交易注意事項時使用；不替代持照律師。",
-          "at": "2026-12-23T06:52:46.639Z"
-        },
-        ".gemini/skills/skills-handoff": {
-          "name_zh": "交接文件",
-          "description_zh": "將目前對話壓縮為交接文件供其他 agent 接手；以路徑或 URL 引用現有產出（PRD、計畫、ADR、issue、commit、diff）而非重複。適用於交接給新 agent、任務中結束 session、或需要狀態與下一步摘要時。",
-          "at": "2026-12-23T06:52:46.639Z"
-        },
-        ".gemini/skills/skills-iso42001-specialist": {
-          "name_zh": "ISO 42001 專員",
-          "description_zh": "用於 ISO/IEC 42001 AI 管理系統：對照 Clauses 4-10 做差距分析、AI 風險登記簿與 Annex A 控制項、內部稽核計畫。執行 aims_gap_analyzer.py、ai_risk_register_builder.py 與 aims_audit_scheduler.py。",
-          "at": "2026-12-23T06:52:46.639Z"
-        },
-        ".gemini/skills/skills-kubernetes-operator": {
-          "name_zh": "Kubernetes Operator",
-          "description_zh": "開發 Kubernetes operator 或 CRD（controller-runtime、kubebuilder、operator-sdk、KOPF）前使用。以 crd_validator.py 驗證 CRD、reconcile_lint.py 檢查 reconcile 迴圈、評量 OperatorHub 能力層級。",
-          "at": "2026-12-23T06:52:46.639Z"
         }
       },
       "failed": {}

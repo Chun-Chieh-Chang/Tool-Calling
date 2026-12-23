@@ -368,6 +368,29 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-23 掃描器解析符號連結（防止 `.gemini` 鏡像殘跡再被寫入）
+
+**需求**：上一節修了資料，但 `scripts/scan-monorepo.js` 仍不解析符號連結，重掃 claude-skills 會把問題帶回來。
+
+**RCA**：掃描器用 `statSync`／`readFileSync` 看檔案系統。Windows 預設 `core.symlinks=false`，連結被克隆成「內容是目標路徑」的文字檔 → 路徑被當描述；
+Linux／macOS 上是真連結，`statSync` 會跟進連結目錄 → 同一技能被每個鏡像（`.codex`、`.gemini`、`.hermes`、`.vibe`）各收一次。
+
+**CAPA**（`scripts/scan-monorepo.js`）：
+- 新增 `listSymlinks()`：以 `git ls-files -s`（mode 120000）＋`git cat-file --batch` 取得所有連結與目標，兩種平台結果一致。
+- 新增純函式 `resolveLinkedDoc()`：說明檔是連結時，目標是 `SKILL.md`／`README.md` → 重複，略過；目標是其他檔案（例 `commands/x.md`）→ 讀目標內容，`subpath` 指向目標；目標不存在、跳出倉庫或為絕對路徑 → 死連結，略過。
+- 連結目錄不再往下走。遍歷抽成 `scanDirectory(repoDir)`（不碰 registry、不連網），`scanMonorepo` 改呼叫它並印出略過統計。
+- 新增 `tests/scan-monorepo-symlinks.test.js`（4 筆）：以 `git update-index --cacheinfo 120000` 直接在 index 建立連結，不需作業系統建立連結的權限，Windows 與 Linux 行為相同。
+
+**對 registry 的連帶修正**：
+- 上一節補好的 89 筆中，74 筆 `subpath` 改指向真正檔案（例 `commands/changelog.md`），翻譯快取的鍵一併搬移。
+- 另 15 筆其實也是重複：連到已收錄技能的 `SKILL.md`，只是名稱不同（例「Compliance Os Bundle」→ `compliance-os/skills/compliance-os`），上一節只比對名稱而漏掉；已刪除。claude-skills 子功能 449 → 434。
+
+**實測**：對 claude-skills 最新版實際克隆並以 `scanDirectory` 掃描（不寫入 registry）：1,731 個連結、略過 1,664 個連結目錄、0 筆路徑描述、0 筆 `.gemini` 子路徑，掃出 598 個子功能。
+上游自 2026-07 收錄以來已改成以整個目錄連結，且新增不少技能；是否重掃 claude-skills 另行決定（本次未重掃）。
+
+**驗證**：只有 claude-skills 有變動；融合引擎評測集 Hit@1 168／311、Hit@3 199、空集誠實 16／16，首選與修改前完全相同；兩輪實測 50 個查詢前 5 名不變。
+`npm test` 642／640 pass／0 fail／2 skip；`cli.js validate` 0 錯誤（12 個警告為既有）；`check-traditional` 通過。
+
 ### 2026-12-23 claude-skills 子功能資料修正：移除 `.gemini/skills` 鏡像殘跡
 
 **需求**：第二輪實測發現 claude-skills 有 436 筆子功能的描述只是檔案路徑；用戶選擇「現在修」。
@@ -382,7 +405,7 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 - 刪除 341 筆重複與 6 筆死連結；89 筆依符號連結目標在上游讀出 front matter 的 description（沒有就取正文首段）寫回，`subpath` 不變。
 - 清掉翻譯快取中這 436 個 subpath 的舊譯文（舊譯文是從路徑字串翻出來的），以 `translate-subtools.js` 重翻 89 筆（Agnes，0 失敗）並套用。
 - claude-skills 子功能 796 → 449，全部有中文描述，無路徑描述殘留。
-- 已知限制：89 筆的 `subpath` 仍是 `.gemini/skills/<名稱>`；在 Windows 上 `install_skill` 稀疏克隆會拿到文字檔而非內容。之後掃描器應在掃描時解析符號連結（本次未改）。
+- ~~已知限制：89 筆的 `subpath` 仍是 `.gemini/skills/<名稱>`，`install_skill` 會拿到文字檔。~~ **更正（同日）**：`install_skill` 走外部 skills CLI，不使用子功能的 `subpath`，此限制不成立；`subpath` 已於下一節改指向真正檔案。
 
 **驗證**：只有 claude-skills 一個工具有變動。融合引擎在評測集 Hit@1 168／311、Hit@3 199、空集誠實 16／16，與修改前完全相同；
 只有 m12 首選改變（修改前後都不對）。兩輪實測 50 個改寫查詢的前 5 名全部不變。`cli.js validate` 0 錯誤（12 個警告為既有）；
