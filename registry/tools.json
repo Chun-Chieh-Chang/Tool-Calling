@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-23T08:53:25.704Z",
+  "lastUpdated": "2026-12-23T09:49:35.232Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -10358,13 +10358,6 @@
           "subpath": "skills/xlsx",
           "name_zh": "Xlsx",
           "description_zh": "當試算表檔案為主要輸入或輸出時使用。支援開啟、編輯、修復 .xlsx/.csv 等檔案，或建立新試算表、轉換表格格式。"
-        },
-        {
-          "name": "Template",
-          "description": "Replace with description of the skill and when Claude should use it.",
-          "subpath": "template",
-          "name_zh": "Template",
-          "description_zh": "替換為技能的描述以及 Claude 應使用的時機。"
         }
       ],
       "stars": 210731,
@@ -39452,125 +39445,6 @@
           "description_zh": "透過 `createAgentSession()` 與 `createAgentSessionRuntime()` 以程式方式呼叫 pi-coding-agent。"
         },
         {
-          "name": "Consecutive Hyphens",
-          "description": "A skill with consecutive hyphens in the name.",
-          "subpath": "packages/coding-agent/test/fixtures/skills/consecutive-hyphens",
-          "name_zh": "連續連字元",
-          "description_zh": "名稱中包含連續連字元的技能。"
-        },
-        {
-          "name": "Disable Model Invocation",
-          "description": "A skill that cannot be invoked by the model.",
-          "subpath": "packages/coding-agent/test/fixtures/skills/disable-model-invocation",
-          "name_zh": "停用模型呼叫",
-          "description_zh": "一個模型無法呼叫的技能。"
-        },
-        {
-          "name": "Invalid Name Chars",
-          "description": "A skill with invalid characters in the name.",
-          "subpath": "packages/coding-agent/test/fixtures/skills/invalid-name-chars",
-          "name_zh": "名稱含無效字元",
-          "description_zh": "一名稱包含無效字元的技能。"
-        },
-        {
-          "name": "Invalid Yaml",
-          "description": "[unclosed bracket",
-          "subpath": "packages/coding-agent/test/fixtures/skills/invalid-yaml",
-          "name_zh": "無效 YAML",
-          "description_zh": "[未關閉的括號"
-        },
-        {
-          "name": "Long Name",
-          "description": "A skill with a name that exceeds 64 characters.",
-          "subpath": "packages/coding-agent/test/fixtures/skills/long-name",
-          "name_zh": "名稱過長",
-          "description_zh": "一名稱超過 64 個字元的技能。"
-        },
-        {
-          "name": "Missing Description",
-          "description": "This skill has no description field.",
-          "subpath": "packages/coding-agent/test/fixtures/skills/missing-description",
-          "name_zh": "缺少說明",
-          "description_zh": "此技能缺少說明欄位。"
-        },
-        {
-          "name": "Multiline Description",
-          "description": "This is a multiline description. It spans multiple lines. And should be normalized.",
-          "subpath": "packages/coding-agent/test/fixtures/skills/multiline-description",
-          "name_zh": "多行描述",
-          "description_zh": "這是一個多行描述，內容橫跨多行文字，且應進行正規化處理。"
-        },
-        {
-          "name": "Name Mismatch",
-          "description": "A skill with a name that doesn't match the directory.",
-          "subpath": "packages/coding-agent/test/fixtures/skills/name-mismatch",
-          "name_zh": "名稱不相符",
-          "description_zh": "名稱與目錄不相符的技能。"
-        },
-        {
-          "name": "Child Skill",
-          "description": "A nested skill in a subdirectory.",
-          "subpath": "packages/coding-agent/test/fixtures/skills/nested/child-skill",
-          "name_zh": "子技能",
-          "description_zh": "位於子目錄中的巢狀技能。"
-        },
-        {
-          "name": "No Frontmatter",
-          "description": "This skill has no YAML frontmatter at all.",
-          "subpath": "packages/coding-agent/test/fixtures/skills/no-frontmatter",
-          "name_zh": "無 frontmatter",
-          "description_zh": "此技能完全沒有 YAML frontmatter。"
-        },
-        {
-          "name": "Root Skill Preferred",
-          "description": "Root skill should win.",
-          "subpath": "packages/coding-agent/test/fixtures/skills/root-skill-preferred",
-          "name_zh": "根層級優先",
-          "description_zh": "根層級技能應優先。"
-        },
-        {
-          "name": "Nested Child",
-          "description": "Nested skill should be ignored.",
-          "subpath": "packages/coding-agent/test/fixtures/skills/root-skill-preferred/nested-child",
-          "name_zh": "巢狀子技能",
-          "description_zh": "應忽略巢狀技能。"
-        },
-        {
-          "name": "Unknown Field",
-          "description": "A skill with an unknown frontmatter field.",
-          "subpath": "packages/coding-agent/test/fixtures/skills/unknown-field",
-          "name_zh": "未知欄位",
-          "description_zh": "具有未知 frontmatter 欄位的技能。"
-        },
-        {
-          "name": "Valid Skill",
-          "description": "A valid skill for testing purposes.",
-          "subpath": "packages/coding-agent/test/fixtures/skills/valid-skill",
-          "name_zh": "有效技能",
-          "description_zh": "用於測試的有效技能。"
-        },
-        {
-          "name": "Calendar",
-          "description": "First calendar skill.",
-          "subpath": "packages/coding-agent/test/fixtures/skills-collision/first/calendar",
-          "name_zh": "日曆",
-          "description_zh": "第一個日曆功能。"
-        },
-        {
-          "name": "Calendar",
-          "description": "Second calendar skill.",
-          "subpath": "packages/coding-agent/test/fixtures/skills-collision/second/calendar",
-          "name_zh": "日曆",
-          "description_zh": "第二個日曆功能。"
-        },
-        {
-          "name": "Suite",
-          "description": "Use `test/suite/` for the new harness-based test suite around `AgentSession` and `AgentSessionRuntime`.",
-          "subpath": "packages/coding-agent/test/suite",
-          "name_zh": "測試集",
-          "description_zh": "使用 `test/suite/` 放置基於測試框架的測試集，對應 `AgentSession` 與 `AgentSessionRuntime`。"
-        },
-        {
           "name": "Server",
           "description": "Experimental. This package is under active development and may change or be removed without notice. Its CLI, APIs, and behavior are not yet stable.",
           "subpath": "packages/server",
@@ -42634,13 +42508,6 @@
           "description_zh": "線框門扉破開，標題穿越而出後字元切換成第二句話。HyperFrames 元件，1920×1080、8 秒、9 個變數。"
         },
         {
-          "name": "Registry Pinned Command",
-          "description": "```sh npx --yes hyperframes@0.8.12 render ```",
-          "subpath": "scripts/fixtures/registry-pinned-command",
-          "name_zh": "Registry 固定版本指令",
-          "description_zh": "執行 `npx --yes hyperframes@0.8.12 render` 指令"
-        },
-        {
           "name": "Agent Wrapped",
           "description": "Make a personal Wrapped video from local agent history, memories or supplied notes. Use for “make my Wrapped”, Claude Wrapped, Claude Code Wrapped, Codex Wrapped, ChatGPT Wrapped and editable HyperFrames year-in-review videos. Claude uses the orange 3D film. Excludes Spotify listening history.",
           "subpath": "skills/community/agent-wrapped",
@@ -44990,13 +44857,6 @@
           "subpath": "skills/wiki-retrieve",
           "name_zh": "Wiki 檢索",
           "description_zh": "建立、基準測試、診斷並查詢 vault 本地 BM25 檢索索引，可選多語言 Nomic cosine 重排序。適用於索引設定、混合檢索、重排序、上下文前綴、檢索基準或區塊診斷。一般 vault 問答導向 wiki-query，CLI 傳輸檢查導向 wiki-cli。衍生快取位於 .vault-meta，遠端"
-        },
-        {
-          "name": "Example",
-          "description": "Hermetic contract-validation fixture.",
-          "subpath": "tests/fixtures/contracts/valid/skills/example",
-          "name_zh": "範例",
-          "description_zh": "隔離的合約驗證 fixture。"
         }
       ],
       "useCase": "讓 Claude 與 Obsidian 深度整合，進行個人知識管理、筆記檢索與內容雙向同步",
@@ -85331,34 +85191,6 @@
           "subpath": "plugins/openai-developers/skills/openai-platform-api-key",
           "name_zh": "OpenAI 平台 API 金鑰",
           "description_zh": "當 Codex 被要求建置、執行、測試、偵錯或設定以 OpenAI 或供應商未指定為後端的 AI 應用程式、UI、腳本、CLI、產生器或工具時使用，特別是僅表述為「使用 AI」或由表單／使用者輸入驅動的產生器；也適用於 OPENAI_API_KEY 或 sk-proj 設定。若模型或提示詞遷移可透過原始碼編輯與離線驗證完成，不應阻擋該流程。"
-        },
-        {
-          "name": "Minimal Plugin Skill",
-          "description": "Minimal plugin skill fixture. Use when a test needs a valid plugin skill.",
-          "subpath": "plugins/plugin-eval/fixtures/minimal-plugin/skills/minimal-plugin-skill",
-          "name_zh": "最小外掛技能",
-          "description_zh": "最小外掛技能測試素材。當測試需要一個有效的外掛技能時使用。"
-        },
-        {
-          "name": "Minimal Skill",
-          "description": "Minimal example skill for plugin-eval tests. Use when the user wants a compact demonstration of a well-structured skill.",
-          "subpath": "plugins/plugin-eval/fixtures/minimal-skill",
-          "name_zh": "最小技能",
-          "description_zh": "供 plugin-eval 測試用的最小技能範例。當使用者需要一個結構良好的精簡技能示範時使用。"
-        },
-        {
-          "name": "Alpha",
-          "description": "Alpha fixture skill. Use when plugin-eval tests need one of two bundled skills.",
-          "subpath": "plugins/plugin-eval/fixtures/multi-skill-plugin/skills/alpha",
-          "name_zh": "Alpha 技能",
-          "description_zh": "Alpha 測試素材技能。當 plugin-eval 測試需要兩個內建技能中的第一個時使用。"
-        },
-        {
-          "name": "Beta",
-          "description": "Beta fixture skill. Use when plugin-eval tests need the second bundled skill.",
-          "subpath": "plugins/plugin-eval/fixtures/multi-skill-plugin/skills/beta",
-          "name_zh": "Beta 技能",
-          "description_zh": "Beta 測試素材技能。當 plugin-eval 測試需要第二個內建技能時使用。"
         },
         {
           "name": "Evaluate Plugin",
