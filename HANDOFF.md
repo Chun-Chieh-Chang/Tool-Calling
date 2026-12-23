@@ -407,7 +407,7 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 **未處理**
 - W52 留下的 6 支沒有 wiki 詞條（V5 恆為 0），屬既有缺口：`lint:wiki` 目前列出 69 支缺詞條。補編譯後需重跑 `npm run ablate:v5` 重定權重，故未順手處理。
-- `scripts/generate-agents-md.js` 的 `TEST_STATS` 仍是 513／511，實際為 652／650，AGENTS.md 的測試數因此過期。
+- `scripts/generate-agents-md.js` 的 `TEST_STATS` 已由 513／511 更新為 652／650，但仍是手動維護的常數，之後增減測試會再過期。
 - `docs:sync` 遇到真正新增工具、`INGEST_EXCLUSIONS` 實際略過，這兩件事只有測試與模擬驗證，尚未在排程中發生過；下次排程為 2026-12-28。
 - `stash@{0}` 是否還需要，待用戶決定。
 
