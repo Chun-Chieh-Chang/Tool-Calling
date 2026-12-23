@@ -9,6 +9,7 @@ import { loadRegistry, getToolById, displayText } from "./core/registry.js";
 import { subToolTokenize } from "./core/subtool-index.js";
 import { summarizeRepo } from "./core/adaptability.js";
 import { createJob, getJob, cancelJob, listJobs, getStats } from "./core/job-manager.js";
+import { describeConfidence } from "./core/calibration.js";
 import { 
   searchAllSkills, 
   installSkill, 
@@ -134,7 +135,7 @@ server.tool(
   "搜尋工具（支援自然語言查詢、分類與專案上下文過濾；回傳含推薦/禁用場景供 AI Agent 精準決策）。" +
   "查詢請寫成「動作＋對象＋技術名」（例：用 Playwright 寫 Next.js 的 E2E 測試）。" +
   "採用前先讀 description／useCase 確認它做的事就是你要做的事，並核對 negativeConstraints；" +
-  "decision 只是參考（實測判 adopt 的首選約一半不合適，判 no-match 也可能正解排第一）。" +
+  "decision 與 confidence 只是參考（實測判 adopt 的首選約一半不合適，判 no-match 也可能正解排第一）；calibration 欄附該信心區間的實測正確率。" +
   "集合工具（subToolCount > 0）請採用 matchedSubTools 中具名的技能，而不是整個集合。",
   {
     query: z.string().min(1).describe("搜尋查詢（例如 '我要做簡報'）"),
@@ -229,6 +230,7 @@ server.tool(
         mode: r.rerank?.applied ? "auto (fusion + llm-rerank)" : "auto (fusion)",
         decision: r.decision,
         confidence: r.confidence,
+        calibration: describeConfidence(r.confidence),
         fallbackHint: r.fallbackHint,
         source: r.source,
         agentConsistentCount: r.agentConsistentCount,
@@ -527,6 +529,8 @@ server.tool(
               // 協作訊號（2026-12-22，向後相容新增）：agent 依此判斷要不要覆核、拆步或改用一般套件
               confidence: s.confidence ?? null,
               decision: s.decision ?? null,
+              // 實測命中率（2026-12-23）：信心與標籤在真實專案上分不太出對錯，附數字讓 agent 不盡信
+              calibration: s.calibration || null,
               lowConfidence: Boolean(s.lowConfidence),
               registryGap: Boolean(s.registryGap),
               fallbackHint: s.fallbackHint || null,

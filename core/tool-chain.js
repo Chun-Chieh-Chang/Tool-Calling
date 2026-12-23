@@ -23,6 +23,7 @@
 import { retrieve } from './retrieval-fusion.js';
 import { planToolChain } from './search-engine.js';
 import { assessAdaptability } from './adaptability.js';
+import { describeConfidence } from './calibration.js';
 
 /**
  * 低信心門檻：融合引擎整體 confidence 低於此值，視為「這一步工具庫可能沒有好答案」。
@@ -132,6 +133,7 @@ export function annotatePlan(plan, tools, retrievals, meta = {}) {
     const r = retrievals.get(s.action) || null;
     const confidence = r ? r.confidence : null;
     const decision = r ? r.decision : null;
+    const calibration = describeConfidence(confidence);
     const registryGap = !s.recommendedTool || decision === 'no-match';
     const lowConfidence = registryGap || (typeof confidence === 'number' && confidence < LOW_CONFIDENCE);
     const ids = [s.recommendedTool && s.recommendedTool.id, ...(s.alternatives || []).map((a) => a.id)].filter(Boolean);
@@ -155,6 +157,7 @@ export function annotatePlan(plan, tools, retrievals, meta = {}) {
       ...s,
       confidence,
       decision,
+      calibration,
       fallbackHint: r ? r.fallbackHint || null : null,
       lowConfidence,
       registryGap,

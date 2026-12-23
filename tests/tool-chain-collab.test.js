@@ -7,6 +7,7 @@ import {
   planToolSet, annotatePlan, suggestSubSteps, findConstraintHits, LOW_CONFIDENCE,
 } from '../core/tool-chain.js';
 import { deriveVerification, classifyStepKind } from '../core/verification.js';
+import { describeConfidence } from '../core/calibration.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const registry = JSON.parse(readFileSync(join(__dirname, '..', 'registry', 'tools.json'), 'utf-8'));
@@ -150,4 +151,22 @@ test('deriveVerification：未命中步驟類型時依 outputFormat 後備', () 
   assert.equal(v.kind, null);
   assert.ok(v.passCriteria.includes('解析'));
   assert.deepEqual(v.failureModes, []);
+});
+
+// 2026-12-23：信心分數附實測命中率（不改決策邏輯）
+test('describeConfidence：依區間回傳評測集與真實專案的實測命中率', () => {
+  assert.equal(describeConfidence(null), null);
+  const hi = describeConfidence(0.4);
+  assert.equal(hi.band, '≥ 0.35');
+  assert.equal(hi.fieldHit1, '5/11');
+  assert.ok(hi.note.includes('樣本外'));
+  assert.equal(describeConfidence(0.1).band, '< 0.30');
+  assert.equal(describeConfidence(0.32).band, '0.30–0.35');
+});
+
+test('planToolSet：每步附 calibration（有信心分數時）', () => {
+  const plan = planToolSet(registry.tools, '抓取網頁資料然後轉成簡報');
+  const withConf = plan.steps.filter((s) => typeof s.confidence === 'number');
+  assert.ok(withConf.length > 0);
+  for (const s of withConf) assert.ok(s.calibration && s.calibration.note);
 });

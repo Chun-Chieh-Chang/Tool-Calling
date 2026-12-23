@@ -72,6 +72,8 @@ node "$TOOL_CALLING_HOME/cli.js" verify-environment <id>  # 沙盒環境預檢
    2026-12-23 用 6 個真實專案、28 步實測（見 `docs/field-test-2026-12-23.md`）：
    庫裡有合適工具的 20 步中，首選正確只有 8 步（40%）；系統判「採用」的步驟只有 45% 首選真的合適；
    判「無匹配」的步驟裡也有正解排第一。照下面三問覆核後，選對 17 步（85%，樣本內測試，數字偏樂觀）。
+   每步與 `search_tools` 回應都附 `calibration`：該信心區間在評測集與真實專案的實測正確率。
+   兩者常差很多（信心 ≥ 0.35：評測集 82%、真實專案 5／11），以真實專案的數字為準。
 
    **每步覆核三問**（看 `search_tools` 回傳的 `description`、`useCase`、`negativeConstraints`、`matchedSubTools`）：
    1. **它做的事就是這步要做的事嗎？** 讀說明判斷，不要看名稱或分數就採用。
