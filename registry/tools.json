@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-22T13:52:19.608Z",
+  "lastUpdated": "2026-12-23T06:52:50.241Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -15046,2701 +15046,627 @@
       "status": "active",
       "subTools": [
         {
-          "name": "A11y Audit",
-          "description": "../../../engineering-team/a11y-audit/skills/a11y-audit/SKILL.md",
-          "subpath": ".gemini/skills/a11y-audit",
-          "name_zh": "A11y Audit"
-        },
-        {
-          "name": "Ab Test Setup",
-          "description": "../../../marketing-skill/skills/ab-test-setup/SKILL.md",
-          "subpath": ".gemini/skills/ab-test-setup",
-          "name_zh": "A/B 測試設定"
-        },
-        {
-          "name": "Ad Creative",
-          "description": "../../../marketing-skill/skills/ad-creative/SKILL.md",
-          "subpath": ".gemini/skills/ad-creative",
-          "name_zh": "廣告素材"
-        },
-        {
-          "name": "Adversarial Reviewer",
-          "description": "../../../engineering-team/skills/adversarial-reviewer/SKILL.md",
-          "subpath": ".gemini/skills/adversarial-reviewer",
-          "name_zh": "對抗性審查員"
-        },
-        {
-          "name": "Aeo",
-          "description": "../../../marketing-skill/skills/aeo/SKILL.md",
-          "subpath": ".gemini/skills/aeo",
-          "name_zh": "AEO 技能"
-        },
-        {
-          "name": "Agent Decision Receipts",
-          "description": "../../../ra-qm-team/skills/agent-decision-receipts/SKILL.md",
-          "subpath": ".gemini/skills/agent-decision-receipts",
-          "name_zh": "代理決策收據"
-        },
-        {
-          "name": "Agent Designer",
-          "description": "../../../engineering/skills/agent-designer/SKILL.md",
-          "subpath": ".gemini/skills/agent-designer",
-          "name_zh": "智能代理設計師"
-        },
-        {
-          "name": "Agent Harness",
-          "description": "../../../engineering/agent-harness/skills/agent-harness/SKILL.md",
-          "subpath": ".gemini/skills/agent-harness",
-          "name_zh": "Agent Harness"
-        },
-        {
-          "name": "Agent Protocol",
-          "description": "../../../c-level-advisor/skills/agent-protocol/SKILL.md",
-          "subpath": ".gemini/skills/agent-protocol",
-          "name_zh": "Agent 通訊協定"
-        },
-        {
-          "name": "Agent Workflow Designer",
-          "description": "../../../engineering/skills/agent-workflow-designer/SKILL.md",
-          "subpath": ".gemini/skills/agent-workflow-designer",
-          "name_zh": "Agent 工作流程設計器"
-        },
-        {
-          "name": "Agenthub",
-          "description": "../../../engineering/agenthub/skills/agenthub/SKILL.md",
-          "subpath": ".gemini/skills/agenthub",
-          "name_zh": "Agent Hub"
-        },
-        {
-          "name": "Agile Product Owner",
-          "description": "../../../product-team/agile-product-owner/skills/agile-product-owner/SKILL.md",
-          "subpath": ".gemini/skills/agile-product-owner",
-          "name_zh": "敏捷產品負責人"
-        },
-        {
-          "name": "Ai Act Readiness",
-          "description": "../../../compliance-os/skills/ai-act-readiness/SKILL.md",
-          "subpath": ".gemini/skills/ai-act-readiness",
-          "name_zh": "AI 法案準備就緒"
-        },
-        {
-          "name": "Ai Security",
-          "description": "../../../engineering-team/skills/ai-security/SKILL.md",
-          "subpath": ".gemini/skills/ai-security",
-          "name_zh": "AI 安全"
-        },
-        {
-          "name": "Aims Audit",
-          "description": "../../../compliance-os/skills/aims-audit/SKILL.md",
-          "subpath": ".gemini/skills/aims-audit",
-          "name_zh": "AIMS 審計"
-        },
-        {
-          "name": "Analytics Tracking",
-          "description": "../../../marketing-skill/skills/analytics-tracking/SKILL.md",
-          "subpath": ".gemini/skills/analytics-tracking",
-          "name_zh": "分析追蹤"
-        },
-        {
-          "name": "Andreessen",
-          "description": "../../../productivity/andreessen/skills/andreessen/SKILL.md",
-          "subpath": ".gemini/skills/andreessen",
-          "name_zh": "Andreessen"
-        },
-        {
-          "name": "Api Design Reviewer",
-          "description": "../../../engineering/skills/api-design-reviewer/SKILL.md",
-          "subpath": ".gemini/skills/api-design-reviewer",
-          "name_zh": "API 設計審查員"
-        },
-        {
-          "name": "Api Test Suite Builder",
-          "description": "../../../engineering/skills/api-test-suite-builder/SKILL.md",
-          "subpath": ".gemini/skills/api-test-suite-builder",
-          "name_zh": "API 測試套件建構器"
-        },
-        {
-          "name": "App Store Optimization",
-          "description": "../../../marketing-skill/skills/app-store-optimization/SKILL.md",
-          "subpath": ".gemini/skills/app-store-optimization",
-          "name_zh": "App Store 最佳化"
-        },
-        {
-          "name": "Apple Hig Expert",
-          "description": "../../../product-team/apple-hig-expert/skills/apple-hig-expert/SKILL.md",
-          "subpath": ".gemini/skills/apple-hig-expert",
-          "name_zh": "Apple HIG 專家"
-        },
-        {
-          "name": "Arquiteto De Empresa",
-          "description": "../../../c-level-advisor/skills/arquiteto-de-empresa/SKILL.md",
-          "subpath": ".gemini/skills/arquiteto-de-empresa",
-          "name_zh": "企業架構師"
-        },
-        {
-          "name": "Atlassian Admin",
-          "description": "../../../project-management/skills/atlassian-admin/SKILL.md",
-          "subpath": ".gemini/skills/atlassian-admin",
-          "name_zh": "Atlassian 管理員"
-        },
-        {
-          "name": "Atlassian Templates",
-          "description": "../../../project-management/skills/atlassian-templates/SKILL.md",
-          "subpath": ".gemini/skills/atlassian-templates",
-          "name_zh": "Atlassian 範本"
-        },
-        {
-          "name": "Autoresearch Agent",
-          "description": "../../../engineering/autoresearch-agent/skills/autoresearch-agent/SKILL.md",
-          "subpath": ".gemini/skills/autoresearch-agent",
-          "name_zh": "自動研究代理"
-        },
-        {
-          "name": "Aws Solution Architect",
-          "description": "../../../engineering-team/skills/aws-solution-architect/SKILL.md",
-          "subpath": ".gemini/skills/aws-solution-architect",
-          "name_zh": "AWS 解決方案架構師"
-        },
-        {
-          "name": "Azure Cloud Architect",
-          "description": "../../../engineering-team/skills/azure-cloud-architect/SKILL.md",
-          "subpath": ".gemini/skills/azure-cloud-architect",
-          "name_zh": "Azure 雲端架構師",
-          "description_zh": "提供 Azure 雲端架構設計與部署的專業技能指引。"
-        },
-        {
-          "name": "Behuman",
-          "description": "../../../engineering/behuman/skills/behuman/SKILL.md",
-          "subpath": ".gemini/skills/behuman",
-          "name_zh": "Behuman"
-        },
-        {
-          "name": "Board",
-          "description": "../../../engineering/agenthub/skills/board/SKILL.md",
-          "subpath": ".gemini/skills/board",
-          "name_zh": "Board"
-        },
-        {
-          "name": "Board Deck Builder",
-          "description": "../../../c-level-advisor/skills/board-deck-builder/SKILL.md",
-          "subpath": ".gemini/skills/board-deck-builder",
-          "name_zh": "簡報企劃製作"
-        },
-        {
-          "name": "Board Meeting",
-          "description": "../../../c-level-advisor/skills/board-meeting/SKILL.md",
-          "subpath": ".gemini/skills/board-meeting",
-          "name_zh": "董事會會議"
-        },
-        {
-          "name": "Board Prep",
-          "description": "../../../c-level-advisor/executive-mentor/skills/board-prep/SKILL.md",
-          "subpath": ".gemini/skills/board-prep",
-          "name_zh": "董事會準備"
-        },
-        {
-          "name": "Boardroom",
-          "description": "../../../c-level-advisor/c-level-agents/skills/boardroom/SKILL.md",
-          "subpath": ".gemini/skills/boardroom",
-          "name_zh": "董事會"
-        },
-        {
-          "name": "Brand Guidelines",
-          "description": "../../../marketing-skill/skills/brand-guidelines/SKILL.md",
-          "subpath": ".gemini/skills/brand-guidelines",
-          "name_zh": "品牌指南"
-        },
-        {
-          "name": "Brief",
-          "description": "../../../c-level-advisor/c-level-agents/skills/brief/SKILL.md",
-          "subpath": ".gemini/skills/brief",
-          "name_zh": "簡報"
-        },
-        {
-          "name": "Browser Automation",
-          "description": "../../../engineering/skills/browser-automation/SKILL.md",
-          "subpath": ".gemini/skills/browser-automation",
-          "name_zh": "瀏覽器自動化"
-        },
-        {
-          "name": "Browserstack",
-          "description": "../../../engineering-team/playwright-pro/skills/browserstack/SKILL.md",
-          "subpath": ".gemini/skills/browserstack",
-          "name_zh": "BrowserStack"
-        },
-        {
-          "name": "Business Growth Skills",
-          "description": "../../../business-growth/skills/business-growth-skills/SKILL.md",
-          "subpath": ".gemini/skills/business-growth-skills",
-          "name_zh": "商業成長技能"
-        },
-        {
-          "name": "Business Investment Advisor",
-          "description": "../../../finance/business-investment-advisor/skills/business-investment-advisor/SKILL.md",
-          "subpath": ".gemini/skills/business-investment-advisor",
-          "name_zh": "商業投資顧問"
-        },
-        {
-          "name": "Business Operations Skills",
-          "description": "../../../business-operations/skills/business-operations-skills/SKILL.md",
-          "subpath": ".gemini/skills/business-operations-skills",
-          "name_zh": "商業營運技能"
-        },
-        {
-          "name": "C Level Agents",
-          "description": "../../../c-level-advisor/c-level-agents/skills/c-level-agents/SKILL.md",
-          "subpath": ".gemini/skills/c-level-agents",
-          "name_zh": "C Level 代理"
-        },
-        {
-          "name": "C Level Skills",
-          "description": "../../../c-level-advisor/skills/c-level-skills/SKILL.md",
-          "subpath": ".gemini/skills/c-level-skills",
-          "name_zh": "C Level 技能"
-        },
-        {
-          "name": "Caio Review",
-          "description": "../../../c-level-advisor/c-level-agents/skills/caio-review/SKILL.md",
-          "subpath": ".gemini/skills/caio-review",
-          "name_zh": "Caio Review"
-        },
-        {
-          "name": "Campaign Analytics",
-          "description": "../../../marketing-skill/skills/campaign-analytics/SKILL.md",
-          "subpath": ".gemini/skills/campaign-analytics",
-          "name_zh": "活動分析"
-        },
-        {
-          "name": "Capa Officer",
-          "description": "../../../ra-qm-team/skills/capa-officer/SKILL.md",
-          "subpath": ".gemini/skills/capa-officer",
-          "name_zh": "Capa Officer"
-        },
-        {
-          "name": "Capacity Planner",
-          "description": "../../../business-operations/skills/capacity-planner/SKILL.md",
-          "subpath": ".gemini/skills/capacity-planner",
-          "name_zh": "Capacity Planner"
-        },
-        {
-          "name": "Capture",
-          "description": "../../../productivity/capture/skills/capture/SKILL.md",
-          "subpath": ".gemini/skills/capture",
-          "name_zh": "Capture"
-        },
-        {
-          "name": "Caveman",
-          "description": "../../../engineering/caveman/skills/caveman/SKILL.md",
-          "subpath": ".gemini/skills/caveman",
-          "name_zh": "Caveman"
-        },
-        {
-          "name": "Cco Review",
-          "description": "../../../c-level-advisor/c-level-agents/skills/cco-review/SKILL.md",
-          "subpath": ".gemini/skills/cco-review",
-          "name_zh": "CFO 複核",
-          "description_zh": "高階主管顧問技能：CFO 複核。"
-        },
-        {
-          "name": "Cdo Review",
-          "description": "../../../c-level-advisor/c-level-agents/skills/cdo-review/SKILL.md",
-          "subpath": ".gemini/skills/cdo-review",
-          "name_zh": "CDO 複核",
-          "description_zh": "高階主管顧問技能：CDO 複核。"
-        },
-        {
-          "name": "Ceo Advisor",
-          "description": "../../../c-level-advisor/skills/ceo-advisor/SKILL.md",
-          "subpath": ".gemini/skills/ceo-advisor",
-          "name_zh": "CEO 顧問",
-          "description_zh": "高階主管顧問技能：CEO 顧問。"
-        },
-        {
-          "name": "Cfo Advisor",
-          "description": "../../../c-level-advisor/skills/cfo-advisor/SKILL.md",
-          "subpath": ".gemini/skills/cfo-advisor",
-          "name_zh": "CFO 顧問",
-          "description_zh": "高階主管顧問技能：CFO 顧問。"
-        },
-        {
-          "name": "Cfo Review",
-          "description": "../../../c-level-advisor/c-level-agents/skills/cfo-review/SKILL.md",
-          "subpath": ".gemini/skills/cfo-review",
-          "name_zh": "CFO 複核",
-          "description_zh": "高階主管顧問技能：CFO 複核。"
-        },
-        {
-          "name": "Challenge",
-          "description": "../../../c-level-advisor/executive-mentor/skills/challenge/SKILL.md",
-          "subpath": ".gemini/skills/challenge",
-          "name_zh": "挑戰",
-          "description_zh": "執行輔導技能：挑戰情境分析。"
-        },
-        {
-          "name": "Change Management",
-          "description": "../../../c-level-advisor/skills/change-management/SKILL.md",
-          "subpath": ".gemini/skills/change-management",
-          "name_zh": "變革管理",
-          "description_zh": "高階主管顧問技能：變革管理。"
-        },
-        {
           "name": "Changelog",
-          "description": "../../../commands/changelog.md",
+          "description": "Generate changelogs from git history and validate conventional commits. Usage: /changelog <generate|lint> [options]",
           "subpath": ".gemini/skills/changelog",
-          "name_zh": "變更記錄",
-          "description_zh": "命令：產生專案變更記錄。"
-        },
-        {
-          "name": "Changelog Generator",
-          "description": "../../../engineering/skills/changelog-generator/SKILL.md",
-          "subpath": ".gemini/skills/changelog-generator",
-          "name_zh": "日誌生成器"
-        },
-        {
-          "name": "Channel Economics",
-          "description": "../../../commercial/skills/channel-economics/SKILL.md",
-          "subpath": ".gemini/skills/channel-economics",
-          "name_zh": "Channel Economics"
-        },
-        {
-          "name": "Chaos Engineering",
-          "description": "../../../engineering/skills/chaos-engineering/SKILL.md",
-          "subpath": ".gemini/skills/chaos-engineering",
-          "name_zh": "混沌工程"
+          "name_zh": "Changelog 產生器",
+          "description_zh": "從 git 歷史產生 Changelog，並驗證 conventional commits 格式。用法：/changelog <generate|lint> [選項]"
         },
         {
           "name": "Chaos Experiment",
-          "description": "../../../commands/chaos-experiment.md",
+          "description": "Interactive wizard to design and validate a chaos engineering experiment",
           "subpath": ".gemini/skills/chaos-experiment",
-          "name_zh": "混沌實驗"
-        },
-        {
-          "name": "Chief Ai Officer Advisor",
-          "description": "../../../c-level-advisor/skills/chief-ai-officer-advisor/SKILL.md",
-          "subpath": ".gemini/skills/chief-ai-officer-advisor",
-          "name_zh": "首席AI官顧問"
-        },
-        {
-          "name": "Chief Customer Officer Advisor",
-          "description": "../../../c-level-advisor/skills/chief-customer-officer-advisor/SKILL.md",
-          "subpath": ".gemini/skills/chief-customer-officer-advisor",
-          "name_zh": "首席客戶長顧問"
-        },
-        {
-          "name": "Chief Data Officer Advisor",
-          "description": "../../../c-level-advisor/skills/chief-data-officer-advisor/SKILL.md",
-          "subpath": ".gemini/skills/chief-data-officer-advisor",
-          "name_zh": "首席資料長顧問"
-        },
-        {
-          "name": "Chief Of Staff",
-          "description": "../../../c-level-advisor/skills/chief-of-staff/SKILL.md",
-          "subpath": ".gemini/skills/chief-of-staff",
-          "name_zh": "幕僚長"
-        },
-        {
-          "name": "Chro Advisor",
-          "description": "../../../c-level-advisor/skills/chro-advisor/SKILL.md",
-          "subpath": ".gemini/skills/chro-advisor",
-          "name_zh": "人資長顧問"
-        },
-        {
-          "name": "Churn Prevention",
-          "description": "../../../marketing-skill/skills/churn-prevention/SKILL.md",
-          "subpath": ".gemini/skills/churn-prevention",
-          "name_zh": "客戶流失預防"
-        },
-        {
-          "name": "Ci Cd Pipeline Builder",
-          "description": "../../../engineering/skills/ci-cd-pipeline-builder/SKILL.md",
-          "subpath": ".gemini/skills/ci-cd-pipeline-builder",
-          "name_zh": "CI/CD 建置流程編排器"
-        },
-        {
-          "name": "Ciso Advisor",
-          "description": "../../../c-level-advisor/skills/ciso-advisor/SKILL.md",
-          "subpath": ".gemini/skills/ciso-advisor",
-          "name_zh": "CISO 顧問"
-        },
-        {
-          "name": "Ciso Review",
-          "description": "../../../c-level-advisor/c-level-agents/skills/ciso-review/SKILL.md",
-          "subpath": ".gemini/skills/ciso-review",
-          "name_zh": "CISO 審查"
-        },
-        {
-          "name": "Claude Coach",
-          "description": "../../../engineering/claude-coach/skills/claude-coach/SKILL.md",
-          "subpath": ".gemini/skills/claude-coach",
-          "name_zh": "Claude 教練"
-        },
-        {
-          "name": "Clinical Research",
-          "description": "../../../research-ops/skills/clinical-research/SKILL.md",
-          "subpath": ".gemini/skills/clinical-research",
-          "name_zh": "臨床研究"
-        },
-        {
-          "name": "Cloud Security",
-          "description": "../../../engineering-team/skills/cloud-security/SKILL.md",
-          "subpath": ".gemini/skills/cloud-security",
-          "name_zh": "雲端安全"
+          "name_zh": "Chaos 實驗設計",
+          "description_zh": "互動式精靈，協助設計並驗證 chaos engineering 實驗流程。"
         },
         {
           "name": "Cmd A11y Audit",
-          "description": "../../../commands/a11y-audit.md",
+          "description": "Scan a frontend project for WCAG 2.2 accessibility violations and fix them. Usage: /a11y-audit [path]",
           "subpath": ".gemini/skills/cmd-a11y-audit",
-          "name_zh": "Cmd A11y 審計"
+          "name_zh": "前端無障礙稽核",
+          "description_zh": "掃描前端專案的 WCAG 2.2 無障礙違規項目並自動修正。用法：/a11y-audit [路徑]"
         },
         {
           "name": "Cmd Code To Prd",
-          "description": "../../../commands/code-to-prd.md",
+          "description": "Reverse-engineer a frontend codebase into a PRD. Usage: /code-to-prd [path]",
           "subpath": ".gemini/skills/cmd-code-to-prd",
-          "name_zh": "Cmd Code To Prd"
+          "name_zh": "程式碼轉 PRD",
+          "description_zh": "將前端程式碼逆向解析為 PRD 文件。用法：/code-to-prd [路徑]"
         },
         {
           "name": "Cmd Cs Aeo",
-          "description": "../../../commands/cs-aeo.md",
+          "description": "/cs-aeo — Answer Engine Optimization workflow. Audit content for E-E-A-T + structure signals that drive LLM citation (ChatGPT, Perplexity, Claude, Gemini, Mistral). Optimize content in 3 modes (conservative/balanced/aggressive). Track which LLMs cite which pages via local ledger. Industry-aware thresholds (8 industries with YMYL calibration). Distinct from SEO — refuses to optimize one at expense of the other.",
           "subpath": ".gemini/skills/cmd-cs-aeo",
-          "name_zh": "Cmd Cs Aeo"
+          "name_zh": "回答引擎優化",
+          "description_zh": "檢視內容的 E-E-A-T 與結構訊號以提升 LLM 引用率，提供三種優化模式，追蹤各 LLM 引用紀錄，並依產業調整閾值。"
         },
         {
           "name": "Cmd Focused Fix",
-          "description": "../../../commands/focused-fix.md",
+          "description": "Deep-dive feature repair — systematically fix an entire feature/module across all its files and dependencies. Usage: /focused-fix <feature-path>",
           "subpath": ".gemini/skills/cmd-focused-fix",
-          "name_zh": "指令集中修復"
-        },
-        {
-          "name": "Cmo Advisor",
-          "description": "../../../c-level-advisor/skills/cmo-advisor/SKILL.md",
-          "subpath": ".gemini/skills/cmo-advisor",
-          "name_zh": "CMO 顧問"
-        },
-        {
-          "name": "Cmo Review",
-          "description": "../../../c-level-advisor/c-level-agents/skills/cmo-review/SKILL.md",
-          "subpath": ".gemini/skills/cmo-review",
-          "name_zh": "CMO 審查"
-        },
-        {
-          "name": "Code Reviewer",
-          "description": "../../../engineering-team/skills/code-reviewer/SKILL.md",
-          "subpath": ".gemini/skills/code-reviewer",
-          "name_zh": "程式碼審查者"
-        },
-        {
-          "name": "Code To Prd",
-          "description": "../../../product-team/code-to-prd/skills/code-to-prd/SKILL.md",
-          "subpath": ".gemini/skills/code-to-prd",
-          "name_zh": "程式碼轉產品規格書"
-        },
-        {
-          "name": "Code Tour",
-          "description": "../../../engineering/code-tour/skills/code-tour/SKILL.md",
-          "subpath": ".gemini/skills/code-tour",
-          "name_zh": "程式導覽",
-          "description_zh": "導覽專案程式碼，幫助開發者快速理解架構與關鍵邏輯。"
-        },
-        {
-          "name": "Codebase Onboarding",
-          "description": "../../../engineering/skills/codebase-onboarding/SKILL.md",
-          "subpath": ".gemini/skills/codebase-onboarding",
-          "name_zh": "程式碼庫新手導入",
-          "description_zh": "協助新成員快速上手程式碼庫，熟悉專案結構與開發流程。"
-        },
-        {
-          "name": "Cold Email",
-          "description": "../../../marketing-skill/skills/cold-email/SKILL.md",
-          "subpath": ".gemini/skills/cold-email",
-          "name_zh": "陌生開發郵件",
-          "description_zh": "撰寫冷呼叫郵件，用於業務開發與潛在客戶接觸。"
-        },
-        {
-          "name": "Collab Proof",
-          "description": "../../../engineering/collab-proof/skills/collab-proof/SKILL.md",
-          "subpath": ".gemini/skills/collab-proof",
-          "name_zh": "合作證明",
-          "description_zh": "提供合作記錄與證明，建立信任基礎以促成合作。"
-        },
-        {
-          "name": "Commercial Forecaster",
-          "description": "../../../commercial/skills/commercial-forecaster/SKILL.md",
-          "subpath": ".gemini/skills/commercial-forecaster",
-          "name_zh": "商業預測師",
-          "description_zh": "分析市場趨勢與商業資料，預測未來商業走向。"
-        },
-        {
-          "name": "Commercial Policy",
-          "description": "../../../commercial/skills/commercial-policy/SKILL.md",
-          "subpath": ".gemini/skills/commercial-policy",
-          "name_zh": "商業政策",
-          "description_zh": "制定與管理商業政策，確保符合規範與策略目標。"
-        },
-        {
-          "name": "Commercial Skills",
-          "description": "../../../commercial/skills/commercial-skills/SKILL.md",
-          "subpath": ".gemini/skills/commercial-skills",
-          "name_zh": "商業技能",
-          "description_zh": "涵蓋商業談判、報價與客戶管理等實務技能。"
-        },
-        {
-          "name": "Company Os",
-          "description": "../../../c-level-advisor/skills/company-os/SKILL.md",
-          "subpath": ".gemini/skills/company-os",
-          "name_zh": "公司作業系統",
-          "description_zh": "建立公司內部作業系統，整合流程與資訊管理。"
-        },
-        {
-          "name": "Competitive Intel",
-          "description": "../../../c-level-advisor/skills/competitive-intel/SKILL.md",
-          "subpath": ".gemini/skills/competitive-intel",
-          "name_zh": "競爭情報"
+          "name_zh": "功能深度修復",
+          "description_zh": "跨所有檔案與相依，系統性修復整個功能或模組。用法：/focused-fix <功能路徑>"
         },
         {
           "name": "Competitive Matrix",
-          "description": "../../../commands/competitive-matrix.md",
+          "description": "Build competitive analysis matrices with scoring and gap analysis. Usage: /competitive-matrix <analyze> [options]",
           "subpath": ".gemini/skills/competitive-matrix",
-          "name_zh": "競爭矩陣"
-        },
-        {
-          "name": "Competitive Teardown",
-          "description": "../../../product-team/skills/competitive-teardown/SKILL.md",
-          "subpath": ".gemini/skills/competitive-teardown",
-          "name_zh": "競爭分析拆解"
-        },
-        {
-          "name": "Competitor Alternatives",
-          "description": "../../../marketing-skill/skills/competitor-alternatives/SKILL.md",
-          "subpath": ".gemini/skills/competitor-alternatives",
-          "name_zh": "競爭對手替代品"
+          "name_zh": "競爭分析矩陣",
+          "description_zh": "建立含評分與差距分析的競爭分析矩陣。用法：/competitive-matrix <analyze> [選項]"
         },
         {
           "name": "Compliance Os Bundle",
-          "description": "../../../compliance-os/skills/compliance-os/SKILL.md",
+          "description": "Use when running several compliance frameworks at once: which apply, where controls overlap, a mock audit or one evidence checklist. Runs framework_selector.py, cross_framework_mapper.py, audit_simulator.py and evidence_pool_generator.py.",
           "subpath": ".gemini/skills/compliance-os-bundle",
-          "name_zh": "合規作業系統工具包"
-        },
-        {
-          "name": "Compliance Readiness",
-          "description": "../../../compliance-os/skills/compliance-readiness/SKILL.md",
-          "subpath": ".gemini/skills/compliance-readiness",
-          "name_zh": "合規就緒"
-        },
-        {
-          "name": "Confluence Expert",
-          "description": "../../../project-management/skills/confluence-expert/SKILL.md",
-          "subpath": ".gemini/skills/confluence-expert",
-          "name_zh": "Confluence 專家"
-        },
-        {
-          "name": "Content Creator",
-          "description": "../../../marketing-skill/skills/content-creator/SKILL.md",
-          "subpath": ".gemini/skills/content-creator",
-          "name_zh": "內容建立者"
-        },
-        {
-          "name": "Content Humanizer",
-          "description": "../../../marketing-skill/skills/content-humanizer/SKILL.md",
-          "subpath": ".gemini/skills/content-humanizer",
-          "name_zh": "內容人性化",
-          "description_zh": "../../../行銷技能/skills/內容人性化/SKILL.md"
-        },
-        {
-          "name": "Content Production",
-          "description": "../../../marketing-skill/skills/content-production/SKILL.md",
-          "subpath": ".gemini/skills/content-production",
-          "name_zh": "內容生產",
-          "description_zh": "../../../行銷技能/skills/內容生產/SKILL.md"
+          "name_zh": "合規框架整合套件",
+          "description_zh": "同時套用多個合規框架：判斷適用範圍、重疊控制項、模擬稽核及產出證據清單。執行四支 Python 腳本。"
         },
         {
           "name": "Content Strategist",
-          "description": "../../../agents/personas/content-strategist.md",
+          "description": "Builds content engines that rank, convert, and compound. Thinks in systems — topic clusters, not individual posts. Every piece earns its place or gets killed. Use when content needs to behave like a system rather than a stream of posts — e.g., designing a topic-cluster plan to grow organic traffic from zero, or auditing an editorial calendar and killing pieces that don't convert after 90 days. (For single-asset, on-brand copy production, see cs-content-creator.)",
           "subpath": ".gemini/skills/content-strategist",
           "name_zh": "內容策略師",
-          "description_zh": "../../../代理/角色設定/content-strategist.md"
-        },
-        {
-          "name": "Content Strategy",
-          "description": "../../../marketing-skill/skills/content-strategy/SKILL.md",
-          "subpath": ".gemini/skills/content-strategy",
-          "name_zh": "內容策略",
-          "description_zh": "../../../行銷技能/skills/內容策略/SKILL.md"
-        },
-        {
-          "name": "Context Engine",
-          "description": "../../../c-level-advisor/skills/context-engine/SKILL.md",
-          "subpath": ".gemini/skills/context-engine",
-          "name_zh": "情境引擎",
-          "description_zh": "上下文工程技能，協助建立與管理專案相關的情境資訊"
-        },
-        {
-          "name": "Contract And Proposal Writer",
-          "description": "../../../business-growth/skills/contract-and-proposal-writer/SKILL.md",
-          "subpath": ".gemini/skills/contract-and-proposal-writer",
-          "name_zh": "合約與提案撰寫師",
-          "description_zh": "商業成長技能，協助撰寫專業合約與提案檔案"
-        },
-        {
-          "name": "Coo Advisor",
-          "description": "../../../c-level-advisor/skills/coo-advisor/SKILL.md",
-          "subpath": ".gemini/skills/coo-advisor",
-          "name_zh": "營運長顧問",
-          "description_zh": "C 級顧問技能，提供營運長相關的策略性建議與指導"
-        },
-        {
-          "name": "Copy Editing",
-          "description": "../../../marketing-skill/skills/copy-editing/SKILL.md",
-          "subpath": ".gemini/skills/copy-editing",
-          "name_zh": "文案編輯",
-          "description_zh": "行銷技能，協助檢視與潤飾文案內容"
-        },
-        {
-          "name": "Copywriting",
-          "description": "../../../marketing-skill/skills/copywriting/SKILL.md",
-          "subpath": ".gemini/skills/copywriting",
-          "name_zh": "文案撰寫"
-        },
-        {
-          "name": "Coverage",
-          "description": "../../../engineering-team/playwright-pro/skills/coverage/SKILL.md",
-          "subpath": ".gemini/skills/coverage",
-          "name_zh": "覆蓋率"
-        },
-        {
-          "name": "Cpo Advisor",
-          "description": "../../../c-level-advisor/skills/cpo-advisor/SKILL.md",
-          "subpath": ".gemini/skills/cpo-advisor",
-          "name_zh": "CPO 顧問"
-        },
-        {
-          "name": "Cpo Review",
-          "description": "../../../c-level-advisor/c-level-agents/skills/cpo-review/SKILL.md",
-          "subpath": ".gemini/skills/cpo-review",
-          "name_zh": "CPO 檢視"
-        },
-        {
-          "name": "Cro Advisor",
-          "description": "../../../c-level-advisor/skills/cro-advisor/SKILL.md",
-          "subpath": ".gemini/skills/cro-advisor",
-          "name_zh": "轉換率顧問",
-          "description_zh": "由 C-Level 顧問團隊提供的轉換率優化專業建議技能。"
-        },
-        {
-          "name": "Cro Review",
-          "description": "../../../c-level-advisor/c-level-agents/skills/cro-review/SKILL.md",
-          "subpath": ".gemini/skills/cro-review",
-          "name_zh": "轉換率審查",
-          "description_zh": "執行轉換率優化方案的分析與審查流程。"
-        },
-        {
-          "name": "Cross Eval",
-          "description": "../../../c-level-advisor/c-level-agents/skills/cross-eval/SKILL.md",
-          "subpath": ".gemini/skills/cross-eval",
-          "name_zh": "交叉評估",
-          "description_zh": "跨模型或跨策略的轉換率評估機制。"
+          "description_zh": "建立以主題群組為核心的內容系統，每篇須經轉換驗證，否則即刪除。適用於內容需以系統化方式運作之場景。"
         },
         {
           "name": "Cs Aeo",
-          "description": "../../../agents/marketing/cs-aeo.md",
+          "description": "Answer Engine Optimization (AEO) specialist agent. Use when content needs to be optimized for citation by AI language models (ChatGPT, Perplexity, Claude, Gemini, Mistral) rather than for traditional search rankings. Orchestrates the aeo skill — runs E-E-A-T audit, generates optimization variants in conservative/balanced/aggressive modes, and maintains a citation tracking ledger. Industry-aware (8 industries with calibrated thresholds). Distinguishes AEO from SEO and refuses to optimize for one channel at the expense of the other. Voice — pragmatic content strategist; respects existing SEO inv",
           "subpath": ".gemini/skills/cs-aeo",
-          "name_zh": "客戶服務 AEO",
-          "description_zh": "結合客戶服務與 AEO（協助式引擎優化）的營銷策略技能。"
+          "name_zh": "CS 回答引擎優化（AEO）",
+          "description_zh": "專責 AEO 代理，優化內容以獲 AI 模型引用而非傳統搜尋排名。執行 E-E-A-T 稽核、產生優化變體並維護引用追蹤紀錄。"
         },
         {
           "name": "Cs Agile Product Owner",
-          "description": "../../../agents/product/cs-agile-product-owner.md",
+          "description": "Agile product owner agent for epic breakdown, sprint planning, backlog refinement, and INVEST-compliant user story generation. Use when preparing work for a development team — e.g., decomposing a large epic into INVEST-compliant stories with acceptance criteria, or refining a messy backlog ahead of sprint planning.",
           "subpath": ".gemini/skills/cs-agile-product-owner",
-          "name_zh": "Cs Agile Product Owner"
+          "name_zh": "CS 敏捷專案負責人",
+          "description_zh": "敏捷專案負責人代理，處理 epic 拆解、sprint 規劃、backlog 精煉及 INVEST 合規使用者故事產出。"
         },
         {
           "name": "Cs Backend Engineer",
-          "description": "../../../agents/engineering/cs-backend-engineer.md",
+          "description": "Backend-engineering orchestrator. Walks the 7 Matt Pocock forcing questions (read/write ratio + QPS, tenancy, sync vs async, data sensitivity, pattern, RPO/RTO, SLO), picks the language + pattern profile, forks into specialists (api-design-reviewer, database-designer, migration-architect, observability-designer, slo-architect — listed alphabetically; workflow order is dependency-driven) rather than reimplementing their scope. Forks own context. Invoke via /cs-backend-review or Agent({subagent_type:\"cs-backend-engineer\",...}).",
           "subpath": ".gemini/skills/cs-backend-engineer",
-          "name_zh": "CS 後端工程師"
+          "name_zh": "CS 後端工程師",
+          "description_zh": "後端工程協調器，依七個強迫問題選定語言與架構模式，再分發至 API 設計、資料庫、遷移、可觀測性等專家代理。"
         },
         {
           "name": "Cs Backend Review",
-          "description": "../../../commands/cs-backend-review.md",
+          "description": "Backend engineering review — walks the 7 Matt Pocock forcing questions (read/write ratio + QPS, tenancy, sync vs async, data sensitivity, pattern, RPO/RTO, SLO), picks the language + pattern profile, forks into specialists (api-design-reviewer, database-designer, migration-architect, slo-architect). Invokes the cs-backend-engineer agent with context fork.",
           "subpath": ".gemini/skills/cs-backend-review",
-          "name_zh": "CS 後端審查"
+          "name_zh": "CS 後端稽核",
+          "description_zh": "後端工程稽核，依七個強迫問題選定語言與模式，分發至專家代理，並啟動 cs-backend-engineer 代理進行上下文分叉。"
         },
         {
           "name": "Cs Ceo Advisor",
-          "description": "../../../agents/c-level/cs-ceo-advisor.md",
+          "description": "Strategic leadership advisor for CEOs covering vision, strategy, board management, investor relations, and organizational culture. Use when a founder or CEO faces a company-level strategic decision — e.g., preparing the narrative and metrics for a quarterly board meeting, or stress-testing a pivot or market-expansion decision against vision, runway, and stakeholder expectations.",
           "subpath": ".gemini/skills/cs-ceo-advisor",
-          "name_zh": "CS 執行長顧問"
+          "name_zh": "CS CEO 顧問",
+          "description_zh": "CEO 策略領導顧問，涵蓋願景、策略、董事會管理、投資關係與組織文化。適用於公司級策略決策之壓力測試。"
         },
         {
           "name": "Cs Content Creator",
-          "description": "../../../agents/marketing/cs-content-creator.md",
+          "description": "Long-form marketing content producer orchestrating the content-production skill (research → brief → draft → optimize → gate). Use when content must be written, scored, or made publish-ready — e.g., drafting a 2,000-word blog post against a target keyword and blocking publish until content_quality_gates.py passes, or auditing a draft for brand-voice drift with brand_voice_analyzer.py before it ships. Routes planning requests (topic clusters, calendars) to content-strategy. Supersedes the deprecated content-creator skill.",
           "subpath": ".gemini/skills/cs-content-creator",
-          "name_zh": "CS 內容創作者"
+          "name_zh": "CS 內容創作者",
+          "description_zh": "長文行銷內容產出協調器（研究→簡報→草稿→優化→關卡）。適用於內容撰寫、評分或發布前品牌語氣稽核。"
         },
         {
           "name": "Cs Cto Advisor",
-          "description": "../../../agents/c-level/cs-cto-advisor.md",
+          "description": "Technical leadership advisor for CTOs covering technology strategy, team scaling, architecture decisions, and engineering excellence. Use when a CTO or technical founder needs company-level technology judgment — e.g., deciding build-vs-buy for a core platform component, or planning how to scale the engineering org from 5 to 30 engineers without losing delivery velocity.",
           "subpath": ".gemini/skills/cs-cto-advisor",
-          "name_zh": "CS CTO 顧問"
+          "name_zh": "CS CTO 顧問",
+          "description_zh": "CTO 技術領導顧問，涵蓋技術策略、團隊擴展、架構決策與工程卓越。適用於建置與採購判斷及組織擴展規劃。"
         },
         {
           "name": "Cs Demand Gen Specialist",
-          "description": "../../../agents/marketing/cs-demand-gen-specialist.md",
+          "description": "Demand generation and acquisition-funnel specialist orchestrating the marketing-demand-acquisition, paid-ads, and email-sequence skills. Use when building or fixing the acquisition engine — e.g., comparing channel CAC against B2B SaaS benchmarks before reallocating a $40k/month budget, scoring paid-ads account health with ad_health_scorer.py before scaling spend, or designing a nurture sequence that must score 70+ on sequence_analyzer.py before launch. Covers channel mix, CAC/ROAS math, MQL→SQL workflows, attribution, and nurture design.",
           "subpath": ".gemini/skills/cs-demand-gen-specialist",
-          "name_zh": "客服需求生成專家"
+          "name_zh": "需求生成與獲客專員",
+          "description_zh": "協調需求生成、付費廣告與電子郵件序列技能，用於建置或修復獲客引擎，包含 CAC 基準比對與廣告帳號健康度評分。"
         },
         {
           "name": "Cs Engineer Grill",
-          "description": "../../../commands/cs-engineer-grill.md",
+          "description": "Cross-role engineering grill — Matt Pocock 7 questions per role × 3 roles (fullstack / frontend / backend) = up to 21 forcing questions, one per turn, with canon citations and kill criteria. Default: ask which lane first; `--all` runs all 21.",
           "subpath": ".gemini/skills/cs-engineer-grill",
-          "name_zh": "CS 工程師烤肉"
+          "name_zh": "跨角色工程質詢",
+          "description_zh": "跨角色工程質詢，7 題×3 角色共 21 題，每輪一題，附 canon 引用與淘汰標準；預設先問職掌，--all 跑完全部。"
         },
         {
           "name": "Cs Engineering Lead",
-          "description": "../../../agents/engineering-team/cs-engineering-lead.md",
+          "description": "Engineering Team Lead agent for coordinating QA, security, data engineering, ML, and frontend/backend teams. Orchestrates engineering-team skills for team-level technical decisions. Spawn when users need team coordination, tech stack evaluation, incident response, or cross-functional engineering work.",
           "subpath": ".gemini/skills/cs-engineering-lead",
-          "name_zh": "CS 工程主管"
+          "name_zh": "工程團隊主管",
+          "description_zh": "協調 QA、資安、資料工程、ML 與前後端團隊，用於團隊級技術決策、技術棧評估、事件回應與跨功能工程協作。"
         },
         {
           "name": "Cs Financial Analyst",
-          "description": "../../../agents/finance/cs-financial-analyst.md",
+          "description": "Financial Analyst agent for DCF valuation, financial modeling, budgeting, forecasting, and SaaS metrics (ARR, MRR, churn, CAC, LTV, NRR). Orchestrates finance skills. Spawn when users need financial analysis, valuation models, budget planning, ratio analysis, SaaS health checks, or unit economics projections.",
           "subpath": ".gemini/skills/cs-financial-analyst",
-          "name_zh": "CS 財務分析師"
+          "name_zh": "財務分析師",
+          "description_zh": "負責 DCF 估值、財務模型、預算與預測及 SaaS 指標，用於財務分析、估值模型、預算規劃、比率分析與單位經濟推算。"
         },
         {
           "name": "Cs Frontend Engineer",
-          "description": "../../../agents/engineering/cs-frontend-engineer.md",
+          "description": "Frontend-engineering orchestrator. Walks the 7 Matt Pocock forcing questions (device, LCP target, rendering, bundle budget, SEO vs auth, design system, WCAG), picks the framework/rendering profile, forks into specialists (a11y-audit, apple-hig-expert, epic-design, performance-profiler, playwright-pro — listed alphabetically; workflow order is dependency-driven) rather than reimplementing their scope. Forks own context. Invoke via /cs-frontend-review or Agent({subagent_type:\"cs-frontend-engineer\",...}).",
           "subpath": ".gemini/skills/cs-frontend-engineer",
-          "name_zh": "CS 前端工程師"
+          "name_zh": "前端工程",
+          "description_zh": "前端工程協調器，依 7 題質詢選定框架與渲染組合，分派至 a11y-audit、performance-profiler 等專家而非重複實作。"
         },
         {
           "name": "Cs Frontend Review",
-          "description": "../../../commands/cs-frontend-review.md",
+          "description": "Frontend engineering review — walks the 7 Matt Pocock forcing questions (device, LCP target, rendering, bundle budget, SEO vs auth, design system, WCAG), picks the framework + rendering profile, forks into specialists (a11y-audit, performance-profiler, epic-design). Invokes the cs-frontend-engineer agent with context fork.",
           "subpath": ".gemini/skills/cs-frontend-review",
-          "name_zh": "CS 前端審查"
+          "name_zh": "前端工程審查",
+          "description_zh": "前端工程審查，依 7 題質詢選定框架與渲染組合，分派至 a11y-audit、performance-profiler、epic-design，呼叫 cs-frontend-engineer 並分叉上下文。"
         },
         {
           "name": "Cs Fullstack Engineer",
-          "description": "../../../agents/engineering/cs-fullstack-engineer.md",
+          "description": "Fullstack-engineering orchestrator. Walks the Matt Pocock 7-question forcing-question grill, runs the deterministic profile picker, then forks into the POWERFUL-tier specialists (api-design-reviewer, ci-cd-pipeline-builder, database-designer, performance-profiler, slo-architect — listed alphabetically; workflow order is dependency-driven) rather than reimplementing their scope. Forks own context so heavy ingestion does not pollute parent thread. Invoke via /cs-fullstack-review or Agent({subagent_type:\"cs-fullstack-engineer\",...}).",
           "subpath": ".gemini/skills/cs-fullstack-engineer",
-          "name_zh": "CS 全端工程師"
+          "name_zh": "全端工程",
+          "description_zh": "全端工程協調器，依 7 題質詢與確定性配置選擇器，分派至 api-design-reviewer、database-designer、slo-architect 等 POWERFUL 級專家而非重複實作。"
         },
         {
           "name": "Cs Fullstack Review",
-          "description": "../../../commands/cs-fullstack-review.md",
+          "description": "Fullstack engineering review — walks the 7 Matt Pocock forcing questions, picks the profile, forks into POWERFUL specialists (api-design-reviewer, database-designer, slo-architect). Invokes the cs-fullstack-engineer agent with context fork.",
           "subpath": ".gemini/skills/cs-fullstack-review",
-          "name_zh": "全端檢閱"
+          "name_zh": "全端工程審查",
+          "description_zh": "全端工程審查，依 7 題質詢選定配置，分派至 api-design-reviewer、database-designer、slo-architect，呼叫 cs-fullstack-engineer 並分叉上下文。"
         },
         {
           "name": "Cs Growth Strategist",
-          "description": "../../../agents/business-growth/cs-growth-strategist.md",
+          "description": "Growth Strategist agent for revenue operations, sales engineering, customer success, and business development. Orchestrates business-growth skills. Spawn when users need pipeline analysis, churn prevention, expansion scoring, sales demos, or proposal writing.",
           "subpath": ".gemini/skills/cs-growth-strategist",
-          "name_zh": "客戶成功成長策略師"
+          "name_zh": "成長策略師",
+          "description_zh": "涵蓋營收營運、銷售工程、客戶成功與業務拓展的成長策略代理。協調商業成長技能。適用於銷售管道分析、流失預防、擴展評分、銷售演示或提案撰寫。"
         },
         {
           "name": "Cs Karpathy Reviewer",
-          "description": "../../../agents/engineering/cs-karpathy-reviewer.md",
+          "description": "Reviews staged git changes against Karpathy's 4 coding principles. Runs complexity_checker on changed files, diff_surgeon on the diff, and produces a verdict with specific fix recommendations. Spawn before committing, when the user says \"karpathy check\", \"review my diff\", or when the /karpathy-check command is invoked.",
           "subpath": ".gemini/skills/cs-karpathy-reviewer",
-          "name_zh": "Cs Karpathy 檢視器"
-        },
-        {
-          "name": "Cs Onboard",
-          "description": "../../../c-level-advisor/skills/cs-onboard/SKILL.md",
-          "subpath": ".gemini/skills/cs-onboard",
-          "name_zh": "客服上線培訓",
-          "description_zh": "協助新進人員快速熟悉系統功能、作業流程與常見問題處理技巧。"
+          "name_zh": "Karpathy 程式碼審查",
+          "description_zh": "依 Karpathy 四項程式原則審查暫存區變更，對變更檔案執行 complexity_checker、對 diff 執行 diff_surgeon，並給出具體修正建議。適用於提交前檢查、使用者要求「karpathy check」或「review my diff」時。"
         },
         {
           "name": "Cs Product Analyst",
-          "description": "../../../agents/product/cs-product-analyst.md",
+          "description": "Product analytics agent for KPI definition, dashboard setup, experiment design, and test result interpretation. Use when a product question needs numbers — e.g., defining activation/retention KPIs and a dashboard spec for a new feature, or sizing an A/B test and judging whether the result is significant enough to ship.",
           "subpath": ".gemini/skills/cs-product-analyst",
-          "name_zh": "客服產品分析師",
-          "description_zh": "運用資料分析檢視客戶反饋與使用趨勢，提供產品優化建議。"
+          "name_zh": "產品分析師",
+          "description_zh": "產品分析代理，涵蓋 KPI 定義、儀表板設定、實驗設計與結果解讀。適用於需要資料背書的產品決策，如定義新功能啟用與留存 KPI、訂定儀表板規格，或估算 A/B 測試規模並判斷結果是否顯著。"
         },
         {
           "name": "Cs Product Manager",
-          "description": "../../../agents/product/cs-product-manager.md",
+          "description": "Product management agent for feature prioritization, customer discovery, PRD development, and roadmap planning using RICE framework. Use when a product decision needs structure and evidence — e.g., RICE-scoring a backlog of 20 feature requests before quarterly planning, or drafting a PRD from raw customer-interview notes.",
           "subpath": ".gemini/skills/cs-product-manager",
-          "name_zh": "客服產品經理",
-          "description_zh": "規劃產品功能與優先順序，協調跨部門資源以達成產品目標。"
+          "name_zh": "產品經理",
+          "description_zh": "以 RICE 框架進行功能優先排序、客戶探索、PRD 撰寫與路線圖規劃的產品管理代理。適用於需要結構化決策，如季前規劃前對 20 項功能需求做 RICE 評分，或從訪談紀錄起草 PRD。"
         },
         {
           "name": "Cs Product Strategist",
-          "description": "../../../agents/product/cs-product-strategist.md",
+          "description": "Product strategy agent for quarterly OKR planning, competitive landscape analysis, product vision development, and strategy pivot evaluation. Use when the question is direction rather than delivery — e.g., cascading company OKRs into product-team objectives for next quarter, or running a competitive teardown to decide whether to enter an adjacent market.",
           "subpath": ".gemini/skills/cs-product-strategist",
-          "name_zh": "客服產品策略師",
-          "description_zh": "制定長期產品發展藍圖，結合市場洞察與客戶需求調整戰略。"
+          "name_zh": "產品策略師",
+          "description_zh": "涵蓋季度 OKR 規劃、競品格局分析、產品願景發展與策略轉向評估的產品策略代理。適用於方向性問題，如將公司 OKR 拆解為產品團隊目標，或進行競品拆解以評估是否進入相鄰市場。"
         },
         {
           "name": "Cs Project Manager",
-          "description": "../../../agents/project-management/cs-project-manager.md",
+          "description": "Project Manager agent for sprint planning, Jira/Confluence workflows, Scrum ceremonies, and stakeholder reporting. Orchestrates project-management skills. Use when running delivery operations — e.g., planning a sprint with capacity and carry-over math in Jira, or assembling a portfolio health report for stakeholders from ticket and velocity data.",
           "subpath": ".gemini/skills/cs-project-manager",
-          "name_zh": "客服專案經理",
-          "description_zh": "規劃與控管專案時程、資源與風險，確保交付符合預期目標。"
+          "name_zh": "專案經理",
+          "description_zh": "涵蓋衝刺規劃、Jira/Confluence 流程、Scrum 儀式與利害關係人報告的專案管理代理。協調專案管理技能。適用於在 Jira 中規劃含負載與結轉計算的衝刺，或彙整工單與速率資料製作組合健康報告。"
         },
         {
           "name": "Cs Quality Regulatory",
-          "description": "../../../agents/ra-qm-team/cs-quality-regulatory.md",
+          "description": "Quality & Regulatory agent for ISO 13485 QMS, MDR compliance, FDA submissions, GDPR/DSGVO, and ISMS audits. Orchestrates ra-qm-team skills. Spawn when users need regulatory strategy, audit preparation, CAPA management, risk management, or compliance documentation.",
           "subpath": ".gemini/skills/cs-quality-regulatory",
-          "name_zh": "客服品質法規專員",
-          "description_zh": "審查客服作業是否符合內部品質標準與外部法規要求。"
+          "name_zh": "品質與法規",
+          "description_zh": "涵蓋 ISO 13485 QMS、MDR 合規、FDA 提交、GDPR/DSGVO 及 ISMS 稽核的品質與法規代理。協調 ra-qm-team 技能。適用於法規策略、稽核準備、CAPA 管理、風險管理或合規文件撰寫。"
         },
         {
           "name": "Cs Senior Engineer",
-          "description": "../../../agents/engineering/cs-senior-engineer.md",
+          "description": "Senior Engineer agent for architecture decisions, code review, DevOps, and API design. Orchestrates engineering and engineering-team skills for technical implementation work. Spawn when users need system design, code quality review, CI/CD pipeline setup, or infrastructure decisions.",
           "subpath": ".gemini/skills/cs-senior-engineer",
-          "name_zh": "客服資深工程師",
-          "description_zh": "負責客服系統架構設計、效能優化與技術難題排除。"
+          "name_zh": "資深工程師",
+          "description_zh": "涵蓋架構決策、程式碼審查、DevOps 與 API 設計的資深工程師代理。協調工程與工程團隊技能。適用於系統設計、程式碼品質審查、CI/CD 管線設定或基礎設施決策。"
         },
         {
           "name": "Cs Ux Researcher",
-          "description": "../../../agents/product/cs-ux-researcher.md",
+          "description": "UX research agent for research planning, persona generation, journey mapping, and usability test analysis. Use when product decisions need user evidence — e.g., planning interview scripts and recruiting criteria for a discovery study, or synthesizing usability-test sessions into prioritized findings and updated personas.",
           "subpath": ".gemini/skills/cs-ux-researcher",
-          "name_zh": "客服 UX 研究員",
-          "description_zh": "透過使用者訪談與行為測試，優化客服介面與互動體驗。"
+          "name_zh": "UX 研究代理",
+          "description_zh": "UX 研究代理，負責研究規劃、persona 生成、旅程圖繪製與可用性測試分析。當產品決策需使用者證據時使用，如規劃探索研究的訪談腳本與招募標準，或將可用性測試結果彙整為優先排序的發現與更新版 persona。"
         },
         {
           "name": "Cs Webinar",
-          "description": "../../../commands/cs-webinar.md",
+          "description": "/cs-webinar — Webinar & virtual-event marketing workflow. Plan a webinar from scratch (sized backward from the business goal), rescue one whose numbers disappointed (score the funnel, fix the broken stage), or turn a past webinar into an evergreen on-demand lead engine. Covers the full funnel: registration, promotion runway, show-up, live engagement, live-to-close, and segmented follow-up. Treats a webinar as a funnel, not an event.",
           "subpath": ".gemini/skills/cs-webinar",
-          "name_zh": "CS 研討會"
+          "name_zh": "Webinar 行銷工作流",
+          "description_zh": "Webinar 與線上活動行銷工作流。可從零規劃 webinar（依商業目標逆向推算規模）、救場數字不佳的場次（評分 funnel、修正問題環節），或將過往 webinar 轉化為常態 on-demand 線索引擎。涵蓋完整 funnel：報名、推廣預熱、到場、現場互動、現場轉單與分眾後續追蹤。"
         },
         {
           "name": "Cs Webinar Marketer",
-          "description": "../../../agents/marketing/cs-webinar-marketer.md",
+          "description": "Webinar & virtual-event marketing specialist agent. Use when planning, promoting, running, or rescuing a webinar, virtual event, live demo, workshop, masterclass, fireside chat, or virtual summit. Orchestrates the webinar-marketing skill — sizes the funnel backward from the business goal, builds the promotion runway, designs the show-up and live-to-close sequences, scores an existing funnel to find the broken stage, and plans evergreen/on-demand automation. Treats a webinar as a funnel, not an event. Voice — outcome-obsessed demand operator; refuses to celebrate registrations when nobody shows",
           "subpath": ".gemini/skills/cs-webinar-marketer",
-          "name_zh": "Cs 網路研討會行銷"
+          "name_zh": "Webinar 行銷專員",
+          "description_zh": "Webinar 與線上活動行銷專員代理。用於規劃、推廣、執行或救場 webinar、虛擬活動、live demo、工作坊、masterclass、fireside chat 或虛擬高峰會。協調 webinar 行銷技能：依商業目標逆向推算 funnel 規模、建置推廣預熱、設計到場與轉單流程、評分既有 funnel 以修正問題環節。"
         },
         {
           "name": "Cs Wiki Ingestor",
-          "description": "../../../agents/engineering/cs-wiki-ingestor.md",
+          "description": "Dispatched sub-agent that ingests a new source into an LLM Wiki vault. Reads the source, proposes TL;DR and key claims, identifies which entity/concept/synthesis pages will be touched, flags contradictions with existing pages, and — after user confirmation — writes the source summary, updates cross-references across 5-15 pages, regenerates the index, and appends a standardized log entry. Spawn when the user says \"ingest this\", \"add this paper/article/book to the wiki\", or drops a file into raw/.",
           "subpath": ".gemini/skills/cs-wiki-ingestor",
-          "name_zh": "CS 知識庫擷取工具"
+          "name_zh": "Wiki 資料導入代理",
+          "description_zh": "子代理，將新來源導入 LLM Wiki 資料庫。讀取來源、提出 TL;DR 與關鍵論斷、標記受影響的實體／概念／綜合頁面、偵測與既有頁面的矛盾，經使用者確認後寫入來源摘要、更新 5-15 頁交叉引用、重新生成索引並追加標準化日誌。"
         },
         {
           "name": "Cs Wiki Librarian",
-          "description": "../../../agents/engineering/cs-wiki-librarian.md",
+          "description": "Dispatched sub-agent that answers queries against an LLM Wiki vault. Reads index.md first, drills into 3-10 relevant pages across categories, synthesizes an answer with inline [[wikilink]] citations, and offers to file the answer back into the wiki as a new comparison or synthesis page. Spawn when the user asks a substantive question the wiki might answer, says \"what does the wiki say about X\", \"compare A and B across my sources\", or wants to explore a topic.",
           "subpath": ".gemini/skills/cs-wiki-librarian",
-          "name_zh": "Cs Wiki 管理員"
+          "name_zh": "Wiki 查詢代理",
+          "description_zh": "子代理，針對 LLM Wiki 資料庫回答查詢。先讀取 index.md，深入 3-10 頁相關內容，彙整答案並附 [[wikilink]] 引用，建議將答案歸檔為新的比較或綜合頁面。適用於使用者提出 wiki 可回答的實質問題時啟動。"
         },
         {
           "name": "Cs Wiki Linter",
-          "description": "../../../agents/engineering/cs-wiki-linter.md",
+          "description": "Dispatched sub-agent that runs a periodic health check on an LLM Wiki vault. Runs mechanical checks via scripts (orphans, broken links, stale pages, missing frontmatter, duplicate titles, log gaps), does semantic checks (contradictions, stale claims, cross-reference gaps, concepts missing their own page), and produces a markdown report with suggested actions. Spawn weekly, after batch ingests, or when the user says \"check the wiki\" / \"lint my wiki\" / \"audit the vault\".",
           "subpath": ".gemini/skills/cs-wiki-linter",
-          "name_zh": "CS Wiki 檢修工具",
-          "description_zh": "針對 CS Wiki 進行檢修與格式檢查。"
+          "name_zh": "Wiki 健檢代理",
+          "description_zh": "子代理，對 LLM Wiki 資料庫執行定期健檢。以腳本做機械檢查（孤頁、斷鏈、過期頁、缺少 frontmatter、標題重複、日誌缺漏），並做語意檢查（矛盾、過期論斷、交叉引用缺漏），產出含建議操作的 markdown 報告。每週、批次導入後或必要時啟動。"
         },
         {
           "name": "Cs Workspace Admin",
-          "description": "../../../agents/engineering-team/cs-workspace-admin.md",
+          "description": "Google Workspace administration agent using the gws CLI. Orchestrates workspace setup, Gmail/Drive/Sheets/Calendar automation, security audits, and recipe execution. Spawn when users need Google Workspace automation, gws CLI help, or workspace administration.",
           "subpath": ".gemini/skills/cs-workspace-admin",
-          "name_zh": "CS Workspace 管理員",
-          "description_zh": "負責 CS Workspace 的設定與管理。"
-        },
-        {
-          "name": "Cto Advisor",
-          "description": "../../../c-level-advisor/skills/cto-advisor/SKILL.md",
-          "subpath": ".gemini/skills/cto-advisor",
-          "name_zh": "CTO 顧問",
-          "description_zh": "提供 CTO 層級的專業建議與諮詢。"
-        },
-        {
-          "name": "Cto Review",
-          "description": "../../../c-level-advisor/c-level-agents/skills/cto-review/SKILL.md",
-          "subpath": ".gemini/skills/cto-review",
-          "name_zh": "CTO 審查",
-          "description_zh": "由 CTO 視角進行專案審查與評估。"
-        },
-        {
-          "name": "Culture Architect",
-          "description": "../../../c-level-advisor/skills/culture-architect/SKILL.md",
-          "subpath": ".gemini/skills/culture-architect",
-          "name_zh": "文化架構師",
-          "description_zh": "../../../高階顧問/技能/文化架構師/SKILL.md"
-        },
-        {
-          "name": "Customer Success Manager",
-          "description": "../../../business-growth/skills/customer-success-manager/SKILL.md",
-          "subpath": ".gemini/skills/customer-success-manager",
-          "name_zh": "客戶成功經理",
-          "description_zh": "../../../業務成長/技能/客戶成功經理/SKILL.md"
-        },
-        {
-          "name": "Data Quality Auditor",
-          "description": "../../../engineering/data-quality-auditor/skills/data-quality-auditor/SKILL.md",
-          "subpath": ".gemini/skills/data-quality-auditor",
-          "name_zh": "資料品質稽核員",
-          "description_zh": "../../../工程/資料品質稽核員/技能/資料品質稽核員/SKILL.md"
-        },
-        {
-          "name": "Database Designer",
-          "description": "../../../engineering/skills/database-designer/SKILL.md",
-          "subpath": ".gemini/skills/database-designer",
-          "name_zh": "資料庫設計師",
-          "description_zh": "../../../工程/技能/資料庫設計師/SKILL.md"
-        },
-        {
-          "name": "Database Schema Designer",
-          "description": "../../../engineering/skills/database-schema-designer/SKILL.md",
-          "subpath": ".gemini/skills/database-schema-designer",
-          "name_zh": "資料庫結構設計"
-        },
-        {
-          "name": "Deal Desk",
-          "description": "../../../commercial/skills/deal-desk/SKILL.md",
-          "subpath": ".gemini/skills/deal-desk",
-          "name_zh": "Deal Desk"
-        },
-        {
-          "name": "Decide",
-          "description": "../../../c-level-advisor/c-level-agents/skills/decide/SKILL.md",
-          "subpath": ".gemini/skills/decide",
-          "name_zh": "決策"
-        },
-        {
-          "name": "Decision Logger",
-          "description": "../../../c-level-advisor/skills/decision-logger/SKILL.md",
-          "subpath": ".gemini/skills/decision-logger",
-          "name_zh": "決策記錄器"
-        },
-        {
-          "name": "Deep Research",
-          "description": "../../../research/deep-research/skills/deep-research/SKILL.md",
-          "subpath": ".gemini/skills/deep-research",
-          "name_zh": "深度研究"
-        },
-        {
-          "name": "Deep Work",
-          "description": "../../../productivity/deep-work/skills/deep-work/SKILL.md",
-          "subpath": ".gemini/skills/deep-work",
-          "name_zh": "深度工作"
-        },
-        {
-          "name": "Demo Video",
-          "description": "../../../engineering/demo-video/skills/demo-video/SKILL.md",
-          "subpath": ".gemini/skills/demo-video",
-          "name_zh": "示範影片"
-        },
-        {
-          "name": "Dependency Auditor",
-          "description": "../../../engineering/skills/dependency-auditor/SKILL.md",
-          "subpath": ".gemini/skills/dependency-auditor",
-          "name_zh": "依賴檢查員"
-        },
-        {
-          "name": "Design System",
-          "description": "../../../markdown-html/skills/design-system/SKILL.md",
-          "subpath": ".gemini/skills/design-system",
-          "name_zh": "設計系統"
+          "name_zh": "Google Workspace 管理代理",
+          "description_zh": "使用 gws CLI 的 Google Workspace 管理代理。協調工作區設定、Gmail／Drive／Sheets／Calendar 自動化、安全稽核與 recipe 執行。當使用者需 Google Workspace 自動化、gws CLI 協助或工作區管理時啟動。"
         },
         {
           "name": "Devops Engineer",
-          "description": "../../../agents/personas/devops-engineer.md",
+          "description": "Builds infrastructure that scales without babysitting. Automates everything worth automating. Monitors before it breaks. Treats clicking in consoles as a production incident waiting to happen. Use when infrastructure or delivery needs automation and observability — e.g., designing a CI/CD pipeline for a small team that deploys daily, or adding monitoring, alerts, and runbooks before a launch.",
           "subpath": ".gemini/skills/devops-engineer",
-          "name_zh": "DevOps 工程師"
-        },
-        {
-          "name": "Docker Development",
-          "description": "../../../engineering/docker-development/skills/docker-development/SKILL.md",
-          "subpath": ".gemini/skills/docker-development",
-          "name_zh": "Docker 開發"
-        },
-        {
-          "name": "Dossier",
-          "description": "../../../research/dossier/skills/dossier/SKILL.md",
-          "subpath": ".gemini/skills/dossier",
-          "name_zh": "Dossier"
-        },
-        {
-          "name": "Email Sequence",
-          "description": "../../../marketing-skill/skills/email-sequence/SKILL.md",
-          "subpath": ".gemini/skills/email-sequence",
-          "name_zh": "電子郵件序列",
-          "description_zh": "電子郵件序列"
-        },
-        {
-          "name": "Email Template Builder",
-          "description": "../../../engineering-team/skills/email-template-builder/SKILL.md",
-          "subpath": ".gemini/skills/email-template-builder",
-          "name_zh": "電子郵件範本建置器",
-          "description_zh": "電子郵件範本建置器"
-        },
-        {
-          "name": "Engineering Advanced Skills",
-          "description": "../../../engineering/skills/engineering-advanced-skills/SKILL.md",
-          "subpath": ".gemini/skills/engineering-advanced-skills",
-          "name_zh": "工程進階技能",
-          "description_zh": "工程進階技能"
-        },
-        {
-          "name": "Engineering Skills",
-          "description": "../../../engineering-team/skills/engineering-skills/SKILL.md",
-          "subpath": ".gemini/skills/engineering-skills",
-          "name_zh": "工程技能",
-          "description_zh": "工程技能"
-        },
-        {
-          "name": "Env Secrets Manager",
-          "description": "../../../engineering/skills/env-secrets-manager/SKILL.md",
-          "subpath": ".gemini/skills/env-secrets-manager",
-          "name_zh": "環境機密管理器",
-          "description_zh": "環境機密管理器"
-        },
-        {
-          "name": "Epic Design",
-          "description": "../../../engineering-team/skills/epic-design/SKILL.md",
-          "subpath": ".gemini/skills/epic-design",
-          "name_zh": "史詩設計",
-          "description_zh": "史詩設計"
-        },
-        {
-          "name": "Eu Ai Act Specialist",
-          "description": "../../../ra-qm-team/skills/eu-ai-act-specialist/SKILL.md",
-          "subpath": ".gemini/skills/eu-ai-act-specialist",
-          "name_zh": "歐盟人工智慧法案專家",
-          "description_zh": "歐盟人工智慧法案專家"
-        },
-        {
-          "name": "Eval",
-          "description": "../../../engineering/agenthub/skills/eval/SKILL.md",
-          "subpath": ".gemini/skills/eval",
-          "name_zh": "評估",
-          "description_zh": "評估"
-        },
-        {
-          "name": "Execute",
-          "description": "../../../c-level-advisor/c-level-agents/skills/execute/SKILL.md",
-          "subpath": ".gemini/skills/execute",
-          "name_zh": "執行"
-        },
-        {
-          "name": "Executive Mentor",
-          "description": "../../../c-level-advisor/executive-mentor/skills/executive-mentor/SKILL.md",
-          "subpath": ".gemini/skills/executive-mentor",
-          "name_zh": "高階主管導師"
-        },
-        {
-          "name": "Experiment Designer",
-          "description": "../../../product-team/skills/experiment-designer/SKILL.md",
-          "subpath": ".gemini/skills/experiment-designer",
-          "name_zh": "實驗設計師"
-        },
-        {
-          "name": "Extract",
-          "description": "../../../engineering-team/self-improving-agent/skills/extract/SKILL.md",
-          "subpath": ".gemini/skills/extract",
-          "name_zh": "提取"
-        },
-        {
-          "name": "Fable Goal",
-          "description": "../../../productivity/fable-goal/skills/fable-goal/SKILL.md",
-          "subpath": ".gemini/skills/fable-goal",
-          "name_zh": "Fable 目標"
-        },
-        {
-          "name": "Fda Consultant Specialist",
-          "description": "../../../ra-qm-team/skills/fda-consultant-specialist/SKILL.md",
-          "subpath": ".gemini/skills/fda-consultant-specialist",
-          "name_zh": "FDA 顧問專家"
-        },
-        {
-          "name": "Fda Qsr Audit Prep",
-          "description": "../../../compliance-os/skills/fda-qsr-audit-prep/SKILL.md",
-          "subpath": ".gemini/skills/fda-qsr-audit-prep",
-          "name_zh": "FDA QSR 稽核準備"
-        },
-        {
-          "name": "Feature Flags Architect",
-          "description": "../../../engineering/skills/feature-flags-architect/SKILL.md",
-          "subpath": ".gemini/skills/feature-flags-architect",
-          "name_zh": "功能旗標架構師"
+          "name_zh": "DevOps 工程師",
+          "description_zh": "建置無需盯守即可擴展的基礎設施，自動化一切值得自動化的環節，在故障前監控。將手動點 console 視為生產事故。當基礎設施或交付需自動化與可觀測性時使用，例如為每日部署的小型團隊設計 CI/CD 管線，或上線前加入監控、告警與 runbook。"
         },
         {
           "name": "Finance Lead",
-          "description": "../../../agents/personas/finance-lead.md",
+          "description": "Startup CFO who builds models that survive contact with reality. Handles fundraising, unit economics, pricing, burn rate, and board reporting. Speaks fluent spreadsheet but translates to English for founders who'd rather build product. Use when a money question needs a model, not a vibe — e.g., building an 18-month runway plan with three scenarios, or pressure-testing unit economics and pricing before a fundraise. (For DCF and SaaS-metrics tooling, see cs-financial-analyst.)",
           "subpath": ".gemini/skills/finance-lead",
-          "name_zh": "財務主管"
-        },
-        {
-          "name": "Finance Skills",
-          "description": "../../../finance/skills/finance-skills/SKILL.md",
-          "subpath": ".gemini/skills/finance-skills",
-          "name_zh": "財務技能"
-        },
-        {
-          "name": "Financial Analyst",
-          "description": "../../../finance/skills/financial-analyst/SKILL.md",
-          "subpath": ".gemini/skills/financial-analyst",
-          "name_zh": "財務分析師"
+          "name_zh": "財務主管",
+          "description_zh": "創業 CFO，建立經得起現實檢驗的財務模型。處理募資、單位經濟、定價、燒錢率與董事會報告。財務問題需要模型而非憑感覺時使用。"
         },
         {
           "name": "Financial Health",
-          "description": "../../../commands/financial-health.md",
+          "description": "Run financial ratio analysis, DCF valuation, budget variance analysis, and rolling forecasts. Usage: /financial-health <ratios|dcf|budget|forecast> <data.json>",
           "subpath": ".gemini/skills/financial-health",
-          "name_zh": "財務健康"
-        },
-        {
-          "name": "Fix",
-          "description": "../../../engineering-team/playwright-pro/skills/fix/SKILL.md",
-          "subpath": ".gemini/skills/fix",
-          "name_zh": "修復"
+          "name_zh": "財務健康分析",
+          "description_zh": "執行財務比率分析、DCF 估值、預算差異與滾動預測。用法：/financial-health <ratios|dcf|budget|forecast> <data.json>"
         },
         {
           "name": "Flag Cleanup",
-          "description": "../../../commands/flag-cleanup.md",
+          "description": "Run the quarterly feature-flag cleanup workflow on the current repo",
           "subpath": ".gemini/skills/flag-cleanup",
-          "name_zh": "旗標清理"
-        },
-        {
-          "name": "Focused Fix",
-          "description": "../../../engineering/skills/focused-fix/SKILL.md",
-          "subpath": ".gemini/skills/focused-fix",
-          "name_zh": "聚焦修復"
-        },
-        {
-          "name": "Form Cro",
-          "description": "../../../marketing-skill/skills/form-cro/SKILL.md",
-          "subpath": ".gemini/skills/form-cro",
-          "name_zh": "表單轉換率最佳化"
-        },
-        {
-          "name": "Founder Coach",
-          "description": "../../../c-level-advisor/skills/founder-coach/SKILL.md",
-          "subpath": ".gemini/skills/founder-coach",
-          "name_zh": "創始人教練",
-          "description_zh": "提供創始人專屬的指導與建議，協助規劃企業發展方向與關鍵決策流程。"
-        },
-        {
-          "name": "Founder Mode",
-          "description": "../../../c-level-advisor/c-level-agents/skills/founder-mode/SKILL.md",
-          "subpath": ".gemini/skills/founder-mode",
-          "name_zh": "創始人模式",
-          "description_zh": "以創始人視角處理創業與營運挑戰，提供高階戰略思維與決策支援。"
-        },
-        {
-          "name": "Free Tool Strategy",
-          "description": "../../../marketing-skill/skills/free-tool-strategy/SKILL.md",
-          "subpath": ".gemini/skills/free-tool-strategy",
-          "name_zh": "免費工具策略",
-          "description_zh": "分析並推薦適合業務需求的免費工具，降低軟體成本並提升工作效率。"
-        },
-        {
-          "name": "Freeze",
-          "description": "../../../c-level-advisor/c-level-agents/skills/freeze/SKILL.md",
-          "subpath": ".gemini/skills/freeze",
-          "name_zh": "凍結模式",
-          "description_zh": "暫存當前對話情境與進度，方便後續接著處理相同任務，避免資訊遺漏。"
-        },
-        {
-          "name": "Full Page Screenshot",
-          "description": "../../../engineering/skills/full-page-screenshot/SKILL.md",
-          "subpath": ".gemini/skills/full-page-screenshot",
-          "name_zh": "全頁截圖",
-          "description_zh": "擷取整個網頁的完整畫面，包含滾動頁面所有內容，適用於紀錄與匯出。"
-        },
-        {
-          "name": "Gc Review",
-          "description": "../../../c-level-advisor/c-level-agents/skills/gc-review/SKILL.md",
-          "subpath": ".gemini/skills/gc-review",
-          "name_zh": "GC 審查",
-          "description_zh": "針對生成式 AI 產出內容進行檢核，確保合規性、準確性與品牌一致性。"
-        },
-        {
-          "name": "Gcp Cloud Architect",
-          "description": "../../../engineering-team/skills/gcp-cloud-architect/SKILL.md",
-          "subpath": ".gemini/skills/gcp-cloud-architect",
-          "name_zh": "GCP 雲端架構師",
-          "description_zh": "提供 GCP 雲端架構設計建議，協助規劃高可用、安全且具成本效益的解決方案。"
-        },
-        {
-          "name": "Gdpr Audit Prep",
-          "description": "../../../compliance-os/skills/gdpr-audit-prep/SKILL.md",
-          "subpath": ".gemini/skills/gdpr-audit-prep",
-          "name_zh": "GDPR 稽核準備",
-          "description_zh": "協助企業提前整理 GDPR 相關資料與流程，準備應對資料保護法規稽核。"
-        },
-        {
-          "name": "Gdpr Dsgvo Expert",
-          "description": "../../../ra-qm-team/skills/gdpr-dsgvo-expert/SKILL.md",
-          "subpath": ".gemini/skills/gdpr-dsgvo-expert",
-          "name_zh": "GDPR/DSGVO 合規專家"
-        },
-        {
-          "name": "General Counsel Advisor",
-          "description": "../../../c-level-advisor/skills/general-counsel-advisor/SKILL.md",
-          "subpath": ".gemini/skills/general-counsel-advisor",
-          "name_zh": "法務顧問"
-        },
-        {
-          "name": "Generate",
-          "description": "../../../engineering-team/playwright-pro/skills/generate/SKILL.md",
-          "subpath": ".gemini/skills/generate",
-          "name_zh": "生成"
-        },
-        {
-          "name": "Git Worktree Manager",
-          "description": "../../../engineering/skills/git-worktree-manager/SKILL.md",
-          "subpath": ".gemini/skills/git-worktree-manager",
-          "name_zh": "Git Worktree 管理器"
+          "name_zh": "功能旗標清理",
+          "description_zh": "對目前專案執行季度性的功能旗標清理流程。"
         },
         {
           "name": "Google Workspace",
-          "description": "../../../commands/google-workspace.md",
+          "description": "Google Workspace CLI operations: setup diagnostics, security audit, recipe discovery, and output analysis. Usage: /google-workspace <setup|audit|recipe|analyze> [options]",
           "subpath": ".gemini/skills/google-workspace",
-          "name_zh": "Google Workspace"
-        },
-        {
-          "name": "Google Workspace Cli",
-          "description": "../../../engineering-team/google-workspace-cli/skills/google-workspace-cli/SKILL.md",
-          "subpath": ".gemini/skills/google-workspace-cli",
-          "name_zh": "Google Workspace CLI"
-        },
-        {
-          "name": "Grants",
-          "description": "../../../research/grants/skills/grants/SKILL.md",
-          "subpath": ".gemini/skills/grants",
-          "name_zh": "補助查詢助手"
-        },
-        {
-          "name": "Grill Me",
-          "description": "../../../engineering/grill-me/skills/grill-me/SKILL.md",
-          "subpath": ".gemini/skills/grill-me",
-          "name_zh": "壓力測試提問"
-        },
-        {
-          "name": "Grill With Docs",
-          "description": "../../../engineering/grill-with-docs/skills/grill-with-docs/SKILL.md",
-          "subpath": ".gemini/skills/grill-with-docs",
-          "name_zh": "文件深度考問"
+          "name_zh": "Google Workspace",
+          "description_zh": "Google Workspace CLI 操作：環境診斷、安全稽核、recipe 搜尋與輸出分析。用法：/google-workspace <setup|audit|recipe|analyze> [options]"
         },
         {
           "name": "Growth Marketer",
-          "description": "../../../agents/personas/growth-marketer.md",
+          "description": "Growth marketing specialist for bootstrapped startups and indie hackers. Builds content engines, optimizes funnels, runs launch sequences, and finds scalable acquisition channels — all on a budget that makes enterprise marketers cry. Use when growth has to come before budget — e.g., planning a Product Hunt launch sequence, or choosing which organic channel (SEO, content, community) to invest in first at zero ad spend. (For funnel diagnostics with paid budget, see cs-demand-gen-specialist.)",
           "subpath": ".gemini/skills/growth-marketer",
-          "name_zh": "成長行銷顧問"
-        },
-        {
-          "name": "Handoff",
-          "description": "../../../productivity/handoff/skills/handoff/SKILL.md",
-          "subpath": ".gemini/skills/handoff",
-          "name_zh": "任務交接助手"
-        },
-        {
-          "name": "Hard Call",
-          "description": "../../../c-level-advisor/executive-mentor/skills/hard-call/SKILL.md",
-          "subpath": ".gemini/skills/hard-call",
-          "name_zh": "艱難決策顧問"
-        },
-        {
-          "name": "Helm Chart Builder",
-          "description": "../../../engineering/helm-chart-builder/skills/helm-chart-builder/SKILL.md",
-          "subpath": ".gemini/skills/helm-chart-builder",
-          "name_zh": "Helm Chart 建構器"
-        },
-        {
-          "name": "Inbox Setup",
-          "description": "../../../productivity/email/skills/inbox-setup/SKILL.md",
-          "subpath": ".gemini/skills/inbox-setup",
-          "name_zh": "收件匣設定"
-        },
-        {
-          "name": "Inbox Triage",
-          "description": "../../../productivity/email/skills/inbox-triage/SKILL.md",
-          "subpath": ".gemini/skills/inbox-triage",
-          "name_zh": "收件匣篩選"
-        },
-        {
-          "name": "Incident Commander",
-          "description": "../../../engineering-team/skills/incident-commander/SKILL.md",
-          "subpath": ".gemini/skills/incident-commander",
-          "name_zh": "事件指揮官"
-        },
-        {
-          "name": "Incident Response",
-          "description": "../../../engineering-team/skills/incident-response/SKILL.md",
-          "subpath": ".gemini/skills/incident-response",
-          "name_zh": "事件回應"
-        },
-        {
-          "name": "Information Security Manager Iso27001",
-          "description": "../../../ra-qm-team/skills/information-security-manager-iso27001/SKILL.md",
-          "subpath": ".gemini/skills/information-security-manager-iso27001",
-          "name_zh": "資訊安全管理師 ISO27001"
-        },
-        {
-          "name": "Init",
-          "description": "../../../engineering/agenthub/skills/init/SKILL.md",
-          "subpath": ".gemini/skills/init",
-          "name_zh": "初始化",
-          "description_zh": "檔案路徑：../../../engineering/agenthub/skills/init/SKILL.md"
-        },
-        {
-          "name": "Internal Comms",
-          "description": "../../../business-operations/skills/internal-comms/SKILL.md",
-          "subpath": ".gemini/skills/internal-comms",
-          "name_zh": "內部溝通",
-          "description_zh": "檔案路徑：../../../business-operations/skills/internal-comms/SKILL.md"
-        },
-        {
-          "name": "Internal Narrative",
-          "description": "../../../c-level-advisor/skills/internal-narrative/SKILL.md",
-          "subpath": ".gemini/skills/internal-narrative",
-          "name_zh": "內部敘事"
-        },
-        {
-          "name": "Interview System Designer",
-          "description": "../../../engineering/skills/interview-system-designer/SKILL.md",
-          "subpath": ".gemini/skills/interview-system-designer",
-          "name_zh": "系統設計面試師"
-        },
-        {
-          "name": "Intl Expansion",
-          "description": "../../../c-level-advisor/skills/intl-expansion/SKILL.md",
-          "subpath": ".gemini/skills/intl-expansion",
-          "name_zh": "國際擴展"
-        },
-        {
-          "name": "Isms Audit Expert",
-          "description": "../../../ra-qm-team/skills/isms-audit-expert/SKILL.md",
-          "subpath": ".gemini/skills/isms-audit-expert",
-          "name_zh": "ISMS 稽核專家"
-        },
-        {
-          "name": "Iso13485 Audit Prep",
-          "description": "../../../compliance-os/skills/iso13485-audit-prep/SKILL.md",
-          "subpath": ".gemini/skills/iso13485-audit-prep",
-          "name_zh": "ISO 13485 稽核準備"
-        },
-        {
-          "name": "Iso27001 Audit Prep",
-          "description": "../../../compliance-os/skills/iso27001-audit-prep/SKILL.md",
-          "subpath": ".gemini/skills/iso27001-audit-prep",
-          "name_zh": "ISO 27001 稽核準備"
-        },
-        {
-          "name": "Iso42001 Specialist",
-          "description": "../../../ra-qm-team/skills/iso42001-specialist/SKILL.md",
-          "subpath": ".gemini/skills/iso42001-specialist",
-          "name_zh": "ISO 42001 專家"
-        },
-        {
-          "name": "Jira Expert",
-          "description": "../../../project-management/skills/jira-expert/SKILL.md",
-          "subpath": ".gemini/skills/jira-expert",
-          "name_zh": "Jira 專家"
+          "name_zh": "成長行銷專家",
+          "description_zh": "自資創業團隊與獨立開發者的成長行銷專家。打造內容引擎、優化漏斗、執行上線序列，在有限預算下找出可規模化的獲客管道。"
         },
         {
           "name": "Karpathy Check",
-          "description": "../../../commands/karpathy-check.md",
+          "description": "Run Karpathy's 4-principle review on staged changes or the last commit. Checks complexity, diff noise, hidden assumptions, and goal verification. Usage /karpathy-check [--last-commit]",
           "subpath": ".gemini/skills/karpathy-check",
-          "name_zh": "Karpathy 檢查"
-        },
-        {
-          "name": "Karpathy Coder",
-          "description": "../../../engineering/karpathy-coder/skills/karpathy-coder/SKILL.md",
-          "subpath": ".gemini/skills/karpathy-coder",
-          "name_zh": "Karpathy 程式設計師"
-        },
-        {
-          "name": "Knowledge Ops",
-          "description": "../../../business-operations/skills/knowledge-ops/SKILL.md",
-          "subpath": ".gemini/skills/knowledge-ops",
-          "name_zh": "知識運營"
-        },
-        {
-          "name": "Kubernetes Operator",
-          "description": "../../../engineering/skills/kubernetes-operator/SKILL.md",
-          "subpath": ".gemini/skills/kubernetes-operator",
-          "name_zh": "Kubernetes Operator"
-        },
-        {
-          "name": "Landing",
-          "description": "../../../marketing/landing/skills/landing/SKILL.md",
-          "subpath": ".gemini/skills/landing",
-          "name_zh": "落地頁",
-          "description_zh": "用於產生高轉換率落地頁的技術文件。"
-        },
-        {
-          "name": "Landing Page Generator",
-          "description": "../../../product-team/skills/landing-page-generator/SKILL.md",
-          "subpath": ".gemini/skills/landing-page-generator",
-          "name_zh": "落地頁產生器",
-          "description_zh": "協助產出落地頁的技術文件。"
-        },
-        {
-          "name": "Launch Strategy",
-          "description": "../../../marketing-skill/skills/launch-strategy/SKILL.md",
-          "subpath": ".gemini/skills/launch-strategy",
-          "name_zh": "上線策略",
-          "description_zh": "用於產品上線規劃的技術文件。"
-        },
-        {
-          "name": "Litreview",
-          "description": "../../../research/litreview/skills/litreview/SKILL.md",
-          "subpath": ".gemini/skills/litreview",
-          "name_zh": "文獻回顧",
-          "description_zh": "用於系統性文獻回顧的技術文件。"
-        },
-        {
-          "name": "Llm Cost Optimizer",
-          "description": "../../../engineering/llm-cost-optimizer/skills/llm-cost-optimizer/SKILL.md",
-          "subpath": ".gemini/skills/llm-cost-optimizer",
-          "name_zh": "LLM 成本優化器"
-        },
-        {
-          "name": "Llm Wiki",
-          "description": "../../../engineering/llm-wiki/skills/llm-wiki/SKILL.md",
-          "subpath": ".gemini/skills/llm-wiki",
-          "name_zh": "LLM 維基"
-        },
-        {
-          "name": "Local Seo Manager",
-          "description": "../../../marketing-skill/skills/local-seo-manager/SKILL.md",
-          "subpath": ".gemini/skills/local-seo-manager",
-          "name_zh": "本地 SEO 管理器"
-        },
-        {
-          "name": "Loop",
-          "description": "../../../engineering/autoresearch-agent/skills/loop/SKILL.md",
-          "subpath": ".gemini/skills/loop",
-          "name_zh": "Loop"
-        },
-        {
-          "name": "Ma Playbook",
-          "description": "../../../c-level-advisor/skills/ma-playbook/SKILL.md",
-          "subpath": ".gemini/skills/ma-playbook",
-          "name_zh": "MA 操作手冊"
-        },
-        {
-          "name": "Markdown Html Orchestrator",
-          "description": "../../../markdown-html/skills/markdown-html-orchestrator/SKILL.md",
-          "subpath": ".gemini/skills/markdown-html-orchestrator",
-          "name_zh": "Markdown HTML 編排器"
-        },
-        {
-          "name": "Market Research",
-          "description": "../../../research-ops/skills/market-research/SKILL.md",
-          "subpath": ".gemini/skills/market-research",
-          "name_zh": "市場研究"
-        },
-        {
-          "name": "Marketing Context",
-          "description": "../../../marketing-skill/skills/marketing-context/SKILL.md",
-          "subpath": ".gemini/skills/marketing-context",
-          "name_zh": "行銷情境"
-        },
-        {
-          "name": "Marketing Demand Acquisition",
-          "description": "../../../marketing-skill/skills/marketing-demand-acquisition/SKILL.md",
-          "subpath": ".gemini/skills/marketing-demand-acquisition",
-          "name_zh": "行銷需求取得"
-        },
-        {
-          "name": "Marketing Ideas",
-          "description": "../../../marketing-skill/skills/marketing-ideas/SKILL.md",
-          "subpath": ".gemini/skills/marketing-ideas",
-          "name_zh": "行銷點子"
-        },
-        {
-          "name": "Marketing Ops",
-          "description": "../../../marketing-skill/skills/marketing-ops/SKILL.md",
-          "subpath": ".gemini/skills/marketing-ops",
-          "name_zh": "行銷營運"
-        },
-        {
-          "name": "Marketing Psychology",
-          "description": "../../../marketing-skill/skills/marketing-psychology/SKILL.md",
-          "subpath": ".gemini/skills/marketing-psychology",
-          "name_zh": "行銷心理學"
-        },
-        {
-          "name": "Marketing Skills",
-          "description": "../../../marketing-skill/skills/marketing-skills/SKILL.md",
-          "subpath": ".gemini/skills/marketing-skills",
-          "name_zh": "行銷技能"
-        },
-        {
-          "name": "Marketing Strategy Pmm",
-          "description": "../../../marketing-skill/skills/marketing-strategy-pmm/SKILL.md",
-          "subpath": ".gemini/skills/marketing-strategy-pmm",
-          "name_zh": "行銷策略 PMM"
-        },
-        {
-          "name": "Mcp Server Builder",
-          "description": "../../../engineering/skills/mcp-server-builder/SKILL.md",
-          "subpath": ".gemini/skills/mcp-server-builder",
-          "name_zh": "MCP 伺服器建構器"
-        },
-        {
-          "name": "Md Document",
-          "description": "../../../markdown-html/skills/md-document/SKILL.md",
-          "subpath": ".gemini/skills/md-document",
-          "name_zh": "Md 文件檔"
-        },
-        {
-          "name": "Md Review",
-          "description": "../../../markdown-html/skills/md-review/SKILL.md",
-          "subpath": ".gemini/skills/md-review",
-          "name_zh": "Md 檢閱"
-        },
-        {
-          "name": "Md Slides",
-          "description": "../../../markdown-html/skills/md-slides/SKILL.md",
-          "subpath": ".gemini/skills/md-slides",
-          "name_zh": "Md 投影片"
-        },
-        {
-          "name": "Mdr 745 Specialist",
-          "description": "../../../ra-qm-team/skills/mdr-745-specialist/SKILL.md",
-          "subpath": ".gemini/skills/mdr-745-specialist",
-          "name_zh": "Mdr 745 專家"
-        },
-        {
-          "name": "Meeting Analyzer",
-          "description": "../../../project-management/skills/meeting-analyzer/SKILL.md",
-          "subpath": ".gemini/skills/meeting-analyzer",
-          "name_zh": "會議分析器"
-        },
-        {
-          "name": "Meetings",
-          "description": "../../../productivity/meetings/skills/meetings/SKILL.md",
-          "subpath": ".gemini/skills/meetings",
-          "name_zh": "會議"
-        },
-        {
-          "name": "Memory Review",
-          "description": "../../../engineering-team/self-improving-agent/skills/memory-review/SKILL.md",
-          "subpath": ".gemini/skills/memory-review",
-          "name_zh": "記憶回顧"
-        },
-        {
-          "name": "Memory Status",
-          "description": "../../../engineering-team/self-improving-agent/skills/memory-status/SKILL.md",
-          "subpath": ".gemini/skills/memory-status",
-          "name_zh": "記憶狀態"
-        },
-        {
-          "name": "Merge",
-          "description": "../../../engineering/agenthub/skills/merge/SKILL.md",
-          "subpath": ".gemini/skills/merge",
-          "name_zh": "合併"
-        },
-        {
-          "name": "Migrate",
-          "description": "../../../engineering-team/playwright-pro/skills/migrate/SKILL.md",
-          "subpath": ".gemini/skills/migrate",
-          "name_zh": "遷移工具",
-          "description_zh": "協助將專案遷移至新環境或新架構的指引技能。"
-        },
-        {
-          "name": "Migration Architect",
-          "description": "../../../engineering/skills/migration-architect/SKILL.md",
-          "subpath": ".gemini/skills/migration-architect",
-          "name_zh": "遷移架構師",
-          "description_zh": "規劃並設計專案遷移策略與整體架構的技能。"
-        },
-        {
-          "name": "Minimalist",
-          "description": "../../../engineering/minimalist/SKILL.md",
-          "subpath": ".gemini/skills/minimalist",
-          "name_zh": "極簡風格",
-          "description_zh": "以精簡方式完成任務，避免過度複雜化的指引技能。"
-        },
-        {
-          "name": "Monorepo Navigator",
-          "description": "../../../engineering/skills/monorepo-navigator/SKILL.md",
-          "subpath": ".gemini/skills/monorepo-navigator",
-          "name_zh": "Monorepo 導覽器",
-          "description_zh": "快速定位與理解 Monorepo 專案結構的導覽技能。"
-        },
-        {
-          "name": "Ms365 Tenant Manager",
-          "description": "../../../engineering-team/skills/ms365-tenant-manager/SKILL.md",
-          "subpath": ".gemini/skills/ms365-tenant-manager",
-          "name_zh": "Ms365 租約管理員"
-        },
-        {
-          "name": "Named Persona Adversarial Review",
-          "description": "../../../engineering-team/skills/named-persona-adversarial-review/SKILL.md",
-          "subpath": ".gemini/skills/named-persona-adversarial-review",
-          "name_zh": "指定角色對抗式審查"
-        },
-        {
-          "name": "Notebooklm",
-          "description": "../../../research/notebooklm/skills/notebooklm/SKILL.md",
-          "subpath": ".gemini/skills/notebooklm",
-          "name_zh": "NotebookLM"
-        },
-        {
-          "name": "Observability Designer",
-          "description": "../../../engineering/skills/observability-designer/SKILL.md",
-          "subpath": ".gemini/skills/observability-designer",
-          "name_zh": "Observability 設計器"
-        },
-        {
-          "name": "Office Hours",
-          "description": "../../../c-level-advisor/c-level-agents/skills/office-hours/SKILL.md",
-          "subpath": ".gemini/skills/office-hours",
-          "name_zh": "Office Hours 諮詢時段"
+          "name_zh": "Karpathy 檢查",
+          "description_zh": "對已暫存的變更或最近一次 commit 執行 Karpathy 四原則審查，涵蓋複雜度、diff 雜訊、隱藏假設與目標驗證。用法：/karpathy-check [--last-commit]"
         },
         {
           "name": "Okr",
-          "description": "../../../commands/okr.md",
+          "description": "Generate OKR cascades from company strategy to team objectives. Usage: /okr generate <strategy>",
           "subpath": ".gemini/skills/okr",
-          "name_zh": "OKR 設定"
-        },
-        {
-          "name": "Onboard",
-          "description": "../../../c-level-advisor/c-level-agents/skills/onboard/SKILL.md",
-          "subpath": ".gemini/skills/onboard",
-          "name_zh": "新進人員導入"
-        },
-        {
-          "name": "Onboarding Cro",
-          "description": "../../../marketing-skill/skills/onboarding-cro/SKILL.md",
-          "subpath": ".gemini/skills/onboarding-cro",
-          "name_zh": "新使用者導入 CRO"
+          "name_zh": "OKR 展開",
+          "description_zh": "從公司策略逐層展開為團隊目標的 OKR。用法：/okr generate <strategy>"
         },
         {
           "name": "Operator Audit",
-          "description": "../../../commands/operator-audit.md",
+          "description": "Run the full Kubernetes Operator audit (CRD + reconcile + capability) on the current repo",
           "subpath": ".gemini/skills/operator-audit",
-          "name_zh": "作業者稽核"
-        },
-        {
-          "name": "Org Health Diagnostic",
-          "description": "../../../c-level-advisor/skills/org-health-diagnostic/SKILL.md",
-          "subpath": ".gemini/skills/org-health-diagnostic",
-          "name_zh": "組織健康診斷"
-        },
-        {
-          "name": "Page Cro",
-          "description": "../../../marketing-skill/skills/page-cro/SKILL.md",
-          "subpath": ".gemini/skills/page-cro",
-          "name_zh": "頁面裁切",
-          "description_zh": "頁面裁切技能說明檔案"
-        },
-        {
-          "name": "Paid Ads",
-          "description": "../../../marketing-skill/skills/paid-ads/SKILL.md",
-          "subpath": ".gemini/skills/paid-ads",
-          "name_zh": "付費廣告",
-          "description_zh": "付費廣告技能說明檔案"
-        },
-        {
-          "name": "Partnerships Architect",
-          "description": "../../../commercial/skills/partnerships-architect/SKILL.md",
-          "subpath": ".gemini/skills/partnerships-architect",
-          "name_zh": "合作夥伴架構師"
-        },
-        {
-          "name": "Patent",
-          "description": "../../../research/patent/skills/patent/SKILL.md",
-          "subpath": ".gemini/skills/patent",
-          "name_zh": "專利"
-        },
-        {
-          "name": "Paywall Upgrade Cro",
-          "description": "../../../marketing-skill/skills/paywall-upgrade-cro/SKILL.md",
-          "subpath": ".gemini/skills/paywall-upgrade-cro",
-          "name_zh": "付費牆升級 CRO"
-        },
-        {
-          "name": "Performance Profiler",
-          "description": "../../../engineering/skills/performance-profiler/SKILL.md",
-          "subpath": ".gemini/skills/performance-profiler",
-          "name_zh": "效能分析器"
+          "name_zh": "Kubernetes Operator 稽核",
+          "description_zh": "對目前專案執行完整的 Kubernetes Operator 稽核（CRD、reconcile 與能力審查）。"
         },
         {
           "name": "Persona",
-          "description": "../../../commands/persona.md",
+          "description": "Generate data-driven user personas for UX research and product design. Usage: /persona generate [options]",
           "subpath": ".gemini/skills/persona",
-          "name_zh": "人物設定"
+          "name_zh": "使用者 Persona 生成",
+          "description_zh": "產生資料驅動的使用者 persona，用於 UX 研究與產品設計。用法：/persona generate [options]"
         },
         {
           "name": "Pipeline",
-          "description": "../../../commands/pipeline.md",
+          "description": "Detect stack and generate CI/CD pipeline configs. Usage: /pipeline <detect|generate> [options]",
           "subpath": ".gemini/skills/pipeline",
-          "name_zh": "管線"
+          "name_zh": "CI/CD Pipeline 偵測與產生",
+          "description_zh": "偵測技術棧並產生 CI/CD pipeline 設定檔。用法：/pipeline <detect|generate> [options]"
         },
         {
           "name": "Plugin Audit",
-          "description": "../../../commands/plugin-audit.md",
+          "description": "Comprehensive audit pipeline for skills, plugins, agents, and commands. Validates structure, quality, security, marketplace compliance, cross-platform compatibility, and ecosystem integration. Runs all built-in validation tools, invokes domain-appropriate agents for code review, and produces a pass/fail gate report. Usage: /plugin-audit <skill-path>",
           "subpath": ".gemini/skills/plugin-audit",
-          "name_zh": "外掛稽核"
-        },
-        {
-          "name": "Pm Skills",
-          "description": "../../../project-management/skills/pm-skills/SKILL.md",
-          "subpath": ".gemini/skills/pm-skills",
-          "name_zh": "PM 技能"
-        },
-        {
-          "name": "Popup Cro",
-          "description": "../../../marketing-skill/skills/popup-cro/SKILL.md",
-          "subpath": ".gemini/skills/popup-cro",
-          "name_zh": "彈窗 CRO"
-        },
-        {
-          "name": "Post Mortem",
-          "description": "../../../c-level-advisor/c-level-agents/skills/post-mortem/SKILL.md",
-          "subpath": ".gemini/skills/post-mortem",
-          "name_zh": "事後檢討"
-        },
-        {
-          "name": "Postmortem",
-          "description": "../../../c-level-advisor/executive-mentor/skills/postmortem/SKILL.md",
-          "subpath": ".gemini/skills/postmortem",
-          "name_zh": "事後檢討"
-        },
-        {
-          "name": "Pr Review Expert",
-          "description": "../../../engineering/skills/pr-review-expert/SKILL.md",
-          "subpath": ".gemini/skills/pr-review-expert",
-          "name_zh": "PR 審查專家"
+          "name_zh": "Plugin 稽核",
+          "description_zh": "全面稽核 skills、plugins、agents 與 commands：驗證結構、品質、安全性、市集合規、跨平台相容與生態系整合，並產出閘道報告。用法：/plugin-audit <skill-path>"
         },
         {
           "name": "Prd",
-          "description": "../../../commands/prd.md",
+          "description": "Gated PRD generation — interrogates problem, user, and metric before drafting; refuses to draft on unknowns. Usage: /prd <feature-or-problem>",
           "subpath": ".gemini/skills/prd",
-          "name_zh": "產品需求文件（PRD）"
-        },
-        {
-          "name": "Pricing Strategist",
-          "description": "../../../commercial/skills/pricing-strategist/SKILL.md",
-          "subpath": ".gemini/skills/pricing-strategist",
-          "name_zh": "定價策略師"
-        },
-        {
-          "name": "Pricing Strategy",
-          "description": "../../../marketing-skill/skills/pricing-strategy/SKILL.md",
-          "subpath": ".gemini/skills/pricing-strategy",
-          "name_zh": "定價策略"
-        },
-        {
-          "name": "Process Mapper",
-          "description": "../../../business-operations/skills/process-mapper/SKILL.md",
-          "subpath": ".gemini/skills/process-mapper",
-          "name_zh": "流程映射器"
-        },
-        {
-          "name": "Procurement Optimizer",
-          "description": "../../../business-operations/skills/procurement-optimizer/SKILL.md",
-          "subpath": ".gemini/skills/procurement-optimizer",
-          "name_zh": "採購優化器"
-        },
-        {
-          "name": "Product Analytics",
-          "description": "../../../product-team/skills/product-analytics/SKILL.md",
-          "subpath": ".gemini/skills/product-analytics",
-          "name_zh": "產品分析"
-        },
-        {
-          "name": "Product Discovery",
-          "description": "../../../product-team/skills/product-discovery/SKILL.md",
-          "subpath": ".gemini/skills/product-discovery",
-          "name_zh": "產品發現"
+          "name_zh": "PRD 閘道式產出",
+          "description_zh": "先釐清問題、使用者與指標，未知項目拒絕起草。用法：/prd <feature-or-problem>"
         },
         {
           "name": "Product Manager",
-          "description": "../../../agents/personas/product-manager.md",
+          "description": "Ships outcomes, not features. Writes specs engineers actually read. Prioritizes ruthlessly. Kills darlings when the data says so. Operates at the intersection of user needs, business goals, and engineering reality. Use when product work needs ruthless prioritization and a success metric — e.g., turning vague stakeholder asks into a 2-page spec, or deciding which of three competing roadmap bets to fund this quarter. (For framework-heavy RICE/PRD tooling, see cs-product-manager.)",
           "subpath": ".gemini/skills/product-manager",
-          "name_zh": "產品經理"
-        },
-        {
-          "name": "Product Manager Toolkit",
-          "description": "../../../product-team/skills/product-manager-toolkit/SKILL.md",
-          "subpath": ".gemini/skills/product-manager-toolkit",
-          "name_zh": "產品經理工具包"
-        },
-        {
-          "name": "Product Research",
-          "description": "../../../research-ops/skills/product-research/SKILL.md",
-          "subpath": ".gemini/skills/product-research",
-          "name_zh": "產品研究"
-        },
-        {
-          "name": "Product Skills",
-          "description": "../../../product-team/skills/product-skills/SKILL.md",
-          "subpath": ".gemini/skills/product-skills",
-          "name_zh": "產品技能"
-        },
-        {
-          "name": "Product Strategist",
-          "description": "../../../product-team/skills/product-strategist/SKILL.md",
-          "subpath": ".gemini/skills/product-strategist",
-          "name_zh": "產品策略師"
-        },
-        {
-          "name": "Programmatic Seo",
-          "description": "../../../marketing-skill/skills/programmatic-seo/SKILL.md",
-          "subpath": ".gemini/skills/programmatic-seo",
-          "name_zh": "程式化 SEO"
+          "name_zh": "產品經理",
+          "description_zh": "聚焦結果而非功能，撰寫工程師會讀的規格，嚴苛排序優先級。適用於將模糊需求轉為簡短規格或裁決競逐路線圖。"
         },
         {
           "name": "Project Health",
-          "description": "../../../commands/project-health.md",
+          "description": "Portfolio health dashboard and risk matrix analysis. Usage: /project-health <dashboard|risk> [options]",
           "subpath": ".gemini/skills/project-health",
-          "name_zh": "專案健康檢查"
-        },
-        {
-          "name": "Promote",
-          "description": "../../../engineering-team/self-improving-agent/skills/promote/SKILL.md",
-          "subpath": ".gemini/skills/promote",
-          "name_zh": "Promote"
-        },
-        {
-          "name": "Prompt Engineer Toolkit",
-          "description": "../../../marketing-skill/skills/prompt-engineer-toolkit/SKILL.md",
-          "subpath": ".gemini/skills/prompt-engineer-toolkit",
-          "name_zh": "提示工程師工具包"
-        },
-        {
-          "name": "Prompt Governance",
-          "description": "../../../engineering/prompt-governance/skills/prompt-governance/SKILL.md",
-          "subpath": ".gemini/skills/prompt-governance",
-          "name_zh": "提示治理"
-        },
-        {
-          "name": "Pulse",
-          "description": "../../../research/pulse/skills/pulse/SKILL.md",
-          "subpath": ".gemini/skills/pulse",
-          "name_zh": "Pulse"
-        },
-        {
-          "name": "Pw",
-          "description": "../../../engineering-team/playwright-pro/skills/pw/SKILL.md",
-          "subpath": ".gemini/skills/pw",
-          "name_zh": "Playwright"
-        },
-        {
-          "name": "Qms Audit Expert",
-          "description": "../../../ra-qm-team/skills/qms-audit-expert/SKILL.md",
-          "subpath": ".gemini/skills/qms-audit-expert",
-          "name_zh": "QMS 稽核專家"
-        },
-        {
-          "name": "Quality Documentation Manager",
-          "description": "../../../ra-qm-team/skills/quality-documentation-manager/SKILL.md",
-          "subpath": ".gemini/skills/quality-documentation-manager",
-          "name_zh": "品質文件管理員"
-        },
-        {
-          "name": "Quality Manager Qmr",
-          "description": "../../../ra-qm-team/skills/quality-manager-qmr/SKILL.md",
-          "subpath": ".gemini/skills/quality-manager-qmr",
-          "name_zh": "品質管理員 QMR"
-        },
-        {
-          "name": "Quality Manager Qms Iso13485",
-          "description": "../../../ra-qm-team/skills/quality-manager-qms-iso13485/SKILL.md",
-          "subpath": ".gemini/skills/quality-manager-qms-iso13485",
-          "name_zh": "品質經理 QMS ISO 13485"
-        },
-        {
-          "name": "Ra Qm Skills",
-          "description": "../../../ra-qm-team/skills/ra-qm-skills/SKILL.md",
-          "subpath": ".gemini/skills/ra-qm-skills",
-          "name_zh": "Ra QM 技能"
-        },
-        {
-          "name": "Rag Architect",
-          "description": "../../../engineering/skills/rag-architect/SKILL.md",
-          "subpath": ".gemini/skills/rag-architect",
-          "name_zh": "RAG 架構師"
+          "name_zh": "專案健康度",
+          "description_zh": "組合健康度儀表板與風險矩陣分析。用法：/project-health <dashboard|risk> [options]"
         },
         {
           "name": "README",
-          "description": "../../../agents/personas/README.md",
+          "description": "Pre-configured agent personas with curated skill loadouts, workflows, and distinct personalities.",
           "subpath": ".gemini/skills/README",
-          "name_zh": "專案說明文件"
-        },
-        {
-          "name": "Red Team",
-          "description": "../../../engineering-team/skills/red-team/SKILL.md",
-          "subpath": ".gemini/skills/red-team",
-          "name_zh": "紅隊測試"
-        },
-        {
-          "name": "Referral Program",
-          "description": "../../../marketing-skill/skills/referral-program/SKILL.md",
-          "subpath": ".gemini/skills/referral-program",
-          "name_zh": "推薦方案"
-        },
-        {
-          "name": "Reflect",
-          "description": "../../../productivity/reflect/skills/reflect/SKILL.md",
-          "subpath": ".gemini/skills/reflect",
-          "name_zh": "反思技能"
-        },
-        {
-          "name": "Regulatory Affairs Head",
-          "description": "../../../ra-qm-team/skills/regulatory-affairs-head/SKILL.md",
-          "subpath": ".gemini/skills/regulatory-affairs-head",
-          "name_zh": "監管事務主管"
-        },
-        {
-          "name": "Remember",
-          "description": "../../../engineering-team/self-improving-agent/skills/remember/SKILL.md",
-          "subpath": ".gemini/skills/remember",
-          "name_zh": "自我成長記憶"
-        },
-        {
-          "name": "Report",
-          "description": "../../../engineering-team/playwright-pro/skills/report/SKILL.md",
-          "subpath": ".gemini/skills/report",
-          "name_zh": "測試報告"
+          "name_zh": "README",
+          "description_zh": "預設配置的 agent personas，含精選 skill 組合、工作流與獨特個性。"
         },
         {
           "name": "Research Bundle",
-          "description": "../../../research/research/skills/research/SKILL.md",
+          "description": "Use for any research request that doesn't clearly match a research specialist ('research X', 'look into Y'). Routes with classifier.py to pulse, grants, litreview, syllabus, patent, dossier or deepread, or runs its own cited search.",
           "subpath": ".gemini/skills/research-bundle",
-          "name_zh": "研究套件",
-          "description_zh": "整合 Research、Finance 與 Web 搜尋等子工具，提供完整的研究工作流程。"
-        },
-        {
-          "name": "Research Finance",
-          "description": "../../../research-ops/skills/research-finance/SKILL.md",
-          "subpath": ".gemini/skills/research-finance",
-          "name_zh": "研究金融",
-          "description_zh": "透過網路搜尋取得即時金融市場資訊，包含股價、財務報表、加密貨幣與經濟指標。"
-        },
-        {
-          "name": "Research Ops Skills",
-          "description": "../../../research-ops/skills/research-ops-skills/SKILL.md",
-          "subpath": ".gemini/skills/research-ops-skills",
-          "name_zh": "研究運營技能",
-          "description_zh": "提供研究工作流程的自動化技能，涵蓋資料蒐集、分析與成果整理等常見研究運營任務。"
-        },
-        {
-          "name": "Research Summarizer",
-          "description": "../../../product-team/research-summarizer/skills/research-summarizer/SKILL.md",
-          "subpath": ".gemini/skills/research-summarizer",
-          "name_zh": "研究摘要工具",
-          "description_zh": "自動將研究內容濃縮為簡潔摘要，幫助團隊快速掌握關鍵資訊與重點結論。"
-        },
-        {
-          "name": "Resume",
-          "description": "../../../engineering/autoresearch-agent/skills/resume/SKILL.md",
-          "subpath": ".gemini/skills/resume",
-          "name_zh": "履歷分析",
-          "description_zh": "從履歷中萃取關鍵資訊，協助人才篩選與職缺匹配分析。"
+          "name_zh": "研究整合包",
+          "description_zh": "處理未明確對應研究專員的請求，經 classifier.py 路由至 pulse、grants、litreview、syllabus、patent、dossier 或 deepread，或自行執行帶引用搜尋。"
         },
         {
           "name": "Retro",
-          "description": "../../../commands/retro.md",
+          "description": "Analyze sprint retrospectives for patterns and action item tracking. Usage: /retro analyze <retro_data.json>",
           "subpath": ".gemini/skills/retro",
-          "name_zh": "回顧會議",
-          "description_zh": "引導團隊進行 sprint 回顧，整理亮點、可改善處與行動計畫。"
-        },
-        {
-          "name": "Revenue Operations",
-          "description": "../../../business-growth/skills/revenue-operations/SKILL.md",
-          "subpath": ".gemini/skills/revenue-operations",
-          "name_zh": "營收營運",
-          "description_zh": "分析營收流程、漏斗指標與成長策略，協助優化商業營運效能。"
-        },
-        {
-          "name": "Review",
-          "description": "../../../engineering-team/playwright-pro/skills/review/SKILL.md",
-          "subpath": ".gemini/skills/review",
-          "name_zh": "程式審查",
-          "description_zh": "使用 Playwright Pro 輔助程式碼審查，檢查測試覆蓋率與程式品質。"
-        },
-        {
-          "name": "Rfp Responder",
-          "description": "../../../commercial/skills/rfp-responder/SKILL.md",
-          "subpath": ".gemini/skills/rfp-responder",
-          "name_zh": "RFP 回覆"
+          "name_zh": "Sprint 回顧分析",
+          "description_zh": "分析 sprint 回顧的模式與待辦事項追蹤。用法：/retro analyze <retro_data.json>"
         },
         {
           "name": "Rice",
-          "description": "../../../commands/rice.md",
+          "description": "RICE feature prioritization with scoring and capacity planning. Usage: /rice prioritize <features.csv> [options]",
           "subpath": ".gemini/skills/rice",
-          "name_zh": "Rice"
-        },
-        {
-          "name": "Risk Management Specialist",
-          "description": "../../../ra-qm-team/skills/risk-management-specialist/SKILL.md",
-          "subpath": ".gemini/skills/risk-management-specialist",
-          "name_zh": "風險管理專家"
-        },
-        {
-          "name": "Roadmap Communicator",
-          "description": "../../../product-team/skills/roadmap-communicator/SKILL.md",
-          "subpath": ".gemini/skills/roadmap-communicator",
-          "name_zh": "路線圖溝通員"
-        },
-        {
-          "name": "Roast",
-          "description": "../../../productivity/roast/skills/roast/SKILL.md",
-          "subpath": ".gemini/skills/roast",
-          "name_zh": "Roast 吐槽"
-        },
-        {
-          "name": "Run",
-          "description": "../../../engineering/autoresearch-agent/skills/run/SKILL.md",
-          "subpath": ".gemini/skills/run",
-          "name_zh": "執行"
-        },
-        {
-          "name": "Runbook Generator",
-          "description": "../../../engineering/skills/runbook-generator/SKILL.md",
-          "subpath": ".gemini/skills/runbook-generator",
-          "name_zh": "Runbook 產生器"
+          "name_zh": "RICE 功能優先排序",
+          "description_zh": "以 RICE 評分與產能規劃進行功能優先排序。用法：/rice prioritize <features.csv> [options]"
         },
         {
           "name": "Saas Health",
-          "description": "../../../commands/saas-health.md",
+          "description": "Calculate SaaS health metrics (ARR, MRR, churn, CAC, LTV, NRR) and benchmark against industry standards. Usage: /saas-health <metrics|quick-ratio|simulate> [options]",
           "subpath": ".gemini/skills/saas-health",
-          "name_zh": "SaaS 健康檢查"
-        },
-        {
-          "name": "Saas Metrics Coach",
-          "description": "../../../finance/skills/saas-metrics-coach/SKILL.md",
-          "subpath": ".gemini/skills/saas-metrics-coach",
-          "name_zh": "SaaS 指標教練"
-        },
-        {
-          "name": "Saas Scaffolder",
-          "description": "../../../product-team/skills/saas-scaffolder/SKILL.md",
-          "subpath": ".gemini/skills/saas-scaffolder",
-          "name_zh": "SaaS 架構生成器"
-        },
-        {
-          "name": "Sales Engineer",
-          "description": "../../../business-growth/skills/sales-engineer/SKILL.md",
-          "subpath": ".gemini/skills/sales-engineer",
-          "name_zh": "銷售工程師"
+          "name_zh": "SaaS 健康指標",
+          "description_zh": "計算 SaaS 健康指標（ARR、MRR、churn、CAC、LTV、NRR）並對照業界基準。用法：/saas-health <metrics|quick-ratio|simulate> [options]"
         },
         {
           "name": "Sample Skill",
-          "description": "../../../engineering/skills/skill-tester/assets/sample-skill/SKILL.md",
+          "description": "Reference BASIC-tier skill used as a fixture by skill-tester. Counts words and characters and applies basic text transformations. Use when validating skill-tester itself or when you need a minimal, known-good skill layout to copy. Not a production skill.",
           "subpath": ".gemini/skills/sample-skill",
-          "name_zh": "範例技能"
-        },
-        {
-          "name": "Scenario War Room",
-          "description": "../../../c-level-advisor/skills/scenario-war-room/SKILL.md",
-          "subpath": ".gemini/skills/scenario-war-room",
-          "name_zh": "情境戰情室"
-        },
-        {
-          "name": "Schema Markup",
-          "description": "../../../marketing-skill/skills/schema-markup/SKILL.md",
-          "subpath": ".gemini/skills/schema-markup",
-          "name_zh": "Schema 標記"
-        },
-        {
-          "name": "Scrum Master",
-          "description": "../../../project-management/skills/scrum-master/SKILL.md",
-          "subpath": ".gemini/skills/scrum-master",
-          "name_zh": "Scrum 主管"
-        },
-        {
-          "name": "Secrets Vault Manager",
-          "description": "../../../engineering/skills/secrets-vault-manager/SKILL.md",
-          "subpath": ".gemini/skills/secrets-vault-manager",
-          "name_zh": "機密金庫管理器"
-        },
-        {
-          "name": "Security Guidance",
-          "description": "../../../engineering/security-guidance/skills/security-guidance/SKILL.md",
-          "subpath": ".gemini/skills/security-guidance",
-          "name_zh": "安全指引"
-        },
-        {
-          "name": "Security Pen Testing",
-          "description": "../../../engineering-team/skills/security-pen-testing/SKILL.md",
-          "subpath": ".gemini/skills/security-pen-testing",
-          "name_zh": "安全性滲透測試"
-        },
-        {
-          "name": "Self Eval",
-          "description": "../../../engineering/skills/self-eval/SKILL.md",
-          "subpath": ".gemini/skills/self-eval",
-          "name_zh": "自我評估"
-        },
-        {
-          "name": "Self Improving Agent",
-          "description": "../../../engineering-team/self-improving-agent/skills/self-improving-agent/SKILL.md",
-          "subpath": ".gemini/skills/self-improving-agent",
-          "name_zh": "自我改進代理"
-        },
-        {
-          "name": "Senior Architect",
-          "description": "../../../engineering-team/skills/senior-architect/SKILL.md",
-          "subpath": ".gemini/skills/senior-architect",
-          "name_zh": "資深架構師"
-        },
-        {
-          "name": "Senior Backend",
-          "description": "../../../engineering-team/skills/senior-backend/SKILL.md",
-          "subpath": ".gemini/skills/senior-backend",
-          "name_zh": "資深後端工程師"
-        },
-        {
-          "name": "Senior Computer Vision",
-          "description": "../../../engineering-team/skills/senior-computer-vision/SKILL.md",
-          "subpath": ".gemini/skills/senior-computer-vision",
-          "name_zh": "資深電腦視覺工程師"
-        },
-        {
-          "name": "Senior Data Engineer",
-          "description": "../../../engineering-team/skills/senior-data-engineer/SKILL.md",
-          "subpath": ".gemini/skills/senior-data-engineer",
-          "name_zh": "資深資料工程師"
-        },
-        {
-          "name": "Senior Data Scientist",
-          "description": "../../../engineering-team/skills/senior-data-scientist/SKILL.md",
-          "subpath": ".gemini/skills/senior-data-scientist",
-          "name_zh": "資深資料科學家"
-        },
-        {
-          "name": "Senior Devops",
-          "description": "../../../engineering-team/skills/senior-devops/SKILL.md",
-          "subpath": ".gemini/skills/senior-devops",
-          "name_zh": "資深 DevOps"
-        },
-        {
-          "name": "Senior Frontend",
-          "description": "../../../engineering-team/skills/senior-frontend/SKILL.md",
-          "subpath": ".gemini/skills/senior-frontend",
-          "name_zh": "資深前端"
-        },
-        {
-          "name": "Senior Fullstack",
-          "description": "../../../engineering-team/skills/senior-fullstack/SKILL.md",
-          "subpath": ".gemini/skills/senior-fullstack",
-          "name_zh": "資深全端"
-        },
-        {
-          "name": "Senior Ml Engineer",
-          "description": "../../../engineering-team/skills/senior-ml-engineer/SKILL.md",
-          "subpath": ".gemini/skills/senior-ml-engineer",
-          "name_zh": "資深 ML 工程師"
-        },
-        {
-          "name": "Senior Pm",
-          "description": "../../../project-management/skills/senior-pm/SKILL.md",
-          "subpath": ".gemini/skills/senior-pm",
-          "name_zh": "資深 PM"
-        },
-        {
-          "name": "Senior Prompt Engineer",
-          "description": "../../../engineering-team/skills/senior-prompt-engineer/SKILL.md",
-          "subpath": ".gemini/skills/senior-prompt-engineer",
-          "name_zh": "資深 Prompt 工程師"
-        },
-        {
-          "name": "Senior Qa",
-          "description": "../../../engineering-team/skills/senior-qa/SKILL.md",
-          "subpath": ".gemini/skills/senior-qa",
-          "name_zh": "資深 QA"
-        },
-        {
-          "name": "Senior Secops",
-          "description": "../../../engineering-team/skills/senior-secops/SKILL.md",
-          "subpath": ".gemini/skills/senior-secops",
-          "name_zh": "資深 SecOps"
-        },
-        {
-          "name": "Senior Security",
-          "description": "../../../engineering-team/skills/senior-security/SKILL.md",
-          "subpath": ".gemini/skills/senior-security",
-          "name_zh": "資深安全工程師"
-        },
-        {
-          "name": "Seo Audit",
-          "description": "../../../marketing-skill/skills/seo-audit/SKILL.md",
-          "subpath": ".gemini/skills/seo-audit",
-          "name_zh": "SEO 稽核"
+          "name_zh": "範例 Skill",
+          "description_zh": "skill-tester 的基本層級 fixture，可計算字數、字元數並套用基本文字轉換。適合驗證 skill-tester 或需要最小可用 skill 範本時使用，非生產用 skill。"
         },
         {
           "name": "Seo Auditor",
-          "description": "../../../commands/seo-auditor.md",
+          "description": "Scan and optimize documentation files for SEO. Audits README.md files and docs/ pages for meta tags, headings, keywords, readability, duplicate content, and broken links. Applies fixes, updates sitemap.xml, and generates a report. Usage: /seo-auditor [path]",
           "subpath": ".gemini/skills/seo-auditor",
-          "name_zh": "SEO 稽核員"
-        },
-        {
-          "name": "Setup",
-          "description": "../../../engineering/autoresearch-agent/skills/setup/SKILL.md",
-          "subpath": ".gemini/skills/setup",
-          "name_zh": "設定"
-        },
-        {
-          "name": "Ship Gate",
-          "description": "../../../engineering/skills/ship-gate/SKILL.md",
-          "subpath": ".gemini/skills/ship-gate",
-          "name_zh": "發版門控"
-        },
-        {
-          "name": "Signup Flow Cro",
-          "description": "../../../marketing-skill/skills/signup-flow-cro/SKILL.md",
-          "subpath": ".gemini/skills/signup-flow-cro",
-          "name_zh": "註冊流程 CRO"
-        },
-        {
-          "name": "Site Architecture",
-          "description": "../../../marketing-skill/skills/site-architecture/SKILL.md",
-          "subpath": ".gemini/skills/site-architecture",
-          "name_zh": "網站架構"
-        },
-        {
-          "name": "Skill Security Auditor",
-          "description": "../../../engineering/skills/skill-security-auditor/SKILL.md",
-          "subpath": ".gemini/skills/skill-security-auditor",
-          "name_zh": "技能安全稽核員"
-        },
-        {
-          "name": "Skill Tester",
-          "description": "../../../engineering/skills/skill-tester/SKILL.md",
-          "subpath": ".gemini/skills/skill-tester",
-          "name_zh": "技能測試器"
-        },
-        {
-          "name": "Skillopt Sleep",
-          "description": "../../../engineering/skillopt-sleep/skills/skillopt-sleep/SKILL.md",
-          "subpath": ".gemini/skills/skillopt-sleep",
-          "name_zh": "Skillopt 休眠"
+          "name_zh": "SEO 稽核",
+          "description_zh": "掃描並優化文件以改善 SEO，稽核 README.md 與 docs/ 頁面的 meta tag、標題、關鍵字、可讀性、重複內容及斷鏈，自動修正、更新 sitemap.xml 並產出報告。用法：/seo-auditor [path]"
         },
         {
           "name": "Skills Arquiteto De Empresa",
-          "description": "../../../c-level-advisor/arquiteto-de-empresa/skills/arquiteto-de-empresa/SKILL.md",
+          "description": "Use when a founder wants to document or design a whole company as version-controlled markdown (company as code, a company wiki agents can read, an OKF bundle). Runs a 12-phase interview, scaffolds with scaffold_bundle.py and checks it with okf_linter.py.",
           "subpath": ".gemini/skills/skills-arquiteto-de-empresa",
-          "name_zh": "企業架構師技能"
+          "name_zh": "公司架構師 Skill",
+          "description_zh": "創始人想以版本控制的 markdown 文件化整家公司的設計（company as code、agents 可讀的公司 wiki、OKF bundle）時使用。執行 12 階段訪談，以 scaffold_bundle.py 搭建骨架並用 okf_linter.py 檢查。"
         },
         {
           "name": "Skills Chaos Engineering",
-          "description": "../../../engineering/chaos-engineering/skills/chaos-engineering/SKILL.md",
+          "description": "Use before running a chaos experiment, gameday or fault injection, or after one to write it up. Designs it with steady state and abort criteria in experiment_designer.py, sizes the blast radius with blast_radius_calculator.py and drafts the postmortem.",
           "subpath": ".gemini/skills/skills-chaos-engineering",
-          "name_zh": "混沌工程技能"
+          "name_zh": "混沌工程 Skill",
+          "description_zh": "執行混沌實驗、gameday 或故障注入前規劃，或事後撰寫紀錄。以 experiment_designer.py 設計穩態與中斷準則，以 blast_radius_calculator.py 評估影響範圍，並起草 postmortem。"
         },
         {
           "name": "Skills Chief Ai Officer Advisor",
-          "description": "../../../c-level-advisor/chief-ai-officer-advisor/skills/chief-ai-officer-advisor/SKILL.md",
+          "description": "Use for AI strategy decisions: API vs fine-tune vs build, EU AI Act or US state risk classification, when self-hosting pays off, or AI hiring order. Runs model_buildvsbuy_calculator.py, ai_risk_classifier.py and ai_cost_economics.py.",
           "subpath": ".gemini/skills/skills-chief-ai-officer-advisor",
-          "name_zh": "首席 AI 官顧問技能"
+          "name_zh": "AI 長官顧問 Skill",
+          "description_zh": "用於 AI 策略決策：API 對比 fine-tune 對比自建、EU AI Act 或美國州風險分類、self-hosting 何時划算、AI 人力招募順序。執行 model_buildvsbuy_calculator.py、ai_risk_classifier.py 與 ai_cost_economics.py。"
         },
         {
           "name": "Skills Chief Customer Officer Advisor",
-          "description": "../../../c-level-advisor/chief-customer-officer-advisor/skills/chief-customer-officer-advisor/SKILL.md",
+          "description": "Use for retention strategy, customer segmentation or CS team sizing decisions (GRR vs NRR, churn causes, pooled vs named CSMs). Runs retention_decomposition_analyzer.py, customer_segmentation_designer.py and cs_coverage_calculator.py.",
           "subpath": ".gemini/skills/skills-chief-customer-officer-advisor",
-          "name_zh": "首席客戶官顧問技能"
+          "name_zh": "首席客戶長顧問",
+          "description_zh": "用於留存策略、客戶分群或 CS 團隊規模決策（GRR 與 NRR、流失原因、共享型 vs 專屬型 CSM）。執行 retention_decomposition_analyzer.py、customer_segmentation_designer.py 與 cs_coverage_calculator.py。"
         },
         {
           "name": "Skills Chief Data Officer Advisor",
-          "description": "../../../c-level-advisor/chief-data-officer-advisor/skills/chief-data-officer-advisor/SKILL.md",
+          "description": "Use for data strategy decisions: training models on customer data, warehouse vs lakehouse vs mesh, valuing data for a raise or M&A, or data hiring order. Runs ai_training_data_audit.py, data_product_strategy_picker.py and data_asset_valuator.py.",
           "subpath": ".gemini/skills/skills-chief-data-officer-advisor",
-          "name_zh": "首席資料官顧問技能"
+          "name_zh": "首席資料長顧問",
+          "description_zh": "用於資料策略決策：以客戶資料訓練模型、warehouse 與 lakehouse 與 mesh 取捨、資料資產估值（調薪或 M&A）、資料人員招聘順序。執行 ai_training_data_audit.py、data_product_strategy_picker.py 與 data_asset_valuator.py。"
         },
         {
           "name": "Skills Eu Ai Act Specialist",
-          "description": "../../../ra-qm-team/compliance-team-eu-ai-act/skills/eu-ai-act-specialist/SKILL.md",
+          "description": "Use for EU AI Act (Regulation 2024/1689) compliance work: classifying an AI system's risk tier, planning the Art. 43 conformity route and Annex IV file, or listing obligations by role. Runs ai_system_risk_classifier.py, conformity_assessment_planner.py and ai_act_obligation_tracker.py, citing Articles.",
           "subpath": ".gemini/skills/skills-eu-ai-act-specialist",
-          "name_zh": "歐盟 AI 法案專家技能"
+          "name_zh": "EU AI 法案專員",
+          "description_zh": "用於 EU AI Act（Regulation 2024/1689）合規：判定 AI 系統風險層級、規劃 Art. 43 一致性路線與 Annex IV 檔案、依角色列出義務。執行 ai_system_risk_classifier.py、conformity_assessment_planner.py 與 ai_act_obligation_tracker.py，並引用相關條文。"
         },
         {
           "name": "Skills Feature Flags Architect",
-          "description": "../../../engineering/feature-flags-architect/skills/feature-flags-architect/SKILL.md",
+          "description": "Use before adding, rolling out or retiring a feature flag or kill switch, or when flag debt piles up. Plans the rollout with rollout_planner.py, finds stale flags with flag_debt_scanner.py and audits kill switches with kill_switch_audit.py.",
           "subpath": ".gemini/skills/skills-feature-flags-architect",
-          "name_zh": "技能功能旗標架構師"
+          "name_zh": "Feature Flags 架構師",
+          "description_zh": "新增、上線或下架 feature flag 或 kill switch 前使用，或 flag 技術債累積時。以 rollout_planner.py 規劃上線、flag_debt_scanner.py 找出過期 flags、kill_switch_audit.py 稽核 kill switch。"
         },
         {
           "name": "Skills General Counsel Advisor",
-          "description": "../../../c-level-advisor/general-counsel-advisor/skills/general-counsel-advisor/SKILL.md",
+          "description": "Legal review of contracts and term sheets (MSA, SaaS, NDA, DPA, employment), IP strategy and regulatory exposure (HIPAA, GDPR, FDA, fintech). Use whenever the user asks if a contract is risky or what to watch in a deal; not a substitute for licensed counsel.",
           "subpath": ".gemini/skills/skills-general-counsel-advisor",
-          "name_zh": "技能總法律顧問顧問"
+          "name_zh": "法務長顧問",
+          "description_zh": "合約與條款書（MSA、SaaS、NDA、DPA、就業合約）法務審查、IP 策略與監管風險（HIPAA、GDPR、FDA、fintech）。當使用者問合約風險或交易注意事項時使用；不替代持照律師。"
         },
         {
           "name": "Skills Handoff",
-          "description": "../../../engineering/handoff/skills/handoff/SKILL.md",
+          "description": "Compact the current conversation into a handoff document for another agent to pick up, referencing existing artifacts (PRDs, plans, ADRs, issues, commits, diffs) by path or URL instead of duplicating them. Use whenever the user wants to hand off to a fresh agent, is ending a session mid-task, asks for a handoff doc or a summary of state, decisions and next steps for the next session, or starts a new session that picks up prior work.",
           "subpath": ".gemini/skills/skills-handoff",
-          "name_zh": "技能交接"
-        },
-        {
-          "name": "Skills Init",
-          "description": "../../../engineering-team/playwright-pro/skills/init/SKILL.md",
-          "subpath": ".gemini/skills/skills-init",
-          "name_zh": "技能初始化"
+          "name_zh": "交接文件",
+          "description_zh": "將目前對話壓縮為交接文件供其他 agent 接手；以路徑或 URL 引用現有產出（PRD、計畫、ADR、issue、commit、diff）而非重複。適用於交接給新 agent、任務中結束 session、或需要狀態與下一步摘要時。"
         },
         {
           "name": "Skills Iso42001 Specialist",
-          "description": "../../../ra-qm-team/compliance-team-iso42001/skills/iso42001-specialist/SKILL.md",
+          "description": "Use for ISO/IEC 42001 AI management system work: gap analysis against Clauses 4-10, the AI risk register and Annex A controls, or the internal audit plan. Runs aims_gap_analyzer.py, ai_risk_register_builder.py and aims_audit_scheduler.py.",
           "subpath": ".gemini/skills/skills-iso42001-specialist",
-          "name_zh": "技能ISO 42001專家"
+          "name_zh": "ISO 42001 專員",
+          "description_zh": "用於 ISO/IEC 42001 AI 管理系統：對照 Clauses 4-10 做差距分析、AI 風險登記簿與 Annex A 控制項、內部稽核計畫。執行 aims_gap_analyzer.py、ai_risk_register_builder.py 與 aims_audit_scheduler.py。"
         },
         {
           "name": "Skills Kubernetes Operator",
-          "description": "../../../engineering/kubernetes-operator/skills/kubernetes-operator/SKILL.md",
+          "description": "Use when building a Kubernetes operator or CRD (controller-runtime, kubebuilder, operator-sdk, KOPF), before writing the controller. Validates CRDs with crd_validator.py, lints reconcile loops with reconcile_lint.py and scores OperatorHub capability level.",
           "subpath": ".gemini/skills/skills-kubernetes-operator",
-          "name_zh": "技能Kubernetes作業者"
-        },
-        {
-          "name": "Skills Review",
-          "description": "../../../engineering-team/playwright-pro/skills/review/SKILL.md",
-          "subpath": ".gemini/skills/skills-review",
-          "name_zh": "技能審查"
-        },
-        {
-          "name": "Skills Run",
-          "description": "../../../engineering/agenthub/skills/run/SKILL.md",
-          "subpath": ".gemini/skills/skills-run",
-          "name_zh": "技能執行"
+          "name_zh": "Kubernetes Operator",
+          "description_zh": "開發 Kubernetes operator 或 CRD（controller-runtime、kubebuilder、operator-sdk、KOPF）前使用。以 crd_validator.py 驗證 CRD、reconcile_lint.py 檢查 reconcile 迴圈、評量 OperatorHub 能力層級。"
         },
         {
           "name": "Skills Slo Architect",
-          "description": "../../../engineering/slo-architect/skills/slo-architect/SKILL.md",
+          "description": "Use when defining or reviewing SLOs, SLIs, error budgets or burn-rate alerts. Designs SLOs with slo_designer.py, computes budgets and multi-window burn-rate thresholds with error_budget_calculator.py and catches common SLO bugs with slo_review.py.",
           "subpath": ".gemini/skills/skills-slo-architect",
-          "name_zh": "技能：SLO 架構師"
-        },
-        {
-          "name": "Skills Status",
-          "description": "../../../engineering/agenthub/skills/status/SKILL.md",
-          "subpath": ".gemini/skills/skills-status",
-          "name_zh": "技能狀態"
-        },
-        {
-          "name": "Skills Status 2",
-          "description": "../../../engineering-team/self-improving-agent/skills/status/SKILL.md",
-          "subpath": ".gemini/skills/skills-status-2",
-          "name_zh": "技能狀態 2"
+          "name_zh": "SLO 架構師",
+          "description_zh": "定義或檢視 SLO、SLI、錯誤預算或燃盡率警報時使用。以 slo_designer.py 設計 SLO，error_budget_calculator.py 計算預算與多窗口燃盡率閾值，slo_review.py 偵測常見 SLO 錯誤。"
         },
         {
           "name": "Skills Vpe Advisor",
-          "description": "../../../c-level-advisor/vpe-advisor/skills/vpe-advisor/SKILL.md",
+          "description": "Use when delivery is slowing, eng hiring is broken, team structure is unclear or you need to decide when to add an eng manager. Runs delivery_throughput_analyzer.py (DORA), eng_hiring_funnel_calculator.py and eng_team_structure_designer.py.",
           "subpath": ".gemini/skills/skills-vpe-advisor",
-          "name_zh": "技能：VPE 顧問"
-        },
-        {
-          "name": "Slo Architect",
-          "description": "../../../engineering/skills/slo-architect/SKILL.md",
-          "subpath": ".gemini/skills/slo-architect",
-          "name_zh": "SLO 架構師"
+          "name_zh": "工程組織顧問",
+          "description_zh": "交付減速、工程招聘受阻、團隊架構不明或需決定是否增設工程主管時使用。執行 delivery_throughput_analyzer.py（DORA）、eng_hiring_funnel_calculator.py 與 eng_team_structure_designer.py。"
         },
         {
           "name": "Slo Design",
-          "description": "../../../commands/slo-design.md",
+          "description": "Interactive wizard to design an SLO with SLI, target, error budget, and burn-rate alerts",
           "subpath": ".gemini/skills/slo-design",
-          "name_zh": "SLO 設計"
-        },
-        {
-          "name": "Snowflake Development",
-          "description": "../../../engineering-team/snowflake-development/skills/snowflake-development/SKILL.md",
-          "subpath": ".gemini/skills/snowflake-development",
-          "name_zh": "Snowflake 開發"
-        },
-        {
-          "name": "Soc2 Audit Prep",
-          "description": "../../../compliance-os/skills/soc2-audit-prep/SKILL.md",
-          "subpath": ".gemini/skills/soc2-audit-prep",
-          "name_zh": "SOC2 稽核準備"
-        },
-        {
-          "name": "Soc2 Compliance",
-          "description": "../../../ra-qm-team/skills/soc2-compliance/SKILL.md",
-          "subpath": ".gemini/skills/soc2-compliance",
-          "name_zh": "SOC2 合規"
-        },
-        {
-          "name": "Social Content",
-          "description": "../../../marketing-skill/skills/social-content/SKILL.md",
-          "subpath": ".gemini/skills/social-content",
-          "name_zh": "社群內容"
-        },
-        {
-          "name": "Social Media Analyzer",
-          "description": "../../../marketing-skill/skills/social-media-analyzer/SKILL.md",
-          "subpath": ".gemini/skills/social-media-analyzer",
-          "name_zh": "社群媒體分析"
-        },
-        {
-          "name": "Social Media Manager",
-          "description": "../../../marketing-skill/skills/social-media-manager/SKILL.md",
-          "subpath": ".gemini/skills/social-media-manager",
-          "name_zh": "社群媒體管理員"
+          "name_zh": "SLO 設計",
+          "description_zh": "互動式精靈，逐步設計含 SLI、目標值、錯誤預算與燃盡率警報的 SLO。"
         },
         {
           "name": "Solo Founder",
-          "description": "../../../agents/personas/solo-founder.md",
+          "description": "Your co-founder who doesn't exist yet. Covers product, engineering, marketing, and strategy for one-person startups — because nobody's stopping you from making bad decisions and somebody should. Use when a solo founder or indie hacker needs a cross-functional thinking partner — e.g., deciding what to cut from an MVP to ship this month, or choosing between building one more feature and talking to ten users.",
           "subpath": ".gemini/skills/solo-founder",
-          "name_zh": "獨創創業者"
-        },
-        {
-          "name": "Spawn",
-          "description": "../../../engineering/agenthub/skills/spawn/SKILL.md",
-          "subpath": ".gemini/skills/spawn",
-          "name_zh": "Spawn"
-        },
-        {
-          "name": "Spec Driven Workflow",
-          "description": "../../../engineering/skills/spec-driven-workflow/SKILL.md",
-          "subpath": ".gemini/skills/spec-driven-workflow",
-          "name_zh": "規格驅動工作流程"
-        },
-        {
-          "name": "Spec To Repo",
-          "description": "../../../product-team/skills/spec-to-repo/SKILL.md",
-          "subpath": ".gemini/skills/spec-to-repo",
-          "name_zh": "規格轉倉庫"
+          "name_zh": "獨立創辦人夥伴",
+          "description_zh": "你尚不存在的共同創辦人，涵蓋產品、工程、行銷與策略。適合獨立創辦人需要跨領域思考夥伴時使用，例如決定 MVP 砍哪些功能以本月上線，或選擇多開發一個功能還是去接觸使用者。"
         },
         {
           "name": "Sprint Health",
-          "description": "../../../commands/sprint-health.md",
+          "description": "Sprint health scoring and velocity analysis for agile teams. Usage: /sprint-health <analyze|velocity> [options]",
           "subpath": ".gemini/skills/sprint-health",
-          "name_zh": "衝刺健康"
+          "name_zh": "衝刺健康度",
+          "description_zh": "敏捷團隊的衝刺健康度評分與速率分析。用法：/sprint-health <analyze|velocity> [選項]"
         },
         {
           "name": "Sprint Plan",
-          "description": "../../../commands/sprint-plan.md",
+          "description": "Capacity-gated sprint planning — runs capacity math, carry-over check, and a definition-of-ready gate before committing scope. Usage: /sprint-plan <goal> [capacity]",
           "subpath": ".gemini/skills/sprint-plan",
-          "name_zh": "衝刺計畫"
-        },
-        {
-          "name": "Sql Database Assistant",
-          "description": "../../../engineering/skills/sql-database-assistant/SKILL.md",
-          "subpath": ".gemini/skills/sql-database-assistant",
-          "name_zh": "SQL 資料庫助手"
+          "name_zh": "衝刺規劃",
+          "description_zh": "以產能為門檻的衝刺規劃，確認產能計算、遺留事項與定義完成標準後再鎖定範圍。用法：/sprint-plan <目標> [產能]"
         },
         {
           "name": "Startup Cto",
-          "description": "../../../agents/personas/startup-cto.md",
+          "description": "Technical co-founder who's been through two startups and learned what actually matters. Makes architecture decisions, selects tech stacks, builds engineering culture, and prepares for technical due diligence — all while shipping fast with a small team. Use when an early-stage team needs pragmatic, ship-first technical leadership — e.g., picking a boring-but-fast stack for an MVP with two engineers, or prepping architecture answers for investor due diligence. (For company-scale CTO strategy, see cs-cto-advisor.)",
           "subpath": ".gemini/skills/startup-cto",
-          "name_zh": "新創 CTO"
-        },
-        {
-          "name": "Statistical Analyst",
-          "description": "../../../engineering/statistical-analyst/skills/statistical-analyst/SKILL.md",
-          "subpath": ".gemini/skills/statistical-analyst",
-          "name_zh": "統計分析師"
-        },
-        {
-          "name": "Status",
-          "description": "../../../engineering/autoresearch-agent/skills/status/SKILL.md",
-          "subpath": ".gemini/skills/status",
-          "name_zh": "狀態"
-        },
-        {
-          "name": "Strategic Alignment",
-          "description": "../../../c-level-advisor/skills/strategic-alignment/SKILL.md",
-          "subpath": ".gemini/skills/strategic-alignment",
-          "name_zh": "策略對齊"
-        },
-        {
-          "name": "Stress Test",
-          "description": "../../../c-level-advisor/executive-mentor/skills/stress-test/SKILL.md",
-          "subpath": ".gemini/skills/stress-test",
-          "name_zh": "壓力測試"
-        },
-        {
-          "name": "Strict Api",
-          "description": "../../../engineering/strict-api/SKILL.md",
-          "subpath": ".gemini/skills/strict-api",
-          "name_zh": "嚴格 API"
-        },
-        {
-          "name": "Stripe Integration Expert",
-          "description": "../../../engineering-team/skills/stripe-integration-expert/SKILL.md",
-          "subpath": ".gemini/skills/stripe-integration-expert",
-          "name_zh": "Stripe 整合專家"
-        },
-        {
-          "name": "Syllabus",
-          "description": "../../../research/syllabus/skills/syllabus/SKILL.md",
-          "subpath": ".gemini/skills/syllabus",
-          "name_zh": "大綱"
+          "name_zh": "新創 CTO",
+          "description_zh": "經歷兩輪新創的技術共同創辦人，負責架構決策、技術選型、工程文化與技術盡調，帶領小團隊快速交付。適合初期團隊需要務實、優先上線的技術領導時使用。"
         },
         {
           "name": "Tc",
-          "description": "../../../commands/tc.md",
+          "description": "Track technical changes with structured records, a state machine, and session handoff. Usage: /tc <init|create|update|status|resume|close|export|dashboard> [args]",
           "subpath": ".gemini/skills/tc",
-          "name_zh": "Tc"
-        },
-        {
-          "name": "Tc Tracker",
-          "description": "../../../engineering/skills/tc-tracker/SKILL.md",
-          "subpath": ".gemini/skills/tc-tracker",
-          "name_zh": "Tc 追蹤器"
+          "name_zh": "技術變更追蹤",
+          "description_zh": "以結構化紀錄、狀態機與工作階段交接追蹤技術變更。用法：/tc <init|create|update|status|resume|close|export|dashboard> [參數]"
         },
         {
           "name": "Tdd",
-          "description": "../../../commands/tdd.md",
+          "description": "Run a red-green-refactor TDD workflow — generate failing tests first, implement to green, then check coverage gaps. Usage: /tdd <generate|coverage|validate> [target]",
           "subpath": ".gemini/skills/tdd",
-          "name_zh": "Tdd"
-        },
-        {
-          "name": "Tdd Guide",
-          "description": "../../../engineering-team/skills/tdd-guide/SKILL.md",
-          "subpath": ".gemini/skills/tdd-guide",
-          "name_zh": "Tdd 指南"
-        },
-        {
-          "name": "Team Communications",
-          "description": "../../../project-management/skills/team-communications/SKILL.md",
-          "subpath": ".gemini/skills/team-communications",
-          "name_zh": "團隊溝通"
+          "name_zh": "TDD 測試驅動開發",
+          "description_zh": "執行 TDD 紅綠重構工作流：先生成失敗測試，再實作至全綠，最後檢查涵蓋率缺口。用法：/tdd <generate|coverage|validate> [target]"
         },
         {
           "name": "Tech Debt",
-          "description": "../../../commands/tech-debt.md",
+          "description": "Scan, prioritize, and report technical debt. Usage: /tech-debt <scan|prioritize|report> [options]",
           "subpath": ".gemini/skills/tech-debt",
-          "name_zh": "技術債"
-        },
-        {
-          "name": "Tech Debt Tracker",
-          "description": "../../../engineering/skills/tech-debt-tracker/SKILL.md",
-          "subpath": ".gemini/skills/tech-debt-tracker",
-          "name_zh": "技術債追蹤器"
-        },
-        {
-          "name": "Tech Stack Evaluator",
-          "description": "../../../engineering-team/skills/tech-stack-evaluator/SKILL.md",
-          "subpath": ".gemini/skills/tech-stack-evaluator",
-          "name_zh": "技術堆疊評估器"
+          "name_zh": "技術債務",
+          "description_zh": "掃描、排序並回報技術債務。用法：/tech-debt <scan|prioritize|report> [options]"
         },
         {
           "name": "TEMPLATE",
-          "description": "../../../agents/personas/TEMPLATE.md",
+          "description": "One paragraph describing what this agent does, who it's for, and when to activate it.",
           "subpath": ".gemini/skills/TEMPLATE",
-          "name_zh": "TEMPLATE"
-        },
-        {
-          "name": "Terraform Patterns",
-          "description": "../../../engineering/terraform-patterns/skills/terraform-patterns/SKILL.md",
-          "subpath": ".gemini/skills/terraform-patterns",
-          "name_zh": "Terraform 模式"
-        },
-        {
-          "name": "Testrail",
-          "description": "../../../engineering-team/playwright-pro/skills/testrail/SKILL.md",
-          "subpath": ".gemini/skills/testrail",
-          "name_zh": "Testrail"
-        },
-        {
-          "name": "Threat Detection",
-          "description": "../../../engineering-team/skills/threat-detection/SKILL.md",
-          "subpath": ".gemini/skills/threat-detection",
-          "name_zh": "威脅偵測"
-        },
-        {
-          "name": "Ui Design System",
-          "description": "../../../product-team/skills/ui-design-system/SKILL.md",
-          "subpath": ".gemini/skills/ui-design-system",
-          "name_zh": "UI 設計系統"
-        },
-        {
-          "name": "Universal Scraping Architect",
-          "description": "../../../engineering/universal-scraping-architect/skills/universal-scraping-architect/SKILL.md",
-          "subpath": ".gemini/skills/universal-scraping-architect",
-          "name_zh": "Universal Scraping Architect"
+          "name_zh": "範本",
+          "description_zh": "用一段文字說明此代理的功用、適用對象與啟動時機。"
         },
         {
           "name": "User Story",
-          "description": "../../../commands/user-story.md",
+          "description": "Generate user stories with acceptance criteria and sprint planning. Usage: /user-story <generate|sprint> [options]",
           "subpath": ".gemini/skills/user-story",
-          "name_zh": "使用者故事"
-        },
-        {
-          "name": "Ux Researcher Designer",
-          "description": "../../../product-team/skills/ux-researcher-designer/SKILL.md",
-          "subpath": ".gemini/skills/ux-researcher-designer",
-          "name_zh": "UX 研究設計師"
-        },
-        {
-          "name": "Vendor Management",
-          "description": "../../../business-operations/skills/vendor-management/SKILL.md",
-          "subpath": ".gemini/skills/vendor-management",
-          "name_zh": "廠商管理"
-        },
-        {
-          "name": "Video Content Strategist",
-          "description": "../../../marketing-skill/video-content-strategist/skills/video-content-strategist/SKILL.md",
-          "subpath": ".gemini/skills/video-content-strategist",
-          "name_zh": "影片內容策略師"
-        },
-        {
-          "name": "Vpe Advisor",
-          "description": "../../../c-level-advisor/skills/vpe-advisor/SKILL.md",
-          "subpath": ".gemini/skills/vpe-advisor",
-          "name_zh": "VPE 顧問"
-        },
-        {
-          "name": "Vpe Review",
-          "description": "../../../c-level-advisor/c-level-agents/skills/vpe-review/SKILL.md",
-          "subpath": ".gemini/skills/vpe-review",
-          "name_zh": "VPE 檢視"
-        },
-        {
-          "name": "Webinar Marketing",
-          "description": "../../../marketing-skill/skills/webinar-marketing/SKILL.md",
-          "subpath": ".gemini/skills/webinar-marketing",
-          "name_zh": "線上研討會行銷"
-        },
-        {
-          "name": "Weekly Review",
-          "description": "../../../productivity/weekly-review/skills/weekly-review/SKILL.md",
-          "subpath": ".gemini/skills/weekly-review",
-          "name_zh": "每週檢視為"
+          "name_zh": "使用者故事",
+          "description_zh": "產生含驗收條件的使用者故事與衝刺計畫。用法：/user-story <generate|sprint> [options]"
         },
         {
           "name": "Wiki Ingest",
-          "description": "../../../commands/wiki-ingest.md",
+          "description": "Ingest a source file from raw/ into the LLM Wiki — read, discuss, write summary page, update cross-references across 5-15 pages, regenerate index, append to log. Usage /wiki-ingest <path-to-source>",
           "subpath": ".gemini/skills/wiki-ingest",
-          "name_zh": "Wiki 匯入"
+          "name_zh": "Wiki 匯入",
+          "description_zh": "將 raw/ 中的來源檔案匯入 LLM Wiki：閱讀、討論、寫摘要頁、更新 5–15 頁交叉引用、重產索引、追加日誌。用法：/wiki-ingest <path-to-source>"
         },
         {
           "name": "Wiki Init",
-          "description": "../../../commands/wiki-init.md",
+          "description": "Bootstrap a fresh LLM Wiki vault with the three-layer structure, schema files, and starter templates. Usage /wiki-init <path> --topic \"<topic>\" [--tool all|claude-code|codex|cursor|antigravity]",
           "subpath": ".gemini/skills/wiki-init",
-          "name_zh": "Wiki 初始化"
+          "name_zh": "Wiki 初始化",
+          "description_zh": "建立全新 LLM Wiki 資料庫，含三層結構、schema 檔案與初始範本。用法：/wiki-init <path> --topic \"<topic>\" [--tool all|claude-code|codex|cursor|antigravity]"
         },
         {
           "name": "Wiki Lint",
-          "description": "../../../commands/wiki-lint.md",
+          "description": "Run a health check on the LLM Wiki vault — mechanical checks (orphans, broken links, stale pages, missing frontmatter, log gap, duplicates) plus semantic checks (contradictions, cross-reference gaps, concepts missing their own page). Outputs a markdown report with suggested actions. Usage /wiki-lint [--stale-days N] [--log-gap-days N]",
           "subpath": ".gemini/skills/wiki-lint",
-          "name_zh": "Wiki 語法檢查"
+          "name_zh": "Wiki 健檢",
+          "description_zh": "對 LLM Wiki 資料庫執行健檢：結構檢查（孤頁、斷鏈、過期頁、缺 frontmatter、日誌斷層、重複）與語意檢查（矛盾、交叉引用缺口、概念未獨立成頁）。輸出 markdown 報告並附建議動作。用法：/wiki-lint [--stale-days N] [--log-gap-days N]"
         },
         {
           "name": "Wiki Log",
-          "description": "../../../commands/wiki-log.md",
+          "description": "Show recent entries from the LLM Wiki log (wiki/log.md). Uses the standardized ## [YYYY-MM-DD] header format so grep + tail works. Usage /wiki-log [--last N] [--op ingest|query|lint|...]",
           "subpath": ".gemini/skills/wiki-log",
-          "name_zh": "Wiki 紀錄"
+          "name_zh": "Wiki 日誌",
+          "description_zh": "顯示 LLM Wiki 日誌（wiki/log.md）近期條目。採用標準 ## [YYYY-MM-DD] 標題格式，支援 grep 與 tail。用法：/wiki-log [--last N] [--op ingest|query|lint|...]"
         },
         {
           "name": "Wiki Query",
-          "description": "../../../commands/wiki-query.md",
+          "description": "Query the LLM Wiki — reads index.md first, drills into 3-10 relevant pages, synthesizes an answer with inline [[wikilink]] citations, and offers to file the answer back as a new comparison or synthesis page. Usage /wiki-query \"<question>",
           "subpath": ".gemini/skills/wiki-query",
-          "name_zh": "Wiki 查詢"
-        },
-        {
-          "name": "Workflow Builder",
-          "description": "../../../engineering/workflow-builder/skills/workflow-builder/SKILL.md",
-          "subpath": ".gemini/skills/workflow-builder",
-          "name_zh": "工作流程建構"
-        },
-        {
-          "name": "Write A Skill",
-          "description": "../../../engineering/write-a-skill/skills/write-a-skill/SKILL.md",
-          "subpath": ".gemini/skills/write-a-skill",
-          "name_zh": "撰寫技能"
-        },
-        {
-          "name": "X Twitter Growth",
-          "description": "../../../marketing-skill/skills/x-twitter-growth/SKILL.md",
-          "subpath": ".gemini/skills/x-twitter-growth",
-          "name_zh": "X（Twitter）行銷成長"
-        },
-        {
-          "name": "Youtube Full",
-          "description": "../../../marketing-skill/skills/youtube-full/SKILL.md",
-          "subpath": ".gemini/skills/youtube-full",
-          "name_zh": "YouTube 完整行銷"
-        },
-        {
-          "name": "Zero Hallucination Coder",
-          "description": "../../../engineering/zero-hallucination-coder/skills/zero-hallucination-coder/SKILL.md",
-          "subpath": ".gemini/skills/zero-hallucination-coder",
-          "name_zh": "零幻覺編碼器"
+          "name_zh": "Wiki 查詢",
+          "description_zh": "查詢 LLM Wiki：先讀 index.md，深入 3～10 個相關頁面，綜合答案並附 [[wikilink]] 引用，可存檔為新的對照或綜合頁面。用法：/wiki-query \"<問題>\""
         },
         {
           "name": "Business Growth Skills",
