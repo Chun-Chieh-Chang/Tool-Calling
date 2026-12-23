@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-23T11:46:58.018Z",
+  "lastUpdated": "2026-12-23T11:51:45.130Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -87467,7 +87467,7 @@
       "name": "explainer-video",
       "url": "https://github.com/doorlessai/explainer-video",
       "description": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Claude Code, Codex, An",
-      "category": "AI 框架",
+      "category": "影片",
       "language": "html",
       "triggers": [
         "explainer-video",
@@ -87534,7 +87534,7 @@
       "name": "ACE-Music-V1-Flash",
       "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
       "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
-      "category": "AI 框架",
+      "category": "音訊",
       "language": "python",
       "triggers": [
         "ace-music-v1-flash",
