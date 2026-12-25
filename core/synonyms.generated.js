@@ -29008,8 +29008,7 @@ export const SYNONYM_MAP = {
     "exercise-database",
     "fitness",
     "fitness-app",
-    "gym",
-    "json"
+    "gym"
   ],
   "exercises-dataset": [
     "找健身動作動畫",
@@ -29081,16 +29080,6 @@ export const SYNONYM_MAP = {
     "exercises",
     "dataset"
   ],
-  "json": [
-    "找健身動作動畫",
-    "查詢動作肌肉群",
-    "搜尋健身器材對應動作",
-    "取得運動指導步驟",
-    "建立健身應用的資料集",
-    "exercises-dataset",
-    "exercises",
-    "dataset"
-  ],
   "查詢動作肌肉群": [
     "exercises-dataset",
     "exercises",
@@ -29098,8 +29087,7 @@ export const SYNONYM_MAP = {
     "exercise-database",
     "fitness",
     "fitness-app",
-    "gym",
-    "json"
+    "gym"
   ],
   "搜尋健身器材對應動作": [
     "exercises-dataset",
@@ -29108,8 +29096,7 @@ export const SYNONYM_MAP = {
     "exercise-database",
     "fitness",
     "fitness-app",
-    "gym",
-    "json"
+    "gym"
   ],
   "取得運動指導步驟": [
     "exercises-dataset",
@@ -29118,8 +29105,7 @@ export const SYNONYM_MAP = {
     "exercise-database",
     "fitness",
     "fitness-app",
-    "gym",
-    "json"
+    "gym"
   ],
   "建立健身應用的資料集": [
     "exercises-dataset",
@@ -29128,8 +29114,7 @@ export const SYNONYM_MAP = {
     "exercise-database",
     "fitness",
     "fitness-app",
-    "gym",
-    "json"
+    "gym"
   ],
   "ai agent 設計": [
     "ai-agent-book",
@@ -64388,7 +64373,6 @@ export const SYNONYM_MAP = {
     "ccpa",
     "data-brokers",
     "data-deletion",
-    "gdpr",
     "刪除個資"
   ],
   "f-ck-data-brokers": [
@@ -64396,47 +64380,34 @@ export const SYNONYM_MAP = {
     "刪除個資",
     "ccpa",
     "data-brokers",
-    "data-deletion",
-    "gdpr"
+    "data-deletion"
   ],
   "ccpa": [
     "資料仲介商",
     "刪除個資",
     "f-ck-data-brokers",
     "data-brokers",
-    "data-deletion",
-    "gdpr"
+    "data-deletion"
   ],
   "data-brokers": [
     "資料仲介商",
     "刪除個資",
     "f-ck-data-brokers",
     "ccpa",
-    "data-deletion",
-    "gdpr"
+    "data-deletion"
   ],
   "data-deletion": [
     "資料仲介商",
     "刪除個資",
     "f-ck-data-brokers",
     "ccpa",
-    "data-brokers",
-    "gdpr"
-  ],
-  "gdpr": [
-    "資料仲介商",
-    "刪除個資",
-    "f-ck-data-brokers",
-    "ccpa",
-    "data-brokers",
-    "data-deletion"
+    "data-brokers"
   ],
   "刪除個資": [
     "f-ck-data-brokers",
     "ccpa",
     "data-brokers",
     "data-deletion",
-    "gdpr",
     "資料仲介商"
   ],
   "電腦操作代理": [
@@ -64675,6 +64646,11 @@ export const SYNONYM_MAP = {
   ],
   "JSON": [
     "json",
+    "格式轉換",
+    "data format"
+  ],
+  "json": [
+    "JSON",
     "格式轉換",
     "data format"
   ],

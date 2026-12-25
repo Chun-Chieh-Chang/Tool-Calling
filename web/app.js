@@ -23,12 +23,18 @@ const toolsTabBtn = document.getElementById('toolsTabBtn');
 const trendingTabBtn = document.getElementById('trendingTabBtn');
 const agentsGuideTabBtn = document.getElementById('agentsGuideTabBtn');
 const taskPlannerTabBtn = document.getElementById('taskPlannerTabBtn');
-const taskPlannerView = document.getElementById('taskPlannerView');
+const knowledgeGraphTabBtn = document.getElementById('knowledgeGraphTabBtn');
+const pipelineWorkflowTabBtn = document.getElementById('pipelineWorkflowTabBtn');
 
 const dashboardView = document.getElementById('dashboardView');
 const toolsView = document.getElementById('toolsView');
 const trendingView = document.getElementById('trendingView');
 const agentsGuideView = document.getElementById('agentsGuideView');
+const taskPlannerView = document.getElementById('taskPlannerView');
+const knowledgeGraphView = document.getElementById('knowledgeGraphView');
+const pipelineWorkflowView = document.getElementById('pipelineWorkflowView');
+const knowledgeGraphFrame = document.getElementById('knowledgeGraphFrame');
+const pipelineWorkflowFrame = document.getElementById('pipelineWorkflowFrame');
 
 const kpiTotalTools = document.getElementById('kpiTotalTools');
 const kpiTotalCategories = document.getElementById('kpiTotalCategories');
@@ -163,6 +169,11 @@ async function init() {
     if (trendingTabBtn) trendingTabBtn.addEventListener('click', () => switchTab('trending'));
     if (agentsGuideTabBtn) agentsGuideTabBtn.addEventListener('click', () => switchTab('agents-guide'));
     if (taskPlannerTabBtn) taskPlannerTabBtn.addEventListener('click', () => switchTab('task-planner'));
+    if (knowledgeGraphTabBtn) knowledgeGraphTabBtn.addEventListener('click', () => switchTab('knowledge-graph'));
+    if (pipelineWorkflowTabBtn) pipelineWorkflowTabBtn.addEventListener('click', () => switchTab('pipeline-workflow'));
+
+    setupEmbedViewControls('knowledgeGraphShell', knowledgeGraphFrame, 'knowledgeGraphReloadBtn', 'knowledgeGraphFullscreenBtn');
+    setupEmbedViewControls('pipelineWorkflowShell', pipelineWorkflowFrame, 'pipelineWorkflowReloadBtn', 'pipelineWorkflowFullscreenBtn');
 
     initAgentsGuide();
     initTaskPlanner();
@@ -264,6 +275,43 @@ function showShutdownOverlay() {
 
 // ─── 分頁切換 (Tab Switcher) ──────────────────────────────────────────────
 
+function ensureFrameLoaded(frame) {
+  if (!frame) return;
+  const targetSrc = frame.dataset?.src;
+  if (targetSrc && !frame.getAttribute('src')) {
+    frame.setAttribute('src', targetSrc);
+  }
+}
+
+function setupEmbedViewControls(shellId, frame, reloadBtnId, fullscreenBtnId) {
+  const shell = document.getElementById(shellId);
+  const reloadBtn = document.getElementById(reloadBtnId);
+  const fullscreenBtn = document.getElementById(fullscreenBtnId);
+
+  if (reloadBtn && frame) {
+    reloadBtn.addEventListener('click', () => {
+      const targetSrc = frame.dataset?.src || frame.getAttribute('src');
+      if (targetSrc) {
+        frame.setAttribute('src', targetSrc);
+      }
+    });
+  }
+
+  if (fullscreenBtn && shell) {
+    const syncLabel = () => {
+      fullscreenBtn.textContent = document.fullscreenElement === shell ? '退出全螢幕' : '全螢幕';
+    };
+    fullscreenBtn.addEventListener('click', () => {
+      if (document.fullscreenElement === shell) {
+        document.exitFullscreen?.();
+      } else {
+        shell.requestFullscreen?.();
+      }
+    });
+    document.addEventListener('fullscreenchange', syncLabel);
+  }
+}
+
 function switchTab(tabName) {
   currentTab = tabName;
   dashboardView.style.display = tabName === 'dashboard' ? 'block' : 'none';
@@ -271,15 +319,23 @@ function switchTab(tabName) {
   if (trendingView) trendingView.style.display = tabName === 'trending' ? 'block' : 'none';
   if (agentsGuideView) agentsGuideView.style.display = tabName === 'agents-guide' ? 'block' : 'none';
   if (taskPlannerView) taskPlannerView.style.display = tabName === 'task-planner' ? 'block' : 'none';
+  if (knowledgeGraphView) knowledgeGraphView.style.display = tabName === 'knowledge-graph' ? 'block' : 'none';
+  if (pipelineWorkflowView) pipelineWorkflowView.style.display = tabName === 'pipeline-workflow' ? 'block' : 'none';
 
   dashboardTabBtn.classList.toggle('active', tabName === 'dashboard');
   if (taskPlannerTabBtn) taskPlannerTabBtn.classList.toggle('active', tabName === 'task-planner');
   toolsTabBtn.classList.toggle('active', tabName === 'tools');
   if (trendingTabBtn) trendingTabBtn.classList.toggle('active', tabName === 'trending');
   if (agentsGuideTabBtn) agentsGuideTabBtn.classList.toggle('active', tabName === 'agents-guide');
+  if (knowledgeGraphTabBtn) knowledgeGraphTabBtn.classList.toggle('active', tabName === 'knowledge-graph');
+  if (pipelineWorkflowTabBtn) pipelineWorkflowTabBtn.classList.toggle('active', tabName === 'pipeline-workflow');
 
   if (tabName === 'trending') {
     loadWeeklyTrending();
+  } else if (tabName === 'knowledge-graph') {
+    ensureFrameLoaded(knowledgeGraphFrame);
+  } else if (tabName === 'pipeline-workflow') {
+    ensureFrameLoaded(pipelineWorkflowFrame);
   }
 }
 

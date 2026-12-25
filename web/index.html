@@ -123,16 +123,16 @@
           <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M7 20h10M9 16v4M15 16v4"></path></svg>
           <span>AI Agents 使用指南</span>
         </button>
-        <a href="knowledge-graph.html" target="_blank" class="tab-btn external-link-tab" style="text-decoration: none;">
+        <button id="knowledgeGraphTabBtn" class="tab-btn">
           <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
           <span>互動式工具圖譜</span>
-        </a>
-        <a href="pipeline-workflow.html" target="_blank" class="tab-btn external-link-tab" style="text-decoration: none;">
+        </button>
+        <button id="pipelineWorkflowTabBtn" class="tab-btn">
           <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 3h18v18H3z" fill="none"/><path d="M7 7l5 5-5 5M12 17h5"/></svg>
           <span>全鏈路流程圖</span>
-        </a>
+        </button>
       </nav>
-      <div class="hint hint-tabs"><span class="hint-num">⑤</span> 切換視圖 · 「儀表板」看統計／「目錄」看檢索結果／「漲星榜」追蹤 GitHub 新星／「任務規劃」拆步選工具並看協作訊號／「AI Agents 使用指南」查桌面代理接入教學／「圖譜・流程圖」開新分頁</div>
+      <div class="hint hint-tabs"><span class="hint-num">⑤</span> 切換視圖 · 「儀表板」看統計／「目錄」看檢索結果／「漲星榜」追蹤 GitHub 新星／「任務規劃」拆步選工具並看協作訊號／「AI Agents 使用指南」查桌面代理接入教學／「圖譜・流程圖」於同頁檢視</div>
     </div>
 
     <!-- 儀表板視圖 (Dashboard View) -->
@@ -415,6 +415,34 @@
         <section id="agDetailPanel" class="ag-detail-panel" aria-live="polite">
           <!-- 由 agents-guide.js 動態渲染 -->
         </section>
+      </div>
+    </div>
+
+    <!-- 互動式工具圖譜視圖 (In-Page Knowledge Graph View) -->
+    <div id="knowledgeGraphView" style="display: none;">
+      <div id="knowledgeGraphShell" class="embed-view-shell">
+        <div class="embed-view-toolbar">
+          <h2 class="embed-view-title">互動式工具圖譜（2D / 3D 知識圖譜）</h2>
+          <div class="embed-view-actions">
+            <button type="button" id="knowledgeGraphReloadBtn" class="embed-view-btn">重新載入</button>
+            <button type="button" id="knowledgeGraphFullscreenBtn" class="embed-view-btn">全螢幕</button>
+          </div>
+        </div>
+        <iframe id="knowledgeGraphFrame" class="embed-view-frame" data-src="knowledge-graph.html" title="互動式工具圖譜" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- 全鏈路流程圖視圖 (In-Page Pipeline Workflow View) -->
+    <div id="pipelineWorkflowView" style="display: none;">
+      <div id="pipelineWorkflowShell" class="embed-view-shell">
+        <div class="embed-view-toolbar">
+          <h2 class="embed-view-title">全鏈路流程圖（系統架構與資料管線）</h2>
+          <div class="embed-view-actions">
+            <button type="button" id="pipelineWorkflowReloadBtn" class="embed-view-btn">重新載入</button>
+            <button type="button" id="pipelineWorkflowFullscreenBtn" class="embed-view-btn">全螢幕</button>
+          </div>
+        </div>
+        <iframe id="pipelineWorkflowFrame" class="embed-view-frame" data-src="pipeline-workflow.html" title="全鏈路流程圖" loading="lazy"></iframe>
       </div>
     </div>
 

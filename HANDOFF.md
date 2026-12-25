@@ -370,6 +370,17 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-25 互動式工具圖譜與全鏈路流程圖改為同頁內嵌檢視
+
+**需求**：原導覽列「互動式工具圖譜」與「全鏈路流程圖」為 `<a target="_blank">` 另開分頁，改為同頁面頁籤切換顯示。
+
+**處理**
+- `web/index.html`：將兩個外部連結改為標準頁籤按鈕（`#knowledgeGraphTabBtn`、`#pipelineWorkflowTabBtn`），並在主區域新增 `#knowledgeGraphView` 與 `#pipelineWorkflowView`，以延遲載入 `<iframe>`（`data-src="knowledge-graph.html"`、`data-src="pipeline-workflow.html"`）內嵌呈現，附帶「重新載入」與「全螢幕」操作條；同步更新導覽提示文字。
+- `web/app.js`：`switchTab()` 支援 `'knowledge-graph'` 與 `'pipeline-workflow'`，首次切入該頁籤時才設定 `iframe.src`（避免首頁預載 1.2MB 圖譜或在隱藏容器內初始化 2D/3D 畫布寬高為 0），並綁定重新載入與原生全螢幕切換。
+- `web/style.css`：新增 `.embed-view-shell`、`.embed-view-toolbar`、`.embed-view-frame` 與全螢幕模式樣式。
+
+**驗證**：`npm run build`、`check-syntax`、`check-utf8`、`check-duplicate-ids`（`web/index.html` 64 個 ID 全唯一）、`check-traditional` 全數通過。
+
 ### 2026-12-25 補齊 cli.js search --json 並清理兩筆誤觸發詞
 
 **需求**：擱置需人工實操驗證的真實專案實測，先完成可獨立處理的 CLI 與資料清理項目。

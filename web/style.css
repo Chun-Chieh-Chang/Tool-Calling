@@ -2807,3 +2807,75 @@ button {
 /* 工具卡的授權與維護標籤（2026-12-22）：一般為中性灰，需多看一眼的用提醒色 */
 .tag.repo-tag { color: var(--text-secondary); background: var(--surface-muted); }
 .tag.repo-tag--caution { color: var(--status-warning); background: var(--status-warning-bg); }
+
+/* ─── 同頁內嵌視圖（互動式工具圖譜／全鏈路流程圖） ─────────────────────────── */
+.embed-view-shell {
+  border: 1px solid #c9c3b5;
+  border-radius: 2px;
+  background: var(--surface-card, #ffffff);
+  overflow: hidden;
+}
+
+.embed-view-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #c9c3b5;
+  background: var(--surface-muted, #f4f1ea);
+}
+
+.embed-view-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.embed-view-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.embed-view-btn {
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-primary);
+  background: var(--surface-card, #ffffff);
+  border: 1px solid #c9c3b5;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.embed-view-btn:hover {
+  border-color: var(--brand-cobalt);
+  color: var(--brand-cobalt);
+}
+
+.embed-view-frame {
+  width: 100%;
+  height: calc(100vh - 230px);
+  min-height: 640px;
+  border: 0;
+  display: block;
+  background: #0b0f19;
+}
+
+.embed-view-shell:fullscreen {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  border: 0;
+  border-radius: 0;
+}
+
+.embed-view-shell:fullscreen .embed-view-frame {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
