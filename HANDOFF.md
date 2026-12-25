@@ -370,6 +370,18 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-25 補齊 cli.js search --json 並清理兩筆誤觸發詞
+
+**需求**：擱置需人工實操驗證的真實專案實測，先完成可獨立處理的 CLI 與資料清理項目。
+
+**處理**
+- **`cli.js search --json`**：新增 `--json` 旗標解析與純淨 JSON 輸出（含 `query`、`decision`、`confidence`、`rerank`、`count`、`results`），不再將 `--json` 混入查詢字串；補上 `tests/cli-search-json.test.js`（2 筆）。
+- **清理誤觸發詞（`registry/tools.json`）**：移除 `exercises-dataset` 的單字 `json`（13 → 12）與 `f-ck-data-brokers` 的 `gdpr`（8 → 7），消除對一般 JSON／GDPR 查詢的誤推。
+- **9 支封存 repo 複檢**：`autogen`、`polaris-react`、`beautifulsoup4` 等 9 支工具已透過 `repoMeta.archived: true` 在解說與介面標示警示；維持 `status: "active"` 以免影響既有評測基準。
+- **PR #8（Dependabot `hono` 4.13.24 → 4.13.28）**：檢查確認僅改 `package-lock.json` 3 行且安全檢查通過，待用戶確認後合併。
+
+**驗證**：`tests/cli-search-json.test.js` 2/2 pass、`cli.js validate` 0 錯誤、`check-syntax` 通過、`check-traditional` 0 簡體字。
+
 ### 2026-12-25 批量入庫 3 支新工具（工具數 868 → 871）
 
 **需求**：檢查 8 個 GitHub 網址是否需拆解並批量入庫，已存在者忽略。

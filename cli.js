@@ -93,7 +93,7 @@ function cmdList() {
 
 async function cmdSearch(query, options = {}) {
   if (!query) {
-    error('請提供搜尋查詢。用法: node cli.js search "我想做簡報"');
+    error('請提供搜尋查詢。用法: node cli.js search "我想做簡報" [--json]');
     process.exit(1);
   }
 
@@ -104,7 +104,9 @@ async function cmdSearch(query, options = {}) {
     telemetryStats = getTelemetryStats();
   } catch (e) {}
 
-  header(`搜尋: "${query}"`);
+  if (!options.json) {
+    header(`搜尋: "${query}"`);
+  }
   const registry = loadRegistry();
 
   // 走與 MCP / Web 相同的 core/ 融合引擎（agent 四維 + L2 + 可選 rerank）。
@@ -129,6 +131,31 @@ async function cmdSearch(query, options = {}) {
     matchLevel: x.matchLevel,
     matchedKeywords: x.reasons || [],
   }));
+
+  if (options.json) {
+    const payload = {
+      query,
+      decision: fused.decision,
+      confidence: fused.confidence,
+      rerank: fused.rerank || null,
+      count: results.length,
+      results: results.map(({ tool, score, matchLevel, matchedKeywords }) => ({
+        id: tool.id,
+        name: tool.name,
+        category: tool.category,
+        description: displayText(tool, 'description'),
+        useCase: displayText(tool, 'useCase') || '',
+        negativeConstraints: tool.negativeConstraints_zh || tool.negativeConstraints || [],
+        url: tool.url || '',
+        score,
+        matchLevel,
+        matchedKeywords,
+        repo: summarizeRepo(tool),
+      })),
+    };
+    console.log(JSON.stringify(payload, null, 2));
+    return;
+  }
 
   if (fused.decision === 'no-match') {
     warn('工具庫暫無高置信度對應工具，以下為最接近的候選：');
@@ -1235,6 +1262,7 @@ async function main() {
       let searchCat = undefined;
       let searchDeep = false;
       let searchNoRerank = false;
+      let searchJson = false;
       for (let i = 0; i < args.length; i++) {
         if (args[i] === '-c' || args[i] === '--category') {
           searchCat = args[i + 1];
@@ -1245,11 +1273,13 @@ async function main() {
         } else if (args[i] === '--no-rerank') {
           // 停用 LLM rerank（預設：有 key 就啟用，與 web / MCP 端一致）
           searchNoRerank = true;
+        } else if (args[i] === '--json') {
+          searchJson = true;
         } else {
           searchArgs.push(args[i]);
         }
       }
-      await cmdSearch(searchArgs.join(' '), { category: searchCat, deep: searchDeep, noRerank: searchNoRerank });
+      await cmdSearch(searchArgs.join(' '), { category: searchCat, deep: searchDeep, noRerank: searchNoRerank, json: searchJson });
       break;
     }
     case 'info':
