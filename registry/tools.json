@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-23T13:12:01.885Z",
+  "lastUpdated": "2026-12-25T12:06:20.728Z",
   "tools": [
     {
       "id": "ppt-master",
@@ -87492,6 +87492,198 @@
         "期待取得刪除證明：工具只能回報業者自己的說法。",
         "期待一次解決：業者可能再次蒐集你的資料，因此需要重複提出請求。"
       ]
+    },
+    {
+      "id": "noca",
+      "name": "NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+      "description_zh": "NVIDIA 開源電腦操作代理（NOCA），提供 Go CLI 與 OpenShell 沙盒代理，可在隔離目標主機上執行桌面、瀏覽器與終端機任務。",
+      "category": "AI 代理",
+      "categories": [
+        "AI 代理",
+        "安全性",
+        "瀏覽器自動化"
+      ],
+      "language": "python",
+      "triggers": [
+        "noca",
+        "nvidia-noca",
+        "computer-use-agent",
+        "openshell",
+        "osworld",
+        "電腦操作代理",
+        "隔離沙盒桌面代理"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/NVIDIA/NOCA.git",
+        "repoUrl": "https://github.com/NVIDIA/NOCA"
+      },
+      "capabilities": [
+        "computer-use",
+        "desktop-automation",
+        "browser-automation",
+        "terminal-automation",
+        "sandbox-isolation",
+        "agent-benchmarking"
+      ],
+      "useCase": "When researchers or developers need to run and evaluate computer-use AI agents across desktop applications, browsers, and terminals inside isolated VMs with sandbox security controls and action recording.",
+      "useCase_zh": "適用於研究人員或開發者需要在隔離虛擬機上執行並評估電腦操作型 AI 代理，跨桌面應用、瀏覽器與終端機完成任務，並搭配沙盒權限控管與操作錄製的場景。",
+      "advantages": [
+        "Separates the agent sandbox (NVIDIA OpenShell) from target VMs over HTTPS tool services, keeping model provider credentials outside the sandbox.",
+        "Orchestrates multiple VMs and sandboxes in parallel from a single CLI terminal with full action logs and tool approval controls.",
+        "Supports reproducible computer-use experiments and benchmarks such as OSWorld and WebArena-Verified across configurable planning and execution models."
+      ],
+      "advantages_zh": [
+        "分離式安全架構：代理運行於 NVIDIA OpenShell 沙盒中，透過 HTTPS 服務操作獨立目標虛擬機，模型憑證不進入沙盒。",
+        "可從單一終端機同時編排多台虛擬機與沙盒平行執行任務，完整保存操作軌跡與工具核准紀錄。",
+        "支援 OSWorld、WebArena-Verified 等基準評測，能自由替換規劃與執行模型進行對照實驗。"
+      ],
+      "negativeConstraints": [
+        "Not suitable for lightweight single-page web scraping or simple browser tests where Playwright or Puppeteer suffices.",
+        "Experimental research toolkit requiring OpenShell sandbox and target VM setup (Multipass or SSH); avoid if you need a zero-setup local desktop macro tool."
+      ],
+      "negativeConstraints_zh": [
+        "不適用於輕量單頁爬蟲或簡易瀏覽器自動化測試（這類場景使用 Playwright 等工具更直接）。",
+        "屬於實驗性研究工具組，需另外建置 OpenShell 沙盒與 Multipass 或 SSH 目標虛擬機，不適合免環境設定的開箱即用需求。"
+      ],
+      "stars": 12756,
+      "addedAt": "2026-12-25T12:06:20.728Z",
+      "status": "active",
+      "repoMeta": {
+        "license": "Apache-2.0",
+        "pushedAt": "2026-12-23T04:48:08Z",
+        "archived": false,
+        "checkedAt": "2026-12-25T12:06:20.728Z"
+      }
+    },
+    {
+      "id": "engiaxis-connector",
+      "name": "EngiAxis Connector",
+      "url": "https://github.com/Cai-aa/EngiAxis-Connector",
+      "description": "Unified 4-platform commercial CAD, CAE, EDA, and industrial automation plugin and MCP connector distribution for ChatGPT Desktop, DeepSeek Harness, Antigravity 2.0, and WorkBuddy.",
+      "description_zh": "跨四大 AI 桌面平台（ChatGPT Desktop、DeepSeek Harness、Antigravity 2.0、WorkBuddy）的商業 CAD、CAE、EDA 與工業自動化 MCP 連接器與技能套件。",
+      "category": "3D工程繪圖",
+      "categories": [
+        "3D工程繪圖",
+        "API 整合"
+      ],
+      "language": "javascript",
+      "triggers": [
+        "engiaxis-connector",
+        "cad-connector",
+        "cae-connector",
+        "eda-connector",
+        "ia-connector",
+        "工程軟體MCP連接器",
+        "商業CAD插件"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/Cai-aa/EngiAxis-Connector.git",
+        "repoUrl": "https://github.com/Cai-aa/EngiAxis-Connector"
+      },
+      "capabilities": [
+        "cad-connector",
+        "cae-connector",
+        "eda-connector",
+        "industrial-automation",
+        "mcp-console",
+        "multi-platform-plugin"
+      ],
+      "useCase": "When engineering teams need to connect desktop AI assistants (ChatGPT Desktop, DeepSeek Harness, Antigravity 2.0, WorkBuddy) to commercial CAD, CAE, EDA, or industrial automation software via MCP connectors.",
+      "useCase_zh": "適用於工程團隊希望將桌面端 AI 助手（ChatGPT Desktop、DeepSeek Harness、Antigravity 2.0、WorkBuddy）透過 MCP 連接器串接商業 CAD、CAE、EDA 或工業自動化軟體的場景。",
+      "advantages": [
+        "Unified distribution across four major AI desktop platforms with cross-client MCP management and synchronization.",
+        "Covers CAD, CAE, EDA, and industrial automation domains with dedicated connector skills and engineering templates.",
+        "Supports non-admin, PATH-free standalone runtime deployment for Python, uv, and Node environments."
+      ],
+      "advantages_zh": [
+        "統一支援 ChatGPT Desktop、DeepSeek Harness、Antigravity 2.0 與 WorkBuddy 四大桌面 AI 平台，附帶通用 MCP 控制台與跨客戶端同步。",
+        "涵蓋 CAD、CAE、EDA 與工業自動化（IA）四大工程領域連接器與免費工程模板。",
+        "支援免管理員權限、免修改 PATH 的獨立執行環境部署與雙視圖技能管理。"
+      ],
+      "negativeConstraints": [
+        "Not suitable for projects requiring a pure open-source license: the repository has no standard OSS license and core standalone runtime/skills require commercial software activation.",
+        "Not suitable for general web or software development workflows unrelated to commercial CAD/CAE/EDA engineering software."
+      ],
+      "negativeConstraints_zh": [
+        "不適用於要求純開源免費授權的專案：儲存庫未附標準開源授權，且獨立執行引擎與專屬技能需啟用商業軟體授權。",
+        "不適用於與商業 CAD／CAE／EDA 或工業自動化無關的一般網頁與軟體開發流程。"
+      ],
+      "stars": 120,
+      "addedAt": "2026-12-25T12:06:20.728Z",
+      "status": "active",
+      "repoMeta": {
+        "license": null,
+        "pushedAt": "2026-12-25T04:07:00Z",
+        "archived": false,
+        "checkedAt": "2026-12-25T12:06:20.728Z"
+      }
+    },
+    {
+      "id": "openmaic",
+      "name": "OpenMAIC",
+      "url": "https://github.com/THU-MAIC/OpenMAIC",
+      "description": "Open Multi-Agent Interactive Classroom: an open-source AI platform that turns any topic or document into an interactive classroom with AI teachers, classmates, slides, quizzes, simulations, and PBL coding projects.",
+      "description_zh": "開源多代理互動課堂平台（OpenMAIC），可將任意主題或文件一鍵轉換為具備 AI 教師、AI 同學、簡報、測驗、互動模擬與專題式程式學習（PBL）的沉浸式課堂。",
+      "category": "學習資源",
+      "categories": [
+        "學習資源",
+        "AI 代理"
+      ],
+      "language": "typescript",
+      "triggers": [
+        "openmaic",
+        "multi-agent-classroom",
+        "interactive-classroom",
+        "pbl-tutor",
+        "多代理互動課堂",
+        "AI互動教學平台"
+      ],
+      "install": {
+        "method": "git-clone",
+        "command": "git clone https://github.com/THU-MAIC/OpenMAIC.git",
+        "repoUrl": "https://github.com/THU-MAIC/OpenMAIC"
+      },
+      "capabilities": [
+        "multi-agent-classroom",
+        "slide-generation",
+        "interactive-simulations",
+        "pbl-coding-sandbox",
+        "tts-whiteboard",
+        "pptx-mp4-export"
+      ],
+      "useCase": "When educators, learners, or teams want to automatically generate interactive multi-agent courses, slide decks, whiteboard explanations, quizzes, and guided project-based learning classrooms from any topic or uploaded document.",
+      "useCase_zh": "適用於教育者、自學者或團隊想將任意主題或上傳文件自動轉換為多代理互動課堂、簡報、白板講解、測驗與引導式專題程式學習（PBL）的場景。",
+      "advantages": [
+        "Multi-agent orchestration with AI teachers, mentors, and classmates supporting voice narration, whiteboard drawing, real-time Q&A, and four-stage PBL milestones.",
+        "Exports classrooms to PPTX, HTML, and MP4 video, with an offline coding sandbox, knowledge base, and deep interactive 3D/simulation widgets.",
+        "Ships a standalone external skill (skills/openmaic) for OpenClaw, Codex, DeepSeek, and WorkBuddy to build classrooms from chat apps or IDEs."
+      ],
+      "advantages_zh": [
+        "多代理協作授課：由 AI 教師、助教與同學搭配語音、白板繪圖、即時問答與四階段 PBL 專題引導完成互動教學。",
+        "支援匯出 PPTX、HTML 與 MP4 影片，內建離線程式專案沙盒、知識庫與 3D／模擬等深度互動元件。",
+        "內附外部 Agent 技能（skills/openmaic），可與 OpenClaw、Codex、DeepSeek、WorkBuddy 整合，從聊天軟體或 IDE 直接生成課堂。"
+      ],
+      "negativeConstraints": [
+        "Not suitable if you only need a lightweight single-script slide generator: it is a full Next.js multi-service platform requiring LLM and TTS provider configuration.",
+        "Not suitable for formal accredited grading or high-stakes academic examinations without human instructor oversight."
+      ],
+      "negativeConstraints_zh": [
+        "不適用於僅需單一輕量簡報生成腳本的場景：本專案為完整的 Next.js 多服務平台，需配置模型與語音供應商金鑰。",
+        "不適用於缺乏人工教師把關的正式學分評量或高風險考試系統。"
+      ],
+      "stars": 49120,
+      "addedAt": "2026-12-25T12:06:20.728Z",
+      "status": "active",
+      "repoMeta": {
+        "license": "MIT",
+        "pushedAt": "2026-12-25T12:04:15Z",
+        "archived": false,
+        "checkedAt": "2026-12-25T12:06:20.728Z"
+      }
     }
   ]
 }

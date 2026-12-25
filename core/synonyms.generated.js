@@ -894,113 +894,77 @@ export const SYNONYM_MAP = {
     "img2img",
     "ai image"
   ],
-  "給聊天機器人添加工具調用能力": [
-    "vercel",
-    "ai sdk",
-    "tool calling",
-    "chatbot",
-    "composable skills",
-    "ai agent"
+  "安裝代理技能": [
+    "vercel-ai-skills",
+    "npx skills",
+    "skills cli",
+    "skills.sh",
+    "install agent skills",
+    "搜尋 agent skills",
+    "管理技能版本"
   ],
-  "vercel": [
-    "給聊天機器人添加工具調用能力",
-    "讓 ai agent 調用外部 api",
-    "幫 ai 集成外部服務",
-    "為聊天機器人開發工具插件",
-    "用 vercel sdk 構建 ai 技能系統",
-    "讓 ai 執行特定任務函數",
-    "優化 react 效能",
-    "加速 next.js 網站"
+  "vercel-ai-skills": [
+    "安裝代理技能",
+    "搜尋 agent skills",
+    "管理技能版本",
+    "npx skills",
+    "skills cli",
+    "skills.sh",
+    "install agent skills"
   ],
-  "ai sdk": [
-    "給聊天機器人添加工具調用能力",
-    "讓 ai agent 調用外部 api",
-    "幫 ai 集成外部服務",
-    "為聊天機器人開發工具插件",
-    "用 vercel sdk 構建 ai 技能系統",
-    "讓 ai 執行特定任務函數",
-    "vercel",
-    "tool calling"
+  "npx skills": [
+    "安裝代理技能",
+    "搜尋 agent skills",
+    "管理技能版本",
+    "vercel-ai-skills",
+    "skills cli",
+    "skills.sh",
+    "install agent skills"
   ],
-  "tool calling": [
-    "給聊天機器人添加工具調用能力",
-    "讓 ai agent 調用外部 api",
-    "幫 ai 集成外部服務",
-    "為聊天機器人開發工具插件",
-    "用 vercel sdk 構建 ai 技能系統",
-    "讓 ai 執行特定任務函數",
-    "vercel",
-    "ai sdk"
+  "skills cli": [
+    "安裝代理技能",
+    "搜尋 agent skills",
+    "管理技能版本",
+    "vercel-ai-skills",
+    "npx skills",
+    "skills.sh",
+    "install agent skills"
   ],
-  "chatbot": [
-    "給聊天機器人添加工具調用能力",
-    "讓 ai agent 調用外部 api",
-    "幫 ai 集成外部服務",
-    "為聊天機器人開發工具插件",
-    "用 vercel sdk 構建 ai 技能系統",
-    "讓 ai 執行特定任務函數",
-    "查 claude 系統提示詞",
-    "看 chatgpt 的隱藏指令"
+  "skills.sh": [
+    "安裝代理技能",
+    "搜尋 agent skills",
+    "管理技能版本",
+    "vercel-ai-skills",
+    "npx skills",
+    "skills cli",
+    "install agent skills"
   ],
-  "composable skills": [
-    "給聊天機器人添加工具調用能力",
-    "讓 ai agent 調用外部 api",
-    "幫 ai 集成外部服務",
-    "為聊天機器人開發工具插件",
-    "用 vercel sdk 構建 ai 技能系統",
-    "讓 ai 執行特定任務函數",
-    "vercel",
-    "ai sdk"
+  "install agent skills": [
+    "安裝代理技能",
+    "搜尋 agent skills",
+    "管理技能版本",
+    "vercel-ai-skills",
+    "npx skills",
+    "skills cli",
+    "skills.sh"
   ],
-  "ai agent": [
-    "給聊天機器人添加工具調用能力",
-    "讓 ai agent 調用外部 api",
-    "幫 ai 集成外部服務",
-    "為聊天機器人開發工具插件",
-    "用 vercel sdk 構建 ai 技能系統",
-    "讓 ai 執行特定任務函數",
-    "vercel",
-    "ai sdk"
+  "搜尋 agent skills": [
+    "vercel-ai-skills",
+    "npx skills",
+    "skills cli",
+    "skills.sh",
+    "install agent skills",
+    "安裝代理技能",
+    "管理技能版本"
   ],
-  "讓 ai agent 調用外部 api": [
-    "vercel",
-    "ai sdk",
-    "tool calling",
-    "chatbot",
-    "composable skills",
-    "ai agent"
-  ],
-  "幫 ai 集成外部服務": [
-    "vercel",
-    "ai sdk",
-    "tool calling",
-    "chatbot",
-    "composable skills",
-    "ai agent"
-  ],
-  "為聊天機器人開發工具插件": [
-    "vercel",
-    "ai sdk",
-    "tool calling",
-    "chatbot",
-    "composable skills",
-    "ai agent"
-  ],
-  "用 vercel sdk 構建 ai 技能系統": [
-    "vercel",
-    "ai sdk",
-    "tool calling",
-    "chatbot",
-    "composable skills",
-    "ai agent"
-  ],
-  "讓 ai 執行特定任務函數": [
-    "vercel",
-    "ai sdk",
-    "tool calling",
-    "chatbot",
-    "composable skills",
-    "ai agent"
+  "管理技能版本": [
+    "vercel-ai-skills",
+    "npx skills",
+    "skills cli",
+    "skills.sh",
+    "install agent skills",
+    "安裝代理技能",
+    "搜尋 agent skills"
   ],
   "型別體操": [
     "typescript",
@@ -1915,10 +1879,21 @@ export const SYNONYM_MAP = {
   ],
   "拆解複雜問題": [
     "sequentialthinking",
+    "reasoning",
     "problem-solving",
     "step-by-step"
   ],
   "sequentialthinking": [
+    "拆解複雜問題",
+    "逐步分析步驟",
+    "一步步思考邏輯",
+    "分步解難題",
+    "結構化拆解任務",
+    "條列式說明原因",
+    "逐步推導答案",
+    "分解執行步驟"
+  ],
+  "reasoning": [
     "拆解複雜問題",
     "逐步分析步驟",
     "一步步思考邏輯",
@@ -1950,148 +1925,130 @@ export const SYNONYM_MAP = {
   ],
   "逐步分析步驟": [
     "sequentialthinking",
+    "reasoning",
     "problem-solving",
     "step-by-step"
   ],
   "一步步思考邏輯": [
     "sequentialthinking",
+    "reasoning",
     "problem-solving",
     "step-by-step"
   ],
   "分步解難題": [
     "sequentialthinking",
+    "reasoning",
     "problem-solving",
     "step-by-step"
   ],
   "結構化拆解任務": [
     "sequentialthinking",
+    "reasoning",
     "problem-solving",
     "step-by-step"
   ],
   "條列式說明原因": [
     "sequentialthinking",
+    "reasoning",
     "problem-solving",
     "step-by-step"
   ],
   "逐步推導答案": [
     "sequentialthinking",
+    "reasoning",
     "problem-solving",
     "step-by-step"
   ],
   "分解執行步驟": [
     "sequentialthinking",
+    "reasoning",
     "problem-solving",
     "step-by-step"
   ],
   "一步步推理問題": [
     "sequentialthinking",
+    "reasoning",
     "problem-solving",
     "step-by-step"
   ],
   "逐步解釋流程": [
     "sequentialthinking",
+    "reasoning",
     "problem-solving",
     "step-by-step"
   ],
   "逐步拆解問題": [
-    "sequential",
-    "thinking",
     "mcp-sequential-thinking",
-    "planning"
-  ],
-  "sequential": [
-    "逐步拆解問題",
-    "分步驟思考解法",
-    "梳理複雜任務",
-    "規劃執行步驟",
-    "一步步分析問題",
-    "拆解任務流程",
-    "逐步推理",
-    "列出解決方案的每一步"
-  ],
-  "thinking": [
-    "逐步拆解問題",
-    "分步驟思考解法",
-    "梳理複雜任務",
-    "規劃執行步驟",
-    "一步步分析問題",
-    "拆解任務流程",
-    "逐步推理",
-    "列出解決方案的每一步"
+    "sequential thinking",
+    "working notes",
+    "記錄除錯步驟",
+    "接續未完成的任務",
+    "保存決策與證據",
+    "規劃執行步驟"
   ],
   "mcp-sequential-thinking": [
     "逐步拆解問題",
-    "分步驟思考解法",
-    "梳理複雜任務",
+    "記錄除錯步驟",
+    "接續未完成的任務",
+    "保存決策與證據",
     "規劃執行步驟",
-    "一步步分析問題",
-    "拆解任務流程",
-    "逐步推理",
-    "列出解決方案的每一步"
+    "sequential thinking",
+    "working notes"
   ],
-  "planning": [
+  "sequential thinking": [
     "逐步拆解問題",
-    "分步驟思考解法",
-    "梳理複雜任務",
+    "記錄除錯步驟",
+    "接續未完成的任務",
+    "保存決策與證據",
     "規劃執行步驟",
-    "一步步分析問題",
-    "拆解任務流程",
-    "逐步推理",
-    "列出解決方案的每一步"
+    "分支思考",
+    "驗證假設",
+    "結構化推理"
   ],
-  "分步驟思考解法": [
-    "sequential",
-    "thinking",
+  "working notes": [
+    "逐步拆解問題",
+    "記錄除錯步驟",
+    "接續未完成的任務",
+    "保存決策與證據",
+    "規劃執行步驟",
     "mcp-sequential-thinking",
-    "planning"
+    "sequential thinking"
   ],
-  "梳理複雜任務": [
-    "sequential",
-    "thinking",
+  "記錄除錯步驟": [
     "mcp-sequential-thinking",
-    "planning"
+    "sequential thinking",
+    "working notes",
+    "逐步拆解問題",
+    "接續未完成的任務",
+    "保存決策與證據",
+    "規劃執行步驟"
+  ],
+  "接續未完成的任務": [
+    "mcp-sequential-thinking",
+    "sequential thinking",
+    "working notes",
+    "逐步拆解問題",
+    "記錄除錯步驟",
+    "保存決策與證據",
+    "規劃執行步驟"
+  ],
+  "保存決策與證據": [
+    "mcp-sequential-thinking",
+    "sequential thinking",
+    "working notes",
+    "逐步拆解問題",
+    "記錄除錯步驟",
+    "接續未完成的任務",
+    "規劃執行步驟"
   ],
   "規劃執行步驟": [
-    "sequential",
-    "thinking",
     "mcp-sequential-thinking",
-    "planning"
-  ],
-  "一步步分析問題": [
-    "sequential",
-    "thinking",
-    "mcp-sequential-thinking",
-    "planning"
-  ],
-  "拆解任務流程": [
-    "sequential",
-    "thinking",
-    "mcp-sequential-thinking",
-    "planning"
-  ],
-  "逐步推理": [
-    "sequential",
-    "thinking",
-    "mcp-sequential-thinking",
-    "planning"
-  ],
-  "列出解決方案的每一步": [
-    "sequential",
-    "thinking",
-    "mcp-sequential-thinking",
-    "planning"
-  ],
-  "把大任務拆成小步驟": [
-    "sequential",
-    "thinking",
-    "mcp-sequential-thinking",
-    "planning"
-  ],
-  "思考並整理解決辦法": [
-    "sequential",
-    "thinking",
-    "mcp-sequential-thinking",
-    "planning"
+    "sequential thinking",
+    "working notes",
+    "逐步拆解問題",
+    "記錄除錯步驟",
+    "接續未完成的任務",
+    "保存決策與證據"
   ],
   "記住對話內容": [
     "memmy-agent",
@@ -2393,78 +2350,78 @@ export const SYNONYM_MAP = {
     "session-replay",
     "ab-testing"
   ],
-  "精簡ai代碼": [
+  "網頁設計技能": [
     "hallmark",
     "anti-slop",
-    "code-quality",
-    "去除冗餘程式碼",
-    "優化代碼質量",
-    "審查ai生成代碼",
-    "清理臃腫程式碼"
+    "web design skill",
+    "landing page design",
+    "避免 ai 樣板感",
+    "重新設計網頁",
+    "稽核網頁設計"
   ],
   "hallmark": [
-    "精簡ai代碼",
-    "去除冗餘程式碼",
-    "優化代碼質量",
-    "審查ai生成代碼",
-    "清理臃腫程式碼",
+    "網頁設計技能",
+    "避免 ai 樣板感",
+    "重新設計網頁",
+    "稽核網頁設計",
     "anti-slop",
-    "code-quality"
+    "web design skill",
+    "landing page design"
   ],
   "anti-slop": [
-    "精簡ai代碼",
-    "去除冗餘程式碼",
-    "優化代碼質量",
-    "審查ai生成代碼",
-    "清理臃腫程式碼",
+    "網頁設計技能",
+    "避免 ai 樣板感",
+    "重新設計網頁",
+    "稽核網頁設計",
     "檢查 typescript 程式碼品質",
     "找出 javascript 低品質寫法",
-    "設定嚴格的 lint 規則"
+    "設定嚴格的 lint 規則",
+    "過濾鬆散的程式碼模式"
   ],
-  "code-quality": [
-    "精簡ai代碼",
-    "去除冗餘程式碼",
-    "優化代碼質量",
-    "審查ai生成代碼",
-    "清理臃腫程式碼",
-    "hallmark",
-    "anti-slop"
-  ],
-  "去除冗餘程式碼": [
+  "web design skill": [
+    "網頁設計技能",
+    "避免 ai 樣板感",
+    "重新設計網頁",
+    "稽核網頁設計",
     "hallmark",
     "anti-slop",
-    "code-quality",
-    "精簡ai代碼",
-    "優化代碼質量",
-    "審查ai生成代碼",
-    "清理臃腫程式碼"
+    "landing page design"
   ],
-  "優化代碼質量": [
+  "landing page design": [
+    "網頁設計技能",
+    "避免 ai 樣板感",
+    "重新設計網頁",
+    "稽核網頁設計",
     "hallmark",
     "anti-slop",
-    "code-quality",
-    "精簡ai代碼",
-    "去除冗餘程式碼",
-    "審查ai生成代碼",
-    "清理臃腫程式碼"
+    "web design skill"
   ],
-  "審查ai生成代碼": [
+  "避免 ai 樣板感": [
     "hallmark",
     "anti-slop",
-    "code-quality",
-    "精簡ai代碼",
-    "去除冗餘程式碼",
-    "優化代碼質量",
-    "清理臃腫程式碼"
+    "web design skill",
+    "landing page design",
+    "網頁設計技能",
+    "重新設計網頁",
+    "稽核網頁設計"
   ],
-  "清理臃腫程式碼": [
+  "重新設計網頁": [
     "hallmark",
     "anti-slop",
-    "code-quality",
-    "精簡ai代碼",
-    "去除冗餘程式碼",
-    "優化代碼質量",
-    "審查ai生成代碼"
+    "web design skill",
+    "landing page design",
+    "網頁設計技能",
+    "避免 ai 樣板感",
+    "稽核網頁設計"
+  ],
+  "稽核網頁設計": [
+    "hallmark",
+    "anti-slop",
+    "web design skill",
+    "landing page design",
+    "網頁設計技能",
+    "避免 ai 樣板感",
+    "重新設計網頁"
   ],
   "建立程式碼圖形結構": [
     "code-review",
@@ -4828,7 +4785,7 @@ export const SYNONYM_MAP = {
     "ffmpeg",
     "video-production"
   ],
-  "用flux生成影片": [
+  "用 flux 生圖（fal.ai）": [
     "openmontage",
     "flux",
     "ffmpeg",
@@ -5095,135 +5052,47 @@ export const SYNONYM_MAP = {
     "prompt engineering",
     "ai skill"
   ],
-  "寫簡潔程式碼": [
+  "並行執行多個程式碼代理": [
     "caveman-code",
-    "caveman",
-    "minimalist",
-    "extension",
-    "raw",
-    "developer"
+    "parallel coding agents",
+    "git worktree agents",
+    "比較 ai 修改差異",
+    "代理 worktree 管理"
   ],
   "caveman-code": [
-    "寫簡潔程式碼",
-    "減少干擾的編碼插件",
-    "快速搭建開發環境",
-    "直覺式程式編輯",
-    "無冗餘功能的編碼工具",
-    "輕量級編程外掛",
-    "簡化開發流程的插件",
-    "純淨編碼工作區"
+    "並行執行多個程式碼代理",
+    "比較 ai 修改差異",
+    "代理 worktree 管理",
+    "parallel coding agents",
+    "git worktree agents"
   ],
-  "minimalist": [
-    "寫簡潔程式碼",
-    "減少干擾的編碼插件",
-    "快速搭建開發環境",
-    "直覺式程式編輯",
-    "無冗餘功能的編碼工具",
-    "輕量級編程外掛",
-    "簡化開發流程的插件",
-    "純淨編碼工作區"
-  ],
-  "extension": [
-    "寫簡潔程式碼",
-    "減少干擾的編碼插件",
-    "快速搭建開發環境",
-    "直覺式程式編輯",
-    "無冗餘功能的編碼工具",
-    "輕量級編程外掛",
-    "簡化開發流程的插件",
-    "純淨編碼工作區"
-  ],
-  "raw": [
-    "寫簡潔程式碼",
-    "減少干擾的編碼插件",
-    "快速搭建開發環境",
-    "直覺式程式編輯",
-    "無冗餘功能的編碼工具",
-    "輕量級編程外掛",
-    "簡化開發流程的插件",
-    "純淨編碼工作區"
-  ],
-  "developer": [
-    "寫簡潔程式碼",
-    "減少干擾的編碼插件",
-    "快速搭建開發環境",
-    "直覺式程式編輯",
-    "無冗餘功能的編碼工具",
-    "輕量級編程外掛",
-    "簡化開發流程的插件",
-    "純淨編碼工作區"
-  ],
-  "減少干擾的編碼插件": [
+  "parallel coding agents": [
+    "並行執行多個程式碼代理",
+    "比較 ai 修改差異",
+    "代理 worktree 管理",
     "caveman-code",
-    "caveman",
-    "minimalist",
-    "extension",
-    "raw",
-    "developer"
+    "git worktree agents"
   ],
-  "快速搭建開發環境": [
+  "git worktree agents": [
+    "並行執行多個程式碼代理",
+    "比較 ai 修改差異",
+    "代理 worktree 管理",
     "caveman-code",
-    "caveman",
-    "minimalist",
-    "extension",
-    "raw",
-    "developer"
+    "parallel coding agents"
   ],
-  "直覺式程式編輯": [
+  "比較 ai 修改差異": [
     "caveman-code",
-    "caveman",
-    "minimalist",
-    "extension",
-    "raw",
-    "developer"
+    "parallel coding agents",
+    "git worktree agents",
+    "並行執行多個程式碼代理",
+    "代理 worktree 管理"
   ],
-  "無冗餘功能的編碼工具": [
+  "代理 worktree 管理": [
     "caveman-code",
-    "caveman",
-    "minimalist",
-    "extension",
-    "raw",
-    "developer"
-  ],
-  "輕量級編程外掛": [
-    "caveman-code",
-    "caveman",
-    "minimalist",
-    "extension",
-    "raw",
-    "developer"
-  ],
-  "簡化開發流程的插件": [
-    "caveman-code",
-    "caveman",
-    "minimalist",
-    "extension",
-    "raw",
-    "developer"
-  ],
-  "純淨編碼工作區": [
-    "caveman-code",
-    "caveman",
-    "minimalist",
-    "extension",
-    "raw",
-    "developer"
-  ],
-  "少即是多的編程助手": [
-    "caveman-code",
-    "caveman",
-    "minimalist",
-    "extension",
-    "raw",
-    "developer"
-  ],
-  "原生感編碼插件": [
-    "caveman-code",
-    "caveman",
-    "minimalist",
-    "extension",
-    "raw",
-    "developer"
+    "parallel coding agents",
+    "git worktree agents",
+    "並行執行多個程式碼代理",
+    "比較 ai 修改差異"
   ],
   "用ai審查程式碼": [
     "codex-plugin-cc"
@@ -6676,6 +6545,16 @@ export const SYNONYM_MAP = {
     "優化 vercel 部署效能"
   ],
   "optimization": [
+    "優化 react 效能",
+    "加速 next.js 網站",
+    "改善 react 渲染速度",
+    "最佳化 next.js 載入效能",
+    "優化 react 組件效能",
+    "改善 next.js 建構速度",
+    "最佳化 react 應用程式載入時間",
+    "優化 vercel 部署效能"
+  ],
+  "vercel": [
     "優化 react 效能",
     "加速 next.js 網站",
     "改善 react 渲染速度",
@@ -10107,9 +9986,7 @@ export const SYNONYM_MAP = {
     "nlp",
     "machine-learning",
     "pytorch",
-    "natural-language-processing",
-    "best-practices",
-    "prompt-optimization"
+    "natural-language-processing"
   ],
   "圖片分類": [
     "transformers",
@@ -10845,70 +10722,80 @@ export const SYNONYM_MAP = {
     "crewai",
     "llm-orchestration"
   ],
-  "幫我寫代碼": [
+  "個人 ai 代理": [
     "nousresearch-hermes-coding-agent",
     "hermes-agent",
-    "openai",
     "nous-research",
-    "coding-assistant"
+    "self-improving agent",
+    "有長期記憶的 ai 助理",
+    "用 telegram 操作 ai 代理",
+    "ai 代理排程任務"
   ],
   "nousresearch-hermes-coding-agent": [
-    "幫我寫代碼",
-    "幫我生成代碼",
-    "幫我審查代碼",
-    "幫我修bug",
-    "幫我優化代碼",
+    "個人 ai 代理",
+    "有長期記憶的 ai 助理",
+    "用 telegram 操作 ai 代理",
+    "ai 代理排程任務",
     "hermes-agent",
-    "openai",
-    "nous-research"
+    "nous-research",
+    "self-improving agent"
   ],
   "hermes-agent": [
-    "幫我寫代碼",
-    "幫我生成代碼",
-    "幫我審查代碼",
-    "幫我修bug",
-    "幫我優化代碼",
+    "個人 ai 代理",
+    "有長期記憶的 ai 助理",
+    "用 telegram 操作 ai 代理",
+    "ai 代理排程任務",
     "切換編碼工具",
     "管理多個編程助手",
-    "跨平台編碼hub配置"
+    "跨平台編碼hub配置",
+    "統一管理coding provider"
   ],
   "nous-research": [
-    "幫我寫代碼",
-    "幫我生成代碼",
-    "幫我審查代碼",
-    "幫我修bug",
-    "幫我優化代碼",
+    "個人 ai 代理",
+    "有長期記憶的 ai 助理",
+    "用 telegram 操作 ai 代理",
+    "ai 代理排程任務",
     "用瀏覽器操作 ai 代理",
     "手機網頁開啟 ai 助手",
-    "為 ai 代理建立圖形介面"
+    "為 ai 代理建立圖形介面",
+    "透過網頁存取 ai 工具"
   ],
-  "幫我生成代碼": [
+  "self-improving agent": [
+    "個人 ai 代理",
+    "有長期記憶的 ai 助理",
+    "用 telegram 操作 ai 代理",
+    "ai 代理排程任務",
+    "跑長任務",
+    "優化程式碼",
+    "修復bug",
+    "生成代碼"
+  ],
+  "有長期記憶的 ai 助理": [
     "nousresearch-hermes-coding-agent",
     "hermes-agent",
-    "openai",
     "nous-research",
-    "coding-assistant"
+    "self-improving agent",
+    "個人 ai 代理",
+    "用 telegram 操作 ai 代理",
+    "ai 代理排程任務"
   ],
-  "幫我審查代碼": [
+  "用 telegram 操作 ai 代理": [
     "nousresearch-hermes-coding-agent",
     "hermes-agent",
-    "openai",
     "nous-research",
-    "coding-assistant"
+    "self-improving agent",
+    "個人 ai 代理",
+    "有長期記憶的 ai 助理",
+    "ai 代理排程任務"
   ],
-  "幫我修bug": [
+  "ai 代理排程任務": [
     "nousresearch-hermes-coding-agent",
     "hermes-agent",
-    "openai",
     "nous-research",
-    "coding-assistant"
-  ],
-  "幫我優化代碼": [
-    "nousresearch-hermes-coding-agent",
-    "hermes-agent",
-    "openai",
-    "nous-research",
-    "coding-assistant"
+    "self-improving agent",
+    "個人 ai 代理",
+    "有長期記憶的 ai 助理",
+    "用 telegram 操作 ai 代理"
   ],
   "查某個使用者名稱在哪些網站有註冊": [
     "osint",
@@ -12498,95 +12385,35 @@ export const SYNONYM_MAP = {
     "backend-roadmap",
     "learning-path"
   ],
-  "go 學習路線圖": [
-    "go-roadmap",
-    "golang",
-    "developer-roadmap",
-    "go-skills"
+  "go 程式設計幽默": [
+    "the-evolution-of-a-go-programmer",
+    "go humor",
+    "go factorial",
+    "go 寫法比較"
   ],
-  "go-roadmap": [
-    "go 學習路線圖",
-    "go 程序員成長路徑",
-    "從入門到精通 go 的步驟",
-    "go 語言學習指南",
-    "掌握 go 併發與系統設計的路線",
-    "go 開發者技能進階圖",
-    "go 語言學習藍圖",
-    "從基礎到進階的 go 成長路徑"
+  "the-evolution-of-a-go-programmer": [
+    "go 程式設計幽默",
+    "go 寫法比較",
+    "go humor",
+    "go factorial"
   ],
-  "golang": [
-    "go 學習路線圖",
-    "go 程序員成長路徑",
-    "從入門到精通 go 的步驟",
-    "go 語言學習指南",
-    "掌握 go 併發與系統設計的路線",
-    "go 開發者技能進階圖",
-    "go 語言學習藍圖",
-    "從基礎到進階的 go 成長路徑"
+  "go humor": [
+    "go 程式設計幽默",
+    "go 寫法比較",
+    "the-evolution-of-a-go-programmer",
+    "go factorial"
   ],
-  "go-skills": [
-    "go 學習路線圖",
-    "go 程序員成長路徑",
-    "從入門到精通 go 的步驟",
-    "go 語言學習指南",
-    "掌握 go 併發與系統設計的路線",
-    "go 開發者技能進階圖",
-    "go 語言學習藍圖",
-    "從基礎到進階的 go 成長路徑"
+  "go factorial": [
+    "go 程式設計幽默",
+    "go 寫法比較",
+    "the-evolution-of-a-go-programmer",
+    "go humor"
   ],
-  "go 程序員成長路徑": [
-    "go-roadmap",
-    "golang",
-    "developer-roadmap",
-    "go-skills"
-  ],
-  "從入門到精通 go 的步驟": [
-    "go-roadmap",
-    "golang",
-    "developer-roadmap",
-    "go-skills"
-  ],
-  "go 語言學習指南": [
-    "go-roadmap",
-    "golang",
-    "developer-roadmap",
-    "go-skills"
-  ],
-  "掌握 go 併發與系統設計的路線": [
-    "go-roadmap",
-    "golang",
-    "developer-roadmap",
-    "go-skills"
-  ],
-  "go 開發者技能進階圖": [
-    "go-roadmap",
-    "golang",
-    "developer-roadmap",
-    "go-skills"
-  ],
-  "go 語言學習藍圖": [
-    "go-roadmap",
-    "golang",
-    "developer-roadmap",
-    "go-skills"
-  ],
-  "從基礎到進階的 go 成長路徑": [
-    "go-roadmap",
-    "golang",
-    "developer-roadmap",
-    "go-skills"
-  ],
-  "go 程式設計學習導航": [
-    "go-roadmap",
-    "golang",
-    "developer-roadmap",
-    "go-skills"
-  ],
-  "成為資深 go 程序員的路線圖": [
-    "go-roadmap",
-    "golang",
-    "developer-roadmap",
-    "go-skills"
+  "go 寫法比較": [
+    "the-evolution-of-a-go-programmer",
+    "go humor",
+    "go factorial",
+    "go 程式設計幽默"
   ],
   "整理.net學習路徑": [
     "dotnet",
@@ -13169,15 +12996,25 @@ export const SYNONYM_MAP = {
     "tutorial",
     "cpp"
   ],
+  "golang": [
+    "用 javascript 做專案",
+    "用 python 練習實作",
+    "跟著教做 golang 程式",
+    "c++ 專案動手寫",
+    "javascript 實作教學",
+    "部署 ontology 節點",
+    "構建分散式應用程式",
+    "撰寫區塊鏈智能合約"
+  ],
   "tutorial": [
     "用 javascript 做專案",
     "用 python 練習實作",
     "跟著教做 golang 程式",
     "c++ 專案動手寫",
     "javascript 實作教學",
-    "搜索 nlp 入門教程",
-    "閱讀大語言模型研究論文",
-    "查找 andrej karpathy 課程"
+    "project-based-learning",
+    "golang",
+    "cpp"
   ],
   "cpp": [
     "用 javascript 做專案",
@@ -13774,66 +13611,95 @@ export const SYNONYM_MAP = {
     "agentic-awesome-skills",
     "skill-discovery"
   ],
-  "優化提示詞": [
-    "best-practices",
-    "prompt-optimization"
+  "claude code 最佳實踐": [
+    "claude code best practices",
+    "agentic engineering",
+    "agentic-workflow",
+    "context-engineering",
+    "claude code tips",
+    "claude code subagents"
   ],
-  "best-practices": [
-    "優化提示詞",
-    "改進ai程式輸出品質",
-    "調整模型回應格式",
-    "提升claude code效能",
+  "claude code best practices": [
+    "claude code 最佳實踐",
+    "claude code 技巧",
+    "代理式工程",
     "設計ai代理工作流程",
-    "審查程式碼",
-    "訓練語言模型",
-    "優化提示工程"
+    "改善ai開發流程",
+    "agentic engineering",
+    "agentic-workflow",
+    "context-engineering"
   ],
-  "prompt-optimization": [
-    "優化提示詞",
-    "改進ai程式輸出品質",
-    "調整模型回應格式",
-    "提升claude code效能",
+  "agentic engineering": [
+    "claude code 最佳實踐",
+    "claude code 技巧",
+    "代理式工程",
     "設計ai代理工作流程",
-    "審查程式碼",
-    "訓練語言模型",
-    "優化提示工程"
+    "改善ai開發流程",
+    "claude code best practices",
+    "agentic-workflow",
+    "context-engineering"
   ],
-  "改進ai程式輸出品質": [
-    "best-practices",
-    "prompt-optimization"
+  "context-engineering": [
+    "claude code 最佳實踐",
+    "claude code 技巧",
+    "代理式工程",
+    "設計ai代理工作流程",
+    "改善ai開發流程",
+    "準備java面試",
+    "復習數據庫面試題",
+    "學習分佈式系統"
   ],
-  "調整模型回應格式": [
-    "best-practices",
-    "prompt-optimization"
+  "claude code tips": [
+    "claude code 最佳實踐",
+    "claude code 技巧",
+    "代理式工程",
+    "設計ai代理工作流程",
+    "改善ai開發流程",
+    "claude code best practices",
+    "agentic engineering",
+    "agentic-workflow"
   ],
-  "提升claude code效能": [
-    "best-practices",
-    "prompt-optimization"
+  "claude code subagents": [
+    "claude code 最佳實踐",
+    "claude code 技巧",
+    "代理式工程",
+    "設計ai代理工作流程",
+    "改善ai開發流程",
+    "claude code best practices",
+    "agentic engineering",
+    "agentic-workflow"
+  ],
+  "claude code 技巧": [
+    "claude code best practices",
+    "agentic engineering",
+    "agentic-workflow",
+    "context-engineering",
+    "claude code tips",
+    "claude code subagents"
+  ],
+  "代理式工程": [
+    "claude code best practices",
+    "agentic engineering",
+    "agentic-workflow",
+    "context-engineering",
+    "claude code tips",
+    "claude code subagents"
   ],
   "設計ai代理工作流程": [
-    "best-practices",
-    "prompt-optimization"
-  ],
-  "審查程式碼": [
-    "best-practices",
-    "prompt-optimization",
-    "deer-flow",
+    "claude code best practices",
+    "agentic engineering",
     "agentic-workflow",
-    "long-horizon-agent",
-    "autonomous-coding",
-    "debugging"
-  ],
-  "優化提示工程": [
-    "best-practices",
-    "prompt-optimization"
+    "context-engineering",
+    "claude code tips",
+    "claude code subagents"
   ],
   "改善ai開發流程": [
-    "best-practices",
-    "prompt-optimization"
-  ],
-  "建構智能代理系統": [
-    "best-practices",
-    "prompt-optimization"
+    "claude code best practices",
+    "agentic engineering",
+    "agentic-workflow",
+    "context-engineering",
+    "claude code tips",
+    "claude code subagents"
   ],
   "找 claude code 技能清單": [
     "voltagent-awesome-agent-skills",
@@ -14932,6 +14798,16 @@ export const SYNONYM_MAP = {
     "找夢幻色系程式主題"
   ],
   "code-editor": [
+    "夢幻風格程式主題",
+    "替程式編輯器換主題",
+    "設定ide夢幻配色",
+    "找夢幻系編碼界面",
+    "給編碼環境加視覺主題",
+    "更換程式碼介面外觀",
+    "設定編譯器夢幻主題",
+    "找夢幻色系程式主題"
+  ],
+  "developer": [
     "夢幻風格程式主題",
     "替程式編輯器換主題",
     "設定ide夢幻配色",
@@ -17101,6 +16977,30 @@ export const SYNONYM_MAP = {
     "llm-trading"
   ],
   "llm輔助交易決策": [
+    "hkuds-vibe-trading",
+    "vibe-trading",
+    "fintech",
+    "llm-trading"
+  ],
+  "股票策略回測": [
+    "hkuds-vibe-trading",
+    "vibe-trading",
+    "fintech",
+    "llm-trading"
+  ],
+  "券商串接下單": [
+    "hkuds-vibe-trading",
+    "vibe-trading",
+    "fintech",
+    "llm-trading"
+  ],
+  "模擬交易帳戶": [
+    "hkuds-vibe-trading",
+    "vibe-trading",
+    "fintech",
+    "llm-trading"
+  ],
+  "持倉權重警示": [
     "hkuds-vibe-trading",
     "vibe-trading",
     "fintech",
@@ -20062,7 +19962,11 @@ export const SYNONYM_MAP = {
     "claude-code-cybersecurity-skill",
     "cybersecurity",
     "threat-hunting",
-    "offensive-security"
+    "offensive-security",
+    "decepticon",
+    "autonomous pentest agent",
+    "ai red team",
+    "ai-penetration-testing"
   ],
   "分析惡意軟體": [
     "claude-code-cybersecurity-skill",
@@ -20424,6 +20328,13 @@ export const SYNONYM_MAP = {
     "agentic-workflow",
     "long-horizon-agent",
     "autonomous-coding"
+  ],
+  "審查程式碼": [
+    "deer-flow",
+    "agentic-workflow",
+    "long-horizon-agent",
+    "autonomous-coding",
+    "debugging"
   ],
   "抓網頁表格": [
     "deer-flow",
@@ -21015,103 +20926,83 @@ export const SYNONYM_MAP = {
   ],
   "查看 ai 對話紀錄": [
     "hermes-studio-ekkolearnai",
+    "ekko studio",
     "hermes-studio",
+    "multi-agent workspace",
     "dashboard",
-    "chat-ui",
-    "analytics"
+    "chat-ui"
   ],
   "hermes-studio-ekkolearnai": [
     "查看 ai 對話紀錄",
-    "管理 ai 聊天 session",
-    "監控 ai agent 分析數據",
-    "追蹤對話 session 狀態",
-    "查看聊天統計圖表",
     "管理多個 ai 會話",
-    "檢視 ai 對話歷史",
-    "追蹤 ai agent 使用情況"
+    "追蹤 ai agent 使用情況",
+    "視覺化代理流程",
+    "用手機操作 ai 代理",
+    "ekko studio",
+    "hermes-studio",
+    "multi-agent workspace"
+  ],
+  "ekko studio": [
+    "查看 ai 對話紀錄",
+    "管理多個 ai 會話",
+    "追蹤 ai agent 使用情況",
+    "視覺化代理流程",
+    "用手機操作 ai 代理",
+    "hermes-studio-ekkolearnai",
+    "hermes-studio",
+    "multi-agent workspace"
+  ],
+  "multi-agent workspace": [
+    "查看 ai 對話紀錄",
+    "管理多個 ai 會話",
+    "追蹤 ai agent 使用情況",
+    "視覺化代理流程",
+    "用手機操作 ai 代理",
+    "hermes-studio-ekkolearnai",
+    "ekko studio",
+    "hermes-studio"
   ],
   "chat-ui": [
     "查看 ai 對話紀錄",
-    "管理 ai 聊天 session",
-    "監控 ai agent 分析數據",
-    "追蹤對話 session 狀態",
-    "查看聊天統計圖表",
     "管理多個 ai 會話",
-    "檢視 ai 對話歷史",
-    "追蹤 ai agent 使用情況"
-  ],
-  "analytics": [
-    "查看 ai 對話紀錄",
-    "管理 ai 聊天 session",
-    "監控 ai agent 分析數據",
-    "追蹤對話 session 狀態",
-    "查看聊天統計圖表",
-    "管理多個 ai 會話",
-    "檢視 ai 對話歷史",
-    "追蹤 ai agent 使用情況"
-  ],
-  "管理 ai 聊天 session": [
+    "追蹤 ai agent 使用情況",
+    "視覺化代理流程",
+    "用手機操作 ai 代理",
     "hermes-studio-ekkolearnai",
-    "hermes-studio",
-    "dashboard",
-    "chat-ui",
-    "analytics"
-  ],
-  "監控 ai agent 分析數據": [
-    "hermes-studio-ekkolearnai",
-    "hermes-studio",
-    "dashboard",
-    "chat-ui",
-    "analytics"
-  ],
-  "追蹤對話 session 狀態": [
-    "hermes-studio-ekkolearnai",
-    "hermes-studio",
-    "dashboard",
-    "chat-ui",
-    "analytics"
-  ],
-  "查看聊天統計圖表": [
-    "hermes-studio-ekkolearnai",
-    "hermes-studio",
-    "dashboard",
-    "chat-ui",
-    "analytics"
+    "ekko studio",
+    "hermes-studio"
   ],
   "管理多個 ai 會話": [
     "hermes-studio-ekkolearnai",
+    "ekko studio",
     "hermes-studio",
+    "multi-agent workspace",
     "dashboard",
-    "chat-ui",
-    "analytics"
-  ],
-  "檢視 ai 對話歷史": [
-    "hermes-studio-ekkolearnai",
-    "hermes-studio",
-    "dashboard",
-    "chat-ui",
-    "analytics"
+    "chat-ui"
   ],
   "追蹤 ai agent 使用情況": [
     "hermes-studio-ekkolearnai",
+    "ekko studio",
     "hermes-studio",
+    "multi-agent workspace",
     "dashboard",
-    "chat-ui",
-    "analytics"
+    "chat-ui"
   ],
-  "查看會話分析報告": [
+  "視覺化代理流程": [
     "hermes-studio-ekkolearnai",
+    "ekko studio",
     "hermes-studio",
+    "multi-agent workspace",
     "dashboard",
-    "chat-ui",
-    "analytics"
+    "chat-ui"
   ],
-  "管理 ai 對話看板": [
+  "用手機操作 ai 代理": [
     "hermes-studio-ekkolearnai",
+    "ekko studio",
     "hermes-studio",
+    "multi-agent workspace",
     "dashboard",
-    "chat-ui",
-    "analytics"
+    "chat-ui"
   ],
   "設定 ci/cd 流水線": [
     "ci-cd",
@@ -22816,75 +22707,50 @@ export const SYNONYM_MAP = {
     "cpu-offload",
     "large-model-inference"
   ],
-  "組裝一致介面": [
+  "介面設計技能": [
     "ui-skills",
-    "design-engineering",
-    "frontend-components"
+    "design engineering skills",
+    "ui agent skills",
+    "設計工程師技能",
+    "前端動效技能"
   ],
   "ui-skills": [
-    "組裝一致介面",
-    "套用按鈕元件",
-    "建立標準表單",
-    "產出前端ui套件",
-    "統一頁面視覺風格",
-    "構建跨頁面共用元件",
-    "產出ui互動原型",
-    "整合設計與前端程式碼"
+    "介面設計技能",
+    "設計工程師技能",
+    "前端動效技能",
+    "產生 ui 設計稿",
+    "製作互動原型動畫",
+    "繪製 app 介面圖",
+    "設計網頁版界面",
+    "輸出設計規範文件"
   ],
-  "frontend-components": [
-    "組裝一致介面",
-    "套用按鈕元件",
-    "建立標準表單",
-    "產出前端ui套件",
-    "統一頁面視覺風格",
-    "構建跨頁面共用元件",
-    "產出ui互動原型",
-    "整合設計與前端程式碼"
-  ],
-  "套用按鈕元件": [
+  "design engineering skills": [
+    "介面設計技能",
+    "設計工程師技能",
+    "前端動效技能",
     "ui-skills",
-    "design-engineering",
-    "frontend-components"
+    "ui agent skills"
   ],
-  "建立標準表單": [
+  "ui agent skills": [
+    "介面設計技能",
+    "設計工程師技能",
+    "前端動效技能",
     "ui-skills",
-    "design-engineering",
-    "frontend-components"
+    "design engineering skills"
   ],
-  "產出前端ui套件": [
+  "設計工程師技能": [
     "ui-skills",
-    "design-engineering",
-    "frontend-components"
+    "design engineering skills",
+    "ui agent skills",
+    "介面設計技能",
+    "前端動效技能"
   ],
-  "統一頁面視覺風格": [
+  "前端動效技能": [
     "ui-skills",
-    "design-engineering",
-    "frontend-components"
-  ],
-  "構建跨頁面共用元件": [
-    "ui-skills",
-    "design-engineering",
-    "frontend-components"
-  ],
-  "產出ui互動原型": [
-    "ui-skills",
-    "design-engineering",
-    "frontend-components"
-  ],
-  "整合設計與前端程式碼": [
-    "ui-skills",
-    "design-engineering",
-    "frontend-components"
-  ],
-  "生成響應式排版套件": [
-    "ui-skills",
-    "design-engineering",
-    "frontend-components"
-  ],
-  "套用上層導航列": [
-    "ui-skills",
-    "design-engineering",
-    "frontend-components"
+    "design engineering skills",
+    "ui agent skills",
+    "介面設計技能",
+    "設計工程師技能"
   ],
   "匯出語意元資料": [
     "ossie",
@@ -23449,95 +23315,77 @@ export const SYNONYM_MAP = {
     "針對職位客製化履歷",
     "分析工作描述並匹配技能"
   ],
-  "在低內存設備上運行大語言模型": [
+  "在低記憶體裝置上執行大型語言模型": [
     "colibri",
-    "glm-5.2",
     "low-ram-inference",
     "pure-c-llm",
-    "舊電腦跑 glm-5.2",
-    "不用 gpu 運行 llm 推理",
-    "樹莓派上運行大模型",
+    "moe inference",
+    "舊電腦跑大模型",
+    "不用 gpu 執行 llm 推理",
     "純 cpu 跑大型語言模型"
   ],
   "colibri": [
-    "在低內存設備上運行大語言模型",
-    "舊電腦跑 glm-5.2",
-    "不用 gpu 運行 llm 推理",
-    "樹莓派上運行大模型",
+    "在低記憶體裝置上執行大型語言模型",
+    "舊電腦跑大模型",
+    "不用 gpu 執行 llm 推理",
     "純 cpu 跑大型語言模型",
-    "glm-5.2",
     "low-ram-inference",
-    "pure-c-llm"
-  ],
-  "glm-5.2": [
-    "在低內存設備上運行大語言模型",
-    "舊電腦跑 glm-5.2",
-    "不用 gpu 運行 llm 推理",
-    "樹莓派上運行大模型",
-    "純 cpu 跑大型語言模型",
-    "colibri",
-    "low-ram-inference",
-    "pure-c-llm"
+    "pure-c-llm",
+    "moe inference"
   ],
   "low-ram-inference": [
-    "在低內存設備上運行大語言模型",
-    "舊電腦跑 glm-5.2",
-    "不用 gpu 運行 llm 推理",
-    "樹莓派上運行大模型",
+    "在低記憶體裝置上執行大型語言模型",
+    "舊電腦跑大模型",
+    "不用 gpu 執行 llm 推理",
     "純 cpu 跑大型語言模型",
     "colibri",
-    "glm-5.2",
-    "pure-c-llm"
+    "pure-c-llm",
+    "moe inference"
   ],
   "pure-c-llm": [
-    "在低內存設備上運行大語言模型",
-    "舊電腦跑 glm-5.2",
-    "不用 gpu 運行 llm 推理",
-    "樹莓派上運行大模型",
+    "在低記憶體裝置上執行大型語言模型",
+    "舊電腦跑大模型",
+    "不用 gpu 執行 llm 推理",
     "純 cpu 跑大型語言模型",
     "colibri",
-    "glm-5.2",
-    "low-ram-inference"
+    "low-ram-inference",
+    "moe inference"
   ],
-  "舊電腦跑 glm-5.2": [
+  "moe inference": [
+    "在低記憶體裝置上執行大型語言模型",
+    "舊電腦跑大模型",
+    "不用 gpu 執行 llm 推理",
+    "純 cpu 跑大型語言模型",
     "colibri",
-    "glm-5.2",
+    "low-ram-inference",
+    "pure-c-llm"
+  ],
+  "舊電腦跑大模型": [
+    "colibri",
     "low-ram-inference",
     "pure-c-llm",
-    "在低內存設備上運行大語言模型",
-    "不用 gpu 運行 llm 推理",
-    "樹莓派上運行大模型",
+    "moe inference",
+    "在低記憶體裝置上執行大型語言模型",
+    "不用 gpu 執行 llm 推理",
     "純 cpu 跑大型語言模型"
   ],
-  "不用 gpu 運行 llm 推理": [
+  "不用 gpu 執行 llm 推理": [
     "colibri",
-    "glm-5.2",
     "low-ram-inference",
     "pure-c-llm",
-    "在低內存設備上運行大語言模型",
-    "舊電腦跑 glm-5.2",
-    "樹莓派上運行大模型",
-    "純 cpu 跑大型語言模型"
-  ],
-  "樹莓派上運行大模型": [
-    "colibri",
-    "glm-5.2",
-    "low-ram-inference",
-    "pure-c-llm",
-    "在低內存設備上運行大語言模型",
-    "舊電腦跑 glm-5.2",
-    "不用 gpu 運行 llm 推理",
+    "moe inference",
+    "在低記憶體裝置上執行大型語言模型",
+    "舊電腦跑大模型",
     "純 cpu 跑大型語言模型"
   ],
   "純 cpu 跑大型語言模型": [
     "colibri",
-    "glm-5.2",
     "low-ram-inference",
     "pure-c-llm",
-    "在低內存設備上運行大語言模型",
-    "舊電腦跑 glm-5.2",
-    "不用 gpu 運行 llm 推理",
-    "樹莓派上運行大模型"
+    "moe inference",
+    "在低記憶體裝置上執行大型語言模型",
+    "舊電腦跑大模型",
+    "不用 gpu 執行 llm 推理"
   ],
   "寫程式": [
     "openhands",
@@ -24065,6 +23913,16 @@ export const SYNONYM_MAP = {
     "seo",
     "copywriting"
   ],
+  "analytics": [
+    "寫廣告文案",
+    "seo 關鍵字研究",
+    "優化轉換率",
+    "分析網站流量",
+    "產出 landing page 文案",
+    "查看股票行情",
+    "分析財務報表",
+    "追蹤市場走勢"
+  ],
   "seo 關鍵字研究": [
     "marketing",
     "seo",
@@ -24178,85 +24036,61 @@ export const SYNONYM_MAP = {
     "shadcn-ui",
     "multimodal"
   ],
-  "搭建工作流": [
+  "重現論文程式碼": [
     "rigorpilot-skills",
     "rigorpilot",
-    "agent skills",
-    "workflow automation",
-    "自動化任務執行",
-    "流程自動化",
-    "跑自動化腳本",
-    "編排工作流程"
+    "research reproduction",
+    "reproduce paper code",
+    "驗證研究 repo",
+    "依 readme 執行實驗"
   ],
   "rigorpilot-skills": [
-    "搭建工作流",
-    "自動化任務執行",
-    "流程自動化",
-    "跑自動化腳本",
-    "編排工作流程",
+    "重現論文程式碼",
+    "驗證研究 repo",
+    "依 readme 執行實驗",
     "rigorpilot",
-    "agent skills",
-    "workflow automation"
+    "research reproduction",
+    "reproduce paper code"
   ],
   "rigorpilot": [
-    "搭建工作流",
-    "自動化任務執行",
-    "流程自動化",
-    "跑自動化腳本",
-    "編排工作流程",
+    "重現論文程式碼",
+    "驗證研究 repo",
+    "依 readme 執行實驗",
     "rigorpilot-skills",
-    "agent skills",
-    "workflow automation"
+    "research reproduction",
+    "reproduce paper code"
   ],
-  "agent skills": [
-    "搭建工作流",
-    "自動化任務執行",
-    "流程自動化",
-    "跑自動化腳本",
-    "編排工作流程",
+  "research reproduction": [
+    "重現論文程式碼",
+    "驗證研究 repo",
+    "依 readme 執行實驗",
     "rigorpilot-skills",
     "rigorpilot",
-    "workflow automation"
+    "reproduce paper code"
   ],
-  "自動化任務執行": [
+  "reproduce paper code": [
+    "重現論文程式碼",
+    "驗證研究 repo",
+    "依 readme 執行實驗",
     "rigorpilot-skills",
     "rigorpilot",
-    "agent skills",
-    "workflow automation",
-    "搭建工作流",
-    "流程自動化",
-    "跑自動化腳本",
-    "編排工作流程"
+    "research reproduction"
   ],
-  "流程自動化": [
+  "驗證研究 repo": [
     "rigorpilot-skills",
     "rigorpilot",
-    "agent skills",
-    "workflow automation",
-    "搭建工作流",
-    "自動化任務執行",
-    "跑自動化腳本",
-    "編排工作流程"
+    "research reproduction",
+    "reproduce paper code",
+    "重現論文程式碼",
+    "依 readme 執行實驗"
   ],
-  "跑自動化腳本": [
+  "依 readme 執行實驗": [
     "rigorpilot-skills",
     "rigorpilot",
-    "agent skills",
-    "workflow automation",
-    "搭建工作流",
-    "自動化任務執行",
-    "流程自動化",
-    "編排工作流程"
-  ],
-  "編排工作流程": [
-    "rigorpilot-skills",
-    "rigorpilot",
-    "agent skills",
-    "workflow automation",
-    "搭建工作流",
-    "自動化任務執行",
-    "流程自動化",
-    "跑自動化腳本"
+    "research reproduction",
+    "reproduce paper code",
+    "重現論文程式碼",
+    "驗證研究 repo"
   ],
   "串接外部app": [
     "qu-integration-skills",
@@ -25577,11 +25411,7 @@ export const SYNONYM_MAP = {
     "hyperframes",
     "ffmpeg",
     "framework",
-    "gsap",
-    "gsap動畫生成",
-    "ffmpeg視頻合成",
-    "程式化動畫",
-    "html動畫渲染"
+    "gsap"
   ],
   "hyperframes": [
     "html轉影片",
@@ -25589,9 +25419,9 @@ export const SYNONYM_MAP = {
     "ffmpeg視頻合成",
     "程式化動畫",
     "html動畫渲染",
-    "ffmpeg",
-    "framework",
-    "gsap"
+    "產品發表影片",
+    "社群短影音",
+    "動態字幕影片"
   ],
   "framework": [
     "html轉影片",
@@ -25599,9 +25429,9 @@ export const SYNONYM_MAP = {
     "ffmpeg視頻合成",
     "程式化動畫",
     "html動畫渲染",
-    "構建伺服器端渲染網站",
-    "建立靜態生成網頁",
-    "用 react 搭全端應用"
+    "產品發表影片",
+    "社群短影音",
+    "動態字幕影片"
   ],
   "gsap": [
     "html轉影片",
@@ -25609,49 +25439,57 @@ export const SYNONYM_MAP = {
     "ffmpeg視頻合成",
     "程式化動畫",
     "html動畫渲染",
-    "創建動畫效果",
-    "調整時間軸",
-    "使用插件"
+    "產品發表影片",
+    "社群短影音",
+    "動態字幕影片"
   ],
   "gsap動畫生成": [
     "hyperframes",
     "ffmpeg",
     "framework",
-    "gsap",
-    "html轉影片",
-    "ffmpeg視頻合成",
-    "程式化動畫",
-    "html動畫渲染"
+    "gsap"
   ],
   "ffmpeg視頻合成": [
     "hyperframes",
     "ffmpeg",
     "framework",
-    "gsap",
-    "html轉影片",
-    "gsap動畫生成",
-    "程式化動畫",
-    "html動畫渲染"
+    "gsap"
   ],
   "程式化動畫": [
     "hyperframes",
     "ffmpeg",
     "framework",
-    "gsap",
-    "html轉影片",
-    "gsap動畫生成",
-    "ffmpeg視頻合成",
-    "html動畫渲染"
+    "gsap"
   ],
   "html動畫渲染": [
     "hyperframes",
     "ffmpeg",
     "framework",
-    "gsap",
-    "html轉影片",
-    "gsap動畫生成",
-    "ffmpeg視頻合成",
-    "程式化動畫"
+    "gsap"
+  ],
+  "產品發表影片": [
+    "hyperframes",
+    "ffmpeg",
+    "framework",
+    "gsap"
+  ],
+  "社群短影音": [
+    "hyperframes",
+    "ffmpeg",
+    "framework",
+    "gsap"
+  ],
+  "動態字幕影片": [
+    "hyperframes",
+    "ffmpeg",
+    "framework",
+    "gsap"
+  ],
+  "免費本機渲染影片": [
+    "hyperframes",
+    "ffmpeg",
+    "framework",
+    "gsap"
   ],
   "自動執行多步驟任務": [
     "hy3",
@@ -25888,7 +25726,8 @@ export const SYNONYM_MAP = {
     "language-model",
     "reasoning-model",
     "coding-model",
-    "agentic-model"
+    "agentic-model",
+    "reasoning"
   ],
   "minimax-m3": [
     "編寫python腳本",
@@ -25936,7 +25775,8 @@ export const SYNONYM_MAP = {
     "language-model",
     "reasoning-model",
     "coding-model",
-    "agentic-model"
+    "agentic-model",
+    "reasoning"
   ],
   "解決數學推理問題": [
     "minimax-m3",
@@ -25944,7 +25784,8 @@ export const SYNONYM_MAP = {
     "language-model",
     "reasoning-model",
     "coding-model",
-    "agentic-model"
+    "agentic-model",
+    "reasoning"
   ],
   "開發api": [
     "minimax-m3",
@@ -25952,7 +25793,8 @@ export const SYNONYM_MAP = {
     "language-model",
     "reasoning-model",
     "coding-model",
-    "agentic-model"
+    "agentic-model",
+    "reasoning"
   ],
   "設計網站": [
     "minimax-m3",
@@ -25960,7 +25802,8 @@ export const SYNONYM_MAP = {
     "language-model",
     "reasoning-model",
     "coding-model",
-    "agentic-model"
+    "agentic-model",
+    "reasoning"
   ],
   "自動寫出完整網站": [
     "glm-5",
@@ -27728,16 +27571,6 @@ export const SYNONYM_MAP = {
     "context-engineering",
     "interview"
   ],
-  "context-engineering": [
-    "準備java面試",
-    "復習數據庫面試題",
-    "學習分佈式系統",
-    "準備高並發編程面試",
-    "復習系統設計",
-    "ai agent 設計",
-    "ai agent 實作",
-    "ai agent 架構"
-  ],
   "復習數據庫面試題": [
     "javaguide",
     "context-engineering",
@@ -29254,9 +29087,9 @@ export const SYNONYM_MAP = {
     "搜尋健身器材對應動作",
     "取得運動指導步驟",
     "建立健身應用的資料集",
-    "生成 twitter 影片",
-    "twitter 自動發布貼文",
-    "批量生成推文影片"
+    "exercises-dataset",
+    "exercises",
+    "dataset"
   ],
   "查詢動作肌肉群": [
     "exercises-dataset",
@@ -29580,6 +29413,16 @@ export const SYNONYM_MAP = {
     "grok 內建指令",
     "ai-prompts",
     "chatbot"
+  ],
+  "chatbot": [
+    "查 claude 系統提示詞",
+    "看 chatgpt 的隱藏指令",
+    "洩漏的 ai 模型提示詞",
+    "找 gemini 的 system prompt",
+    "grok 內建指令",
+    "微信",
+    "通訊機器人",
+    "微信設定聊天機器人"
   ],
   "看 chatgpt 的隱藏指令": [
     "system_prompts_leaks",
@@ -33265,8 +33108,8 @@ export const SYNONYM_MAP = {
     "搭建有狀態的agent圖",
     "實作agent工作流編排",
     "建構圖狀agent架構",
-    "stateful-agent",
-    "agent-workflow"
+    "自主滲透測試",
+    "ai 紅隊"
   ],
   "stateful-agent": [
     "循環 agent",
@@ -34416,6 +34259,7 @@ export const SYNONYM_MAP = {
     "problem decomposition",
     "critical thinking",
     "first-principles-skill",
+    "reasoning",
     "assumptions"
   ],
   "first principles": [
@@ -34473,6 +34317,7 @@ export const SYNONYM_MAP = {
     "problem decomposition",
     "critical thinking",
     "first-principles-skill",
+    "reasoning",
     "assumptions"
   ],
   "驗證邏輯推論": [
@@ -34480,6 +34325,7 @@ export const SYNONYM_MAP = {
     "problem decomposition",
     "critical thinking",
     "first-principles-skill",
+    "reasoning",
     "assumptions"
   ],
   "挑戰隱藏假設": [
@@ -34487,6 +34333,7 @@ export const SYNONYM_MAP = {
     "problem decomposition",
     "critical thinking",
     "first-principles-skill",
+    "reasoning",
     "assumptions"
   ],
   "分解複雜問題": [
@@ -34494,6 +34341,7 @@ export const SYNONYM_MAP = {
     "problem decomposition",
     "critical thinking",
     "first-principles-skill",
+    "reasoning",
     "assumptions"
   ],
   "追本溯源分析": [
@@ -34501,6 +34349,7 @@ export const SYNONYM_MAP = {
     "problem decomposition",
     "critical thinking",
     "first-principles-skill",
+    "reasoning",
     "assumptions"
   ],
   "根因分析": [
@@ -34972,117 +34821,84 @@ export const SYNONYM_MAP = {
     "reactphp-filesystem"
   ],
   "分支思考": [
-    "sequential thinking",
-    "chain of thought",
-    "structured reasoning",
     "sequential-thinking-skill",
-    "branching thoughts",
-    "think step by step",
-    "reasoning skill",
-    "no-mcp reasoning"
-  ],
-  "sequential thinking": [
-    "分支思考",
+    "think-different",
+    "sequential thinking",
+    "structured reasoning",
+    "visible assumptions",
     "驗證假設",
     "結構化推理",
-    "追蹤推理過程",
-    "多路徑分析"
-  ],
-  "chain of thought": [
-    "分支思考",
-    "驗證假設",
-    "結構化推理",
-    "追蹤推理過程",
-    "多路徑分析"
-  ],
-  "structured reasoning": [
-    "分支思考",
-    "驗證假設",
-    "結構化推理",
-    "追蹤推理過程",
-    "多路徑分析"
+    "顯示 ai 的假設與決策"
   ],
   "sequential-thinking-skill": [
     "分支思考",
     "驗證假設",
     "結構化推理",
-    "追蹤推理過程",
-    "多路徑分析"
+    "顯示 ai 的假設與決策",
+    "think-different",
+    "sequential thinking",
+    "structured reasoning",
+    "visible assumptions"
   ],
-  "branching thoughts": [
+  "think-different": [
     "分支思考",
     "驗證假設",
     "結構化推理",
-    "追蹤推理過程",
-    "多路徑分析"
+    "顯示 ai 的假設與決策",
+    "sequential-thinking-skill",
+    "sequential thinking",
+    "structured reasoning",
+    "visible assumptions"
   ],
-  "think step by step": [
+  "structured reasoning": [
     "分支思考",
     "驗證假設",
     "結構化推理",
-    "追蹤推理過程",
-    "多路徑分析"
+    "顯示 ai 的假設與決策",
+    "sequential-thinking-skill",
+    "think-different",
+    "sequential thinking",
+    "visible assumptions"
   ],
-  "reasoning skill": [
+  "visible assumptions": [
     "分支思考",
     "驗證假設",
     "結構化推理",
-    "追蹤推理過程",
-    "多路徑分析"
-  ],
-  "no-mcp reasoning": [
-    "分支思考",
-    "驗證假設",
-    "結構化推理",
-    "追蹤推理過程",
-    "多路徑分析"
-  ],
-  "hypothesis verification": [
-    "分支思考",
-    "驗證假設",
-    "結構化推理",
-    "追蹤推理過程",
-    "多路徑分析"
+    "顯示 ai 的假設與決策",
+    "sequential-thinking-skill",
+    "think-different",
+    "sequential thinking",
+    "structured reasoning"
   ],
   "驗證假設": [
-    "sequential thinking",
-    "chain of thought",
-    "structured reasoning",
     "sequential-thinking-skill",
-    "branching thoughts",
-    "think step by step",
-    "reasoning skill",
-    "no-mcp reasoning"
+    "think-different",
+    "sequential thinking",
+    "structured reasoning",
+    "visible assumptions",
+    "分支思考",
+    "結構化推理",
+    "顯示 ai 的假設與決策"
   ],
   "結構化推理": [
-    "sequential thinking",
-    "chain of thought",
-    "structured reasoning",
     "sequential-thinking-skill",
-    "branching thoughts",
-    "think step by step",
-    "reasoning skill",
-    "no-mcp reasoning"
+    "think-different",
+    "sequential thinking",
+    "structured reasoning",
+    "visible assumptions",
+    "分支思考",
+    "驗證假設",
+    "顯示 ai 的假設與決策"
   ],
-  "追蹤推理過程": [
-    "sequential thinking",
-    "chain of thought",
-    "structured reasoning",
+  "顯示 ai 的假設與決策": [
     "sequential-thinking-skill",
-    "branching thoughts",
-    "think step by step",
-    "reasoning skill",
-    "no-mcp reasoning"
-  ],
-  "多路徑分析": [
+    "think-different",
     "sequential thinking",
-    "chain of thought",
     "structured reasoning",
-    "sequential-thinking-skill",
-    "branching thoughts",
-    "think step by step",
-    "reasoning skill",
-    "no-mcp reasoning"
+    "visible assumptions",
+    "分支思考",
+    "驗證假設",
+    "結構化推理"
   ],
   "串錢包": [
     "appkit",
@@ -36810,95 +36626,61 @@ export const SYNONYM_MAP = {
     "container fuse",
     "isolate shell"
   ],
-  "批量轉換檔案格式": [
+  "長時間執行 ai 代理": [
     "loopx",
-    "loop",
-    "workflow",
-    "task automation",
-    "iterative processing",
-    "batch processing"
+    "agent control plane",
+    "long-running agents",
+    "追蹤代理工作進度",
+    "代理任務核准",
+    "讓 ai 持續完成目標"
   ],
   "loopx": [
-    "批量轉換檔案格式",
-    "自動爬取網頁資料並整理",
-    "週期性匯出報表",
-    "批次處理圖片檔名",
-    "自動讀取 csv 欄位並重新格式化",
-    "loop",
-    "workflow",
-    "task automation"
+    "長時間執行 ai 代理",
+    "追蹤代理工作進度",
+    "代理任務核准",
+    "讓 ai 持續完成目標",
+    "agent control plane",
+    "long-running agents"
   ],
-  "loop": [
-    "批量轉換檔案格式",
-    "自動爬取網頁資料並整理",
-    "週期性匯出報表",
-    "批次處理圖片檔名",
-    "自動讀取 csv 欄位並重新格式化",
+  "agent control plane": [
+    "長時間執行 ai 代理",
+    "追蹤代理工作進度",
+    "代理任務核准",
+    "讓 ai 持續完成目標",
     "loopx",
-    "workflow",
-    "task automation"
+    "long-running agents"
   ],
-  "task automation": [
-    "批量轉換檔案格式",
-    "自動爬取網頁資料並整理",
-    "週期性匯出報表",
-    "批次處理圖片檔名",
-    "自動讀取 csv 欄位並重新格式化",
+  "long-running agents": [
+    "長時間執行 ai 代理",
+    "追蹤代理工作進度",
+    "代理任務核准",
+    "讓 ai 持續完成目標",
     "loopx",
-    "loop",
-    "workflow"
+    "agent control plane"
   ],
-  "iterative processing": [
-    "批量轉換檔案格式",
-    "自動爬取網頁資料並整理",
-    "週期性匯出報表",
-    "批次處理圖片檔名",
-    "自動讀取 csv 欄位並重新格式化",
+  "追蹤代理工作進度": [
     "loopx",
-    "loop",
-    "workflow"
+    "agent control plane",
+    "long-running agents",
+    "長時間執行 ai 代理",
+    "代理任務核准",
+    "讓 ai 持續完成目標"
   ],
-  "batch processing": [
-    "批量轉換檔案格式",
-    "自動爬取網頁資料並整理",
-    "週期性匯出報表",
-    "批次處理圖片檔名",
-    "自動讀取 csv 欄位並重新格式化",
+  "代理任務核准": [
     "loopx",
-    "loop",
-    "workflow"
+    "agent control plane",
+    "long-running agents",
+    "長時間執行 ai 代理",
+    "追蹤代理工作進度",
+    "讓 ai 持續完成目標"
   ],
-  "自動爬取網頁資料並整理": [
+  "讓 ai 持續完成目標": [
     "loopx",
-    "loop",
-    "workflow",
-    "task automation",
-    "iterative processing",
-    "batch processing"
-  ],
-  "週期性匯出報表": [
-    "loopx",
-    "loop",
-    "workflow",
-    "task automation",
-    "iterative processing",
-    "batch processing"
-  ],
-  "批次處理圖片檔名": [
-    "loopx",
-    "loop",
-    "workflow",
-    "task automation",
-    "iterative processing",
-    "batch processing"
-  ],
-  "自動讀取 csv 欄位並重新格式化": [
-    "loopx",
-    "loop",
-    "workflow",
-    "task automation",
-    "iterative processing",
-    "batch processing"
+    "agent control plane",
+    "long-running agents",
+    "長時間執行 ai 代理",
+    "追蹤代理工作進度",
+    "代理任務核准"
   ],
   "pdf 分類": [
     "pdf-inspector",
@@ -37033,6 +36815,7 @@ export const SYNONYM_MAP = {
     "pdf classification"
   ],
   "加速 deepseek 推理": [
+    "reasoning",
     "inference",
     "optimize",
     "optimization",
@@ -37045,9 +36828,9 @@ export const SYNONYM_MAP = {
     "減少模型推理延遲",
     "提高推理效率",
     "加快推理引擎速度",
+    "reasoning",
     "inference",
-    "optimization",
-    "latency"
+    "optimization"
   ],
   "latency": [
     "加速 deepseek 推理",
@@ -37055,9 +36838,9 @@ export const SYNONYM_MAP = {
     "減少模型推理延遲",
     "提高推理效率",
     "加快推理引擎速度",
+    "reasoning",
     "inference",
-    "optimize",
-    "optimization"
+    "optimize"
   ],
   "reasoning engine": [
     "加速 deepseek 推理",
@@ -37065,11 +36848,12 @@ export const SYNONYM_MAP = {
     "減少模型推理延遲",
     "提高推理效率",
     "加快推理引擎速度",
+    "reasoning",
     "inference",
-    "optimize",
-    "optimization"
+    "optimize"
   ],
   "優化 llm 輸出質量": [
+    "reasoning",
     "inference",
     "optimize",
     "optimization",
@@ -37077,6 +36861,7 @@ export const SYNONYM_MAP = {
     "reasoning engine"
   ],
   "減少模型推理延遲": [
+    "reasoning",
     "inference",
     "optimize",
     "optimization",
@@ -37084,6 +36869,7 @@ export const SYNONYM_MAP = {
     "reasoning engine"
   ],
   "提高推理效率": [
+    "reasoning",
     "inference",
     "optimize",
     "optimization",
@@ -37091,6 +36877,7 @@ export const SYNONYM_MAP = {
     "reasoning engine"
   ],
   "加快推理引擎速度": [
+    "reasoning",
     "inference",
     "optimize",
     "optimization",
@@ -37392,155 +37179,117 @@ export const SYNONYM_MAP = {
     "framework",
     "ui"
   ],
-  "搜索 nlp 入門教程": [
-    "karpathy",
-    "wiki",
-    "tutorial",
-    "learning",
-    "language model",
-    "research paper",
-    "nlp"
+  "建立個人知識庫": [
+    "karpathy-llm-wiki",
+    "llm wiki",
+    "knowledge base skill",
+    "把文章整理成 wiki",
+    "知識庫附引用回答",
+    "維護 markdown 知識庫"
   ],
-  "karpathy": [
-    "搜索 nlp 入門教程",
-    "閱讀大語言模型研究論文",
-    "查找 andrej karpathy 課程",
-    "尋找 llm 技術報告",
-    "追綜機器學習入門資源",
-    "wiki",
-    "tutorial",
-    "learning"
+  "karpathy-llm-wiki": [
+    "建立個人知識庫",
+    "把文章整理成 wiki",
+    "知識庫附引用回答",
+    "維護 markdown 知識庫",
+    "llm wiki",
+    "knowledge base skill"
   ],
-  "wiki": [
-    "搜索 nlp 入門教程",
-    "閱讀大語言模型研究論文",
-    "查找 andrej karpathy 課程",
-    "尋找 llm 技術報告",
-    "追綜機器學習入門資源",
-    "karpathy",
-    "tutorial",
-    "learning"
+  "llm wiki": [
+    "建立個人知識庫",
+    "把文章整理成 wiki",
+    "知識庫附引用回答",
+    "維護 markdown 知識庫",
+    "karpathy-llm-wiki",
+    "knowledge base skill"
   ],
-  "language model": [
-    "搜索 nlp 入門教程",
-    "閱讀大語言模型研究論文",
-    "查找 andrej karpathy 課程",
-    "尋找 llm 技術報告",
-    "追綜機器學習入門資源",
-    "karpathy",
-    "wiki",
-    "tutorial"
+  "knowledge base skill": [
+    "建立個人知識庫",
+    "把文章整理成 wiki",
+    "知識庫附引用回答",
+    "維護 markdown 知識庫",
+    "karpathy-llm-wiki",
+    "llm wiki"
   ],
-  "research paper": [
-    "搜索 nlp 入門教程",
-    "閱讀大語言模型研究論文",
-    "查找 andrej karpathy 課程",
-    "尋找 llm 技術報告",
-    "追綜機器學習入門資源",
-    "karpathy",
-    "wiki",
-    "tutorial"
+  "把文章整理成 wiki": [
+    "karpathy-llm-wiki",
+    "llm wiki",
+    "knowledge base skill",
+    "建立個人知識庫",
+    "知識庫附引用回答",
+    "維護 markdown 知識庫"
   ],
-  "閱讀大語言模型研究論文": [
-    "karpathy",
-    "wiki",
-    "tutorial",
-    "learning",
-    "language model",
-    "research paper",
-    "nlp"
+  "知識庫附引用回答": [
+    "karpathy-llm-wiki",
+    "llm wiki",
+    "knowledge base skill",
+    "建立個人知識庫",
+    "把文章整理成 wiki",
+    "維護 markdown 知識庫"
   ],
-  "查找 andrej karpathy 課程": [
-    "karpathy",
-    "wiki",
-    "tutorial",
-    "learning",
-    "language model",
-    "research paper",
-    "nlp"
-  ],
-  "尋找 llm 技術報告": [
-    "karpathy",
-    "wiki",
-    "tutorial",
-    "learning",
-    "language model",
-    "research paper",
-    "nlp"
-  ],
-  "追綜機器學習入門資源": [
-    "karpathy",
-    "wiki",
-    "tutorial",
-    "learning",
-    "language model",
-    "research paper",
-    "nlp"
-  ],
-  "ide 程式碼分析": [
-    "jetbrains",
-    "code-review",
-    "gui",
-    "ide",
-    "analysis"
-  ],
-  "jetbrains": [
-    "ide 程式碼分析",
-    "幫我檢查程式碼",
-    "找出程式碼問題",
-    "jetbrains 外掛推薦",
-    "ai 程式碼審查",
-    "執行自動化指令",
-    "操作瀏覽器",
-    "測試程式"
-  ],
-  "gui": [
-    "ide 程式碼分析",
-    "幫我檢查程式碼",
-    "找出程式碼問題",
-    "jetbrains 外掛推薦",
-    "ai 程式碼審查",
-    "播放 spotify 音樂",
-    "播放本地音訊檔案",
-    "用 rust 寫的 spotify 客戶端"
-  ],
-  "analysis": [
-    "ide 程式碼分析",
-    "幫我檢查程式碼",
-    "找出程式碼問題",
-    "jetbrains 外掛推薦",
-    "ai 程式碼審查",
-    "jetbrains",
-    "code-review",
-    "gui"
-  ],
-  "幫我檢查程式碼": [
-    "jetbrains",
-    "code-review",
-    "gui",
-    "ide",
-    "analysis"
-  ],
-  "找出程式碼問題": [
-    "jetbrains",
-    "code-review",
-    "gui",
-    "ide",
-    "analysis"
+  "維護 markdown 知識庫": [
+    "karpathy-llm-wiki",
+    "llm wiki",
+    "knowledge base skill",
+    "建立個人知識庫",
+    "把文章整理成 wiki",
+    "知識庫附引用回答"
   ],
   "jetbrains 外掛推薦": [
-    "jetbrains",
-    "code-review",
-    "gui",
-    "ide",
-    "analysis"
+    "jetbrains-cc-gui",
+    "cc gui",
+    "claude code jetbrains",
+    "codex intellij",
+    "在 intellij 使用 claude code",
+    "claude code 圖形介面"
   ],
-  "ai 程式碼審查": [
-    "jetbrains",
-    "code-review",
-    "gui",
-    "ide",
-    "analysis"
+  "jetbrains-cc-gui": [
+    "jetbrains 外掛推薦",
+    "在 intellij 使用 claude code",
+    "claude code 圖形介面",
+    "cc gui",
+    "claude code jetbrains",
+    "codex intellij"
+  ],
+  "cc gui": [
+    "jetbrains 外掛推薦",
+    "在 intellij 使用 claude code",
+    "claude code 圖形介面",
+    "jetbrains-cc-gui",
+    "claude code jetbrains",
+    "codex intellij"
+  ],
+  "claude code jetbrains": [
+    "jetbrains 外掛推薦",
+    "在 intellij 使用 claude code",
+    "claude code 圖形介面",
+    "jetbrains-cc-gui",
+    "cc gui",
+    "codex intellij"
+  ],
+  "codex intellij": [
+    "jetbrains 外掛推薦",
+    "在 intellij 使用 claude code",
+    "claude code 圖形介面",
+    "jetbrains-cc-gui",
+    "cc gui",
+    "claude code jetbrains"
+  ],
+  "在 intellij 使用 claude code": [
+    "jetbrains-cc-gui",
+    "cc gui",
+    "claude code jetbrains",
+    "codex intellij",
+    "jetbrains 外掛推薦",
+    "claude code 圖形介面"
+  ],
+  "claude code 圖形介面": [
+    "jetbrains-cc-gui",
+    "cc gui",
+    "claude code jetbrains",
+    "codex intellij",
+    "jetbrains 外掛推薦",
+    "在 intellij 使用 claude code"
   ],
   "管理客戶資料": [
     "crm",
@@ -39114,7 +38863,8 @@ export const SYNONYM_MAP = {
     "minimax-h3",
     "minimax",
     "h3",
-    "large language model"
+    "large language model",
+    "reasoning"
   ],
   "minimax-h3": [
     "音頻生成",
@@ -39150,55 +38900,64 @@ export const SYNONYM_MAP = {
     "minimax-h3",
     "minimax",
     "h3",
-    "large language model"
+    "large language model",
+    "reasoning"
   ],
   "圖片理解": [
     "minimax-h3",
     "minimax",
     "h3",
-    "large language model"
+    "large language model",
+    "reasoning"
   ],
   "多模態對話": [
     "minimax-h3",
     "minimax",
     "h3",
-    "large language model"
+    "large language model",
+    "reasoning"
   ],
   "文本總結": [
     "minimax-h3",
     "minimax",
     "h3",
-    "large language model"
+    "large language model",
+    "reasoning"
   ],
   "全模態模型": [
     "minimax-h3",
     "minimax",
     "h3",
-    "large language model"
+    "large language model",
+    "reasoning"
   ],
   "多模態理解": [
     "minimax-h3",
     "minimax",
     "h3",
-    "large language model"
+    "large language model",
+    "reasoning"
   ],
   "文字圖片聲音": [
     "minimax-h3",
     "minimax",
     "h3",
-    "large language model"
+    "large language model",
+    "reasoning"
   ],
   "聲音理解": [
     "minimax-h3",
     "minimax",
     "h3",
-    "large language model"
+    "large language model",
+    "reasoning"
   ],
   "跨模態理解": [
     "minimax-h3",
     "minimax",
     "h3",
-    "large language model"
+    "large language model",
+    "reasoning"
   ],
   "跑長任務": [
     "prime-agent",
@@ -39238,16 +38997,6 @@ export const SYNONYM_MAP = {
     "rlm"
   ],
   "rlm": [
-    "跑長任務",
-    "優化程式碼",
-    "修復bug",
-    "生成代碼",
-    "執行自動化任務",
-    "prime-agent",
-    "prime",
-    "autonomous coding"
-  ],
-  "self-improving agent": [
     "跑長任務",
     "優化程式碼",
     "修復bug",
@@ -43178,93 +42927,75 @@ export const SYNONYM_MAP = {
   ],
   "聽會議生成摘要": [
     "cue",
-    "macos copilot",
     "ai overlay",
     "meeting assistant",
+    "desktop copilot",
     "會議內容轉文字",
-    "螢幕分享時隱藏",
-    "自動記錄會議筆記",
-    "跨語言會議翻譯"
+    "會議即時建議",
+    "自動記錄會議筆記"
   ],
   "cue": [
     "聽會議生成摘要",
     "會議內容轉文字",
-    "螢幕分享時隱藏",
+    "會議即時建議",
     "自動記錄會議筆記",
-    "跨語言會議翻譯",
-    "macos copilot",
     "ai overlay",
-    "meeting assistant"
-  ],
-  "macos copilot": [
-    "聽會議生成摘要",
-    "會議內容轉文字",
-    "螢幕分享時隱藏",
-    "自動記錄會議筆記",
-    "跨語言會議翻譯",
-    "cue",
-    "ai overlay",
-    "meeting assistant"
+    "meeting assistant",
+    "desktop copilot"
   ],
   "ai overlay": [
     "聽會議生成摘要",
     "會議內容轉文字",
-    "螢幕分享時隱藏",
+    "會議即時建議",
     "自動記錄會議筆記",
-    "跨語言會議翻譯",
     "cue",
-    "macos copilot",
-    "meeting assistant"
+    "meeting assistant",
+    "desktop copilot"
   ],
   "meeting assistant": [
     "聽會議生成摘要",
     "會議內容轉文字",
-    "螢幕分享時隱藏",
+    "會議即時建議",
     "自動記錄會議筆記",
-    "跨語言會議翻譯",
     "cue",
-    "macos copilot",
-    "ai overlay"
+    "ai overlay",
+    "desktop copilot"
+  ],
+  "desktop copilot": [
+    "聽會議生成摘要",
+    "會議內容轉文字",
+    "會議即時建議",
+    "自動記錄會議筆記",
+    "cue",
+    "ai overlay",
+    "meeting assistant"
   ],
   "會議內容轉文字": [
     "cue",
-    "macos copilot",
     "ai overlay",
     "meeting assistant",
+    "desktop copilot",
     "聽會議生成摘要",
-    "螢幕分享時隱藏",
-    "自動記錄會議筆記",
-    "跨語言會議翻譯"
+    "會議即時建議",
+    "自動記錄會議筆記"
   ],
-  "螢幕分享時隱藏": [
+  "會議即時建議": [
     "cue",
-    "macos copilot",
     "ai overlay",
     "meeting assistant",
+    "desktop copilot",
     "聽會議生成摘要",
     "會議內容轉文字",
-    "自動記錄會議筆記",
-    "跨語言會議翻譯"
+    "自動記錄會議筆記"
   ],
   "自動記錄會議筆記": [
     "cue",
-    "macos copilot",
     "ai overlay",
     "meeting assistant",
+    "desktop copilot",
     "聽會議生成摘要",
     "會議內容轉文字",
-    "螢幕分享時隱藏",
-    "跨語言會議翻譯"
-  ],
-  "跨語言會議翻譯": [
-    "cue",
-    "macos copilot",
-    "ai overlay",
-    "meeting assistant",
-    "聽會議生成摘要",
-    "會議內容轉文字",
-    "螢幕分享時隱藏",
-    "自動記錄會議筆記"
+    "會議即時建議"
   ],
   "爬網頁資料": [
     "firecrawl",
@@ -44298,9 +44029,9 @@ export const SYNONYM_MAP = {
     "讓多個 ai 同時幫忙做事",
     "以 crew 模式運作 ai",
     "多台 ai 代理共同執行任務",
-    "知識管理",
-    "管理個人記憶庫",
-    "協調多個 ai 代理"
+    "firstmate",
+    "crew agents",
+    "ship faster"
   ],
   "協調多個 ai agent 協作": [
     "firstmate",
@@ -45652,125 +45383,77 @@ export const SYNONYM_MAP = {
     "membership",
     "web-application"
   ],
-  "生成 twitter 影片": [
-    "moneyprinterv2",
-    "json",
-    "money",
-    "outreach",
-    "twitter",
-    "content",
-    "social",
-    "media"
-  ],
-  "moneyprinterv2": [
-    "生成 twitter 影片",
-    "twitter 自動發布貼文",
-    "批量生成推文影片",
-    "自動化 twitter 內容",
-    "用 cli 發布 twitter 影片",
-    "json",
-    "money",
-    "outreach"
-  ],
-  "money": [
-    "生成 twitter 影片",
-    "twitter 自動發布貼文",
-    "批量生成推文影片",
-    "自動化 twitter 內容",
-    "用 cli 發布 twitter 影片",
-    "moneyprinterv2",
-    "json",
-    "outreach"
-  ],
-  "outreach": [
-    "生成 twitter 影片",
-    "twitter 自動發布貼文",
-    "批量生成推文影片",
-    "自動化 twitter 內容",
-    "用 cli 發布 twitter 影片",
-    "moneyprinterv2",
-    "json",
-    "money"
-  ],
-  "twitter": [
-    "生成 twitter 影片",
-    "twitter 自動發布貼文",
-    "批量生成推文影片",
-    "自動化 twitter 內容",
-    "用 cli 發布 twitter 影片",
-    "moneyprinterv2",
-    "json",
-    "money"
-  ],
-  "content": [
-    "生成 twitter 影片",
-    "twitter 自動發布貼文",
-    "批量生成推文影片",
-    "自動化 twitter 內容",
-    "用 cli 發布 twitter 影片",
-    "moneyprinterv2",
-    "json",
-    "money"
-  ],
-  "social": [
-    "生成 twitter 影片",
-    "twitter 自動發布貼文",
-    "批量生成推文影片",
-    "自動化 twitter 內容",
-    "用 cli 發布 twitter 影片",
-    "moneyprinterv2",
-    "json",
-    "money"
-  ],
-  "media": [
-    "生成 twitter 影片",
-    "twitter 自動發布貼文",
-    "批量生成推文影片",
-    "自動化 twitter 內容",
-    "用 cli 發布 twitter 影片",
-    "moneyprinterv2",
-    "json",
-    "money"
-  ],
   "twitter 自動發布貼文": [
     "moneyprinterv2",
-    "json",
-    "money",
-    "outreach",
-    "twitter",
-    "content",
-    "social",
-    "media"
+    "twitter bot",
+    "youtube shorts automation",
+    "affiliate marketing",
+    "自動產生 youtube shorts",
+    "自動化聯盟行銷",
+    "用 cli 排程發文"
   ],
-  "批量生成推文影片": [
-    "moneyprinterv2",
-    "json",
-    "money",
-    "outreach",
-    "twitter",
-    "content",
-    "social",
-    "media"
+  "moneyprinterv2": [
+    "twitter 自動發布貼文",
+    "自動產生 youtube shorts",
+    "自動化聯盟行銷",
+    "用 cli 排程發文",
+    "twitter bot",
+    "youtube shorts automation",
+    "affiliate marketing"
   ],
-  "自動化 twitter 內容": [
+  "twitter bot": [
+    "twitter 自動發布貼文",
+    "自動產生 youtube shorts",
+    "自動化聯盟行銷",
+    "用 cli 排程發文",
     "moneyprinterv2",
-    "json",
-    "money",
-    "outreach",
-    "twitter",
-    "content",
-    "social",
-    "media"
+    "youtube shorts automation",
+    "affiliate marketing"
   ],
-  "用 cli 發布 twitter 影片": [
+  "youtube shorts automation": [
+    "twitter 自動發布貼文",
+    "自動產生 youtube shorts",
+    "自動化聯盟行銷",
+    "用 cli 排程發文",
     "moneyprinterv2",
-    "json",
-    "money",
-    "outreach",
-    "twitter",
-    "content",
-    "social",
-    "media"
+    "twitter bot",
+    "affiliate marketing"
+  ],
+  "affiliate marketing": [
+    "twitter 自動發布貼文",
+    "自動產生 youtube shorts",
+    "自動化聯盟行銷",
+    "用 cli 排程發文",
+    "moneyprinterv2",
+    "twitter bot",
+    "youtube shorts automation"
+  ],
+  "自動產生 youtube shorts": [
+    "moneyprinterv2",
+    "twitter bot",
+    "youtube shorts automation",
+    "affiliate marketing",
+    "twitter 自動發布貼文",
+    "自動化聯盟行銷",
+    "用 cli 排程發文"
+  ],
+  "自動化聯盟行銷": [
+    "moneyprinterv2",
+    "twitter bot",
+    "youtube shorts automation",
+    "affiliate marketing",
+    "twitter 自動發布貼文",
+    "自動產生 youtube shorts",
+    "用 cli 排程發文"
+  ],
+  "用 cli 排程發文": [
+    "moneyprinterv2",
+    "twitter bot",
+    "youtube shorts automation",
+    "affiliate marketing",
+    "twitter 自動發布貼文",
+    "自動產生 youtube shorts",
+    "自動化聯盟行銷"
   ],
   "建登入系統": [
     "saas",
@@ -46298,11 +45981,7 @@ export const SYNONYM_MAP = {
   "用節點生成圖片": [
     "comfyui",
     "comfy",
-    "pytorch",
-    "搭建 ai 繪圖流程",
-    "跑 stable diffusion 模型",
-    "設計圖節點工作流",
-    "用節點介面畫 ai 圖"
+    "pytorch"
   ],
   "comfy": [
     "用節點生成圖片",
@@ -46310,44 +45989,54 @@ export const SYNONYM_MAP = {
     "跑 stable diffusion 模型",
     "設計圖節點工作流",
     "用節點介面畫 ai 圖",
-    "comfyui",
-    "pytorch"
+    "flux 生圖",
+    "本機跑 flux 模型",
+    "本機生成 ai 影片"
   ],
   "搭建 ai 繪圖流程": [
     "comfyui",
     "comfy",
-    "pytorch",
-    "用節點生成圖片",
-    "跑 stable diffusion 模型",
-    "設計圖節點工作流",
-    "用節點介面畫 ai 圖"
+    "pytorch"
   ],
   "跑 stable diffusion 模型": [
     "comfyui",
     "comfy",
-    "pytorch",
-    "用節點生成圖片",
-    "搭建 ai 繪圖流程",
-    "設計圖節點工作流",
-    "用節點介面畫 ai 圖"
+    "pytorch"
   ],
   "設計圖節點工作流": [
     "comfyui",
     "comfy",
-    "pytorch",
-    "用節點生成圖片",
-    "搭建 ai 繪圖流程",
-    "跑 stable diffusion 模型",
-    "用節點介面畫 ai 圖"
+    "pytorch"
   ],
   "用節點介面畫 ai 圖": [
     "comfyui",
     "comfy",
-    "pytorch",
-    "用節點生成圖片",
-    "搭建 ai 繪圖流程",
-    "跑 stable diffusion 模型",
-    "設計圖節點工作流"
+    "pytorch"
+  ],
+  "flux 生圖": [
+    "comfyui",
+    "comfy",
+    "pytorch"
+  ],
+  "本機跑 flux 模型": [
+    "comfyui",
+    "comfy",
+    "pytorch"
+  ],
+  "本機生成 ai 影片": [
+    "comfyui",
+    "comfy",
+    "pytorch"
+  ],
+  "wan 影片模型": [
+    "comfyui",
+    "comfy",
+    "pytorch"
+  ],
+  "離線 ai 生圖": [
+    "comfyui",
+    "comfy",
+    "pytorch"
   ],
   "向量資料庫": [
     "warp",
@@ -47588,68 +47277,47 @@ export const SYNONYM_MAP = {
     "查詢股票行情",
     "篩選潛力股"
   ],
-  "分析財務數據": [
+  "金融市場模擬": [
     "mars",
-    "research",
-    "ml",
-    "訓練金融ai模型",
-    "篩選投資組合",
-    "挖掘市場趨勢",
-    "檢測財務異常"
+    "market simulation",
+    "order generation model",
+    "市場衝擊分析",
+    "訂單層級模擬"
   ],
   "mars": [
-    "分析財務數據",
-    "訓練金融ai模型",
-    "篩選投資組合",
-    "挖掘市場趨勢",
-    "檢測財務異常",
-    "research",
-    "ml"
+    "金融市場模擬",
+    "市場衝擊分析",
+    "訂單層級模擬",
+    "market simulation",
+    "order generation model"
   ],
-  "ml": [
-    "分析財務數據",
-    "訓練金融ai模型",
-    "篩選投資組合",
-    "挖掘市場趨勢",
-    "檢測財務異常",
+  "market simulation": [
+    "金融市場模擬",
+    "市場衝擊分析",
+    "訂單層級模擬",
     "mars",
-    "research"
+    "order generation model"
   ],
-  "訓練金融ai模型": [
+  "order generation model": [
+    "金融市場模擬",
+    "市場衝擊分析",
+    "訂單層級模擬",
     "mars",
-    "research",
-    "ml",
-    "分析財務數據",
-    "篩選投資組合",
-    "挖掘市場趨勢",
-    "檢測財務異常"
+    "market simulation"
   ],
-  "篩選投資組合": [
+  "市場衝擊分析": [
     "mars",
-    "research",
-    "ml",
-    "分析財務數據",
-    "訓練金融ai模型",
-    "挖掘市場趨勢",
-    "檢測財務異常"
+    "market simulation",
+    "order generation model",
+    "金融市場模擬",
+    "訂單層級模擬"
   ],
-  "挖掘市場趨勢": [
+  "訂單層級模擬": [
     "mars",
-    "research",
-    "ml",
-    "分析財務數據",
-    "訓練金融ai模型",
-    "篩選投資組合",
-    "檢測財務異常"
-  ],
-  "檢測財務異常": [
-    "mars",
-    "research",
-    "ml",
-    "分析財務數據",
-    "訓練金融ai模型",
-    "篩選投資組合",
-    "挖掘市場趨勢"
+    "market simulation",
+    "order generation model",
+    "金融市場模擬",
+    "市場衝擊分析"
   ],
   "協調多個 ai agent": [
     "avernet",
@@ -48868,13 +48536,7 @@ export const SYNONYM_MAP = {
   ],
   "ai agent 框架": [
     "harness",
-    "agent harness",
-    "agent 執行環境",
-    "搭建 ai 代理環境",
-    "構建插件化智能體",
-    "實現多插件 ai 架構",
-    "開發 agent 執行框架",
-    "建立智能代理平台"
+    "agent harness"
   ],
   "agent harness": [
     "ai agent 框架",
@@ -48884,67 +48546,31 @@ export const SYNONYM_MAP = {
     "實現多插件 ai 架構",
     "開發 agent 執行框架",
     "建立智能代理平台",
-    "harness"
+    "大量執行 ai 代理"
   ],
   "agent 執行環境": [
     "harness",
-    "agent harness",
-    "ai agent 框架",
-    "搭建 ai 代理環境",
-    "構建插件化智能體",
-    "實現多插件 ai 架構",
-    "開發 agent 執行框架",
-    "建立智能代理平台"
+    "agent harness"
   ],
   "搭建 ai 代理環境": [
     "harness",
-    "agent harness",
-    "ai agent 框架",
-    "agent 執行環境",
-    "構建插件化智能體",
-    "實現多插件 ai 架構",
-    "開發 agent 執行框架",
-    "建立智能代理平台"
+    "agent harness"
   ],
   "構建插件化智能體": [
     "harness",
-    "agent harness",
-    "ai agent 框架",
-    "agent 執行環境",
-    "搭建 ai 代理環境",
-    "實現多插件 ai 架構",
-    "開發 agent 執行框架",
-    "建立智能代理平台"
+    "agent harness"
   ],
   "實現多插件 ai 架構": [
     "harness",
-    "agent harness",
-    "ai agent 框架",
-    "agent 執行環境",
-    "搭建 ai 代理環境",
-    "構建插件化智能體",
-    "開發 agent 執行框架",
-    "建立智能代理平台"
+    "agent harness"
   ],
   "開發 agent 執行框架": [
     "harness",
-    "agent harness",
-    "ai agent 框架",
-    "agent 執行環境",
-    "搭建 ai 代理環境",
-    "構建插件化智能體",
-    "實現多插件 ai 架構",
-    "建立智能代理平台"
+    "agent harness"
   ],
   "建立智能代理平台": [
     "harness",
-    "agent harness",
-    "ai agent 框架",
-    "agent 執行環境",
-    "搭建 ai 代理環境",
-    "構建插件化智能體",
-    "實現多插件 ai 架構",
-    "開發 agent 執行框架"
+    "agent harness"
   ],
   "程式碼文件": [
     "codewiki",
@@ -49913,105 +49539,78 @@ export const SYNONYM_MAP = {
     "多模型ai對話",
     "桌面端ai助手"
   ],
-  "用 deepseek 桌面版": [
-    "dsh-desktop-embedded",
-    "deepseek-harness-desktop",
-    "dsh-runtime",
-    "system-tray",
-    "electron-client",
-    "zero-config-dsh"
+  "企業版 deepseek harness": [
+    "dsh-desktop-bruc3van",
+    "dsmatrix",
+    "deepseek harness enterprise",
+    "dsh desktop",
+    "內網部署 ai 代理",
+    "ai 額度控管",
+    "本地運行 deepseek harness"
   ],
-  "dsh-desktop-embedded": [
-    "用 deepseek 桌面版",
+  "dsh-desktop-bruc3van": [
+    "企業版 deepseek harness",
+    "內網部署 ai 代理",
+    "ai 額度控管",
     "本地運行 deepseek harness",
-    "deepseek 客戶端掛在系統托盤",
-    "免配置 deepseek 開發工具",
-    "桌面 app 調用 deepseek api",
-    "deepseek-harness-desktop",
-    "dsh-runtime",
-    "system-tray"
+    "dsmatrix",
+    "deepseek harness enterprise",
+    "dsh desktop"
   ],
-  "deepseek-harness-desktop": [
-    "用 deepseek 桌面版",
+  "dsmatrix": [
+    "企業版 deepseek harness",
+    "內網部署 ai 代理",
+    "ai 額度控管",
     "本地運行 deepseek harness",
-    "deepseek 客戶端掛在系統托盤",
-    "免配置 deepseek 開發工具",
-    "桌面 app 調用 deepseek api",
+    "dsh-desktop-bruc3van",
+    "deepseek harness enterprise",
+    "dsh desktop"
+  ],
+  "deepseek harness enterprise": [
+    "企業版 deepseek harness",
+    "內網部署 ai 代理",
+    "ai 額度控管",
+    "本地運行 deepseek harness",
+    "dsh-desktop-bruc3van",
+    "dsmatrix",
+    "dsh desktop"
+  ],
+  "dsh desktop": [
+    "企業版 deepseek harness",
+    "內網部署 ai 代理",
+    "ai 額度控管",
+    "本地運行 deepseek harness",
     "deepseek harness 桌面版",
     "harness 桌面端",
-    "dsh 桌面"
+    "dsh 桌面",
+    "安裝 deepseek harness 桌面版"
   ],
-  "dsh-runtime": [
-    "用 deepseek 桌面版",
-    "本地運行 deepseek harness",
-    "deepseek 客戶端掛在系統托盤",
-    "免配置 deepseek 開發工具",
-    "桌面 app 調用 deepseek api",
-    "dsh-desktop-embedded",
-    "deepseek-harness-desktop",
-    "system-tray"
+  "內網部署 ai 代理": [
+    "dsh-desktop-bruc3van",
+    "dsmatrix",
+    "deepseek harness enterprise",
+    "dsh desktop",
+    "企業版 deepseek harness",
+    "ai 額度控管",
+    "本地運行 deepseek harness"
   ],
-  "system-tray": [
-    "用 deepseek 桌面版",
-    "本地運行 deepseek harness",
-    "deepseek 客戶端掛在系統托盤",
-    "免配置 deepseek 開發工具",
-    "桌面 app 調用 deepseek api",
-    "dsh-desktop-embedded",
-    "deepseek-harness-desktop",
-    "dsh-runtime"
-  ],
-  "electron-client": [
-    "用 deepseek 桌面版",
-    "本地運行 deepseek harness",
-    "deepseek 客戶端掛在系統托盤",
-    "免配置 deepseek 開發工具",
-    "桌面 app 調用 deepseek api",
-    "dsh-desktop-embedded",
-    "deepseek-harness-desktop",
-    "dsh-runtime"
-  ],
-  "zero-config-dsh": [
-    "用 deepseek 桌面版",
-    "本地運行 deepseek harness",
-    "deepseek 客戶端掛在系統托盤",
-    "免配置 deepseek 開發工具",
-    "桌面 app 調用 deepseek api",
-    "dsh-desktop-embedded",
-    "deepseek-harness-desktop",
-    "dsh-runtime"
+  "ai 額度控管": [
+    "dsh-desktop-bruc3van",
+    "dsmatrix",
+    "deepseek harness enterprise",
+    "dsh desktop",
+    "企業版 deepseek harness",
+    "內網部署 ai 代理",
+    "本地運行 deepseek harness"
   ],
   "本地運行 deepseek harness": [
-    "dsh-desktop-embedded",
-    "deepseek-harness-desktop",
-    "dsh-runtime",
-    "system-tray",
-    "electron-client",
-    "zero-config-dsh"
-  ],
-  "deepseek 客戶端掛在系統托盤": [
-    "dsh-desktop-embedded",
-    "deepseek-harness-desktop",
-    "dsh-runtime",
-    "system-tray",
-    "electron-client",
-    "zero-config-dsh"
-  ],
-  "免配置 deepseek 開發工具": [
-    "dsh-desktop-embedded",
-    "deepseek-harness-desktop",
-    "dsh-runtime",
-    "system-tray",
-    "electron-client",
-    "zero-config-dsh"
-  ],
-  "桌面 app 調用 deepseek api": [
-    "dsh-desktop-embedded",
-    "deepseek-harness-desktop",
-    "dsh-runtime",
-    "system-tray",
-    "electron-client",
-    "zero-config-dsh"
+    "dsh-desktop-bruc3van",
+    "dsmatrix",
+    "deepseek harness enterprise",
+    "dsh desktop",
+    "企業版 deepseek harness",
+    "內網部署 ai 代理",
+    "ai 額度控管"
   ],
   "執行自動化指令": [
     "kilocode",
@@ -50042,6 +49641,16 @@ export const SYNONYM_MAP = {
     "kilocode",
     "agentic-engineering",
     "vscode-extension"
+  ],
+  "jetbrains": [
+    "執行自動化指令",
+    "操作瀏覽器",
+    "測試程式",
+    "終端機自動化",
+    "審查代碼",
+    "kilocode",
+    "kilo-code",
+    "agentic-engineering"
   ],
   "cli-agent": [
     "執行自動化指令",
@@ -50641,7 +50250,7 @@ export const SYNONYM_MAP = {
     "electron harness",
     "harness desktop"
   ],
-  "dsh desktop": [
+  "deepseek-harness-desktop": [
     "deepseek harness 桌面版",
     "harness 桌面端",
     "dsh 桌面",
@@ -54609,97 +54218,68 @@ export const SYNONYM_MAP = {
     "logitech-mouse",
     "mouse-remap"
   ],
-  "知識管理": [
+  "大量執行 ai 代理": [
     "openhuman",
-    "local-first ai",
-    "agent orchestration",
-    "personal memory",
-    "deep research",
-    "omnibox",
-    "ai-knowledge-hub",
-    "knowledge-base"
+    "agent harness",
+    "rust agent library",
+    "agent fleet",
+    "低成本代理框架",
+    "rust 代理函式庫",
+    "協調多個 ai 代理"
   ],
   "openhuman": [
-    "知識管理",
-    "管理個人記憶庫",
+    "大量執行 ai 代理",
+    "低成本代理框架",
+    "rust 代理函式庫",
     "協調多個 ai 代理",
-    "進行深度主題研究",
-    "建立本地知識系統",
-    "整合跨平台資料"
+    "agent harness",
+    "rust agent library",
+    "agent fleet"
   ],
-  "local-first ai": [
-    "知識管理",
-    "管理個人記憶庫",
+  "rust agent library": [
+    "大量執行 ai 代理",
+    "低成本代理框架",
+    "rust 代理函式庫",
     "協調多個 ai 代理",
-    "進行深度主題研究",
-    "建立本地知識系統",
-    "整合跨平台資料"
-  ],
-  "personal memory": [
-    "知識管理",
-    "管理個人記憶庫",
-    "協調多個 ai 代理",
-    "進行深度主題研究",
-    "建立本地知識系統",
-    "整合跨平台資料"
-  ],
-  "deep research": [
-    "知識管理",
-    "管理個人記憶庫",
-    "協調多個 ai 代理",
-    "進行深度主題研究",
-    "建立本地知識系統",
-    "整合跨平台資料"
-  ],
-  "管理個人記憶庫": [
     "openhuman",
-    "local-first ai",
-    "agent orchestration",
-    "personal memory",
-    "deep research",
-    "知識管理",
+    "agent harness",
+    "agent fleet"
+  ],
+  "agent fleet": [
+    "大量執行 ai 代理",
+    "低成本代理框架",
+    "rust 代理函式庫",
     "協調多個 ai 代理",
-    "進行深度主題研究"
+    "openhuman",
+    "agent harness",
+    "rust agent library"
+  ],
+  "低成本代理框架": [
+    "openhuman",
+    "agent harness",
+    "rust agent library",
+    "agent fleet",
+    "大量執行 ai 代理",
+    "rust 代理函式庫",
+    "協調多個 ai 代理"
+  ],
+  "rust 代理函式庫": [
+    "openhuman",
+    "agent harness",
+    "rust agent library",
+    "agent fleet",
+    "大量執行 ai 代理",
+    "低成本代理框架",
+    "協調多個 ai 代理"
   ],
   "協調多個 ai 代理": [
     "openhuman",
-    "local-first ai",
-    "agent orchestration",
-    "personal memory",
-    "deep research",
-    "知識管理",
-    "管理個人記憶庫",
-    "進行深度主題研究"
-  ],
-  "進行深度主題研究": [
-    "openhuman",
-    "local-first ai",
-    "agent orchestration",
-    "personal memory",
-    "deep research",
-    "知識管理",
-    "管理個人記憶庫",
-    "協調多個 ai 代理"
-  ],
-  "建立本地知識系統": [
-    "openhuman",
-    "local-first ai",
-    "agent orchestration",
-    "personal memory",
-    "deep research",
-    "知識管理",
-    "管理個人記憶庫",
-    "協調多個 ai 代理"
-  ],
-  "整合跨平台資料": [
-    "openhuman",
-    "local-first ai",
-    "agent orchestration",
-    "personal memory",
-    "deep research",
-    "知識管理",
-    "管理個人記憶庫",
-    "協調多個 ai 代理"
+    "agent harness",
+    "rust agent library",
+    "agent fleet",
+    "大量執行 ai 代理",
+    "低成本代理框架",
+    "rust 代理函式庫"
   ],
   "畫布": [
     "canvas-project-manager",
@@ -56350,9 +55930,9 @@ export const SYNONYM_MAP = {
     "做figma圖表插件",
     "實現figma變量功能",
     "開發figma開發者模式插件",
-    "figma sdk",
-    "figma development",
-    "figma api"
+    "codex 外掛",
+    "codex 插件",
+    "codex 技能包"
   ],
   "figma sdk": [
     "學figma插件開發",
@@ -56813,6 +56393,16 @@ export const SYNONYM_MAP = {
     "串流 spotify 播放",
     "投屏到 spotify"
   ],
+  "gui": [
+    "播放 spotify 音樂",
+    "播放本地音訊檔案",
+    "用 rust 寫的 spotify 客戶端",
+    "跨平台音樂播放器",
+    "用 egui 建構的桌面應用",
+    "播放本機音樂庫",
+    "串流 spotify 播放",
+    "投屏到 spotify"
+  ],
   "librespot": [
     "播放 spotify 音樂",
     "播放本地音訊檔案",
@@ -56859,47 +56449,36 @@ export const SYNONYM_MAP = {
     "gui",
     "librespot"
   ],
-  "製作 app store 截圖": [
+  "ai 代理": [
     "goldie",
-    "生成 app 預覽圖",
-    "設計 app 商店宣傳圖",
-    "產生 app 展示畫面",
-    "製作 app 截圖"
+    "zcode",
+    "aircard",
+    "simpleenglish"
   ],
   "goldie": [
+    "ai 代理",
     "製作 app store 截圖",
     "生成 app 預覽圖",
     "設計 app 商店宣傳圖",
     "產生 app 展示畫面",
-    "製作 app 截圖"
+    "製作 app 截圖",
+    "zcode",
+    "aircard"
+  ],
+  "製作 app store 截圖": [
+    "goldie"
   ],
   "生成 app 預覽圖": [
-    "goldie",
-    "製作 app store 截圖",
-    "設計 app 商店宣傳圖",
-    "產生 app 展示畫面",
-    "製作 app 截圖"
+    "goldie"
   ],
   "設計 app 商店宣傳圖": [
-    "goldie",
-    "製作 app store 截圖",
-    "生成 app 預覽圖",
-    "產生 app 展示畫面",
-    "製作 app 截圖"
+    "goldie"
   ],
   "產生 app 展示畫面": [
-    "goldie",
-    "製作 app store 截圖",
-    "生成 app 預覽圖",
-    "設計 app 商店宣傳圖",
-    "製作 app 截圖"
+    "goldie"
   ],
   "製作 app 截圖": [
-    "goldie",
-    "製作 app store 截圖",
-    "生成 app 預覽圖",
-    "設計 app 商店宣傳圖",
-    "產生 app 展示畫面"
+    "goldie"
   ],
   "處理配送訂單": [
     "delivery-harness",
@@ -61337,47 +60916,30 @@ export const SYNONYM_MAP = {
     "用 mcp 協議整合各種 ai 服務",
     "用 ai 自動執行程式碼任務"
   ],
-  "除錯 bug": [
-    "zcode",
-    "轉換程式語言",
-    "優化演算法",
-    "產生測試用例",
-    "自動化工單"
-  ],
   "zcode": [
+    "ai 代理",
     "除錯 bug",
     "轉換程式語言",
     "優化演算法",
     "產生測試用例",
-    "自動化工單"
+    "自動化工單",
+    "goldie",
+    "aircard"
+  ],
+  "除錯 bug": [
+    "zcode"
   ],
   "轉換程式語言": [
-    "zcode",
-    "除錯 bug",
-    "優化演算法",
-    "產生測試用例",
-    "自動化工單"
+    "zcode"
   ],
   "優化演算法": [
-    "zcode",
-    "除錯 bug",
-    "轉換程式語言",
-    "產生測試用例",
-    "自動化工單"
+    "zcode"
   ],
   "產生測試用例": [
-    "zcode",
-    "除錯 bug",
-    "轉換程式語言",
-    "優化演算法",
-    "自動化工單"
+    "zcode"
   ],
   "自動化工單": [
-    "zcode",
-    "除錯 bug",
-    "轉換程式語言",
-    "優化演算法",
-    "產生測試用例"
+    "zcode"
   ],
   "測試與自動化": [
     "niubigeo",
@@ -61435,47 +60997,30 @@ export const SYNONYM_MAP = {
     "分析競品在ai平台表現",
     "優化ai搜索引擎品牌排名"
   ],
-  "自定義錢包卡片樣式": [
-    "aircard",
-    "修改apple pay外觀",
-    "鎖屏卡片主題定制",
-    "換掉錢包卡面",
-    "自定義ios錢包界面"
-  ],
   "aircard": [
+    "ai 代理",
     "自定義錢包卡片樣式",
     "修改apple pay外觀",
     "鎖屏卡片主題定制",
     "換掉錢包卡面",
-    "自定義ios錢包界面"
+    "自定義ios錢包界面",
+    "goldie",
+    "zcode"
+  ],
+  "自定義錢包卡片樣式": [
+    "aircard"
   ],
   "修改apple pay外觀": [
-    "aircard",
-    "自定義錢包卡片樣式",
-    "鎖屏卡片主題定制",
-    "換掉錢包卡面",
-    "自定義ios錢包界面"
+    "aircard"
   ],
   "鎖屏卡片主題定制": [
-    "aircard",
-    "自定義錢包卡片樣式",
-    "修改apple pay外觀",
-    "換掉錢包卡面",
-    "自定義ios錢包界面"
+    "aircard"
   ],
   "換掉錢包卡面": [
-    "aircard",
-    "自定義錢包卡片樣式",
-    "修改apple pay外觀",
-    "鎖屏卡片主題定制",
-    "自定義ios錢包界面"
+    "aircard"
   ],
   "自定義ios錢包界面": [
-    "aircard",
-    "自定義錢包卡片樣式",
-    "修改apple pay外觀",
-    "鎖屏卡片主題定制",
-    "換掉錢包卡面"
+    "aircard"
   ],
   "在mac上運行模型": [
     "laya-mlx",
@@ -63189,6 +62734,68 @@ export const SYNONYM_MAP = {
     "huashu-art-motion",
     "art-animation"
   ],
+  "管理 claude 本機身分": [
+    "ccbaga",
+    "claude identity manager",
+    "檢查瀏覽器與網路環境"
+  ],
+  "ccbaga": [
+    "管理 claude 本機身分",
+    "檢查瀏覽器與網路環境",
+    "claude identity manager"
+  ],
+  "claude identity manager": [
+    "管理 claude 本機身分",
+    "檢查瀏覽器與網路環境",
+    "ccbaga"
+  ],
+  "檢查瀏覽器與網路環境": [
+    "ccbaga",
+    "claude identity manager",
+    "管理 claude 本機身分"
+  ],
+  "合併多條網路下載": [
+    "plexo",
+    "download manager",
+    "multi-network download",
+    "多網路加速下載",
+    "torrent 下載工具"
+  ],
+  "plexo": [
+    "合併多條網路下載",
+    "多網路加速下載",
+    "torrent 下載工具",
+    "download manager",
+    "multi-network download"
+  ],
+  "download manager": [
+    "合併多條網路下載",
+    "多網路加速下載",
+    "torrent 下載工具",
+    "plexo",
+    "multi-network download"
+  ],
+  "multi-network download": [
+    "合併多條網路下載",
+    "多網路加速下載",
+    "torrent 下載工具",
+    "plexo",
+    "download manager"
+  ],
+  "多網路加速下載": [
+    "plexo",
+    "download manager",
+    "multi-network download",
+    "合併多條網路下載",
+    "torrent 下載工具"
+  ],
+  "torrent 下載工具": [
+    "plexo",
+    "download manager",
+    "multi-network download",
+    "合併多條網路下載",
+    "多網路加速下載"
+  ],
   "工程製圖": [
     "cadcraft",
     "cad",
@@ -63719,6 +63326,16 @@ export const SYNONYM_MAP = {
     "omnibox",
     "ai-knowledge-hub"
   ],
+  "知識管理": [
+    "omnibox",
+    "ai-knowledge-hub",
+    "knowledge-base",
+    "note-taking",
+    "ai-search",
+    "wechat-bot",
+    "markdown-editor",
+    "knowledge-hub"
+  ],
   "第二大腦": [
     "omnibox",
     "ai-knowledge-hub",
@@ -63921,6 +63538,36 @@ export const SYNONYM_MAP = {
     "switch-2",
     "game-emulator"
   ],
+  "外掛式影片播放器": [
+    "hghub",
+    "plugin media player",
+    "video player plugins",
+    "影片播放器外掛開發"
+  ],
+  "hghub": [
+    "外掛式影片播放器",
+    "影片播放器外掛開發",
+    "plugin media player",
+    "video player plugins"
+  ],
+  "plugin media player": [
+    "外掛式影片播放器",
+    "影片播放器外掛開發",
+    "hghub",
+    "video player plugins"
+  ],
+  "video player plugins": [
+    "外掛式影片播放器",
+    "影片播放器外掛開發",
+    "hghub",
+    "plugin media player"
+  ],
+  "影片播放器外掛開發": [
+    "hghub",
+    "plugin media player",
+    "video player plugins",
+    "外掛式影片播放器"
+  ],
   "蘇格拉底式教學": [
     "socratic-tutor",
     "janestreet",
@@ -63951,6 +63598,158 @@ export const SYNONYM_MAP = {
     "janestreet",
     "ai-tutor"
   ],
+  "simpleenglish": [
+    "ai 代理",
+    "goldie",
+    "zcode",
+    "aircard"
+  ],
+  "ai 繪圖姿勢參考": [
+    "ai-pose-gallery-zh",
+    "pose reference",
+    "character sheet",
+    "comfyui pose node",
+    "角色設定卡",
+    "姿勢深度圖"
+  ],
+  "ai-pose-gallery-zh": [
+    "ai 繪圖姿勢參考",
+    "角色設定卡",
+    "姿勢深度圖",
+    "pose reference",
+    "character sheet",
+    "comfyui pose node"
+  ],
+  "pose reference": [
+    "ai 繪圖姿勢參考",
+    "角色設定卡",
+    "姿勢深度圖",
+    "ai-pose-gallery-zh",
+    "character sheet",
+    "comfyui pose node"
+  ],
+  "character sheet": [
+    "ai 繪圖姿勢參考",
+    "角色設定卡",
+    "姿勢深度圖",
+    "ai-pose-gallery-zh",
+    "pose reference",
+    "comfyui pose node"
+  ],
+  "comfyui pose node": [
+    "ai 繪圖姿勢參考",
+    "角色設定卡",
+    "姿勢深度圖",
+    "ai-pose-gallery-zh",
+    "pose reference",
+    "character sheet"
+  ],
+  "角色設定卡": [
+    "ai-pose-gallery-zh",
+    "pose reference",
+    "character sheet",
+    "comfyui pose node",
+    "ai 繪圖姿勢參考",
+    "姿勢深度圖"
+  ],
+  "姿勢深度圖": [
+    "ai-pose-gallery-zh",
+    "pose reference",
+    "character sheet",
+    "comfyui pose node",
+    "ai 繪圖姿勢參考",
+    "角色設定卡"
+  ],
+  "nvidia 驅動": [
+    "nvdriver",
+    "nvidia driver",
+    "nvidia kernel driver",
+    "open-source nvidia driver",
+    "nvidia kernel module",
+    "開源 nvidia 驅動",
+    "替換 nvidia 官方驅動",
+    "linux 顯卡驅動"
+  ],
+  "nvdriver": [
+    "nvidia 驅動",
+    "開源 nvidia 驅動",
+    "替換 nvidia 官方驅動",
+    "linux 顯卡驅動",
+    "nvidia driver",
+    "nvidia kernel driver",
+    "open-source nvidia driver",
+    "nvidia kernel module"
+  ],
+  "nvidia driver": [
+    "nvidia 驅動",
+    "開源 nvidia 驅動",
+    "替換 nvidia 官方驅動",
+    "linux 顯卡驅動",
+    "nvdriver",
+    "nvidia kernel driver",
+    "open-source nvidia driver",
+    "nvidia kernel module"
+  ],
+  "nvidia kernel driver": [
+    "nvidia 驅動",
+    "開源 nvidia 驅動",
+    "替換 nvidia 官方驅動",
+    "linux 顯卡驅動",
+    "nvdriver",
+    "nvidia driver",
+    "open-source nvidia driver",
+    "nvidia kernel module"
+  ],
+  "open-source nvidia driver": [
+    "nvidia 驅動",
+    "開源 nvidia 驅動",
+    "替換 nvidia 官方驅動",
+    "linux 顯卡驅動",
+    "nvdriver",
+    "nvidia driver",
+    "nvidia kernel driver",
+    "nvidia kernel module"
+  ],
+  "nvidia kernel module": [
+    "nvidia 驅動",
+    "開源 nvidia 驅動",
+    "替換 nvidia 官方驅動",
+    "linux 顯卡驅動",
+    "nvdriver",
+    "nvidia driver",
+    "nvidia kernel driver",
+    "open-source nvidia driver"
+  ],
+  "開源 nvidia 驅動": [
+    "nvdriver",
+    "nvidia driver",
+    "nvidia kernel driver",
+    "open-source nvidia driver",
+    "nvidia kernel module",
+    "nvidia 驅動",
+    "替換 nvidia 官方驅動",
+    "linux 顯卡驅動"
+  ],
+  "替換 nvidia 官方驅動": [
+    "nvdriver",
+    "nvidia driver",
+    "nvidia kernel driver",
+    "open-source nvidia driver",
+    "nvidia kernel module",
+    "nvidia 驅動",
+    "開源 nvidia 驅動",
+    "linux 顯卡驅動"
+  ],
+  "linux 顯卡驅動": [
+    "nvdriver",
+    "nvidia driver",
+    "nvidia kernel driver",
+    "open-source nvidia driver",
+    "nvidia kernel module",
+    "nvidia 驅動",
+    "開源 nvidia 驅動",
+    "替換 nvidia 官方驅動"
+  ],
   "rattle": [
     "研究",
     "praxist",
@@ -63959,6 +63758,820 @@ export const SYNONYM_MAP = {
     "量化研究",
     "資料驅動研究",
     "自動資料蒐集"
+  ],
+  "上下文視窗": [
+    "context-mode",
+    "context window",
+    "tool output compression",
+    "reduce context usage",
+    "sqlite fts5 index",
+    "claude-code-hooks"
+  ],
+  "context-mode": [
+    "上下文視窗",
+    "減少上下文用量",
+    "工具輸出壓縮",
+    "長工作階段省 token",
+    "context window",
+    "tool output compression",
+    "reduce context usage",
+    "sqlite fts5 index"
+  ],
+  "context window": [
+    "上下文視窗",
+    "減少上下文用量",
+    "工具輸出壓縮",
+    "長工作階段省 token",
+    "context-mode",
+    "tool output compression",
+    "reduce context usage",
+    "sqlite fts5 index"
+  ],
+  "tool output compression": [
+    "上下文視窗",
+    "減少上下文用量",
+    "工具輸出壓縮",
+    "長工作階段省 token",
+    "context-mode",
+    "context window",
+    "reduce context usage",
+    "sqlite fts5 index"
+  ],
+  "reduce context usage": [
+    "上下文視窗",
+    "減少上下文用量",
+    "工具輸出壓縮",
+    "長工作階段省 token",
+    "context-mode",
+    "context window",
+    "tool output compression",
+    "sqlite fts5 index"
+  ],
+  "sqlite fts5 index": [
+    "上下文視窗",
+    "減少上下文用量",
+    "工具輸出壓縮",
+    "長工作階段省 token",
+    "context-mode",
+    "context window",
+    "tool output compression",
+    "reduce context usage"
+  ],
+  "claude-code-hooks": [
+    "上下文視窗",
+    "減少上下文用量",
+    "工具輸出壓縮",
+    "長工作階段省 token",
+    "context-mode",
+    "context window",
+    "tool output compression",
+    "reduce context usage"
+  ],
+  "減少上下文用量": [
+    "context-mode",
+    "context window",
+    "tool output compression",
+    "reduce context usage",
+    "sqlite fts5 index",
+    "claude-code-hooks"
+  ],
+  "工具輸出壓縮": [
+    "context-mode",
+    "context window",
+    "tool output compression",
+    "reduce context usage",
+    "sqlite fts5 index",
+    "claude-code-hooks"
+  ],
+  "長工作階段省 token": [
+    "context-mode",
+    "context window",
+    "tool output compression",
+    "reduce context usage",
+    "sqlite fts5 index",
+    "claude-code-hooks"
+  ],
+  "codex 外掛": [
+    "openai plugins",
+    "codex plugins",
+    "codex-plugin",
+    "codex marketplace",
+    "codex skills",
+    "figma plugin",
+    "notion plugin"
+  ],
+  "openai plugins": [
+    "codex 外掛",
+    "codex 插件",
+    "codex 技能包",
+    "codex plugins",
+    "codex-plugin",
+    "codex marketplace",
+    "codex skills",
+    "figma plugin"
+  ],
+  "codex plugins": [
+    "codex 外掛",
+    "codex 插件",
+    "codex 技能包",
+    "openai plugins",
+    "codex-plugin",
+    "codex marketplace",
+    "codex skills",
+    "figma plugin"
+  ],
+  "codex-plugin": [
+    "codex 外掛",
+    "codex 插件",
+    "codex 技能包",
+    "openai plugins",
+    "codex plugins",
+    "codex marketplace",
+    "codex skills",
+    "figma plugin"
+  ],
+  "codex marketplace": [
+    "codex 外掛",
+    "codex 插件",
+    "codex 技能包",
+    "openai plugins",
+    "codex plugins",
+    "codex-plugin",
+    "codex skills",
+    "figma plugin"
+  ],
+  "codex skills": [
+    "codex 外掛",
+    "codex 插件",
+    "codex 技能包",
+    "openai plugins",
+    "codex plugins",
+    "codex-plugin",
+    "codex marketplace",
+    "figma plugin"
+  ],
+  "notion plugin": [
+    "codex 外掛",
+    "codex 插件",
+    "codex 技能包",
+    "openai plugins",
+    "codex plugins",
+    "codex-plugin",
+    "codex marketplace",
+    "codex skills"
+  ],
+  "codex 插件": [
+    "openai plugins",
+    "codex plugins",
+    "codex-plugin",
+    "codex marketplace",
+    "codex skills",
+    "figma plugin",
+    "notion plugin"
+  ],
+  "codex 技能包": [
+    "openai plugins",
+    "codex plugins",
+    "codex-plugin",
+    "codex marketplace",
+    "codex skills",
+    "figma plugin",
+    "notion plugin"
+  ],
+  "任務管理員": [
+    "argus",
+    "windows task manager",
+    "task-manager",
+    "process-manager",
+    "system-monitor",
+    "file lock finder",
+    "which process uses port",
+    "windows-11"
+  ],
+  "argus": [
+    "任務管理員",
+    "系統監控",
+    "程序管理",
+    "查連接埠占用",
+    "檔案被占用",
+    "windows task manager",
+    "task-manager",
+    "process-manager"
+  ],
+  "windows task manager": [
+    "任務管理員",
+    "系統監控",
+    "程序管理",
+    "查連接埠占用",
+    "檔案被占用",
+    "argus",
+    "task-manager",
+    "process-manager"
+  ],
+  "task-manager": [
+    "任務管理員",
+    "系統監控",
+    "程序管理",
+    "查連接埠占用",
+    "檔案被占用",
+    "argus",
+    "windows task manager",
+    "process-manager"
+  ],
+  "process-manager": [
+    "任務管理員",
+    "系統監控",
+    "程序管理",
+    "查連接埠占用",
+    "檔案被占用",
+    "argus",
+    "windows task manager",
+    "task-manager"
+  ],
+  "system-monitor": [
+    "任務管理員",
+    "系統監控",
+    "程序管理",
+    "查連接埠占用",
+    "檔案被占用",
+    "argus",
+    "windows task manager",
+    "task-manager"
+  ],
+  "file lock finder": [
+    "任務管理員",
+    "系統監控",
+    "程序管理",
+    "查連接埠占用",
+    "檔案被占用",
+    "argus",
+    "windows task manager",
+    "task-manager"
+  ],
+  "which process uses port": [
+    "任務管理員",
+    "系統監控",
+    "程序管理",
+    "查連接埠占用",
+    "檔案被占用",
+    "argus",
+    "windows task manager",
+    "task-manager"
+  ],
+  "windows-11": [
+    "任務管理員",
+    "系統監控",
+    "程序管理",
+    "查連接埠占用",
+    "檔案被占用",
+    "argus",
+    "windows task manager",
+    "task-manager"
+  ],
+  "系統監控": [
+    "argus",
+    "windows task manager",
+    "task-manager",
+    "process-manager",
+    "system-monitor",
+    "file lock finder",
+    "which process uses port",
+    "windows-11"
+  ],
+  "程序管理": [
+    "argus",
+    "windows task manager",
+    "task-manager",
+    "process-manager",
+    "system-monitor",
+    "file lock finder",
+    "which process uses port",
+    "windows-11"
+  ],
+  "查連接埠占用": [
+    "argus",
+    "windows task manager",
+    "task-manager",
+    "process-manager",
+    "system-monitor",
+    "file lock finder",
+    "which process uses port",
+    "windows-11"
+  ],
+  "檔案被占用": [
+    "argus",
+    "windows task manager",
+    "task-manager",
+    "process-manager",
+    "system-monitor",
+    "file lock finder",
+    "which process uses port",
+    "windows-11"
+  ],
+  "自主滲透測試": [
+    "decepticon",
+    "autonomous pentest agent",
+    "ai red team",
+    "ai-penetration-testing",
+    "autonomous-exploit-testing",
+    "red team automation",
+    "langgraph"
+  ],
+  "decepticon": [
+    "自主滲透測試",
+    "ai 紅隊",
+    "紅隊演練",
+    "自動化滲透",
+    "autonomous pentest agent",
+    "ai red team",
+    "ai-penetration-testing",
+    "autonomous-exploit-testing"
+  ],
+  "autonomous pentest agent": [
+    "自主滲透測試",
+    "ai 紅隊",
+    "紅隊演練",
+    "自動化滲透",
+    "decepticon",
+    "ai red team",
+    "ai-penetration-testing",
+    "autonomous-exploit-testing"
+  ],
+  "ai red team": [
+    "自主滲透測試",
+    "ai 紅隊",
+    "紅隊演練",
+    "自動化滲透",
+    "decepticon",
+    "autonomous pentest agent",
+    "ai-penetration-testing",
+    "autonomous-exploit-testing"
+  ],
+  "ai-penetration-testing": [
+    "自主滲透測試",
+    "ai 紅隊",
+    "紅隊演練",
+    "自動化滲透",
+    "decepticon",
+    "autonomous pentest agent",
+    "ai red team",
+    "autonomous-exploit-testing"
+  ],
+  "autonomous-exploit-testing": [
+    "自主滲透測試",
+    "ai 紅隊",
+    "紅隊演練",
+    "自動化滲透",
+    "decepticon",
+    "autonomous pentest agent",
+    "ai red team",
+    "ai-penetration-testing"
+  ],
+  "red team automation": [
+    "自主滲透測試",
+    "ai 紅隊",
+    "紅隊演練",
+    "自動化滲透",
+    "decepticon",
+    "autonomous pentest agent",
+    "ai red team",
+    "ai-penetration-testing"
+  ],
+  "ai 紅隊": [
+    "decepticon",
+    "autonomous pentest agent",
+    "ai red team",
+    "ai-penetration-testing",
+    "autonomous-exploit-testing",
+    "red team automation",
+    "langgraph"
+  ],
+  "自動化滲透": [
+    "decepticon",
+    "autonomous pentest agent",
+    "ai red team",
+    "ai-penetration-testing",
+    "autonomous-exploit-testing",
+    "red team automation",
+    "langgraph"
+  ],
+  "軟體定義無線電": [
+    "nomodem",
+    "esp32-s3 lte",
+    "softsim",
+    "lte cell scanner",
+    "基地台掃描"
+  ],
+  "nomodem": [
+    "軟體定義無線電",
+    "基地台掃描",
+    "esp32-s3 lte",
+    "softsim",
+    "lte cell scanner"
+  ],
+  "esp32-s3 lte": [
+    "軟體定義無線電",
+    "基地台掃描",
+    "nomodem",
+    "softsim",
+    "lte cell scanner"
+  ],
+  "softsim": [
+    "軟體定義無線電",
+    "基地台掃描",
+    "nomodem",
+    "esp32-s3 lte",
+    "lte cell scanner"
+  ],
+  "lte cell scanner": [
+    "軟體定義無線電",
+    "基地台掃描",
+    "nomodem",
+    "esp32-s3 lte",
+    "softsim"
+  ],
+  "基地台掃描": [
+    "nomodem",
+    "esp32-s3 lte",
+    "softsim",
+    "lte cell scanner",
+    "軟體定義無線電"
+  ],
+  "3d 角色編輯器": [
+    "humanoit",
+    "3d character editor",
+    "hair grooming",
+    "garment design",
+    "角色建模"
+  ],
+  "humanoit": [
+    "3d 角色編輯器",
+    "角色建模",
+    "3d character editor",
+    "hair grooming",
+    "garment design"
+  ],
+  "3d character editor": [
+    "3d 角色編輯器",
+    "角色建模",
+    "humanoit",
+    "hair grooming",
+    "garment design"
+  ],
+  "hair grooming": [
+    "3d 角色編輯器",
+    "角色建模",
+    "humanoit",
+    "3d character editor",
+    "garment design"
+  ],
+  "garment design": [
+    "3d 角色編輯器",
+    "角色建模",
+    "humanoit",
+    "3d character editor",
+    "hair grooming"
+  ],
+  "角色建模": [
+    "humanoit",
+    "3d character editor",
+    "hair grooming",
+    "garment design",
+    "3d 角色編輯器"
+  ],
+  "桌面自動化": [
+    "deskdive",
+    "computer-use",
+    "computer-use-agent",
+    "desktop-agent",
+    "控制滑鼠鍵盤",
+    "電腦操作代理",
+    "隔離沙盒桌面代理"
+  ],
+  "deskdive": [
+    "桌面自動化",
+    "控制滑鼠鍵盤",
+    "computer-use",
+    "computer-use-agent",
+    "desktop-agent",
+    "電腦操作代理",
+    "隔離沙盒桌面代理"
+  ],
+  "computer-use": [
+    "桌面自動化",
+    "控制滑鼠鍵盤",
+    "deskdive",
+    "computer-use-agent",
+    "desktop-agent",
+    "電腦操作代理",
+    "隔離沙盒桌面代理"
+  ],
+  "computer-use-agent": [
+    "桌面自動化",
+    "控制滑鼠鍵盤",
+    "電腦操作代理",
+    "隔離沙盒桌面代理",
+    "deskdive",
+    "computer-use",
+    "desktop-agent"
+  ],
+  "desktop-agent": [
+    "桌面自動化",
+    "控制滑鼠鍵盤",
+    "deskdive",
+    "computer-use",
+    "computer-use-agent",
+    "電腦操作代理",
+    "隔離沙盒桌面代理"
+  ],
+  "控制滑鼠鍵盤": [
+    "deskdive",
+    "computer-use",
+    "computer-use-agent",
+    "desktop-agent",
+    "桌面自動化",
+    "電腦操作代理",
+    "隔離沙盒桌面代理"
+  ],
+  "解說影片": [
+    "explainer-video",
+    "code-animation",
+    "動畫影片製作"
+  ],
+  "explainer-video": [
+    "解說影片",
+    "動畫影片製作",
+    "code-animation"
+  ],
+  "code-animation": [
+    "解說影片",
+    "動畫影片製作",
+    "explainer-video"
+  ],
+  "動畫影片製作": [
+    "explainer-video",
+    "code-animation",
+    "解說影片"
+  ],
+  "ai 作曲": [
+    "ace-music-v1-flash",
+    "llama-cpp",
+    "local-ai",
+    "looped-transformer",
+    "mlx",
+    "music-generation",
+    "text to song",
+    "歌曲生成"
+  ],
+  "ace-music-v1-flash": [
+    "ai 作曲",
+    "歌曲生成",
+    "llama-cpp",
+    "local-ai",
+    "looped-transformer",
+    "mlx",
+    "music-generation",
+    "text to song"
+  ],
+  "llama-cpp": [
+    "ai 作曲",
+    "歌曲生成",
+    "ace-music-v1-flash",
+    "local-ai",
+    "looped-transformer",
+    "mlx",
+    "music-generation",
+    "text to song"
+  ],
+  "looped-transformer": [
+    "ai 作曲",
+    "歌曲生成",
+    "ace-music-v1-flash",
+    "llama-cpp",
+    "local-ai",
+    "mlx",
+    "music-generation",
+    "text to song"
+  ],
+  "music-generation": [
+    "ai 作曲",
+    "歌曲生成",
+    "ace-music-v1-flash",
+    "llama-cpp",
+    "local-ai",
+    "looped-transformer",
+    "mlx",
+    "text to song"
+  ],
+  "text to song": [
+    "ai 作曲",
+    "歌曲生成",
+    "ace-music-v1-flash",
+    "llama-cpp",
+    "local-ai",
+    "looped-transformer",
+    "mlx",
+    "music-generation"
+  ],
+  "歌曲生成": [
+    "ace-music-v1-flash",
+    "llama-cpp",
+    "local-ai",
+    "looped-transformer",
+    "mlx",
+    "music-generation",
+    "text to song",
+    "ai 作曲"
+  ],
+  "資料仲介商": [
+    "f-ck-data-brokers",
+    "ccpa",
+    "data-brokers",
+    "data-deletion",
+    "gdpr",
+    "刪除個資"
+  ],
+  "f-ck-data-brokers": [
+    "資料仲介商",
+    "刪除個資",
+    "ccpa",
+    "data-brokers",
+    "data-deletion",
+    "gdpr"
+  ],
+  "ccpa": [
+    "資料仲介商",
+    "刪除個資",
+    "f-ck-data-brokers",
+    "data-brokers",
+    "data-deletion",
+    "gdpr"
+  ],
+  "data-brokers": [
+    "資料仲介商",
+    "刪除個資",
+    "f-ck-data-brokers",
+    "ccpa",
+    "data-deletion",
+    "gdpr"
+  ],
+  "data-deletion": [
+    "資料仲介商",
+    "刪除個資",
+    "f-ck-data-brokers",
+    "ccpa",
+    "data-brokers",
+    "gdpr"
+  ],
+  "gdpr": [
+    "資料仲介商",
+    "刪除個資",
+    "f-ck-data-brokers",
+    "ccpa",
+    "data-brokers",
+    "data-deletion"
+  ],
+  "刪除個資": [
+    "f-ck-data-brokers",
+    "ccpa",
+    "data-brokers",
+    "data-deletion",
+    "gdpr",
+    "資料仲介商"
+  ],
+  "電腦操作代理": [
+    "noca",
+    "nvidia-noca",
+    "computer-use-agent",
+    "openshell",
+    "osworld",
+    "桌面自動化",
+    "控制滑鼠鍵盤",
+    "隔離沙盒桌面代理"
+  ],
+  "noca": [
+    "電腦操作代理",
+    "隔離沙盒桌面代理"
+  ],
+  "nvidia-noca": [
+    "電腦操作代理",
+    "隔離沙盒桌面代理"
+  ],
+  "openshell": [
+    "電腦操作代理",
+    "隔離沙盒桌面代理"
+  ],
+  "osworld": [
+    "電腦操作代理",
+    "隔離沙盒桌面代理"
+  ],
+  "隔離沙盒桌面代理": [
+    "noca",
+    "nvidia-noca",
+    "computer-use-agent",
+    "openshell",
+    "osworld",
+    "桌面自動化",
+    "控制滑鼠鍵盤",
+    "電腦操作代理"
+  ],
+  "工程軟體mcp連接器": [
+    "engiaxis-connector",
+    "cad-connector",
+    "cae-connector",
+    "eda-connector",
+    "ia-connector",
+    "商業cad插件"
+  ],
+  "engiaxis-connector": [
+    "工程軟體mcp連接器",
+    "商業cad插件",
+    "cad-connector",
+    "cae-connector",
+    "eda-connector",
+    "ia-connector"
+  ],
+  "cad-connector": [
+    "工程軟體mcp連接器",
+    "商業cad插件",
+    "engiaxis-connector",
+    "cae-connector",
+    "eda-connector",
+    "ia-connector"
+  ],
+  "cae-connector": [
+    "工程軟體mcp連接器",
+    "商業cad插件",
+    "engiaxis-connector",
+    "cad-connector",
+    "eda-connector",
+    "ia-connector"
+  ],
+  "eda-connector": [
+    "工程軟體mcp連接器",
+    "商業cad插件",
+    "engiaxis-connector",
+    "cad-connector",
+    "cae-connector",
+    "ia-connector"
+  ],
+  "ia-connector": [
+    "工程軟體mcp連接器",
+    "商業cad插件",
+    "engiaxis-connector",
+    "cad-connector",
+    "cae-connector",
+    "eda-connector"
+  ],
+  "商業cad插件": [
+    "engiaxis-connector",
+    "cad-connector",
+    "cae-connector",
+    "eda-connector",
+    "ia-connector",
+    "工程軟體mcp連接器"
+  ],
+  "多代理互動課堂": [
+    "openmaic",
+    "multi-agent-classroom",
+    "interactive-classroom",
+    "pbl-tutor",
+    "ai互動教學平台"
+  ],
+  "openmaic": [
+    "多代理互動課堂",
+    "ai互動教學平台",
+    "multi-agent-classroom",
+    "interactive-classroom",
+    "pbl-tutor"
+  ],
+  "multi-agent-classroom": [
+    "多代理互動課堂",
+    "ai互動教學平台",
+    "openmaic",
+    "interactive-classroom",
+    "pbl-tutor"
+  ],
+  "interactive-classroom": [
+    "多代理互動課堂",
+    "ai互動教學平台",
+    "openmaic",
+    "multi-agent-classroom",
+    "pbl-tutor"
+  ],
+  "pbl-tutor": [
+    "多代理互動課堂",
+    "ai互動教學平台",
+    "openmaic",
+    "multi-agent-classroom",
+    "interactive-classroom"
+  ],
+  "ai互動教學平台": [
+    "openmaic",
+    "multi-agent-classroom",
+    "interactive-classroom",
+    "pbl-tutor",
+    "多代理互動課堂"
   ],
   "翻譯": [
     "translate",

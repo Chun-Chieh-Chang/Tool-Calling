@@ -370,6 +370,19 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
 
+### 2026-12-25 批量入庫 3 支新工具（工具數 868 → 871）
+
+**需求**：檢查 8 個 GitHub 網址是否需拆解並批量入庫，已存在者忽略。
+
+**結果**
+- **已存在略過（5 支）**：`google-labs-code/stitch-skills`（`stitch-skills`）、`tashfeenahmed/freellmapi`（`freellmapi`）、`lobehub/lobehub`（`lobehub`）、`Niko1221/Strata`（`strata`）、`HKUDS/Game-Anything`（`game-anything`）。
+- **新增入庫（3 支，皆判定為單一產品本體、無需拆解）**：
+  - `noca`（`NVIDIA/NOCA`，12,756 ★，AI 代理，Apache-2.0）：`agent_skills/` 僅內嵌 `noca-cli`。
+  - `engiaxis-connector`（`Cai-aa/EngiAxis-Connector`，120 ★，3D工程繪圖，無標準開源授權）：`skills/` 為商業工程軟體連接器套件組件。
+  - `openmaic`（`THU-MAIC/OpenMAIC`，49,120 ★，學習資源，MIT）：`skills/` 為平台內建教學指令與單一外部驅動技能。
+- 已補齊完整中英文詮釋資料、`stars`、`repoMeta`，並執行 `npm run docs:sync` 同步 `README.md`、`AGENTS.md`、`docs/CATEGORY-SYSTEM.md` 與 `npm run build`。
+- **驗證**：`cli.js validate` 0 錯誤（平均品質 99.8/100）、`check-mece` 通過、`rescan-classification --ci` Tier 1 違反 0、`check-traditional` 0 簡體字、`build-web` 通過。
+
 ### 2026-12-25 LeaderboardCoup 假技能盤查與 skill-discovery 來源安全防護
 
 **需求**：依 JFrog「LeaderboardCoup」報告與 488 個惡意 GitHub `-kit` 清單全面盤查本專案工具庫，並補強 `core/skill-discovery.js` 的來源安全防護。

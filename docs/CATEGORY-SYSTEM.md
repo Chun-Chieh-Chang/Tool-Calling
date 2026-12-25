@@ -30,10 +30,10 @@
 
 | 分類 | 數量 | 定義 |
 |---|---:|---|
-| `AI 代理` | 169 | 成品 Agent 產品、agent harness、通用型 skill・plugin 集合（領域專屬 skill 包歸該領域，見 CLASSIFICATION.md §2-4） |
+| `AI 代理` | 170 | 成品 Agent 產品、agent harness、通用型 skill・plugin 集合（領域專屬 skill 包歸該領域，見 CLASSIFICATION.md §2-4） |
 | `開發工具` | 158 | CLI、IDE、代碼審查、token 壓縮、開發流程 proxy |
 | `AI 框架` | 98 | LLM SDK、模型本體、推理／訓練框架、本地模型運行時（不含 skill・plugin 包） |
-| `學習資源` | 67 | 教程、課程、書籍、Awesome Lists（以閱讀學習為主要價值） |
+| `學習資源` | 68 | 教程、課程、書籍、Awesome Lists（以閱讀學習為主要價值） |
 | `文件生產力` | 63 | 簡報／PPT、Office、PDF |
 | `UI/UX設計` | 62 | 前端框架、設計系統、網頁動畫、原型、圖標庫 |
 | `知識管理` | 36 | agent 記憶、RAG、知識圖譜、codebase 索引 |
@@ -43,13 +43,13 @@
 | `多媒體生成` | 22 | AI 圖像／影片生成 |
 | `安全性` | 22 | 滲透測試、漏洞掃描、資訊安全 |
 | `瀏覽器自動化` | 20 | 爬蟲、Scraper、Headless 瀏覽器 |
-| `3D工程繪圖` | 18 | CAD、3D 建模、3D 資產／零件庫 |
+| `3D工程繪圖` | 19 | CAD、3D 建模、3D 資產／零件庫 |
 | `API 整合` | 18 | API 網關、整合工具、可直接調用的 API 端點目錄／聚合器 |
 | `音訊` | 15 | TTS/STT、音訊處理（純消費端音樂播放器不收錄） |
 | `數據分析` | 12 | Pandas/Polars、資料框架、產品分析 |
 | `測試與自動化` | 10 | 測試框架、CI/CD、自動化腳本 |
 
-**合計**: 868 個工具, 18 個分類, 無「其他」殘留（MECE 強制 100% 覆蓋）。
+**合計**: 871 個工具, 18 個分類, 無「其他」殘留（MECE 強制 100% 覆蓋）。
 <!-- CATEGORIES:INVENTORY:END -->
 
 > 本表為**衍生內容**，由 `registry/tools.json` ＋ `registry/categories.json` 自動產生，
