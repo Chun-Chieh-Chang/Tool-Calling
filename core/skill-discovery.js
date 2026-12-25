@@ -8,6 +8,7 @@ import { execSync, execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
+import { validateSkillSource, filterSafeSkillResults } from './skill-security.js';
 
 const CACHE_DIR = join(homedir(), '.tool-calling', 'skills-cache');
 const CACHE_FILE = join(CACHE_DIR, 'skills.json');
@@ -45,14 +46,29 @@ export function searchSkills(query, limit = 10) {
   
   // Check cache (valid for 1 hour)
   if (cache[cacheKey] && Date.now() - cache[cacheKey].timestamp < 3600000) {
-    return cache[cacheKey].results;
+    return filterSafeSkillResults(cache[cacheKey].results);
   }
   
   try {
-    const output = execSync(
-      `npx skills find "${query}" --limit ${limit} --json 2>/dev/null || npx skills find "${query}" --limit ${limit}`,
-      { encoding: 'utf8', timeout: 30000 }
-    );
+    const bin = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+    const q = String(query ?? '');
+    const lim = String(Number.isFinite(Number(limit)) ? Number(limit) : 10);
+    let output = '';
+    try {
+      output = execFileSync(bin, ['skills', 'find', q, '--limit', lim, '--json'], {
+        encoding: 'utf8',
+        timeout: 30000,
+        stdio: ['pipe', 'pipe', 'ignore'],
+        shell: process.platform === 'win32',
+      });
+    } catch {
+      output = execFileSync(bin, ['skills', 'find', q, '--limit', lim], {
+        encoding: 'utf8',
+        timeout: 30000,
+        stdio: ['pipe', 'pipe', 'ignore'],
+        shell: process.platform === 'win32',
+      });
+    }
     
     let results = [];
     try {
@@ -61,10 +77,11 @@ export function searchSkills(query, limit = 10) {
       results = parseSkillOutput(output);
     }
     
-    cache[cacheKey] = { results, timestamp: Date.now() };
+    const safeResults = filterSafeSkillResults(results);
+    cache[cacheKey] = { results: safeResults, timestamp: Date.now() };
     saveCache(cache);
     
-    return results;
+    return safeResults;
   } catch (error) {
     console.error(`Skill search failed for "${query}":`, error.message);
     return [];
@@ -94,7 +111,7 @@ function parseSkillOutput(output) {
     }
   }
   
-  return results.slice(0, parseInt(process.env.SKILL_LIMIT || '10'));
+  return filterSafeSkillResults(results).slice(0, parseInt(process.env.SKILL_LIMIT || '10'));
 }
 
 // 純函式，導出供單元測試（tests/skill-discovery-unit.test.js）使用
@@ -142,7 +159,7 @@ export async function searchSkillsGitHub(query, limit = 10) {
       });
     }
 
-    return results;
+    return filterSafeSkillResults(results);
   } catch (err) {
     console.warn('[skill-discovery] GitHub search failed:', err.message);
     return [];
@@ -172,7 +189,7 @@ export async function searchAllSkills(query, limit = 10) {
     }
   }
   
-  return Array.from(allResults.values());
+  return filterSafeSkillResults(Array.from(allResults.values()));
 }
 
 // ─── Skill Installation ──────────────────────────────────────────────────────
@@ -182,10 +199,9 @@ export async function searchAllSkills(query, limit = 10) {
  *
  * 只接受 skill id 會用到的字元。擋掉空白、;`&|$()<> 等 shell 元字元，
  * 因此 `foo; rm -rf /` 這類注入在進入執行層之前就會被拒絕。
-
  * 這是第一道防線（縱深防禦）：即便底層改回用 shell 執行，也無法注入。
  */
-const SAFE_SKILL_ID = /^[\w.@/-]+$/;
+const SAFE_SKILL_ID = /^[\w.:@/-]+$/;
 
 export function installSkill(skillId) {
   const id = String(skillId ?? '').trim();
@@ -195,6 +211,17 @@ export function installSkill(skillId) {
   }
   if (!SAFE_SKILL_ID.test(id) || id.includes('..')) {
     return { success: false, message: `無效的 skillId: ${id}` };
+  }
+
+  // 第二道防線：來源供應鏈安全檢查（阻擋 surge.sh / 免費 tunnel / 已知惡意 repo 與作者）
+  const securityCheck = validateSkillSource(id);
+  if (!securityCheck.allowed) {
+    return {
+      success: false,
+      blocked: true,
+      code: securityCheck.code,
+      message: securityCheck.reason,
+    };
   }
 
   try {
@@ -209,7 +236,11 @@ export function installSkill(skillId) {
       timeout: 60000,
       shell: process.platform === 'win32',
     });
-    return { success: true, message: `Installed ${id}` };
+    return {
+      success: true,
+      message: `Installed ${id}`,
+      ...(securityCheck.warnings?.length ? { warnings: securityCheck.warnings } : {}),
+    };
   } catch (error) {
     return { success: false, message: error.message };
   }

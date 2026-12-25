@@ -1,4 +1,4 @@
-﻿# HANDOFF — 交接文檔
+# HANDOFF — 交接文檔
 
 > 給接手的 AI 助手（Claude）。閱讀順序建議：**先讀「關鍵陷阱」，再讀「目前狀態」**。
 > 最後更新：2026-12-24（準備換電腦接手，**先看「三、目前狀態」頂部的「換電腦接手」一節**；工具數 868）
@@ -369,6 +369,20 @@ skill `i18n-coverage` 的 `audit.js` 會獨立回報「偷懶譯文」。
 ---
 
 ## 三、目前狀態（頂部一節為 2026-12-19（CI 分類違反修復：quant-trading-math 改金融與投資），其次 2026-12-19（七題裁決執行：Q1=B 前提已消失、Q2 節流已加但 API 額度耗盡、Q3 指令產出、Q4 不精簡、Q5 現況已清零、Q6 量測受額度阻塞、Q7 commit/push），其次 2026-12-19（工具解說與雙軌驗證：系統定位修訂為「工具箱＋Agent 協作調度」），其次 2026-12-19（trending/UI 新工具納入工具箱，8 支 experimental 全數升級 active，工具數 852 → 860），其次 2026-12-13（12 月多批次入庫、全面清理、PR #7 合併與舊分支刪除，工具數 810 → 851），其次 2026-11-28（AI Agent MCP 協作優化 ＋ dev 路由修復 ＋ 全鏈路流程圖對齊 ＋ 工具數 799 → 810），其次 2026-11-14（桌面版 12 款 AI Agents 整合 ＋ Web UI「AI Agents 使用指南」分頁 ＋ Cline 安裝器支援），其次 2026-11-03（擴大翻譯落地 3,237 筆 ＋ 配對 A/B 量化 ＋ 子功能分數「專精優先」修正），其次 2026-11-02（建立「擴大翻譯 3,235 筆 subTool」的尺子：評測集 v1.6.0，327 題）、2026-11-02（L1.5 詞邊界修正）、2026-11-01（中文子功能層：636 個 subTool 產生中文描述）、2026-11-01（批次入庫 VoxCPM／OmniBox／machine-skill）、2026-11-01（決策三後續：檢索缺口診斷）、2026-10-24（UI 精簡）、2026-10-24（全面盤點）、2026-10-20（批次入庫）快照，其次 2026-10-19（部署門禁）、2026-10-19（Pages 空白）、2026-10-15（第七輪）、2026-10-15（第六輪）、2026-10-14（第五輪）、第三輪、第二輪、第一輪，其下九節為 2026-10-09，四節為 2026-10-07；再下方舊快照與 2026-09-21 分析結論仍有效，數字已過期）
+
+### 2026-12-25 LeaderboardCoup 假技能盤查與 skill-discovery 來源安全防護
+
+**需求**：依 JFrog「LeaderboardCoup」報告與 488 個惡意 GitHub `-kit` 清單全面盤查本專案工具庫，並補強 `core/skill-discovery.js` 的來源安全防護。
+
+**盤查結果（0 命中）**
+- 比對 490 個惡意 GitHub repo／作者（488 筆 CSV ＋ 報告額外 2 筆 `OrbitWalrusWeb8/agent-skills-kit`、`buruviqis88/agent-skills-kit`）、34 個 `*.surge.sh` 網域、免費 tunnel（`trycloudflare.com`、`loca.lt`、`lhr.life`、`pinggy.net`）、C2 網域與載入器特徵。
+- `registry/tools.json`（868 支）、`tracked-repos.json`（3,093 支）、其餘 registry 檔、22 份週報與 6 份本地 `SKILL.md` 皆 0 命中。唯一 `-kit` 專案為 `github/spec-kit`（官方專案）。
+
+**矯正與預防（CAPA）**
+- 新增 `registry/skill-blocklist.json`：收錄 490 個已確認惡意作者與 repo、8 個封鎖網域後綴與白名單 `github/spec-kit`。
+- 新增 `core/skill-security.js`：提供 `parseSkillSource()`、`validateSkillSource()`、`filterSafeSkillResults()`，強制僅允許 GitHub `owner/repo` 來源，阻擋 `surge.sh`／免費 tunnel／C2 網域／黑名單作者與 repo，並對未知 `-kit` 專案附加風險警告。
+- 更新 `core/skill-discovery.js`：`searchSkills()`、`parseSkillOutput()`、`searchSkillsGitHub()`、`searchAllSkills()` 全數套用結果過濾；`installSkill()` 於執行 `npx skills add` 前攔截不信任來源；`searchSkills()` 改用 `execFileSync` 消除查詢字串的 shell 注入風險。
+- 新增 `tests/skill-security.test.js`（6 筆單元測試）。
 
 ### 2026-12-24 換電腦接手
 
